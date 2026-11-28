@@ -127,6 +127,19 @@ void main() {
         isFalse);
   });
 
+  test('leçon « vue » à 90 % ou à la fin, pas avant', () {
+    const d = Duration(minutes: 5);
+    bool w(int s, {bool ended = false}) => courseLessonWatched(
+        position: Duration(seconds: s), duration: d, ended: ended);
+    expect(w(269), isFalse);
+    expect(w(270), isTrue);
+    expect(w(10, ended: true), isTrue);
+    expect(
+        courseLessonWatched(
+            position: Duration.zero, duration: Duration.zero, ended: false),
+        isFalse);
+  });
+
   test('durée lisible', () {
     expect(formatCourseDuration(13200), '3 h 40');
     expect(formatCourseDuration(2700), '45 min');

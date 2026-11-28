@@ -20,6 +20,16 @@ String courseLessonTypeLabel(String type) => switch (type) {
       _ => 'courses_type_lesson'.tr,
     };
 
+/// Une leçon compte comme « vue » à 90 % de sa vidéo, ou à la fin.
+bool courseLessonWatched({
+  required Duration position,
+  required Duration duration,
+  required bool ended,
+}) =>
+    ended ||
+    (duration.inMilliseconds > 0 &&
+        position.inMilliseconds >= duration.inMilliseconds * 0.9);
+
 /// La leçon par laquelle reprendre : la dernière ouverte si elle existe
 /// encore, sinon la première non vue, sinon la première.
 int courseResumeIndex(
@@ -136,10 +146,11 @@ class _CoursePlayerScreenState extends State<CoursePlayerScreen> {
     final yt = _yt;
     if (yt == null || _currentMarked || _lessons.isEmpty) return;
     final value = yt.value;
-    final total = value.metaData.duration.inMilliseconds;
-    final reached = value.position.inMilliseconds;
-    final done = value.playerState == PlayerState.ended ||
-        (total > 0 && reached >= total * 0.9);
+    final done = courseLessonWatched(
+      position: value.position,
+      duration: value.metaData.duration,
+      ended: value.playerState == PlayerState.ended,
+    );
     if (!done) return;
     _currentMarked = true;
     final lesson = _lessons[_index];
