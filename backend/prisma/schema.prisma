@@ -490,6 +490,7 @@ model UserProfile {
   credential                    StudentCredential?
   deviceTokens                  DeviceToken[]
   purchases                     AcademyPurchase[]
+  courseAccesses                AcademyCourseAccess[]
   parentLinksAsParent           ParentChildLink[]              @relation("parentLink_parent")
   parentLinksAsChild            ParentChildLink[]              @relation("parentLink_child")
   paymentIntents                PaymentIntent[]
@@ -688,17 +689,17 @@ model Case {
 }
 
 model CaseMessage {
-  id         String   @id @default(cuid())
-  caseId     String
-  senderRole String
-  senderName String
-  body       String
-  createdAt  DateTime @default(now())
+  id              String   @id @default(cuid())
+  caseId          String
+  senderRole      String
+  senderName      String
+  body            String
+  createdAt       DateTime @default(now())
   /// Identifiant posé par l'app (id de la bulle) : un renvoi depuis la file
   /// d'envoi rend le message existant au lieu d'en créer un second. NULL pour
   /// les messages des anciennes apps et du personnel.
   clientMessageId String?
-  case       Case     @relation(fields: [caseId], references: [id])
+  case            Case     @relation(fields: [caseId], references: [id])
 
   @@unique([caseId, clientMessageId])
   @@index([caseId])
@@ -1603,34 +1604,84 @@ model ScholarshipVideo {
   @@index([scholarshipId, status, displayOrder])
 }
 
+// Cours vidéo (catalogue « Cours » de l'app : HSK 1 → 4, puis d'autres).
+// Le contenu arrive par `backend/scripts/import-course-manifest.ts` (manifest
+// du dépôt de production vidéo) et n'est servi qu'une fois publié dans l'admin.
+//
+// `access` : `free` = gratuit pour tout élève connecté ; `granted` = réservé,
+// ouvert élève par élève par l'équipe (AcademyCourseAccess). Jamais vendu dans
+// l'app : débloquer un contenu numérique payé hors IAP enfreint la règle
+// Apple 3.1.1.
+enum CourseAccess {
+  free
+  granted
+}
+
 model AcademyCourse {
-  id            String            @id @default(cuid())
-  titleFr       String
-  titleEn       String
-  descriptionFr String
-  descriptionEn String
-  coverImageUrl String?
-  priceXOF      Int
-  priceEUR      Float
-  status        PublicationStatus @default(draft)
-  createdAt     DateTime          @default(now())
-  updatedAt     DateTime          @updatedAt
-  lessons       AcademyLesson[]
-  scholarships  Scholarship[]
-  purchases     AcademyPurchase[]
+  id             String                @id @default(cuid())
+  slug           String                @unique
+  track          String                @default("hsk")
+  level          Int?
+  order          Int                   @default(0)
+  access         CourseAccess          @default(free)
+  // Montré dans l'app comme « bientôt » tant qu'il n'est pas publié.
+  announced      Boolean               @default(false)
+  titleFr        String
+  titleEn        String
+  descriptionFr  String
+  descriptionEn  String
+  coverImageUrl  String?
+  // Hérités du premier modèle « Academy » (vente) : plus lus par l'app.
+  priceXOF       Int?
+  priceEUR       Float?
+  contentVersion String?
+  status         PublicationStatus     @default(draft)
+  createdAt      DateTime              @default(now())
+  updatedAt      DateTime              @updatedAt
+  lessons        AcademyLesson[]
+  scholarships   Scholarship[]
+  purchases      AcademyPurchase[]
+  accesses       AcademyCourseAccess[]
+
+  @@index([track, order])
 }
 
 model AcademyLesson {
   id              String        @id @default(cuid())
   courseId        String
+  slug            String
+  type            String        @default("lesson")
   titleFr         String
   titleEn         String
   videoUrl        String
+  youtubeVideoId  String?
   durationSeconds Int
   order           Int
   createdAt       DateTime      @default(now())
   updatedAt       DateTime      @updatedAt
-  course          AcademyCourse @relation(fields: [courseId], references: [id])
+  course          AcademyCourse @relation(fields: [courseId], references: [id], onDelete: Cascade)
+
+  @@unique([courseId, slug])
+  @@index([courseId, order])
+}
+
+// Accès accordé par l'équipe KPB à un cours `granted` (ex. HSK 2+ pour les
+// candidats bourse CSC). Révoqué = `revokedAt` renseigné (on garde la trace).
+model AcademyCourseAccess {
+  id        String        @id @default(cuid())
+  userId    String
+  courseId  String
+  grantedBy String
+  reason    String?
+  expiresAt DateTime?
+  revokedAt DateTime?
+  createdAt DateTime      @default(now())
+  updatedAt DateTime      @updatedAt
+  user      UserProfile   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  course    AcademyCourse @relation(fields: [courseId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, courseId])
+  @@index([courseId])
 }
 
 model AcademyPurchase {
@@ -3322,25 +3373,25 @@ enum ReferralCampaignStatus {
 }
 
 model ReferralCampaign {
-  id                       String                        @id @default(cuid())
-  slug                     String                        @unique
+  id                       String                         @id @default(cuid())
+  slug                     String                         @unique
   nameFr                   String
   nameEn                   String
   // Fuseau dans lequel les JOURS de la campagne sont lus (Africa/Lagos = UTC+1,
   // sans heure d'été). `startsAt` / `endsAt` sont les instants UTC calculés.
-  timeZone                 String                        @default("Africa/Lagos")
+  timeZone                 String                         @default("Africa/Lagos")
   startsAt                 DateTime
   // Borne EXCLUSIVE : minuit local du lendemain du dernier jour.
   endsAt                   DateTime
-  status                   ReferralCampaignStatus        @default(draft)
+  status                   ReferralCampaignStatus         @default(draft)
   // [{ rank, amountFcfa, label? }]
-  prizes                   Json                          @default("[]")
+  prizes                   Json                           @default("[]")
   rulesText                String?
   rulesUrl                 String?
-  eligibleCities           String[]                      @default([])
-  eligibleCountries        String[]                      @default([])
+  eligibleCities           String[]                       @default([])
+  eligibleCountries        String[]                       @default([])
   // Seuils de comptage et d'anti-fraude (voir campaign-rules.ts) ; {} = défauts.
-  qualificationRule        Json                          @default("{}")
+  qualificationRule        Json                           @default("{}")
   lastComputedAt           DateTime?
   launchedAt               DateTime?
   frozenAt                 DateTime?
@@ -3348,8 +3399,8 @@ model ReferralCampaign {
   podiumValidatedByAdminId String?
   closedAt                 DateTime?
   createdByAdminId         String?
-  createdAt                DateTime                      @default(now())
-  updatedAt                DateTime                      @updatedAt
+  createdAt                DateTime                       @default(now())
+  updatedAt                DateTime                       @updatedAt
   participants             ReferralCampaignParticipant[]
   referrals                ReferralCampaignReferral[]
   prizeAwards              ReferralCampaignPrizeAward[]
@@ -3359,38 +3410,38 @@ model ReferralCampaign {
 }
 
 model ReferralCampaignParticipant {
-  id                            String                       @id @default(cuid())
+  id                            String                         @id @default(cuid())
   campaignId                    String
   ambassadorId                  String
   // Nom PUBLIC « Prénom I. » ; la ville s'affiche à côté (« Aïcha K. — Niamey »).
   publicName                    String
-  city                          String                       @default("")
-  country                       String                       @default("")
+  city                          String                         @default("")
+  country                       String                         @default("")
   // active | withdrawn | disqualified
-  status                        String                       @default("active")
+  status                        String                         @default("active")
   statusReason                  String?
   // adult | minor | unknown — dérivé de la date de naissance à l'inscription,
   // corrigeable par l'équipe. `unknown` n'est PAS classable.
-  minorStatus                   String                       @default("unknown")
+  minorStatus                   String                         @default("unknown")
   // not_required | pending | verified | refused. Un mineur n'est classé et
   // primé qu'avec `verified` (autorisation parentale signée, vérifiée).
-  parentalAuthStatus            String                       @default("not_required")
+  parentalAuthStatus            String                         @default("not_required")
   parentalAuthVerifiedAt        DateTime?
   parentalAuthVerifiedByAdminId String?
   parentalAuthNote              String?
   // Compteurs dénormalisés, réécrits par chaque recalcul.
-  qualifiedCount                Int                          @default(0)
-  flaggedCount                  Int                          @default(0)
-  pendingCount                  Int                          @default(0)
-  excludedCount                 Int                          @default(0)
+  qualifiedCount                Int                            @default(0)
+  flaggedCount                  Int                            @default(0)
+  pendingCount                  Int                            @default(0)
+  excludedCount                 Int                            @default(0)
   // Instant où le compte actuel a été atteint (départage : le plus tôt gagne).
   reachedCountAt                DateTime?
   rank                          Int?
-  enrolledAt                    DateTime                     @default(now())
+  enrolledAt                    DateTime                       @default(now())
   enrolledByAdminId             String?
-  updatedAt                     DateTime                     @updatedAt
-  campaign                      ReferralCampaign             @relation(fields: [campaignId], references: [id], onDelete: Cascade)
-  ambassador                    Ambassador                   @relation(fields: [ambassadorId], references: [id], onDelete: Cascade)
+  updatedAt                     DateTime                       @updatedAt
+  campaign                      ReferralCampaign               @relation(fields: [campaignId], references: [id], onDelete: Cascade)
+  ambassador                    Ambassador                     @relation(fields: [ambassadorId], references: [id], onDelete: Cascade)
   referrals                     ReferralCampaignReferral[]
   prizeAwards                   ReferralCampaignPrizeAward[]
   prizeForfeits                 ReferralCampaignPrizeForfeit[]
