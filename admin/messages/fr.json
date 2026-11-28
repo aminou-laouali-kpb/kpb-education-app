@@ -25,7 +25,8 @@
     "eef": "Études en France",
     "catalogue": "Catalogue",
     "eefPublication": "Publication EEF",
-    "referralCampaigns": "Compétition des ambassadeurs"
+    "referralCampaigns": "Compétition des ambassadeurs",
+    "courses": "Cours"
   },
   "login": {
     "eyebrow": "KPB Opérations",
@@ -2349,5 +2350,47 @@
         "error": "Erreur technique"
       }
     }
+  },
+  "courses": {
+    "title": "Cours",
+    "subtitle": "Cours vidéo HSK : publication et accès réservés aux candidats CSC",
+    "empty": "Aucun cours importé. Lancer npm run courses:import sur le serveur.",
+    "colCourse": "Cours",
+    "colLessons": "Leçons",
+    "colAccess": "Accès",
+    "colStatus": "Statut",
+    "importHint": "Le contenu arrive par « npm run courses:import -- <manifest.json> --apply » ; un cours nouveau arrive en brouillon.",
+    "accessFree": "Gratuit (connecté)",
+    "accessGrantedLabel": "Réservé",
+    "statusPublished": "Publié",
+    "statusComingSoon": "Annoncé « bientôt »",
+    "statusDraft": "Brouillon",
+    "publish": "Publier",
+    "unpublish": "Dépublier",
+    "publishConfirm": "Publier ce cours ? Il devient visible dans l'app pour les élèves connectés.",
+    "unpublishConfirm": "Dépublier ce cours ? Il disparaît de l'app.",
+    "announce": "Annoncer « bientôt »",
+    "unannounce": "Retirer l'annonce",
+    "saved": "Enregistré.",
+    "accessesTitle": "Accès accordés",
+    "accessesHelp": "Réservé aux candidats bourse CSC, après échange avec l'équipe. L'élève doit d'abord s'être connecté une fois à l'app. Jamais en échange d'un paiement.",
+    "studentEmail": "E-mail de l'élève",
+    "reason": "Motif",
+    "reasonPlaceholder": "Candidat CSC 2027",
+    "grant": "Donner l'accès",
+    "accessGranted": "Accès accordé.",
+    "noAccess": "Aucun accès accordé pour l'instant.",
+    "colStudent": "Élève",
+    "colReason": "Motif",
+    "colState": "État",
+    "accessActive": "Actif",
+    "accessInactive": "Révoqué ou expiré",
+    "revoke": "Retirer",
+    "revokeConfirm": "Retirer l'accès à cet élève ?",
+    "freeHelp": "Cours gratuit : ouvert à tout élève connecté, aucun accès à gérer.",
+    "lessonsTitle": "Leçons",
+    "colLesson": "Leçon",
+    "colType": "Type",
+    "colDuration": "Durée"
   }
 }

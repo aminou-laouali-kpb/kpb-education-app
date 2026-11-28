@@ -25,7 +25,8 @@
     "eef": "Studying in France",
     "catalogue": "Catalog",
     "eefPublication": "EEF publication",
-    "referralCampaigns": "Ambassador competition"
+    "referralCampaigns": "Ambassador competition",
+    "courses": "Courses"
   },
   "login": {
     "eyebrow": "KPB Operations",
@@ -2349,5 +2350,47 @@
         "error": "Technical error"
       }
     }
+  },
+  "courses": {
+    "title": "Courses",
+    "subtitle": "HSK video courses: publishing and access reserved for CSC applicants",
+    "empty": "No course imported yet. Run npm run courses:import on the server.",
+    "colCourse": "Course",
+    "colLessons": "Lessons",
+    "colAccess": "Access",
+    "colStatus": "Status",
+    "importHint": "Content arrives through “npm run courses:import -- <manifest.json> --apply”; a new course arrives as a draft.",
+    "accessFree": "Free (signed in)",
+    "accessGrantedLabel": "Reserved",
+    "statusPublished": "Published",
+    "statusComingSoon": "Announced “coming soon”",
+    "statusDraft": "Draft",
+    "publish": "Publish",
+    "unpublish": "Unpublish",
+    "publishConfirm": "Publish this course? It becomes visible in the app to signed-in students.",
+    "unpublishConfirm": "Unpublish this course? It disappears from the app.",
+    "announce": "Announce “coming soon”",
+    "unannounce": "Remove announcement",
+    "saved": "Saved.",
+    "accessesTitle": "Granted access",
+    "accessesHelp": "Reserved for CSC scholarship applicants, after talking with the team. The student must have signed in to the app once. Never in exchange for a payment.",
+    "studentEmail": "Student email",
+    "reason": "Reason",
+    "reasonPlaceholder": "CSC 2027 applicant",
+    "grant": "Grant access",
+    "accessGranted": "Access granted.",
+    "noAccess": "No access granted yet.",
+    "colStudent": "Student",
+    "colReason": "Reason",
+    "colState": "State",
+    "accessActive": "Active",
+    "accessInactive": "Revoked or expired",
+    "revoke": "Revoke",
+    "revokeConfirm": "Revoke this student's access?",
+    "freeHelp": "Free course: open to every signed-in student, no access to manage.",
+    "lessonsTitle": "Lessons",
+    "colLesson": "Lesson",
+    "colType": "Type",
+    "colDuration": "Duration"
   }
 }
