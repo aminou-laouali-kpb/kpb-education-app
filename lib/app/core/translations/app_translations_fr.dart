@@ -245,7 +245,7 @@ const Map<String, String> appTranslationsFr = {
   'courses_guest_body':
       'Le cours HSK 1 est gratuit avec un compte KPB, et ta progression est enregistrée.',
   'courses_guest_cta': 'Créer mon compte',
-  'courses_lesson_position': 'Leçon @current sur @total',
+  'courses_lesson_position': 'Leçon @number · @current sur @total',
   'courses_next_lesson': 'Leçon suivante',
   'courses_type_vocab': 'Vocabulaire',
   'courses_type_grammar': 'Grammaire',

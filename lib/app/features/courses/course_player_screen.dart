@@ -104,16 +104,27 @@ class _CoursePlayerScreenState extends State<CoursePlayerScreen> {
   void _play(int index, {bool initial = false}) {
     final lesson = _lessons[index];
     _currentMarked = _seen.contains(lesson.slug);
-    if (_yt == null) {
-      _yt = YoutubePlayerController(
-        initialVideoId: lesson.youtubeVideoId,
-        flags: const YoutubePlayerFlags(autoPlay: false, mute: false),
-      )..addListener(_onPlayerTick);
+    // Un lecteur NEUF par leçon. `controller.load()` ne remplace pas la vidéo
+    // tant que la lecture n'a jamais démarré : l'écran montrait encore la
+    // vidéo de la leçon précédente sous le titre de la nouvelle (vu en
+    // simulateur le 28/11/2026). Sans lecture automatique : data chère.
+    final previous = _yt;
+    previous?.removeListener(_onPlayerTick);
+    final next = YoutubePlayerController(
+      initialVideoId: lesson.youtubeVideoId,
+      flags: const YoutubePlayerFlags(autoPlay: false, mute: false),
+    )..addListener(_onPlayerTick);
+    if (initial) {
+      _yt = next;
     } else {
-      // Un choix explicite de l'élève : on lance la vidéo choisie.
-      _yt!.load(lesson.youtubeVideoId);
+      setState(() {
+        _yt = next;
+        _index = index;
+      });
     }
-    if (!initial) setState(() => _index = index);
+    if (previous != null) {
+      WidgetsBinding.instance.addPostFrameCallback((_) => previous.dispose());
+    }
     _progress.setLastLesson(widget.courseSlug, lesson.slug);
     AnalyticsService.instance.logCourseLessonStarted(
       courseSlug: widget.courseSlug,
@@ -181,6 +192,8 @@ class _CoursePlayerScreenState extends State<CoursePlayerScreen> {
     final hasNext = _index < _lessons.length - 1;
     return YoutubePlayerBuilder(
       player: YoutubePlayer(
+        // Clé = la vidéo : changer de leçon reconstruit le lecteur.
+        key: ValueKey<String>('course-video-${lesson.youtubeVideoId}'),
         controller: yt,
         showVideoProgressIndicator: true,
         progressIndicatorColor: KpbColors.actionPrimary,
@@ -202,7 +215,9 @@ class _CoursePlayerScreenState extends State<CoursePlayerScreen> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
+                    // Le numéro des vidéos (« Leçon 02 ») : le cours part de 00.
                     'courses_lesson_position'.trParams({
+                      'number': lesson.order.toString().padLeft(2, '0'),
                       'current': '${_index + 1}',
                       'total': '${_lessons.length}',
                     }),
@@ -257,7 +272,7 @@ class _CoursePlayerScreenState extends State<CoursePlayerScreen> {
                               : context.kpb.gray300,
                     ),
                     title: Text(
-                      controller.resolve(l.title),
+                      '${l.order.toString().padLeft(2, '0')} · ${controller.resolve(l.title)}',
                       style: KpbTextStyles.body.copyWith(
                         color: current
                             ? KpbColors.actionPrimary
