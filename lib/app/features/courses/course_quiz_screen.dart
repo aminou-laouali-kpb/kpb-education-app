@@ -7,6 +7,7 @@ import 'package:just_audio/just_audio.dart';
 import '../../core/config/app_config.dart';
 import '../../core/models/app_models.dart';
 import '../../core/ui/app_tokens.dart';
+import '../../core/ui/components/kpb_toast.dart';
 import '../../core/ui/kpb_theme_ext.dart';
 
 /// Seuil pour valider une partie (et féliciter sur un quiz de leçon).
@@ -90,9 +91,7 @@ class _CourseQuizScreenState extends State<CourseQuizScreen> {
       await _audio.play(courseMediaUrl(id));
     } catch (_) {
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('courses_quiz_audio_error'.tr)),
-      );
+      KpbToast.error('courses_quiz_audio_error'.tr, context: context);
     }
   }
 
