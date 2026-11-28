@@ -1,0 +1,235 @@
+import 'dart:io';
+
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:get/get.dart';
+import 'package:karatou/app/core/models/app_models.dart';
+import 'package:karatou/app/core/repositories/app_api_client.dart';
+import 'package:karatou/app/core/services/course_progress_store.dart';
+import 'package:karatou/app/core/services/remote_feature_flags.dart';
+import 'package:karatou/app/core/translations/app_translations_en.dart';
+import 'package:karatou/app/core/translations/app_translations_fr.dart';
+import 'package:karatou/app/features/courses/course_player_screen.dart';
+import 'package:karatou/app/features/courses/courses_entry.dart';
+import 'package:karatou/app/features/courses/courses_screen.dart';
+import 'package:karatou/app/features/shell/kpb_tools_drawer.dart';
+import 'package:mocktail/mocktail.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+import '../../widget_test_helpers.dart';
+
+class _MockApi extends Mock implements AppApiClient {}
+
+Map<String, dynamic> _course(
+  String slug,
+  String state, {
+  String access = 'free',
+  int lessons = 62,
+}) =>
+    {
+      'id': 'id-$slug',
+      'slug': slug,
+      'track': 'hsk',
+      'level': int.tryParse(slug.split('-').last),
+      'access': access,
+      'state': state,
+      'title': {'fr': 'Titre $slug', 'en': 'Title $slug'},
+      'description': {'fr': 'd', 'en': 'd'},
+      'lessonCount': lessons,
+      'totalDurationSeconds': 13200,
+    };
+
+CourseLesson _lesson(String slug, int order) => CourseLesson(
+      id: slug,
+      slug: slug,
+      type: 'vocab',
+      order: order,
+      title: LocalizedText(fr: slug, en: slug),
+      youtubeVideoId: 'abcdefghijk',
+      durationSeconds: 200,
+    );
+
+LiveScholarshipModel _scholarship(
+        {String countryId = 'fra', String title = 'Bourse'}) =>
+    LiveScholarshipModel.fromJson({
+      'id': 's1',
+      'title': title,
+      'countryId': countryId,
+      'countryName': '',
+    });
+
+void main() {
+  group('modèles', () {
+    test('CourseSummary lit état, accès et durée', () {
+      final c =
+          CourseSummary.fromJson(_course('hsk-2', 'locked', access: 'granted'));
+      expect(c.state, CourseState.locked);
+      expect(c.isReserved, isTrue);
+      expect(c.level, 2);
+      expect(CourseState.parse('n’importe quoi'), CourseState.comingSoon);
+    });
+
+    test('CourseDetail trie les leçons et écarte celles sans vidéo', () {
+      final d = CourseDetail.fromJson({
+        'course': _course('hsk-1', 'available'),
+        'lessons': [
+          {
+            'slug': 'b',
+            'order': 2,
+            'youtubeVideoId': 'abcdefghijk',
+            'title': {'fr': 'b', 'en': 'b'}
+          },
+          {
+            'slug': 'x',
+            'order': 1,
+            'youtubeVideoId': '',
+            'title': {'fr': 'x', 'en': 'x'}
+          },
+          {
+            'slug': 'a',
+            'order': 0,
+            'youtubeVideoId': 'abcdefghijk',
+            'title': {'fr': 'a', 'en': 'a'}
+          },
+        ],
+      });
+      expect(d.lessons.map((l) => l.slug), ['a', 'b']);
+    });
+  });
+
+  test(
+      'reprise : dernière leçon ouverte, sinon première non vue, sinon la première',
+      () {
+    final lessons = [_lesson('a', 0), _lesson('b', 1), _lesson('c', 2)];
+    expect(courseResumeIndex(lessons, {}, 'c'), 2);
+    expect(courseResumeIndex(lessons, {'a'}, 'disparue'), 1);
+    expect(courseResumeIndex(lessons, {'a', 'b', 'c'}, null), 0);
+    expect(courseResumeIndex(const [], {}, null), 0);
+  });
+
+  test('carte HSK : bourses en Chine et bourses CSC seulement', () {
+    expect(CoursesEntry.scholarshipNeedsHsk(_scholarship(countryId: 'chn')),
+        isTrue);
+    expect(
+      CoursesEntry.scholarshipNeedsHsk(
+          _scholarship(title: 'Bourse CSC 2027 — Licence')),
+      isTrue,
+    );
+    expect(
+      CoursesEntry.scholarshipNeedsHsk(
+          _scholarship(title: 'Chinese Government Scholarship')),
+      isTrue,
+    );
+    expect(CoursesEntry.scholarshipNeedsHsk(_scholarship()), isFalse);
+    // « CSC » doit être un mot : pas un fragment d'un autre.
+    expect(
+        CoursesEntry.scholarshipNeedsHsk(_scholarship(title: 'Bourse DCSCX')),
+        isFalse);
+  });
+
+  test('durée lisible', () {
+    expect(formatCourseDuration(13200), '3 h 40');
+    expect(formatCourseDuration(2700), '45 min');
+  });
+
+  test('chaque clé « courses_ » existe en français et en anglais', () {
+    // Clés réellement traduites : `'clé'.tr`, `'clé'.trParams` ou passées
+    // en `…Key: 'clé'` (mur invité, tiroir). Pas les valeurs `source:`.
+    final used = RegExp(
+      r"'((?:courses|tools)_[a-z_]+)'(?=\s*\.tr)|Key:\s*'((?:courses|tools)_courses[a-z_]*|courses_[a-z_]+)'",
+    );
+    final keys = <String>{};
+    for (final f in [
+      'lib/app/features/courses/courses_screen.dart',
+      'lib/app/features/courses/course_player_screen.dart',
+      'lib/app/features/courses/hsk_course_card.dart',
+      'lib/app/features/shell/kpb_tools_drawer.dart',
+    ]) {
+      keys.addAll(used
+          .allMatches(File(f).readAsStringSync())
+          .map((m) => (m.group(1) ?? m.group(2))!));
+    }
+    expect(keys.length, greaterThan(20));
+    for (final key in keys) {
+      expect(appTranslationsFr.containsKey(key), isTrue,
+          reason: 'FR manque $key');
+      expect(appTranslationsEn.containsKey(key), isTrue,
+          reason: 'EN manque $key');
+    }
+  });
+
+  test('progression locale : vues cumulées, dernière leçon', () async {
+    SharedPreferences.setMockInitialValues({});
+    final store = CourseProgressStore();
+    await store.markSeen('hsk-1', 'l1');
+    await store.markSeen('hsk-1', 'l1');
+    await store.markSeen('hsk-1', 'l2');
+    await store.setLastLesson('hsk-1', 'l2');
+    expect(await store.seenLessons('hsk-1'), {'l1', 'l2'});
+    expect(await store.lastLesson('hsk-1'), 'l2');
+    expect(await store.seenLessons('hsk-2'), isEmpty);
+  });
+
+  group('interrupteur serveur', () {
+    tearDown(RemoteFeatureFlags.resetForTest);
+
+    Future<void> serve(Map<String, dynamic> features) async {
+      final api = _MockApi();
+      when(api.getAppConfig).thenAnswer(
+        (_) async => {'minVersion': '0.0.0', 'features': features},
+      );
+      await RemoteFeatureFlags.instance.refresh(api);
+    }
+
+    bool drawerHasCourses() =>
+        KpbToolsDrawer.toolsForTest.any((t) => t.labelKey == 'tools_courses');
+
+    test('fermé par défaut : ni entrée Outils, ni carte', () async {
+      await serve({});
+      expect(CoursesEntry.isVisible, isFalse);
+      expect(drawerHasCourses(), isFalse);
+    });
+
+    test('ouvert par le serveur : l’entrée Outils apparaît', () async {
+      await serve({'courses': true});
+      expect(CoursesEntry.isVisible, isTrue);
+      expect(drawerHasCourses(), isTrue);
+    });
+  });
+
+  group('écran Cours', () {
+    setUp(() => SharedPreferences.setMockInitialValues({}));
+    tearDown(resetGetxSingleton);
+
+    testWidgets('gratuit, réservé et bientôt : trois cartes distinctes',
+        (tester) async {
+      final api = _MockApi();
+      when(api.listCourses).thenAnswer((_) async => [
+            CourseSummary.fromJson(_course('hsk-1', 'available')),
+            CourseSummary.fromJson(
+                _course('hsk-2', 'locked', access: 'granted', lessons: 0)),
+            CourseSummary.fromJson(
+                _course('hsk-3', 'comingSoon', access: 'granted', lessons: 0)),
+          ]);
+      await pumpTestApp(tester, child: CoursesScreen(apiClient: api));
+
+      // Le banc de test ne charge pas les traductions : on lit les clés.
+      expect(find.text('courses_goal_title'), findsOneWidget);
+      expect(find.byKey(const ValueKey('course-card-hsk-1')), findsOneWidget);
+      expect(find.text('courses_badge_free'), findsOneWidget);
+      expect(find.text('courses_progress'), findsOneWidget);
+      expect(find.text('courses_badge_locked'), findsOneWidget);
+      expect(find.text('courses_contact_advisor'), findsOneWidget);
+      expect(find.text('courses_badge_coming_soon'), findsOneWidget);
+      expect(find.text('courses_coming_soon_body'), findsOneWidget);
+    });
+
+    testWidgets('serveur sans les routes (404) : état vide, pas une erreur',
+        (tester) async {
+      final api = _MockApi();
+      when(api.listCourses).thenAnswer((_) async => const <CourseSummary>[]);
+      await pumpTestApp(tester, child: CoursesScreen(apiClient: api));
+      expect(find.text('courses_empty'), findsOneWidget);
+    });
+  });
+}

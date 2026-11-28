@@ -381,6 +381,52 @@ class AnalyticsService {
   }) =>
       _logParcours(AnalyticsEventName.parcoursComplete, slug, kind, source);
 
+  /// Un cours du catalogue « Cours » est ouvert. [state] : `available`,
+  /// `locked` ou `comingSoon` — les ouvertures d'un cours réservé mesurent la
+  /// demande pour l'accès CSC.
+  Future<void> logCourseOpened({
+    required String courseSlug,
+    required String state,
+    required String source,
+  }) =>
+      _logCourse(AnalyticsEventName.courseOpened, courseSlug, null, {
+        AnalyticsParamKey.itemType: state,
+        AnalyticsParamKey.source: source,
+      });
+
+  Future<void> logCourseLessonStarted({
+    required String courseSlug,
+    required String lessonSlug,
+  }) =>
+      _logCourse(
+          AnalyticsEventName.courseLessonStarted, courseSlug, lessonSlug);
+
+  Future<void> logCourseLessonCompleted({
+    required String courseSlug,
+    required String lessonSlug,
+  }) =>
+      _logCourse(
+          AnalyticsEventName.courseLessonCompleted, courseSlug, lessonSlug);
+
+  Future<void> _logCourse(
+    String name,
+    String courseSlug,
+    String? lessonSlug, [
+    Map<String, Object> extra = const {},
+  ]) async {
+    final parameters = <String, Object>{
+      AnalyticsParamKey.slug: courseSlug,
+      if (lessonSlug != null) AnalyticsParamKey.lesson: lessonSlug,
+      ...extra,
+    };
+    try {
+      await _analytics.logEvent(name: name, parameters: parameters);
+      _mirror(name, parameters);
+    } catch (e, s) {
+      _logError(name, e, s);
+    }
+  }
+
   Future<void> _logParcours(
     String name,
     String slug,

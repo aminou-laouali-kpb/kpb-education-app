@@ -113,3 +113,39 @@ Ajouter HSK 2, HSK 3, etc. (ou tout autre cours vidéo) doit se faire **sans nou
 ### Objectif HSK sur la page bourse CSC
 - Ajouter un encadré « Niveau demandé : HSK 3 (Licence) / HSK 4 (Master, Doctorat) ».
 - Y mettre la progression de l'élève dans le parcours et l'accès direct au cours.
+
+## État au 28/11/2026 (branche `feat/cours-hsk`)
+
+Fait :
+
+- **Serveur** :
+  - migration `20261128120000_course_catalog_access` ;
+  - module `courses` ;
+  - `courses:import` ;
+  - interrupteur `features.courses` (`KPB_COURSES_ENABLED`) ;
+  - suppression de compte et export incluent les accès.
+- **Admin** : page `/cours`.
+- **App** : les éléments suivants, l'ancien module « Academy » fictif étant retiré (faux cours, faux achat, ancien lecteur).
+  - l'écran Cours ;
+  - le lecteur ;
+  - l'entrée Outils ;
+  - la carte « Prépare le test HSK » sur la fiche des bourses.
+
+Écarts par rapport au plan :
+
+- **Leçons dans l'ordre du cours**, et non regroupées par type. Le cours alterne vocabulaire, grammaire et dialogue par unité : les regrouper casserait la progression. Chaque leçon porte son type.
+- **Carte HSK** : affichée sur toute bourse en Chine (`countryId = chn`) et sur toute bourse dont le titre dit CSC / « Chinese Government Scholarship » / « gouvernement chinois ». Le catalogue n'a pas de fiche CSC unique.
+- **Leçon « vue »** : à 90 % de la vidéo, ou à la fin.
+
+## Mise en ligne (après fusion, avec la build 60)
+
+1. Déployer le serveur, ce qui applique la migration.
+2. Copier `manifest.json` sur le serveur, puis lancer l'import :
+   - `npm run courses:import -- manifest.json` : aperçu ;
+   - puis la même commande avec `--apply`.
+3. Dans l'admin, page Cours :
+   - relire HSK 1 et le publier ;
+   - passer HSK 2 à 4 en « Annoncer bientôt ».
+4. Envoyer la build 60 aux stores (feu vert du propriétaire).
+5. Une fois la 60 en ligne : `KPB_COURSES_ENABLED=true`, puis redémarrer l'API. L'entrée Outils et la carte apparaissent.
+6. Faire une vérification sur un vrai téléphone : lecture, « Leçon suivante », coche « vue », cours réservé → WhatsApp.

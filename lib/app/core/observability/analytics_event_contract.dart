@@ -56,6 +56,14 @@ abstract final class AnalyticsEventName {
   static const storyOfWeekViewed = 'story_of_week_viewed';
   static const storyOfWeekOpened = 'story_of_week_opened';
 
+  /// Catalogue « Cours » (HSK). `course_opened` : un cours ouvert (avec son
+  /// état : available / locked / comingSoon) ; `course_lesson_started` puis
+  /// `course_lesson_completed` (vidéo regardée à 90 % ou jusqu'au bout) donnent
+  /// le taux de complétion par leçon.
+  static const courseOpened = 'course_opened';
+  static const courseLessonStarted = 'course_lesson_started';
+  static const courseLessonCompleted = 'course_lesson_completed';
+
   /// "Mon plan" unified progress (KPB-164). Emitted with the current percentage
   /// whenever it changes, so the weekly delta is derived from the series in
   /// PostHog rather than from a local "last week" copy that could drift.
@@ -306,6 +314,8 @@ abstract final class AnalyticsEventName {
 
 /// Standard parameter keys for custom events (snake_case).
 abstract final class AnalyticsParamKey {
+  /// Slug d'une leçon de cours (avec `slug` = le cours).
+  static const lesson = 'lesson';
   static const totalQuestions = 'total_questions';
   static const matchCount = 'match_count';
   static const itemId = 'item_id';

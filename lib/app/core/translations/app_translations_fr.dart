@@ -221,20 +221,41 @@ const Map<String, String> appTranslationsFr = {
   'scholarship_status_badge_open': 'Ouvert',
   'scholarship_status_badge_closing_soon': 'Bientôt clôturé',
   'scholarship_status_badge_closed': 'Clôturé',
-  'academy_course_expert_badge': 'COURS EXPERT',
-  'academy_sessions_count_single': '@count session',
-  'academy_sessions_count_plural': '@count sessions',
-  'academy_course_program_title': 'Programme de la formation',
-  'academy_benefit_senior_advisor_tips': 'Astuces de conseillers senior KPB',
-  'academy_continue_course_cta': 'Continuer la formation',
-  'academy_buy_pack_cta': 'Acheter le pack',
-  'academy_finalize_purchase_title': 'Finaliser l\'achat',
-  'academy_confirm_pay_cta': 'Confirmer et payer',
-  'academy_purchase_success_title': 'Félicitations !',
-  'academy_purchase_success_body':
-      'Formation débloquée. Tu peux maintenant suivre les cours.',
-  'academy_player_no_session': 'Aucune session disponible',
-  'academy_player_session_progress': 'Session @current sur @total',
+  'tools_courses': 'Cours HSK',
+  'courses_title': 'Cours de chinois (HSK)',
+  'courses_goal_title': 'Objectif bourse CSC : HSK 3 à 4',
+  'courses_goal_body':
+      'Le niveau HSK 3 est demandé pour une Licence (et l\'année préparatoire), le niveau 4 pour un Master ou un Doctorat. Avance niveau par niveau.',
+  'courses_lessons_duration': '@count leçons · @duration',
+  'courses_progress': '@seen / @total leçons vues',
+  'courses_badge_free': 'Gratuit',
+  'courses_badge_unlocked': 'Accès ouvert',
+  'courses_badge_locked': 'Réservé',
+  'courses_badge_coming_soon': 'Bientôt',
+  'courses_locked_body':
+      'Réservé aux candidats à la bourse CSC. L\'équipe KPB ouvre ce niveau après un échange avec toi.',
+  'courses_coming_soon_body': 'Ce niveau arrive bientôt dans l\'app.',
+  'courses_contact_advisor': 'En parler à un conseiller',
+  'courses_whatsapp_prefill':
+      'Bonjour, je prépare une candidature à la bourse CSC et j\'aimerais accéder au cours « @course » dans l\'app KPB.',
+  'courses_load_error':
+      'Impossible de charger les cours. Vérifie ta connexion et réessaie.',
+  'courses_empty': 'Les cours arrivent bientôt.',
+  'courses_guest_title': 'Connecte-toi pour suivre les cours',
+  'courses_guest_body':
+      'Le cours HSK 1 est gratuit avec un compte KPB, et ta progression est enregistrée.',
+  'courses_guest_cta': 'Créer mon compte',
+  'courses_lesson_position': 'Leçon @current sur @total',
+  'courses_next_lesson': 'Leçon suivante',
+  'courses_type_vocab': 'Vocabulaire',
+  'courses_type_grammar': 'Grammaire',
+  'courses_type_dialogue': 'Dialogue',
+  'courses_type_exam': 'Méthode d\'examen',
+  'courses_type_lesson': 'Leçon',
+  'courses_hsk_card_title': 'Prépare le test HSK avec KPB',
+  'courses_hsk_card_body':
+      'Niveau demandé pour la bourse CSC : HSK 3 (Licence) ou HSK 4 (Master, Doctorat). Le cours HSK 1 est gratuit.',
+  'courses_hsk_card_cta': 'Voir les cours HSK',
   'budget_calculator_title': 'Simulateur de coût',
   'budget_lifestyle_econome': 'Économe',
   'budget_lifestyle_standard': 'Standard',
@@ -484,8 +505,6 @@ const Map<String, String> appTranslationsFr = {
   'sync_data_stale_offline': 'Données potentiellement obsolètes — hors ligne',
   'coach_requires_connection':
       'KPB Intelligence nécessite une connexion au serveur KPB. ',
-  'academy_hd_videos': 'Vidéos pas-à-pas en HD',
-  'academy_letter_templates': 'Modèles de lettres de motivation',
   'housing_view_offers_in': 'Voir les offres à @city',
   'parent_no_children_linked': 'Aucun enfant lié pour le moment.',
   'lang_name_french': '🇫🇷 Français',
@@ -2673,8 +2692,6 @@ const Map<String, String> appTranslationsFr = {
       'Tu seras redirigé vers l\'écran d\'accueil. Tes données locales seront effacées.',
   'profile_complete_optimized': 'Profil complet — recommandations optimisées ✨',
   'remaining_to_pay': 'Reste à payer',
-  'academy_unlock_msg':
-      'Tu vas débloquer la formation "@title" définitivement sur ton compte.',
   'coach_quota_exhausted':
       'Quota épuisé — le Pass arrive bientôt. En attendant, contacte un conseiller KPB.',
   'application_sent_admin':

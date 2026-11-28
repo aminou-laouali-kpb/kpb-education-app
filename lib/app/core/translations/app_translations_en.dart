@@ -207,20 +207,41 @@ const Map<String, String> appTranslationsEn = {
   'scholarship_status_badge_open': 'Open',
   'scholarship_status_badge_closing_soon': 'Closing soon',
   'scholarship_status_badge_closed': 'Closed',
-  'academy_course_expert_badge': 'EXPERT COURSE',
-  'academy_sessions_count_single': '@count session',
-  'academy_sessions_count_plural': '@count sessions',
-  'academy_course_program_title': 'Course program',
-  'academy_benefit_senior_advisor_tips': 'Tips from senior KPB advisors',
-  'academy_continue_course_cta': 'Continue course',
-  'academy_buy_pack_cta': 'Buy the pack',
-  'academy_finalize_purchase_title': 'Complete purchase',
-  'academy_confirm_pay_cta': 'Confirm and pay',
-  'academy_purchase_success_title': 'Congratulations!',
-  'academy_purchase_success_body':
-      'Course unlocked successfully. You can now start the lessons.',
-  'academy_player_no_session': 'No session available',
-  'academy_player_session_progress': 'Session @current of @total',
+  'tools_courses': 'HSK courses',
+  'courses_title': 'Chinese courses (HSK)',
+  'courses_goal_title': 'CSC scholarship goal: HSK 3 to 4',
+  'courses_goal_body':
+      'HSK 3 is required for a Bachelor (and the preparatory year), HSK 4 for a Master or a PhD. Move up one level at a time.',
+  'courses_lessons_duration': '@count lessons · @duration',
+  'courses_progress': '@seen / @total lessons watched',
+  'courses_badge_free': 'Free',
+  'courses_badge_unlocked': 'Access granted',
+  'courses_badge_locked': 'Reserved',
+  'courses_badge_coming_soon': 'Coming soon',
+  'courses_locked_body':
+      'Reserved for CSC scholarship applicants. The KPB team opens this level after talking with you.',
+  'courses_coming_soon_body': 'This level is coming soon to the app.',
+  'courses_contact_advisor': 'Talk to an advisor',
+  'courses_whatsapp_prefill':
+      'Hello, I am preparing a CSC scholarship application and would like access to the “@course” course in the KPB app.',
+  'courses_load_error':
+      'Could not load the courses. Check your connection and try again.',
+  'courses_empty': 'Courses are coming soon.',
+  'courses_guest_title': 'Sign in to follow the courses',
+  'courses_guest_body':
+      'The HSK 1 course is free with a KPB account, and your progress is saved.',
+  'courses_guest_cta': 'Create my account',
+  'courses_lesson_position': 'Lesson @current of @total',
+  'courses_next_lesson': 'Next lesson',
+  'courses_type_vocab': 'Vocabulary',
+  'courses_type_grammar': 'Grammar',
+  'courses_type_dialogue': 'Dialogue',
+  'courses_type_exam': 'Exam method',
+  'courses_type_lesson': 'Lesson',
+  'courses_hsk_card_title': 'Prepare the HSK test with KPB',
+  'courses_hsk_card_body':
+      'Level required for the CSC scholarship: HSK 3 (Bachelor) or HSK 4 (Master, PhD). The HSK 1 course is free.',
+  'courses_hsk_card_cta': 'See the HSK courses',
   'budget_calculator_title': 'Cost simulator',
   'budget_lifestyle_econome': 'Thrifty',
   'budget_lifestyle_standard': 'Standard',
@@ -450,8 +471,6 @@ const Map<String, String> appTranslationsEn = {
   'sync_data_stale_offline': 'Data may be out of date — offline',
   'coach_requires_connection':
       'KPB Intelligence needs a connection to the KPB server. ',
-  'academy_hd_videos': 'Step-by-step HD videos',
-  'academy_letter_templates': 'Motivation letter templates',
   'housing_view_offers_in': 'View offers in @city',
   'parent_no_children_linked': 'No children linked yet.',
   'lang_name_french': '🇫🇷 Français',
@@ -2446,8 +2465,6 @@ const Map<String, String> appTranslationsEn = {
   'profile_complete_optimized':
       'Complete profile — optimized recommendations ✨',
   'remaining_to_pay': 'Remaining to pay',
-  'academy_unlock_msg':
-      'You\'re about to unlock the "@title" course permanently on your account.',
   'coach_quota_exhausted':
       'Quota reached — the Pass is coming soon. In the meantime, contact a KPB advisor.',
   'application_sent_admin':
