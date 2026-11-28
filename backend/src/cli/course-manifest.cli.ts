@@ -89,6 +89,8 @@ export interface ManifestCourse {
   titleEn: string;
   descriptionFr: string;
   descriptionEn: string;
+  /** Empreinte du guide PDF dans `media`, s'il y en a un. */
+  guideMediaId: string | null;
   lessons: ManifestLesson[];
 }
 
@@ -281,6 +283,10 @@ export function parseCourseManifest(raw: unknown): {
     });
     const level = Number(m.hskLevel);
     lessons.sort((a, b) => a.order - b.order);
+    const guide = text(m.guideMediaId);
+    if (guide && (!MEDIA_ID.test(guide) || (isBundle && !media.has(guide)))) {
+      errors.push(`${where} : guide PDF absent du fichier`);
+    }
     courses.push({
       slug,
       level: Number.isInteger(level) ? level : null,
@@ -289,6 +295,7 @@ export function parseCourseManifest(raw: unknown): {
       titleEn,
       descriptionFr: text(m.descriptionFr),
       descriptionEn: text(m.descriptionEn),
+      guideMediaId: guide || null,
       lessons: assignParts(lessons),
     });
   });
@@ -386,6 +393,7 @@ export async function importCourseManifest(
       descriptionFr: course.descriptionFr,
       descriptionEn: course.descriptionEn,
       contentVersion: parsed.version,
+      guideMediaId: course.guideMediaId,
     };
     await prisma.$transaction(async (tx) => {
       const saved = await tx.academyCourse.upsert({
@@ -455,6 +463,14 @@ export function buildCourseBundle(
   const modules = (Array.isArray(manifest.modules) ? manifest.modules : []).map((rawModule) => {
     const m = record(rawModule);
     const dir = moduleDirName(text(m.id));
+    // Guide de l'étudiant (scripts/build_student_guide.py) : out/guide/Guide-HSK1-KPB.pdf
+    const guidePath = join(courseRoot, 'out', 'guide', `Guide-${dir.toUpperCase()}-KPB.pdf`);
+    let guideMediaId: string | undefined;
+    if (existsSync(guidePath)) {
+      const bytes = readFileSync(guidePath);
+      guideMediaId = createHash('sha256').update(bytes).digest('hex');
+      media[guideMediaId] = { mime: 'application/pdf', base64: bytes.toString('base64') };
+    }
     const lessons = (Array.isArray(m.lessons) ? m.lessons : []).map((rawLesson) => {
       const l = record(rawLesson);
       const slug = text(l.slug);
@@ -488,6 +504,7 @@ export function buildCourseBundle(
       titleEn: m.titleEn,
       descriptionFr: m.descriptionFr,
       descriptionEn: m.descriptionEn,
+      ...(guideMediaId ? { guideMediaId } : {}),
       lessons,
     };
   });
@@ -500,7 +517,7 @@ export function buildCourseBundle(
       media,
     },
     missingLessonFiles,
-    audioClips: Object.keys(media).length,
+    audioClips: Object.values(media).filter((m) => m.mime.startsWith('audio/')).length,
   };
 }
 

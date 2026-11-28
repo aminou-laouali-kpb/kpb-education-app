@@ -17,6 +17,7 @@ import '../../core/ui/components/kpb_guest_gate.dart';
 import '../../core/ui/kpb_theme_ext.dart';
 import '../../core/utils/whatsapp_utils.dart';
 import 'course_player_screen.dart';
+import '../../core/utils/external_link.dart';
 import 'course_quiz_screen.dart';
 
 /// Durée lisible : « 3 h 40 » ou « 45 min ».
@@ -331,6 +332,26 @@ class _CourseCard extends StatelessWidget {
                 ].join(' · '),
                 style: KpbTextStyles.caption
                     .copyWith(color: context.kpb.textMuted),
+              ),
+            ],
+            if (course.guideMediaId != null) ...[
+              const SizedBox(height: KpbSpacing.sm),
+              InkWell(
+                key: ValueKey<String>('course-guide-${course.slug}'),
+                onTap: () => kpbOpenExternalUrl(
+                    Uri.parse(courseMediaUrl(course.guideMediaId!))),
+                child: Row(
+                  children: [
+                    const Icon(Icons.picture_as_pdf_outlined,
+                        size: 18, color: KpbColors.actionPrimary),
+                    const SizedBox(width: 6),
+                    Text(
+                      'courses_guide_pdf'.tr,
+                      style: KpbTextStyles.label
+                          .copyWith(color: KpbColors.actionPrimary),
+                    ),
+                  ],
+                ),
               ),
             ],
           ] else if (course.state == CourseState.locked) ...[

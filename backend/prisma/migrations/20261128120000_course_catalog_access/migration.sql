@@ -15,6 +15,7 @@ ALTER TABLE "AcademyCourse"
   ADD COLUMN "access" "CourseAccess" NOT NULL DEFAULT 'free',
   ADD COLUMN "announced" BOOLEAN NOT NULL DEFAULT false,
   ADD COLUMN "contentVersion" TEXT,
+  ADD COLUMN "guideMediaId" TEXT,
   ALTER COLUMN "priceXOF" DROP NOT NULL,
   ALTER COLUMN "priceEUR" DROP NOT NULL;
 UPDATE "AcademyCourse" SET "slug" = "id" WHERE "slug" IS NULL;

@@ -98,6 +98,8 @@ function courseSummary(
       state === 'comingSoon'
         ? 0
         : new Set(course.lessons.map((l) => l.partIndex)).size,
+    // Le guide PDF suit l'accès : un cours réservé ne le donne qu'à qui l'a.
+    guideMediaId: state === 'available' ? course.guideMediaId : null,
   };
 }
 

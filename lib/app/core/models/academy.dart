@@ -42,6 +42,7 @@ class CourseSummary {
     required this.lessonCount,
     required this.totalDurationSeconds,
     this.partCount = 0,
+    this.guideMediaId,
   });
 
   final String id;
@@ -58,6 +59,9 @@ class CourseSummary {
   /// Nombre de parties du cours (chacune se termine par un dialogue).
   final int partCount;
 
+  /// Guide PDF à imprimer (empreinte du média), seulement si l'élève a accès.
+  final String? guideMediaId;
+
   factory CourseSummary.fromJson(Map<String, dynamic> json) => CourseSummary(
         id: json['id'] as String? ?? '',
         slug: json['slug'] as String? ?? '',
@@ -70,6 +74,7 @@ class CourseSummary {
         lessonCount: _courseInt(json['lessonCount']),
         totalDurationSeconds: _courseInt(json['totalDurationSeconds']),
         partCount: _courseInt(json['partCount']),
+        guideMediaId: json['guideMediaId'] as String?,
       );
 }
 

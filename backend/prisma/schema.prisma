@@ -1635,6 +1635,9 @@ model AcademyCourse {
   priceXOF       Int?
   priceEUR       Float?
   contentVersion String?
+  // Guide PDF imprimable du niveau (AcademyMedia), servi aux élèves qui ont
+  // accès au cours.
+  guideMediaId   String?
   status         PublicationStatus     @default(draft)
   createdAt      DateTime              @default(now())
   updatedAt      DateTime              @updatedAt

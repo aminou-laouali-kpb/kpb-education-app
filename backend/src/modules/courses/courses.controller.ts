@@ -71,6 +71,9 @@ export class CoursesController {
     const media = await this.coursesService.getMedia(id);
     const bytes = Buffer.from(media.bytes);
     res.setHeader('Content-Type', media.mime);
+    if (media.mime === 'application/pdf') {
+      res.setHeader('Content-Disposition', 'inline; filename="Guide-HSK-KPB.pdf"');
+    }
     res.setHeader('Accept-Ranges', 'bytes');
     res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
     // Le lecteur audio d'iOS (AVPlayer) exige les requêtes par plage

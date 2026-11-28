@@ -136,6 +136,8 @@ describe('courses — quiz', () => {
     mkdirSync(clips, { recursive: true });
     writeFileSync(join(clips, 'zh_q1_stim1.wav'), 'lent');
     writeFileSync(join(clips, 'zh_q1_stim2.wav'), 'naturel');
+    mkdirSync(join(root, 'out', 'guide'), { recursive: true });
+    writeFileSync(join(root, 'out', 'guide', 'Guide-HSK1-KPB.pdf'), '%PDF-guide');
     const { bundle, audioClips, missingLessonFiles } = buildCourseBundle(root, (p) =>
       Buffer.from(p),
     );
@@ -146,5 +148,8 @@ describe('courses — quiz', () => {
     const q = parsed.courses[0].lessons[0].quiz[0];
     expect(q.audio?.slow).toMatch(/^[a-f0-9]{64}$/);
     expect(q.audio?.natural).not.toBe(q.audio?.slow);
+    const guide = parsed.courses[0].guideMediaId;
+    expect(guide).toMatch(/^[a-f0-9]{64}$/);
+    expect(parsed.media.get(guide!)?.mime).toBe('application/pdf');
   });
 });

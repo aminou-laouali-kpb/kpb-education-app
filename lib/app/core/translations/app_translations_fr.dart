@@ -288,6 +288,7 @@ const Map<String, String> appTranslationsFr = {
   'courses_part_passed': 'Validée · @score %',
   'courses_lesson_quiz_score': 'quiz @score %',
   'courses_parts_passed': '@passed / @total parties validées',
+  'courses_guide_pdf': 'Guide PDF à imprimer',
   'budget_calculator_title': 'Simulateur de coût',
   'budget_lifestyle_econome': 'Économe',
   'budget_lifestyle_standard': 'Standard',

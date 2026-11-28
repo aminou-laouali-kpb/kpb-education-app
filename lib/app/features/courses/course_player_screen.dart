@@ -13,6 +13,7 @@ import '../../core/services/course_progress_store.dart';
 import '../../core/ui/app_tokens.dart';
 import '../../core/ui/components/kpb_error_state.dart';
 import '../../core/ui/kpb_theme_ext.dart';
+import '../../core/utils/external_link.dart';
 import 'course_quiz_screen.dart';
 
 /// Libellé d'un type de leçon du manifest (vocab, grammar, dialogue, exam).
@@ -313,7 +314,19 @@ class _CoursePlayerScreenState extends State<CoursePlayerScreen> {
       ),
       builder: (context, player) => Scaffold(
         backgroundColor: context.kpb.pageBg,
-        appBar: AppBar(title: Text(title)),
+        appBar: AppBar(
+          title: Text(title),
+          actions: [
+            if (_detail?.course.guideMediaId != null)
+              IconButton(
+                key: const ValueKey<String>('course-guide-pdf'),
+                tooltip: 'courses_guide_pdf'.tr,
+                icon: const Icon(Icons.picture_as_pdf_outlined),
+                onPressed: () => kpbOpenExternalUrl(
+                    Uri.parse(courseMediaUrl(_detail!.course.guideMediaId!))),
+              ),
+          ],
+        ),
         body: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [

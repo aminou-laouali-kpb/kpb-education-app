@@ -369,7 +369,8 @@ void main() {
         (tester) async {
       final api = _MockApi();
       when(api.listCourses).thenAnswer((_) async => [
-            CourseSummary.fromJson(_course('hsk-1', 'available')),
+            CourseSummary.fromJson(
+                {..._course('hsk-1', 'available'), 'guideMediaId': 'g' * 64}),
             CourseSummary.fromJson(
                 _course('hsk-2', 'locked', access: 'granted', lessons: 0)),
             CourseSummary.fromJson(
@@ -386,6 +387,9 @@ void main() {
       expect(find.text('courses_contact_advisor'), findsOneWidget);
       expect(find.text('courses_badge_coming_soon'), findsOneWidget);
       expect(find.text('courses_coming_soon_body'), findsOneWidget);
+      // Le guide PDF : sur le cours ouvert seulement.
+      expect(find.byKey(const ValueKey('course-guide-hsk-1')), findsOneWidget);
+      expect(find.byKey(const ValueKey('course-guide-hsk-2')), findsNothing);
     });
 
     testWidgets('serveur sans les routes (404) : état vide, pas une erreur',
