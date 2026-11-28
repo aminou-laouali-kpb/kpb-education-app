@@ -31,6 +31,38 @@ class CourseProgressStore {
     await prefs.setStringList(_seenKey(courseSlug), seen.toList()..sort());
   }
 
+  static String _quizKey(String courseSlug, String quizKey) =>
+      'course_progress.$courseSlug.quiz.$quizKey';
+
+  /// Meilleur score (en %) d'un quiz : `lesson:<slug>` ou `part:<index>`.
+  Future<int?> bestQuizScore(String courseSlug, String quizKey) async {
+    final prefs = await _preferences();
+    return prefs.getInt(_quizKey(courseSlug, quizKey));
+  }
+
+  /// Tous les meilleurs scores d'un cours, par clé de quiz.
+  Future<Map<String, int>> quizScores(String courseSlug) async {
+    final prefs = await _preferences();
+    final prefix = 'course_progress.$courseSlug.quiz.';
+    return {
+      for (final key in prefs.getKeys().where((k) => k.startsWith(prefix)))
+        key.substring(prefix.length): prefs.getInt(key) ?? 0,
+    };
+  }
+
+  /// Garde le meilleur score ; renvoie le meilleur après enregistrement.
+  Future<int> recordQuizScore(
+    String courseSlug,
+    String quizKey,
+    int percent,
+  ) async {
+    final prefs = await _preferences();
+    final previous = prefs.getInt(_quizKey(courseSlug, quizKey)) ?? -1;
+    final best = percent > previous ? percent : previous;
+    await prefs.setInt(_quizKey(courseSlug, quizKey), best);
+    return best;
+  }
+
   Future<String?> lastLesson(String courseSlug) async {
     final prefs = await _preferences();
     return prefs.getString(_lastKey(courseSlug));

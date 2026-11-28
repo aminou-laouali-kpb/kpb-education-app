@@ -21,6 +21,29 @@ import type { AdminSessionUser } from '../auth/auth.service';
 import { CoursesService } from './courses.service';
 import { GrantCourseAccessDto, UpdateCourseDto } from './dto/course-admin.dto';
 
+/** `bytes=a-b`, `bytes=a-`, `bytes=-n` ; une seule plage. */
+export function parseByteRange(
+  header: string | undefined,
+  size: number,
+): { start: number; end: number } | 'invalid' | null {
+  if (!header) return null;
+  const match = /^bytes=(\d*)-(\d*)$/.exec(header.trim());
+  if (!match || (match[1] === '' && match[2] === '')) return 'invalid';
+  let start: number;
+  let end: number;
+  if (match[1] === '') {
+    const suffix = Number(match[2]);
+    if (suffix === 0) return 'invalid';
+    start = Math.max(0, size - suffix);
+    end = size - 1;
+  } else {
+    start = Number(match[1]);
+    end = match[2] === '' ? size - 1 : Math.min(Number(match[2]), size - 1);
+  }
+  if (start > end || start >= size) return 'invalid';
+  return { start, end };
+}
+
 type StudentRequest = { studentUser: { id: string } };
 type AdminRequest = { adminUser?: AdminSessionUser };
 
@@ -40,12 +63,34 @@ export class CoursesController {
   // le lecteur audio de l'app les met en cache. L'empreinte n'est connue que
   // de qui a reçu les leçons.
   @Get('content/courses/media/:id')
-  async media(@Param('id') id: string, @Res() res: Response) {
+  async media(
+    @Param('id') id: string,
+    @Req() req: { headers: Record<string, string | undefined> },
+    @Res() res: Response,
+  ) {
     const media = await this.coursesService.getMedia(id);
+    const bytes = Buffer.from(media.bytes);
     res.setHeader('Content-Type', media.mime);
-    res.setHeader('Content-Length', String(media.sizeBytes));
+    res.setHeader('Accept-Ranges', 'bytes');
     res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
-    res.end(Buffer.from(media.bytes));
+    // Le lecteur audio d'iOS (AVPlayer) exige les requêtes par plage
+    // (« Range: bytes=0-1 ») : sans réponse 206, il refuse le son (erreur
+    // -12939, vu en simulateur le 28/11/2026).
+    const range = parseByteRange(req.headers.range, bytes.length);
+    if (range === 'invalid') {
+      res.status(416).setHeader('Content-Range', `bytes */${bytes.length}`);
+      res.end();
+      return;
+    }
+    if (range) {
+      res.status(206);
+      res.setHeader('Content-Range', `bytes ${range.start}-${range.end}/${bytes.length}`);
+      res.setHeader('Content-Length', String(range.end - range.start + 1));
+      res.end(bytes.subarray(range.start, range.end + 1));
+      return;
+    }
+    res.setHeader('Content-Length', String(bytes.length));
+    res.end(bytes);
   }
 
   @Get('content/courses/:slug')

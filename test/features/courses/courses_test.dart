@@ -2,7 +2,6 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:get/get.dart';
 import 'package:karatou/app/core/models/app_models.dart';
 import 'package:karatou/app/core/repositories/app_api_client.dart';
 import 'package:karatou/app/core/services/course_progress_store.dart';
@@ -10,6 +9,8 @@ import 'package:karatou/app/core/services/remote_feature_flags.dart';
 import 'package:karatou/app/core/translations/app_translations_en.dart';
 import 'package:karatou/app/core/translations/app_translations_fr.dart';
 import 'package:karatou/app/features/courses/course_player_screen.dart';
+import 'package:karatou/app/features/courses/course_quiz_screen.dart';
+import 'dart:math';
 import 'package:karatou/app/features/courses/courses_entry.dart';
 import 'package:karatou/app/features/courses/courses_screen.dart';
 import 'package:karatou/app/features/shell/kpb_tools_drawer.dart';
@@ -19,6 +20,30 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../../widget_test_helpers.dart';
 
 class _MockApi extends Mock implements AppApiClient {}
+
+class _FakeAudio implements CourseQuizAudio {
+  final played = <String>[];
+  @override
+  Future<void> play(String url) async => played.add(url);
+  @override
+  Future<void> dispose() async {}
+}
+
+Map<String, dynamic> _question(String id, {String mode = 'context'}) => {
+      'id': id,
+      'mode': mode,
+      'promptFr': 'Question $id',
+      if (mode == 'audio-only') 'chinese': {'hanzi': '买', 'pinyin': 'mǎi'},
+      'hidePinyin': mode == 'audio-only',
+      if (mode == 'audio-only')
+        'audio': {'slow': 'a' * 64, 'natural': 'b' * 64},
+      'choices': [
+        {'id': 'A', 'labelFr': 'faux'},
+        {'id': 'B', 'labelFr': 'vrai'},
+      ],
+      'correctChoiceId': 'B',
+      'explanationFr': 'Explication $id',
+    };
 
 Map<String, dynamic> _course(
   String slug,
@@ -97,6 +122,131 @@ void main() {
     });
   });
 
+  group('quiz et parties', () {
+    test(
+        'une leçon lit sa partie et son quiz ; une question bancale est écartée',
+        () {
+      final l = CourseLesson.fromJson({
+        'slug': 'l1',
+        'youtubeVideoId': 'abcdefghijk',
+        'part': {
+          'index': 3,
+          'title': {'fr': 'À la cantine', 'en': 'Canteen'},
+        },
+        'quiz': [
+          _question('q1', mode: 'audio-only'),
+          {..._question('q2'), 'correctChoiceId': 'Z'},
+        ],
+      });
+      expect(l.partIndex, 3);
+      expect(l.partTitle.fr, 'À la cantine');
+      expect(l.quiz.map((q) => q.id), ['q1']);
+      expect(l.quiz.single.isListening, isTrue);
+      expect(l.quiz.single.audioSlow, 'a' * 64);
+    });
+
+    test('les leçons se regroupent en parties ; le quiz de partie est plafonné',
+        () {
+      CourseLesson lesson(String slug, int part, int questions) =>
+          CourseLesson.fromJson({
+            'slug': slug,
+            'youtubeVideoId': 'abcdefghijk',
+            'part': {
+              'index': part,
+              'title': {'fr': 'P$part', 'en': 'P$part'},
+            },
+            'quiz': [
+              for (var i = 0; i < questions; i++) _question('$slug-q$i'),
+            ],
+          });
+      final parts = CoursePart.group([
+        lesson('a', 1, 3),
+        lesson('b', 1, 3),
+        lesson('c', 2, 3),
+        lesson('d', 2, 3),
+        lesson('e', 2, 3),
+        lesson('f', 2, 3),
+        lesson('g', 2, 3),
+      ]);
+      expect(parts.map((p) => p.index), [1, 2]);
+      expect(parts.first.allQuestions, hasLength(6));
+      expect(coursePartQuizQuestions(parts.first, Random(1)), hasLength(6));
+      expect(coursePartQuizQuestions(parts.last, Random(1)),
+          hasLength(maxPartQuizQuestions));
+    });
+
+    test('score en pourcentage', () {
+      expect(courseQuizPercent(2, 3), 67);
+      expect(courseQuizPercent(0, 0), 0);
+    });
+
+    test('meilleur score gardé, scores relus par cours', () async {
+      SharedPreferences.setMockInitialValues({});
+      final store = CourseProgressStore();
+      expect(await store.recordQuizScore('hsk-1', 'part:1', 60), 60);
+      expect(await store.recordQuizScore('hsk-1', 'part:1', 40), 60);
+      expect(await store.recordQuizScore('hsk-1', 'part:1', 90), 90);
+      await store.recordQuizScore('hsk-1', 'lesson:l1', 100);
+      await store.recordQuizScore('hsk-2', 'part:1', 10);
+      expect(await store.quizScores('hsk-1'), {'part:1': 90, 'lesson:l1': 100});
+    });
+
+    testWidgets(
+        'déroulé : écoute sans phrase avant la réponse, correction, explication, score',
+        (tester) async {
+      tester.view.physicalSize = const Size(800, 2000);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      final audio = _FakeAudio();
+      int? finished;
+      final questions = [
+        CourseQuizQuestion.fromJson(_question('q1', mode: 'audio-only')),
+        CourseQuizQuestion.fromJson(_question('q2')),
+      ];
+      await tester.pumpWidget(MaterialApp(
+        home: CourseQuizScreen(
+          title: 'Quiz',
+          questions: questions,
+          audio: audio,
+          onFinished: (p) => finished = p,
+        ),
+      ));
+
+      // Question d'écoute : la phrase est cachée tant qu'on n'a pas répondu.
+      expect(find.text('买'), findsNothing);
+      await tester.tap(find.byKey(const ValueKey('quiz-play-natural')));
+      await tester.tap(find.byKey(const ValueKey('quiz-play-slow')));
+      await tester.pump();
+      expect(audio.played, [
+        courseMediaUrl('b' * 64),
+        courseMediaUrl('a' * 64),
+      ]);
+
+      await tester.tap(find.byKey(const ValueKey('quiz-choice-B')));
+      await tester.pump();
+      expect(find.text('买'), findsOneWidget);
+      expect(find.text('mǎi'), findsOneWidget);
+      expect(find.text('Explication q1'), findsOneWidget);
+      // Une seule réponse par question : un second choix ne change rien.
+      await tester.tap(find.byKey(const ValueKey('quiz-choice-A')),
+          warnIfMissed: false);
+      await tester.pump();
+
+      await tester.ensureVisible(find.byKey(const ValueKey('quiz-next')));
+      await tester.tap(find.byKey(const ValueKey('quiz-next')));
+      await tester.pump();
+      await tester.ensureVisible(find.byKey(const ValueKey('quiz-choice-A')));
+      await tester.tap(find.byKey(const ValueKey('quiz-choice-A')));
+      await tester.pump();
+      await tester.ensureVisible(find.byKey(const ValueKey('quiz-next')));
+      await tester.tap(find.byKey(const ValueKey('quiz-next')));
+      await tester.pump();
+
+      expect(finished, 50);
+      expect(find.text('50 %'), findsOneWidget);
+    });
+  });
+
   test(
       'reprise : dernière leçon ouverte, sinon première non vue, sinon la première',
       () {
@@ -156,6 +306,7 @@ void main() {
       'lib/app/features/courses/courses_screen.dart',
       'lib/app/features/courses/course_player_screen.dart',
       'lib/app/features/courses/hsk_course_card.dart',
+      'lib/app/features/courses/course_quiz_screen.dart',
       'lib/app/features/shell/kpb_tools_drawer.dart',
     ]) {
       keys.addAll(used

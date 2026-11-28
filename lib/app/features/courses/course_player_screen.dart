@@ -1,3 +1,6 @@
+import 'dart:async';
+import 'dart:math';
+
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:youtube_player_flutter/youtube_player_flutter.dart';
@@ -10,6 +13,7 @@ import '../../core/services/course_progress_store.dart';
 import '../../core/ui/app_tokens.dart';
 import '../../core/ui/components/kpb_error_state.dart';
 import '../../core/ui/kpb_theme_ext.dart';
+import 'course_quiz_screen.dart';
 
 /// Libellé d'un type de leçon du manifest (vocab, grammar, dialogue, exam).
 String courseLessonTypeLabel(String type) => switch (type) {
@@ -76,6 +80,10 @@ class _CoursePlayerScreenState extends State<CoursePlayerScreen> {
   bool _failed = false;
   YoutubePlayerController? _yt;
   bool _currentMarked = false;
+  Map<String, int> _scores = <String, int>{};
+
+  /// Leçons dont le quiz a déjà été proposé à la fin de la vidéo (une fois).
+  final Set<String> _quizOffered = <String>{};
 
   List<CourseLesson> get _lessons => _detail?.lessons ?? const [];
 
@@ -94,10 +102,12 @@ class _CoursePlayerScreenState extends State<CoursePlayerScreen> {
       final detail = await _api.getCourse(widget.courseSlug);
       final seen = await _progress.seenLessons(widget.courseSlug);
       final last = await _progress.lastLesson(widget.courseSlug);
+      final scores = await _progress.quizScores(widget.courseSlug);
       if (!mounted) return;
       setState(() {
         _detail = detail;
         _seen = seen;
+        _scores = scores;
         _index = courseResumeIndex(detail.lessons, seen, last);
         _loading = false;
       });
@@ -159,8 +169,100 @@ class _CoursePlayerScreenState extends State<CoursePlayerScreen> {
       courseSlug: widget.courseSlug,
       lessonSlug: lesson.slug,
     );
-    if (mounted) setState(() => _seen = {..._seen, lesson.slug});
+    if (!mounted) return;
+    setState(() => _seen = {..._seen, lesson.slug});
+    if (lesson.quiz.isNotEmpty && _quizOffered.add(lesson.slug)) {
+      unawaited(_offerLessonQuiz(lesson));
+    }
   }
+
+  /// Fin de vidéo : « Petit quiz ? » — jamais imposé, l'élève peut passer.
+  Future<void> _offerLessonQuiz(CourseLesson lesson) async {
+    final controller = Get.find<AppController>();
+    final start = await showModalBottomSheet<bool>(
+      context: context,
+      showDragHandle: true,
+      builder: (context) => SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(
+              KpbSpacing.pagePad, 0, KpbSpacing.pagePad, KpbSpacing.md),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              const Icon(Icons.quiz_outlined,
+                  size: 40, color: KpbColors.actionPrimary),
+              const SizedBox(height: KpbSpacing.sm),
+              Text('courses_quiz_offer_title'.tr,
+                  textAlign: TextAlign.center,
+                  style: KpbTextStyles.title
+                      .copyWith(color: context.kpb.textPrimary)),
+              const SizedBox(height: KpbSpacing.xs),
+              Text(
+                'courses_quiz_offer_body'.trParams({
+                  'count': '${lesson.quiz.length}',
+                  'lesson': controller.resolve(lesson.title),
+                }),
+                textAlign: TextAlign.center,
+                style: KpbTextStyles.body
+                    .copyWith(color: context.kpb.textSecondary),
+              ),
+              const SizedBox(height: KpbSpacing.md),
+              FilledButton(
+                key: const ValueKey<String>('quiz-offer-start'),
+                onPressed: () => Navigator.of(context).pop(true),
+                child: Text('courses_quiz_offer_start'.tr),
+              ),
+              TextButton(
+                onPressed: () => Navigator.of(context).pop(false),
+                child: Text('courses_quiz_offer_later'.tr),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+    if (start == true && mounted) await _openLessonQuiz(lesson);
+  }
+
+  Future<void> _openQuiz({
+    required String key,
+    required String title,
+    required List<CourseQuizQuestion> questions,
+  }) async {
+    if (questions.isEmpty) return;
+    _yt?.pause();
+    await Get.to<int>(
+      () => CourseQuizScreen(
+        title: title,
+        questions: questions,
+        onFinished: (percent) async {
+          final best =
+              await _progress.recordQuizScore(widget.courseSlug, key, percent);
+          unawaited(AnalyticsService.instance.logCourseQuizCompleted(
+            courseSlug: widget.courseSlug,
+            quizKey: key,
+            percent: percent,
+          ));
+          if (mounted) setState(() => _scores = {..._scores, key: best});
+        },
+      ),
+    );
+  }
+
+  Future<void> _openLessonQuiz(CourseLesson lesson) => _openQuiz(
+        key: 'lesson:${lesson.slug}',
+        title: 'courses_quiz_lesson_title'.tr,
+        questions: lesson.quiz,
+      );
+
+  /// Quiz de partie : les questions de toutes ses leçons, mélangées, au plus
+  /// [maxPartQuizQuestions].
+  Future<void> _openPartQuiz(CoursePart part) => _openQuiz(
+        key: 'part:${part.index}',
+        title: 'courses_quiz_part_title'.trParams({'part': '${part.index}'}),
+        questions: coursePartQuizQuestions(part, Random()),
+      );
 
   @override
   void dispose() {
@@ -241,63 +343,45 @@ class _CoursePlayerScreenState extends State<CoursePlayerScreen> {
                     style: KpbTextStyles.titleLg
                         .copyWith(color: context.kpb.textPrimary),
                   ),
-                  if (hasNext) ...[
-                    const SizedBox(height: KpbSpacing.sm),
-                    Align(
-                      alignment: Alignment.centerRight,
-                      child: FilledButton.icon(
-                        key: const ValueKey<String>('course-next-lesson'),
-                        onPressed: () => _play(_index + 1),
-                        icon: const Icon(Icons.skip_next_rounded),
-                        label: Text('courses_next_lesson'.tr),
-                      ),
-                    ),
-                  ],
+                  const SizedBox(height: KpbSpacing.sm),
+                  Wrap(
+                    alignment: WrapAlignment.end,
+                    spacing: KpbSpacing.sm,
+                    runSpacing: KpbSpacing.xs,
+                    children: [
+                      if (lesson.quiz.isNotEmpty)
+                        OutlinedButton.icon(
+                          key: const ValueKey<String>('course-lesson-quiz'),
+                          onPressed: () => _openLessonQuiz(lesson),
+                          icon: const Icon(Icons.quiz_outlined),
+                          label: Text(_quizLabel(
+                            'courses_quiz_lesson_button'
+                                .trParams({'count': '${lesson.quiz.length}'}),
+                            _scores['lesson:${lesson.slug}'],
+                          )),
+                        ),
+                      if (hasNext)
+                        FilledButton.icon(
+                          key: const ValueKey<String>('course-next-lesson'),
+                          onPressed: () => _play(_index + 1),
+                          icon: const Icon(Icons.skip_next_rounded),
+                          label: Text('courses_next_lesson'.tr),
+                        ),
+                    ],
+                  ),
                 ],
               ),
             ),
             Divider(color: context.kpb.gray100, height: 1),
             Expanded(
-              child: ListView.builder(
-                itemCount: _lessons.length,
-                itemBuilder: (context, i) {
-                  final l = _lessons[i];
-                  final current = i == _index;
-                  final seen = _seen.contains(l.slug);
-                  return ListTile(
-                    key: ValueKey<String>('course-lesson-${l.slug}'),
-                    selected: current,
-                    selectedTileColor:
-                        KpbColors.actionPrimary.withValues(alpha: 0.06),
-                    onTap: current ? null : () => _play(i),
-                    leading: Icon(
-                      current
-                          ? Icons.play_circle_fill_rounded
-                          : seen
-                              ? Icons.check_circle_rounded
-                              : Icons.circle_outlined,
-                      color: current
-                          ? KpbColors.actionPrimary
-                          : seen
-                              ? KpbColors.success
-                              : context.kpb.gray300,
-                    ),
-                    title: Text(
-                      '${l.order.toString().padLeft(2, '0')} · ${controller.resolve(l.title)}',
-                      style: KpbTextStyles.body.copyWith(
-                        color: current
-                            ? KpbColors.actionPrimary
-                            : context.kpb.textPrimary,
-                        fontWeight: current ? FontWeight.w700 : null,
-                      ),
-                    ),
-                    subtitle: Text(
-                      '${courseLessonTypeLabel(l.type)} · ${(l.durationSeconds / 60).ceil()} min',
-                      style: KpbTextStyles.caption
-                          .copyWith(color: context.kpb.textMuted),
-                    ),
-                  );
-                },
+              child: ListView(
+                children: [
+                  for (final part in CoursePart.group(_lessons)) ...[
+                    if (part.index > 0) _partHeader(context, part),
+                    for (final l in part.lessons)
+                      _lessonTile(context, controller, l),
+                  ],
+                ],
               ),
             ),
           ],
@@ -305,4 +389,120 @@ class _CoursePlayerScreenState extends State<CoursePlayerScreen> {
       ),
     );
   }
+
+  String _quizLabel(String base, int? best) =>
+      best == null ? base : '$base · $best %';
+
+  Widget _partHeader(BuildContext context, CoursePart part) {
+    final controller = Get.find<AppController>();
+    final seen = part.lessons.where((l) => _seen.contains(l.slug)).length;
+    final best = _scores['part:${part.index}'];
+    final passed = best != null && best >= coursePassPercent;
+    return Container(
+      key: ValueKey<String>('course-part-${part.index}'),
+      color: context.kpb.mutedBg,
+      padding: const EdgeInsets.fromLTRB(
+          KpbSpacing.md, KpbSpacing.sm, KpbSpacing.xs, KpbSpacing.sm),
+      child: Row(
+        children: [
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  'courses_part_title'.trParams({
+                    'part': '${part.index}',
+                    'title': controller.resolve(part.title),
+                  }),
+                  style: KpbTextStyles.titleSm
+                      .copyWith(color: context.kpb.textPrimary),
+                ),
+                const SizedBox(height: 2),
+                Text(
+                  'courses_part_progress'.trParams({
+                    'seen': '$seen',
+                    'total': '${part.lessons.length}',
+                  }),
+                  style: KpbTextStyles.caption
+                      .copyWith(color: context.kpb.textMuted),
+                ),
+              ],
+            ),
+          ),
+          if (part.allQuestions.isNotEmpty)
+            TextButton.icon(
+              key: ValueKey<String>('course-part-quiz-${part.index}'),
+              onPressed: () => _openPartQuiz(part),
+              icon: Icon(
+                passed ? Icons.verified_rounded : Icons.quiz_outlined,
+                color: passed ? KpbColors.success : KpbColors.actionPrimary,
+              ),
+              label: Text(
+                best == null
+                    ? 'courses_part_quiz'.tr
+                    : passed
+                        ? 'courses_part_passed'.trParams({'score': '$best'})
+                        : 'courses_part_quiz_score'
+                            .trParams({'score': '$best'}),
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+
+  Widget _lessonTile(
+    BuildContext context,
+    AppController controller,
+    CourseLesson l,
+  ) {
+    final i = _lessons.indexOf(l);
+    final current = i == _index;
+    final seen = _seen.contains(l.slug);
+    final best = _scores['lesson:${l.slug}'];
+    return ListTile(
+      key: ValueKey<String>('course-lesson-${l.slug}'),
+      selected: current,
+      selectedTileColor: KpbColors.actionPrimary.withValues(alpha: 0.06),
+      onTap: current ? null : () => _play(i),
+      leading: Icon(
+        current
+            ? Icons.play_circle_fill_rounded
+            : seen
+                ? Icons.check_circle_rounded
+                : Icons.circle_outlined,
+        color: current
+            ? KpbColors.actionPrimary
+            : seen
+                ? KpbColors.success
+                : context.kpb.gray300,
+      ),
+      title: Text(
+        '${l.order.toString().padLeft(2, '0')} · ${controller.resolve(l.title)}',
+        style: KpbTextStyles.body.copyWith(
+          color: current ? KpbColors.actionPrimary : context.kpb.textPrimary,
+          fontWeight: current ? FontWeight.w700 : null,
+        ),
+      ),
+      subtitle: Text(
+        [
+          courseLessonTypeLabel(l.type),
+          '${(l.durationSeconds / 60).ceil()} min',
+          if (best != null)
+            'courses_lesson_quiz_score'.trParams({'score': '$best'}),
+        ].join(' · '),
+        style: KpbTextStyles.caption.copyWith(color: context.kpb.textMuted),
+      ),
+    );
+  }
+}
+
+/// Au plus tant de questions dans un quiz de partie.
+const maxPartQuizQuestions = 12;
+
+/// Les questions d'un quiz de partie : celles de ses leçons, mélangées.
+List<CourseQuizQuestion> coursePartQuizQuestions(
+    CoursePart part, Random random) {
+  final questions = [...part.allQuestions]..shuffle(random);
+  return questions.take(maxPartQuizQuestions).toList(growable: false);
 }

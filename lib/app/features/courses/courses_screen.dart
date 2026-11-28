@@ -17,6 +17,7 @@ import '../../core/ui/components/kpb_guest_gate.dart';
 import '../../core/ui/kpb_theme_ext.dart';
 import '../../core/utils/whatsapp_utils.dart';
 import 'course_player_screen.dart';
+import 'course_quiz_screen.dart';
 
 /// Durée lisible : « 3 h 40 » ou « 45 min ».
 String formatCourseDuration(int seconds) {
@@ -53,6 +54,16 @@ class _CoursesScreenState extends State<CoursesScreen> {
 
   List<CourseSummary>? _courses;
   final Map<String, int> _seenCounts = {};
+  final Map<String, int> _passedParts = {};
+
+  Future<void> _refreshProgress(String slug) async {
+    _seenCounts[slug] = (await _progress.seenLessons(slug)).length;
+    final scores = await _progress.quizScores(slug);
+    _passedParts[slug] = scores.entries
+        .where((e) => e.key.startsWith('part:') && e.value >= coursePassPercent)
+        .length;
+  }
+
   bool _loading = true;
   bool _failed = false;
 
@@ -74,7 +85,7 @@ class _CoursesScreenState extends State<CoursesScreen> {
     try {
       final courses = await _api.listCourses();
       for (final c in courses) {
-        _seenCounts[c.slug] = (await _progress.seenLessons(c.slug)).length;
+        await _refreshProgress(c.slug);
       }
       if (!mounted) return;
       setState(() {
@@ -115,8 +126,8 @@ class _CoursesScreenState extends State<CoursesScreen> {
             progressStore: _progress,
           ),
         );
-        final seen = await _progress.seenLessons(course.slug);
-        if (mounted) setState(() => _seenCounts[course.slug] = seen.length);
+        await _refreshProgress(course.slug);
+        if (mounted) setState(() {});
       case CourseState.locked:
         await openWhatsAppOrToast(
           prefill: 'courses_whatsapp_prefill'
@@ -175,6 +186,7 @@ class _CoursesScreenState extends State<CoursesScreen> {
               _CourseCard(
                 course: course,
                 seenCount: _seenCounts[course.slug] ?? 0,
+                passedParts: _passedParts[course.slug] ?? 0,
                 onTap: () => _open(course),
               ),
               const SizedBox(height: KpbSpacing.sm),
@@ -227,10 +239,12 @@ class _CourseCard extends StatelessWidget {
     required this.course,
     required this.seenCount,
     required this.onTap,
+    this.passedParts = 0,
   });
 
   final CourseSummary course;
   final int seenCount;
+  final int passedParts;
   final VoidCallback onTap;
 
   @override
@@ -304,10 +318,17 @@ class _CourseCard extends StatelessWidget {
               ),
               const SizedBox(height: 4),
               Text(
-                'courses_progress'.trParams({
-                  'seen': '$seenCount',
-                  'total': '${course.lessonCount}',
-                }),
+                [
+                  'courses_progress'.trParams({
+                    'seen': '$seenCount',
+                    'total': '${course.lessonCount}',
+                  }),
+                  if (course.partCount > 0)
+                    'courses_parts_passed'.trParams({
+                      'passed': '$passedParts',
+                      'total': '${course.partCount}',
+                    }),
+                ].join(' · '),
                 style: KpbTextStyles.caption
                     .copyWith(color: context.kpb.textMuted),
               ),

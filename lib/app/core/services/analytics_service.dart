@@ -408,6 +408,16 @@ class AnalyticsService {
       _logCourse(
           AnalyticsEventName.courseLessonCompleted, courseSlug, lessonSlug);
 
+  Future<void> logCourseQuizCompleted({
+    required String courseSlug,
+    required String quizKey,
+    required int percent,
+  }) =>
+      _logCourse(AnalyticsEventName.courseQuizCompleted, courseSlug, null, {
+        AnalyticsParamKey.quiz: quizKey,
+        AnalyticsParamKey.score: percent,
+      });
+
   Future<void> _logCourse(
     String name,
     String courseSlug,
