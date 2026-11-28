@@ -7,8 +7,10 @@ import {
   Patch,
   Post,
   Req,
+  Res,
   UseGuards,
 } from '@nestjs/common';
+import type { Response } from 'express';
 
 import { Roles } from '../../common/decorators/roles.decorator';
 import { InternalRole } from '../../common/enums/internal-role.enum';
@@ -32,6 +34,18 @@ export class CoursesController {
   @UseGuards(StudentAuthGuard)
   list(@Req() req: StudentRequest) {
     return this.coursesService.listForStudent(req.studentUser.id);
+  }
+
+  // Sons des quiz : adressés par leur empreinte (immuables), sans session —
+  // le lecteur audio de l'app les met en cache. L'empreinte n'est connue que
+  // de qui a reçu les leçons.
+  @Get('content/courses/media/:id')
+  async media(@Param('id') id: string, @Res() res: Response) {
+    const media = await this.coursesService.getMedia(id);
+    res.setHeader('Content-Type', media.mime);
+    res.setHeader('Content-Length', String(media.sizeBytes));
+    res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
+    res.end(Buffer.from(media.bytes));
   }
 
   @Get('content/courses/:slug')

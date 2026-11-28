@@ -1,0 +1,150 @@
+import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+
+import {
+  assignParts,
+  buildCourseBundle,
+  parseCourseManifest,
+  quizFromLessonFile,
+} from './course-manifest.cli';
+
+const l = (type: string, titleFr: string) => ({ type, titleFr, titleEn: titleFr });
+
+describe('courses — découpage en parties', () => {
+  it('une partie se termine par un dialogue et prend son titre', () => {
+    const parts = assignParts([
+      l('grammar', 'Fondations'),
+      l('vocab', 'Salutations'),
+      l('dialogue', 'Dialogue : Premier jour'),
+      l('exam', 'Méthode'),
+      l('vocab', 'Chiffres'),
+      l('dialogue', 'Dialogue : À la cantine'),
+      l('vocab', 'Reste'),
+    ]).map((x) => [x.part.index, x.part.titleFr]);
+    expect(parts).toEqual([
+      [1, 'Premier jour'],
+      [1, 'Premier jour'],
+      [1, 'Premier jour'],
+      [2, 'À la cantine'],
+      [2, 'À la cantine'],
+      [2, 'À la cantine'],
+      [3, 'Reste'],
+    ]);
+  });
+
+  it('un découpage explicite du manifest est gardé', () => {
+    const part = { index: 7, titleFr: 'Sept', titleEn: 'Seven' };
+    expect(assignParts([{ ...l('vocab', 'x'), part }])[0].part).toBe(part);
+  });
+});
+
+describe('courses — quiz', () => {
+  const lessonFile = {
+    quiz: {
+      questions: [
+        {
+          id: 'q1',
+          mode: 'audio-only',
+          hidePinyinBeforeReveal: true,
+          promptFr: 'Qui est-ce ?',
+          chinesePrompt: { hanzi: '他是我的朋友。', pinyin: 'Tā shì wǒ de péngyou.' },
+          choices: [
+            { id: 'A', labelFr: 'Son professeur' },
+            { id: 'B', labelFr: 'Son ami', hanzi: '朋友', pinyin: 'péngyou' },
+          ],
+          correctChoiceId: 'B',
+          explanationFr: 'Il dit 朋友.',
+          narrationAnswerFr: 'ignoré',
+        },
+      ],
+    },
+  };
+
+  it('convertit une question du fichier de leçon, avec ses sons', () => {
+    const [q] = quizFromLessonFile(lessonFile, () => ({ slow: 'a'.repeat(64) }));
+    expect(q).toEqual({
+      id: 'q1',
+      mode: 'audio-only',
+      promptFr: 'Qui est-ce ?',
+      chinese: { hanzi: '他是我的朋友。', pinyin: 'Tā shì wǒ de péngyou.' },
+      hidePinyin: true,
+      audio: { slow: 'a'.repeat(64) },
+      choices: [
+        { id: 'A', labelFr: 'Son professeur' },
+        { id: 'B', labelFr: 'Son ami', hanzi: '朋友', pinyin: 'péngyou' },
+      ],
+      correctChoiceId: 'B',
+      explanationFr: 'Il dit 朋友.',
+    });
+  });
+
+  function bundleWith(quiz: unknown[], media: Record<string, unknown> = {}) {
+    return {
+      schemaVersion: 'kpb-course-bundle/1',
+      modules: [
+        {
+          id: 'hsk-1',
+          hskLevel: 1,
+          titleFr: 'HSK 1',
+          titleEn: 'HSK 1',
+          lessons: [
+            {
+              slug: 'l0',
+              order: 0,
+              titleFr: 'a',
+              titleEn: 'a',
+              type: 'dialogue',
+              durationSeconds: 100,
+              youtubeVideoId: 'abcdefghijk',
+              quiz,
+            },
+          ],
+        },
+      ],
+      media,
+    };
+  }
+
+  it('refuse une bonne réponse absente des choix et un son manquant', () => {
+    const [q] = quizFromLessonFile(lessonFile, () => ({ slow: 'b'.repeat(64) }));
+    const errors = parseCourseManifest(
+      bundleWith([{ ...q, correctChoiceId: 'Z' }]),
+    ).errors.join('\n');
+    expect(errors).toMatch(/bonne réponse/);
+    expect(errors).toMatch(/absent du fichier/);
+  });
+
+  it('accepte un quiz cohérent dont le son est dans le fichier', () => {
+    const [q] = quizFromLessonFile(lessonFile, () => ({ slow: 'c'.repeat(64) }));
+    const parsed = parseCourseManifest(
+      bundleWith([q], { ['c'.repeat(64)]: { mime: 'audio/mp4', base64: 'AA==' } }),
+    );
+    expect(parsed.errors).toEqual([]);
+    expect(parsed.courses[0].lessons[0].part).toEqual({ index: 1, titleFr: 'a', titleEn: 'a' });
+  });
+
+  it('bundle : lit leçons et sons du dossier du cours (encodeur factice)', () => {
+    const root = mkdtempSync(join(tmpdir(), 'kpb-course-'));
+    writeFileSync(
+      join(root, 'manifest.json'),
+      JSON.stringify(bundleWith([]).modules ? { modules: bundleWith([]).modules } : {}),
+    );
+    mkdirSync(join(root, 'lessons', 'hsk1'), { recursive: true });
+    writeFileSync(join(root, 'lessons', 'hsk1', 'l0.json'), JSON.stringify(lessonFile));
+    const clips = join(root, 'assets', 'audio', 'hsk1', 'l0', 'clips');
+    mkdirSync(clips, { recursive: true });
+    writeFileSync(join(clips, 'zh_q1_stim1.wav'), 'lent');
+    writeFileSync(join(clips, 'zh_q1_stim2.wav'), 'naturel');
+    const { bundle, audioClips, missingLessonFiles } = buildCourseBundle(root, (p) =>
+      Buffer.from(p),
+    );
+    expect(missingLessonFiles).toEqual([]);
+    expect(audioClips).toBe(2);
+    const parsed = parseCourseManifest(bundle);
+    expect(parsed.errors).toEqual([]);
+    const q = parsed.courses[0].lessons[0].quiz[0];
+    expect(q.audio?.slow).toMatch(/^[a-f0-9]{64}$/);
+    expect(q.audio?.natural).not.toBe(q.audio?.slow);
+  });
+});

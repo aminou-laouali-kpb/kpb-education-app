@@ -64,6 +64,11 @@ function lessonView(lesson: AcademyLesson) {
     videoUrl: lesson.videoUrl,
     youtubeVideoId: lesson.youtubeVideoId,
     durationSeconds: lesson.durationSeconds,
+    part: {
+      index: lesson.partIndex,
+      title: { fr: lesson.partTitleFr ?? '', en: lesson.partTitleEn ?? '' },
+    },
+    quiz: Array.isArray(lesson.quiz) ? lesson.quiz : [],
   };
 }
 
@@ -89,6 +94,10 @@ function courseSummary(
     coverImageUrl: course.coverImageUrl,
     lessonCount,
     totalDurationSeconds,
+    partCount:
+      state === 'comingSoon'
+        ? 0
+        : new Set(course.lessons.map((l) => l.partIndex)).size,
   };
 }
 
@@ -156,6 +165,17 @@ export class CoursesService {
       course: courseSummary(course, state),
       lessons: state === 'available' ? course.lessons.map(lessonView) : [],
     };
+  }
+
+  /** Un son de quiz (adressé par son SHA-256). */
+  async getMedia(id: string) {
+    this.assertDb();
+    if (!/^[a-f0-9]{64}$/.test(id)) throw new NotFoundException('Media not found.');
+    const media = await this.prismaService.execute((prisma) =>
+      prisma.academyMedia.findUnique({ where: { id } }),
+    );
+    if (!media) throw new NotFoundException('Media not found.');
+    return media;
   }
 
   // ── Admin ────────────────────────────────────────────────────────────────

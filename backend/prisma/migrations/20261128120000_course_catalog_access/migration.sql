@@ -26,7 +26,11 @@ CREATE INDEX "AcademyCourse_track_order_idx" ON "AcademyCourse"("track", "order"
 ALTER TABLE "AcademyLesson"
   ADD COLUMN "slug" TEXT,
   ADD COLUMN "type" TEXT NOT NULL DEFAULT 'lesson',
-  ADD COLUMN "youtubeVideoId" TEXT;
+  ADD COLUMN "youtubeVideoId" TEXT,
+  ADD COLUMN "partIndex" INTEGER NOT NULL DEFAULT 0,
+  ADD COLUMN "partTitleFr" TEXT,
+  ADD COLUMN "partTitleEn" TEXT,
+  ADD COLUMN "quiz" JSONB;
 UPDATE "AcademyLesson" SET "slug" = "id" WHERE "slug" IS NULL;
 ALTER TABLE "AcademyLesson" ALTER COLUMN "slug" SET NOT NULL;
 CREATE UNIQUE INDEX "AcademyLesson_courseId_slug_key" ON "AcademyLesson"("courseId", "slug");
@@ -52,3 +56,14 @@ CREATE UNIQUE INDEX "AcademyCourseAccess_userId_courseId_key" ON "AcademyCourseA
 CREATE INDEX "AcademyCourseAccess_courseId_idx" ON "AcademyCourseAccess"("courseId");
 ALTER TABLE "AcademyCourseAccess" ADD CONSTRAINT "AcademyCourseAccess_userId_fkey" FOREIGN KEY ("userId") REFERENCES "UserProfile"("id") ON DELETE CASCADE ON UPDATE CASCADE;
 ALTER TABLE "AcademyCourseAccess" ADD CONSTRAINT "AcademyCourseAccess_courseId_fkey" FOREIGN KEY ("courseId") REFERENCES "AcademyCourse"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+
+-- CreateTable AcademyMedia (sons des quiz, adressés par SHA-256)
+CREATE TABLE "AcademyMedia" (
+    "id" TEXT NOT NULL,
+    "mime" TEXT NOT NULL,
+    "sizeBytes" INTEGER NOT NULL,
+    "bytes" BYTEA NOT NULL,
+    "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+
+    CONSTRAINT "AcademyMedia_pkey" PRIMARY KEY ("id")
+);

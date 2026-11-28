@@ -1657,12 +1657,29 @@ model AcademyLesson {
   youtubeVideoId  String?
   durationSeconds Int
   order           Int
+  // Partie du cours (1, 2, …) : une partie se termine par un dialogue.
+  partIndex       Int           @default(0)
+  partTitleFr     String?
+  partTitleEn     String?
+  // Questions du quiz de fin de leçon (format « kpb-course-bundle/1 »).
+  quiz            Json?
   createdAt       DateTime      @default(now())
   updatedAt       DateTime      @updatedAt
   course          AcademyCourse @relation(fields: [courseId], references: [id], onDelete: Cascade)
 
   @@unique([courseId, slug])
   @@index([courseId, order])
+}
+
+// Sons des quiz de cours (phrases en chinois, lente et naturelle), adressés
+// par leur empreinte SHA-256 : un même son n'est stocké qu'une fois. Quelques
+// dizaines de Ko chacun ; servis par GET /content/courses/media/:id.
+model AcademyMedia {
+  id        String   @id
+  mime      String
+  sizeBytes Int
+  bytes     Bytes
+  createdAt DateTime @default(now())
 }
 
 // Accès accordé par l'équipe KPB à un cours `granted` (ex. HSK 2+ pour les

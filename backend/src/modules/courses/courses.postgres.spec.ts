@@ -1,4 +1,4 @@
-import { randomUUID } from 'node:crypto';
+import { createHash, randomUUID } from 'node:crypto';
 
 import { AccountType, PrismaClient } from '@prisma/client';
 
@@ -40,7 +40,8 @@ describePostgres('Catalogue « Cours » — intégration PostgreSQL', () => {
       youtubeVideoId: `abcdefghij${n}`,
     };
   }
-  function manifest(lessons1 = [lesson(0), lesson(1)], lessons2 = [lesson(0)]) {
+  type L = ReturnType<typeof lesson> & Record<string, unknown>;
+  function manifest(lessons1: L[] = [lesson(0), lesson(1)], lessons2: L[] = [lesson(0)]) {
     return {
       schemaVersion: '2.0.0',
       generatedAt: '2026-11-28T00:00:00Z',
@@ -142,6 +143,51 @@ describePostgres('Catalogue « Cours » — intégration PostgreSQL', () => {
     expect((await service.getForStudent(studentId, slug2)).course.state).toBe('locked');
   });
 
+  it('bundle : parties et quiz servis, quiz caché sans accès, son relu à l’identique', async () => {
+    const sound = Buffer.from(`son-${suffix}`);
+    const sha = createHash('sha256').update(sound).digest('hex');
+    const quiz = [
+      {
+        id: 'q1',
+        mode: 'audio-only',
+        promptFr: 'Quel ton ?',
+        hidePinyin: true,
+        chinese: { hanzi: '买', pinyin: 'mǎi' },
+        audio: { slow: sha },
+        choices: [
+          { id: 'A', labelFr: '1er ton' },
+          { id: 'B', labelFr: '3e ton' },
+        ],
+        correctChoiceId: 'B',
+        explanationFr: '买 est au 3e ton.',
+      },
+    ];
+    const bundle = {
+      ...manifest(
+        [{ ...lesson(1), quiz }, { ...lesson(2), type: 'dialogue', titleFr: 'Dialogue : Au marché', quiz }],
+        [{ ...lesson(0), quiz }],
+      ),
+      schemaVersion: 'kpb-course-bundle/1',
+      media: { [sha]: { mime: 'audio/mp4', base64: sound.toString('base64') } },
+    };
+    const report = await importCourseManifest(prisma, bundle, { apply: true });
+    expect(report.refused).toEqual([]);
+    expect(report.courses[0]).toMatchObject({ parts: 1, quizQuestions: 2 });
+
+    const detail = await service.getForStudent(studentId, slug1);
+    expect(detail.course.partCount).toBe(1);
+    expect(detail.lessons[1].part).toEqual({ index: 1, title: { fr: 'Au marché', en: 'Lesson 2' } });
+    expect(detail.lessons[0].quiz).toEqual(quiz);
+
+    const locked = await service.getForStudent(studentId, slug2);
+    expect(locked.course.state).toBe('locked');
+    expect(locked.lessons).toEqual([]);
+
+    const media = await service.getMedia(sha);
+    expect(Buffer.from(media.bytes).equals(sound)).toBe(true);
+    await prisma.academyMedia.delete({ where: { id: sha } });
+  });
+
   it("donner l'accès à un cours gratuit ou à un e-mail inconnu est refusé", async () => {
     await expect(
       service.grantAccess((await course(slug1)).id, { email: `cours-${suffix}@example.test` }, 'a'),
@@ -154,14 +200,14 @@ describePostgres('Catalogue « Cours » — intégration PostgreSQL', () => {
   it("un réimport met à jour les leçons sans défaire statut ni accès ; publié vide refusé", async () => {
     const report = await importCourseManifest(
       prisma,
-      manifest([lesson(1), lesson(2)], [lesson(0)]),
+      manifest([lesson(2), lesson(3)], [lesson(0)]),
       { apply: true },
     );
     expect(report.courses[0].lessons).toEqual({ created: 1, updated: 1, removed: 1 });
     expect((await course(slug1)).status).toBe('published');
     expect((await course(slug2)).access).toBe('granted');
     const detail = await service.getForStudent(studentId, slug1);
-    expect(detail.lessons.map((l) => l.slug)).toEqual(['l1', 'l2']);
+    expect(detail.lessons.map((l) => l.slug)).toEqual(['l2', 'l3']);
 
     const empty = await importCourseManifest(prisma, manifest([], [lesson(0)]), { apply: true });
     expect(empty.refused.join()).toMatch(/aucune leçon/);
