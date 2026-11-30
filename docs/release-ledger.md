@@ -143,30 +143,77 @@ Un numéro ne passe sous **Consommés** que quand le numéro suivant est prépar
   au SHA de la 56 n'est nécessaire QUE pour allumer la bulle ou les écoles privées, et
   **ne se fait pas avant le préflight de la 56**.
 
+- `57` — **`2.3.1 (57)` : consommé le 25/10/2026 (téléversée sur App Store Connect depuis
+  l'Organizer, pour TestFlight), jamais soumise à l'App Review, remplacée par la 58.** Verdict
+  de l'audit UX externe du 28/10/2026 : ne pas envoyer l'archive de la 57, envoyer une 58
+  corrigée. Le numéro est consommé parce que la build est partie chez Apple ; il ne reprend
+  jamais la place du courant. La 2.3.1 n'ayant jamais été en vente ni soumise, la version
+  marketing `2.3.1` reste libre pour la 58.
+
+  Faits gardés : commit archivé `ba84fedf01534262a81b8f45ac2817d34ee9b788` (`main` après
+  #382) ; archive Xcode « Runner 25-10-2026, 16.14 », construite dans une copie propre de ce
+  commit ; backend de production déjà sur la 57 à l'envoi (`/api/health` → `push.fcm: true`).
+  Préflight de l'archive vert, sauf la signature « Apple Distribution » (signature
+  automatique). **Le préflight de l'IPA exportée (`--app`) n'a pas tourné** : l'envoi est parti
+  de l'Organizer sans export. Aucun AAB de la 57 n'est importé dans Play, et aucun ne doit
+  l'être. Contenu : release unique, chantiers B, C, D, F, G, H, I, K (#353 à #361), FCM
+  (#351), correctifs #349 et #350, communauté C1 + C2 et bots (#365 à #367), parrainage côté
+  app (#368), PR #362 à #382 ; couplage `requires-new` (FCM). Ses papiers (checklist, pack,
+  recette) portent un bandeau « REMPLACÉE par la 58 ». Entrées ci-dessous :
+  `### Chantier L (16/10/2026)`, `### Parrainage côté app (17/10/2026)`,
+  `### Finalisation de la build 57 (18/10/2026)`.
+
+- `58` — **`2.3.1 (58)` : consommé le 08/11/2026 (téléversée sur App Store Connect pour
+  TestFlight, AAB en test interne Play), jamais soumise à l'App Review, remplacée par la 59.**
+  Décision du propriétaire du 09/11/2026 : « je veux qu'il y ait tout déjà » — la version de
+  lancement doit contenir davantage (espace parent sans prix, « Pass Karatou » partout, accroche
+  invité « Mes bourses », messagerie du dossier dans les deux sens, compétition corrigée). Le
+  numéro est consommé parce que la build est partie chez Apple et chez Google ; il ne reprend
+  jamais la place du courant. La 2.3.1 n'ayant jamais été en vente ni soumise, la version
+  marketing `2.3.1` reste libre pour la 59.
+
+  Faits gardés : commit archivé `5332a128504e21c79ea7247685ba9ad97fbfc672` (`main` après
+  #402) ; archive Xcode du 08/11/2026, envoyée depuis l'Organizer (lancé avec un PATH assaini)
+  à 20:03 UTC sans erreur ; l'IPA exportée de la même archive a passé
+  `scripts/preflight-ios-archive.sh --app` (Apple Distribution, APNs production, une seule clé
+  PostHog, aucun OneSignal). Android : AAB signé par Flutter CI (run 42491189220), préflight
+  Android OK (certificat Play concordant, AD_ID absent) ; **cet AAB ne passe jamais en
+  production**. Préflight de release vert (run 42502087027, `tolerates-old`, dérogation 24 h).
+  Backend déployé au même commit après l'envoi : la production sert `5332a128` au 09/11/2026.
+  Contenu : la 57 plus les correctifs de l'audit UX du 28/10/2026 (#387, #389), l'indicatif
+  « Autre » (#401), le verrou biométrique corrigé (#403) et la revue avant la 58 (#404 à
+  #408) ; couplage `tolerates-old`. Recette `docs/device-qa-build58.md` jamais signée
+  (À VALIDER (propriétaire) : ce qui en a été joué sur TestFlight). Ses papiers (checklist,
+  pack, recette) portent un bandeau « REMPLACÉE par la 59 ». Entrée ci-dessous :
+  `### Préparation de la build 58 (07/11/2026)`.
+
 ## Courant
 
-- `57` — **`2.3.1 (57)`, EN COURS (archive à faire) : non téléversée, non soumise.**
-  Release unique : chantiers B, C, D, F, G, H, I, K (#353 à #361), notifications par
-  Firebase Cloud Messaging (#351), correctifs #349 et #350, parrainage côté app (#368),
-  et, derrière des drapeaux fermés, la communauté C1 + C2 et les bots « Vérif » et
-  « Passerelle » (#365 à #367). Version marketing `2.3.1` (décision du propriétaire du
-  16/10/2026) : la 2.3.0 est en vente, App Store Connect refuse une version qui ne lui
-  est pas strictement supérieure (ITMS-90062), et `isVersionBelow` ignore le numéro de
-  build. Couplage backend **`requires-new`** : la 57 n'embarque plus le SDK OneSignal ;
-  serveur, puis admin, puis app.
+- `59` — **`2.3.1 (59)`, EN COURS (archive à faire) : non téléversée, non soumise.**
+  Commit à archiver : `<RELEASE>` — À RENSEIGNER le jour de l'archive (checklist 59, §0.3),
+  jamais un SHA écrit de mémoire.
+  La 59 est la 58 plus ce que le propriétaire a voulu dans la version de lancement (décision
+  du 09/11/2026) : espace parent sans aucun prix (onglet « Accompagnement », « Demander le
+  tarif »), « Premium » renommé « Pass Karatou », carte invité « Découvre les bourses pour
+  lesquelles tu es éligible » (derrière `scholarshipMatch`), « Déjà un compte ? » à l'entrée,
+  messagerie du dossier dans les deux sens (derrière le nouveau drapeau `caseMessaging`, fermé
+  par défaut) et la compétition des ambassadeurs corrigée (statut `ineligible`, refus
+  expliqués, fin annoncée). La version marketing reste `2.3.1` : la 2.3.0 est en vente, la
+  2.3.1 ne l'a jamais été.
+  Couplage backend **`requires-new`** depuis le 13/11/2026 (d'abord `tolerates-old` : la 59
+  fonctionne contre le serveur de la 58, `5332a128`, comme contre le serveur de la 59 —
+  `### Préparation de la build 59 (09/11/2026)`). Le 13/11/2026, la production a été déployée
+  sur `main` (`b730a4ef`) avant l'archive : décision du propriétaire, la 59 se construit sur le
+  commit que sert la production, et le préflight passe en `requires-new`
+  (checklist 59, révision du 13/11/2026). Le 14/11/2026, #417 à #421 ont été fusionnées puis
+  déployées : la production sert `92a5fea1` (seule #421 change du code serveur : SQL brut
+  indépendant du fuseau de la base, sans migration). `RELEASE` se relève sur la tête de `main`
+  une fois celle-ci déployée (checklist 59, §0.3).
 
-  **Commit à archiver : `<RELEASE>` — À RENSEIGNER.** C'est le SHA complet de `main`
-  après la fusion de la PR de préparation de la 57 (version, préflights, ce registre) ;
-  **rien d'autre ne fusionne ensuite**. Tant que l'archive n'existe pas, ce marqueur reste
-  tel quel : un SHA écrit à l'avance serait inventé. Il se relève avec
-  `git rev-parse origin/main` (`docs/mise-a-jour-57-checklist.md`, étape 0.3) et se
-  reporte ici le jour de l'envoi, avec « téléversée le … » (checklist, étape 8).
-
-  **Papiers** : `docs/mise-a-jour-57-checklist.md` (l'ordre des opérations),
-  `docs/release-57-store-pack.md` (notes de version, notes de revue recomptées,
-  déclarations de confidentialité, drapeaux, paliers), `docs/device-qa-build57.md`
-  (recette appareil, jamais jouée). Entrées ci-dessous : `### Chantier L (16/10/2026)`,
-  `### Parrainage côté app (17/10/2026)` et `### Finalisation de la build 57 (18/10/2026)`.
+  **Papiers** : `docs/mise-a-jour-59-checklist.md` (l'ordre des opérations),
+  `docs/release-59-store-pack.md` (ce qui change par rapport aux packs 57 et 58 : notes de
+  revue recomptées, notes de version), `docs/device-qa-build59.md` (recette appareil, jamais
+  jouée). Le pack 57 reste la référence pour le reste (déclarations, drapeaux, paliers).
 
 ### Ce que 55 embarque
 
@@ -536,6 +583,9 @@ une machine équipée d'un SDK Android (non joué dans ce chantier).
 
 ### Finalisation de la build 57 (18/10/2026) — version posée, décisions du propriétaire reportées
 
+*(Mise à jour du 07/11/2026 : la 57 est consommée, la 58 est courante — voir
+`### Préparation de la build 58 (07/11/2026)`. Le texte ci-dessous est conservé tel qu'écrit.)*
+
 **Numéro posé** (checklist de la 57, §0.2) : `pubspec.yaml` = `version: 2.3.1+57` ;
 `scripts/preflight-ios-archive.sh` (`EXPECTED_BUILD="57"`, `EXPECTED_VERSION="2.3.1"`) et
 `scripts/preflight-android-aab.sh` (`EXPECTED_VERSION_NAME="2.3.1"`, `EXPECTED_VERSION_CODE="57"`) ;
@@ -570,6 +620,200 @@ communauté, compétition ; page de suppression de compte.
 
 **Reste au propriétaire** : relire ces textes avant l'archive ; les trois faits de la 56 ;
 XC-06 ; les points À VALIDER restants listés dans `docs/release-57-store-pack.md` §7 et §8.
+
+### Préparation de la build 58 (07/11/2026) — version posée, couplage `tolerates-old`
+
+**Numéro posé** : `pubspec.yaml` = `version: 2.3.1+58` ; `scripts/preflight-ios-archive.sh`
+(`EXPECTED_BUILD="58"`, `EXPECTED_VERSION="2.3.1"`) et `scripts/preflight-android-aab.sh`
+(`EXPECTED_VERSION_NAME="2.3.1"`, `EXPECTED_VERSION_CODE="58"`) ; la `57` passe sous
+**Consommés** ; la `58` est **courante**, état « avant l'archive ».
+`test/release/mise_a_jour_57_checklist_test.dart` ne lit plus la version du dépôt : il garde le
+document de la 57. `test/release/mise_a_jour_58_checklist_test.dart` prend le relais. Aucune
+build de store lancée, rien de déployé ni de soumis.
+
+**Ce que la 58 porte en plus de la 57** (`git log --first-parent ba84fedf..main`, relevé du
+07/11/2026) :
+- **app** — #387 : les 9 correctifs du top 10 de l'audit (flèche ← fantôme et écran noir
+  après « Suivre », faux bandeau « Données d'exemple », ☰ inerte en 1re visite invité,
+  textes ambassadeur, carte conseiller « sous 24 h », feuille « Être accompagné » opaque,
+  « Mes échéances » sans étapes génériques ni faux « 7 jours », une seule étiquette et frais
+  en FCFA sur les écoles « compatibles », invité renvoyé au mur au lieu de « Erreur de
+  connexion ») ; #389 : les quick wins A, B et C (murs invités, code par e-mail, écran
+  « Pass Karatou », portes mortes retirées, contrastes, dossiers, indicatifs d'Afrique
+  centrale, e-mails universitaires, synchro du profil, mur de KPB Intelligence, écran
+  d'entrée, liens légaux avant l'inscription, recherche sur l'Accueil, barre d'état,
+  « tirer pour rafraîchir », chat au texte agrandi, nouvel essai de `/config/app`) ;
+- **serveur, déjà en production** — #392 (dossiers en français, clôtures sans heure à
+  20:59:59Z, filières OMNES, nom « KPB Intelligence »), #397 (réattribution des dossiers
+  sans boucle) ;
+- **catalogue et exploitation** — #386 (actions VPS ops fermées pour « Mes 10 bourses » et
+  l'onboarding V2), #390, #393, #395 (relectures et clôtures de bourses), #396 (actions
+  `backfill-cases-fr` et `reclassify-omnes-fields`) ;
+- **dépôt** — #383 (`ios/Podfile.lock` aligné sur FCM), #384 (registre de la 57).
+
+**Aucune dépendance ni manifeste ne bouge** entre `ba84fedf` et la préparation :
+`pubspec.lock`, `Info.plist`, `PrivacyInfo.xcprivacy`, `AndroidManifest.xml` et
+`android/app/build.gradle` sont identiques ; `pubspec.yaml` ne change que par sa ligne
+`version:` ; `ios/Podfile.lock` change par #383 (OneSignal sort, Firebase Messaging entre :
+ce que `pod install` produisait déjà à l'archive de la 57). Aucun SDK, aucune permission,
+aucun hôte nouveau dans `lib/`.
+
+**Couplage backend : `tolerates-old`.** Le code app de #387 et #389 n'appelle aucune route ni
+aucune clé `features.*` que la production ne sert pas déjà. La seule clé nouvellement lue,
+`publicImpactStats`, est servie depuis la 57 (fermée par défaut). #392 et #397 changent ce
+que le serveur renvoie (textes, dates, réattribution), pas le contrat. La 58 a besoin du
+backend de la 57 (FCM) : il est en production. La production sert `b1f6a329` (#398, #399,
+#400, déployé le 07/11/2026 à 17 h 38 UTC, à remesurer à l'étape 2 de la checklist), et
+`git diff --stat b1f6a329 main -- backend admin docker-compose.yml` est vide au 07/11/2026.
+Le préflight tourne donc en `tolerates-old` : la production doit être un **ancêtre** de
+`RELEASE`, sans écart serveur. `requires-new` exigerait un redéploiement au SHA exact de
+`RELEASE` sans aucun changement de code serveur : un risque sans gain. Si une PR serveur
+est fusionnée après le 07/11/2026 et avant `RELEASE`, l'écart n'est plus vide : la 58 n'en
+dépend pas, mais le déploiement devient dû après l'envoi (checklist, étape 1).
+
+**Reste au propriétaire** — À VALIDER (propriétaire) : les choix faits par défaut pendant les
+correctifs et compilés dans la 58 (nom « Pass Karatou », délai « sous 24 h », champ de
+recherche en tête de l'Accueil, téléphone de 7 à 12 chiffres) ; #401 et #403 sont entrées
+dans la 58 le 07/11/2026 ; la puce de notes de version proposée au
+pack 58 §2 ; une éventuelle fiche de version 2.3.1 déjà créée dans App Store Connect pour
+la 57 (y rattacher la 58 à sa place).
+
+
+### Préparation de la build 59 (09/11/2026) — version posée, couplage `tolerates-old`
+
+**Décision du propriétaire du 09/11/2026** : la 58 (téléversée le 08/11/2026, jamais soumise)
+ne part pas en revue ; « je veux qu'il y ait tout déjà ». La 59 la remplace, même version
+marketing.
+
+**Numéro posé** : `pubspec.yaml` = `version: 2.3.1+59` ; `scripts/preflight-ios-archive.sh`
+(`EXPECTED_BUILD="59"`, `EXPECTED_VERSION="2.3.1"`) et `scripts/preflight-android-aab.sh`
+(`EXPECTED_VERSION_NAME="2.3.1"`, `EXPECTED_VERSION_CODE="59"`) ; la `58` passe sous
+**Consommés** ; la `59` est **courante**, état « avant l'archive ».
+`test/release/mise_a_jour_58_checklist_test.dart` ne lit plus la version ni l'état courant du
+dépôt : il garde le document de la 58. `test/release/mise_a_jour_59_checklist_test.dart` prend
+le relais. Aucune build de store lancée, rien de déployé ni de soumis.
+
+**Ce que la 59 porte en plus de la 58** (`git log --first-parent 8279d0ea..claude/build-59`,
+relevé du 09/11/2026 ; `8279d0ea` = #409, le report de la 58 au registre) :
+- **app** — 7b6804ad : espace parent sans prix (l'onglet « Paiements » devient
+  « Accompagnement », « Réserver » devient « Demander le tarif », message WhatsApp de demande
+  de tarif, historique de paiements retiré) ; « Premium » → « Pass Karatou » (espace « Études en
+  France », fiche établissement) ; carte invité « Découvre les bourses pour lesquelles tu es
+  éligible » → « Créer mon compte et voir mes bourses » (seulement si `scholarshipMatch` est
+  ouvert) ; « Déjà un compte ? Utilise le même Google ou le même e-mail » sur l'écran d'entrée ;
+  595a1813 : la saisie du dossier pilotée par le drapeau serveur `caseMessaging` (remplace le
+  repli compilé `AppConfig.caseInAppMessagingEnabled`), WhatsApp toujours proposé, dossiers
+  relus dès une notification `case_message` ; 0c19e934 : compétition des ambassadeurs —
+  règlement toujours visible, filleuls « ne comptent pas » (`ineligible`), refus expliqués
+  (autre parrain, dossier déjà ouvert, parrainage croisé), fin de compétition annoncée ;
+- **serveur** — 39fcd758 : `GET` et `POST /admin/cases/:id/messages`, notification à l'élève
+  quand l'équipe répond, alerte e-mail au conseiller (ou aux commerciaux) quand l'élève écrit,
+  clé `features.caseMessaging` (`KPB_CASE_MESSAGING_ENABLED`, fermée par défaut, c263f322),
+  migration additive `20261109120000_case_message_case_created_idx` (un index) ; 0c19e934 :
+  statut `ineligible`, codes d'erreur `referral_*`, `competition.phase` pour un
+  non-participant, `campaign.rulesUrl` ;
+- **admin** — ce0138d7 : le fil du dossier et la réponse depuis l'administration ;
+- **docs** — `docs/reglement-competition-ambassadeurs-TEMPLATE.md`, runbook de la campagne.
+
+**Aucune dépendance ni manifeste ne bouge** entre `5332a128` et `claude/build-59` :
+`pubspec.lock`, `Info.plist`, `PrivacyInfo.xcprivacy`, `AndroidManifest.xml`,
+`android/app/build.gradle` et `ios/Podfile.lock` sont identiques ; `pubspec.yaml` ne change que
+par sa ligne `version:`. Aucun SDK, aucune permission, aucun hôte nouveau dans `lib/`.
+
+**Couplage backend : `tolerates-old`.** La production sert `5332a128` (le serveur de la 58,
+déployé après son envoi). La 59 tolère l'absence de chaque nouveauté serveur : `caseMessaging`
+absente vaut `false` (`RemoteFeatureFlags.caseMessagingEnabled`) et le dossier renvoie vers
+WhatsApp exactement comme la 58 ; la saisie élève, quand le drapeau est ouvert, utilise
+`POST /cases/:id/messages`, déjà servie ; `me.ineligible` absent vaut 0 (la ligne « Ne comptent
+pas » ne s'affiche pas) ; `competition.phase` absent laisse le non-participant comme avant ;
+sans `code` dans un 403, les refus se lisent au message anglais (repli testé) ; sans
+`campaign.rulesUrl`, le lien du règlement vient du classement public, sinon de sa page. La carte
+invité suit `scholarshipMatch`, déjà servie (fermée). À l'inverse, le nouveau serveur ne casse
+ni la 58 ni la 2.3.0 : une clé de plus dans `features`, un index, des routes admin.
+`requires-new` imposerait un déploiement au SHA exact de `RELEASE` avant le préflight, sans
+qu'aucun écran de la 59 n'en dépende à la revue (`caseMessaging` y vaut `false`). Le déploiement
+du serveur de la 59 est donc **dû après l'envoi aux testeurs**, avant la recette de la
+messagerie (checklist 59, étape 1).
+
+**Reste au propriétaire** — À VALIDER (propriétaire) : les textes compilés (« Accompagnement »,
+« Demander le tarif », la carte invité, « Déjà un compte ? »), la date d'ouverture de
+`caseMessaging` et qui répond depuis l'administration, l'ouverture de `scholarshipMatch`
+(sans elle la carte invité n'apparaît pas), la puce de notes de version du pack 59 §2, et ce qui
+a été joué de la recette de la 58.
+
+### Durcissement de la build 59 (10/11/2026) — audit avant l'archive
+
+**Décision du propriétaire du 10/11/2026** : avant d'archiver, faire vérifier chaque
+compartiment, puis corriger dans la 59 ce qui exigerait sinon une nouvelle build (« Oui, corrige
+d'abord »). Dix agents ont lu le code en lecture seule (90 constats) ; les constats repris ici
+ont été relus dans le code avant d'être corrigés, et le lot relu par deux relecteurs
+indépendants. Aucune build de store lancée, rien de déployé ni de soumis.
+
+**Ce que le durcissement ajoute à la 59** (branche `claude/build-59-durcissement`) :
+- **app** — un dossier trop long n'est plus refusé (texte coupé aux limites du serveur, saisie
+  bornée, dictée comprise) ; le numéro WhatsApp peut être servi par `/config/app`
+  (`support.whatsappNumber`, repli sur le numéro compilé) ; la dernière réponse de `/config/app`
+  est gardée sur le téléphone (sept jours) et relue au démarrage, puis la route est relue à
+  chaque retour au premier plan (au plus toutes les cinq minutes) ; la garde de mise à jour
+  forcée est évaluée sur chaque réponse fraîche (un seul appel au lieu de deux) ; un avis servi
+  (`notice`) s'affiche en haut de l'accueil et se ferme ; la recherche et les filtres ignorent
+  les accents ; la sonde « hors ligne » vise l'hôte de l'API et attend deux échecs ; les liens
+  `kpb://` et les raccourcis de l'icône respectent l'écran d'entrée ; les parcours sont
+  redemandés une fois par jour ; les stockages du démarrage se réparent seuls et l'écran d'erreur
+  propose d'effacer les données locales ; bouton Retour d'Android (onglets, onboarding) ; aucun
+  prix sur l'écran Services ; contrastes, mois du calendrier en anglais, image des fiches pays en
+  cache ;
+- **serveur** — `POST /cases` coupe un titre, une description ou un contexte trop longs au lieu
+  de répondre 400 ; `GET /config/app` sert `support.whatsappNumber` (`KPB_APP_WHATSAPP_NUMBER`)
+  et `notice` (`KPB_APP_NOTICE_FR`, `_EN`, `_URL`) ; limite de débit de production à 300 lectures
+  et 60 écritures par minute, par IP et par route (les prix des vols gardent 60) ; le coach IA
+  ne décompte plus un message quand le modèle n'a rien rendu ;
+- **exploitation** — action `app-whatsapp-set` (constante `APP_WHATSAPP_NUMBER`).
+
+**Aucune dépendance ni manifeste ne bouge** : mêmes paquets (`shared_preferences`, `hive`),
+`pubspec.yaml` inchangé hors sa ligne `version:`. Aucun SDK, aucune permission, aucun hôte
+nouveau dans `lib/`.
+
+**Couplage backend : toujours `tolerates-old`.** Devant le serveur de la 58, `support` et
+`notice` sont absentes : l'app garde son numéro compilé et n'affiche aucun avis. La saisie du
+tunnel est bornée à 1 900 caractères, sous les 2 000 que ce serveur accepte. À l'inverse, le
+nouveau serveur ne casse ni la 58 ni la 2.3.0 : deux clés de plus dans `/config/app`, un texte
+coupé au lieu d'un refus, un plafond de lecture plus haut. **Aucune migration.**
+
+**Pas fait, et pourquoi** : `KPB_APP_NOTICE_*` n'a pas d'action d'exploitation (un texte libre
+dans une commande demande une validation à part) ; les questions au coach IA voyagent toujours
+dans l'adresse de la requête (la route `POST` existante ne diffuse pas la réponse) ; la
+connexion par SMS et les dates limites par pays sont des décisions produit ; la liste des
+dossiers de l'administration, le second facteur admin et l'infrastructure (sauvegardes hors du
+serveur, alerte de panne, e-mail des codes) restent à traiter, sans build.
+
+### Correctifs sans build après l'audit (11/11/2026) — serveur, administration, exploitation
+
+Quatre constats de l'audit du 10/11 qui se corrigent **sans nouvelle build de l'app** (branche
+`claude/jovial-agnesi-296eca`). La 59 archivée (`c778ff29`) n'est pas touchée : aucun fichier de
+`lib/` ne change. **Rien n'est déployé par la fusion** : ces correctifs n'atteignent la production
+qu'au prochain « Deploy backend (VPS) » (`scope=full`, API et admin ensemble).
+
+- **administration, liste des dossiers** — `GET /admin/cases` rend une page de 50 dossiers
+  (`{ items, nextCursor }`) au lieu de tous les dossiers avec leurs tâches, événements, pièces
+  et notes (environ 1 250 dossiers et plus de 80 000 événements en production). Statut,
+  conseiller, « sans conseiller », « réponse attendue » et recherche sont appliqués par le
+  serveur ; les relations ne sont lues que pour le dossier ouvert (`GET /admin/cases/:id`) ; le
+  compteur des réponses attendues porte sur tous les dossiers (`GET /admin/cases/summary`). Un
+  conseiller ne voit toujours que ses dossiers. Le bouton « Réponses attendues en premier »
+  devient un filtre « Réponses attendues ». **Aucune migration.**
+- **dossiers en double** — `POST /cases` rend le dossier existant quand le même élève renvoie
+  la même demande (type, titre, description, contexte, bourse) dans les 24 heures et que le
+  premier dossier n'est pas clos : une réponse perdue sur un réseau instable ne donne plus deux
+  dossiers et deux conseillers. Aucun champ ajouté à la requête : les apps installées en
+  profitent telles quelles.
+- **exploitation** — action `app-notice-set` (constantes `APP_NOTICE_FR`, `APP_NOTICE_EN`,
+  `APP_NOTICE_URL`, vides par défaut) ; `set_env_key` n'écrit plus par `sed`.
+- **infrastructure** — rotation des journaux Docker (`json-file`, 10 Mo × 5 par service) dans
+  `docker-compose.yml` ; elle ne s'applique à un conteneur qu'à sa prochaine recréation.
+
+**À savoir au déploiement** : un onglet de l'administration resté ouvert doit être rechargé
+(l'ancienne page attend l'ancienne forme de la liste).
 
 ### Ce que 52 embarque
 

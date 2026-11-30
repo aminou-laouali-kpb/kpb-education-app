@@ -5,7 +5,9 @@ import 'package:get/get.dart';
 import 'package:permission_handler/permission_handler.dart';
 
 import '../../core/config/app_config.dart';
+import '../../core/services/remote_feature_flags.dart';
 import '../../core/controllers/app_controller.dart';
+import '../../core/data/case_api_codec.dart';
 import '../../core/models/app_models.dart';
 import '../../core/services/document_upload_service.dart';
 import '../../core/services/speech_input_service.dart';
@@ -101,6 +103,16 @@ class CaseTunnelPrefill {
   final String? scholarshipId;
 }
 
+/// Les canaux de contact proposés à l'étape Message. « Dans l'application »
+/// n'y figure que si la messagerie in-app est ouverte
+/// (drapeau serveur `caseMessaging`, build 59).
+List<ContactMethod> get kCaseTunnelContactMethods => [
+      for (final method in ContactMethod.values)
+        if (method != ContactMethod.inApp ||
+            RemoteFeatureFlags.instance.caseMessagingEnabled)
+          method,
+    ];
+
 class CaseTunnelFlow extends StatefulWidget {
   const CaseTunnelFlow({
     super.key,
@@ -129,7 +141,11 @@ class _CaseTunnelFlowState extends State<CaseTunnelFlow> {
   var _step = 0;
   late CaseType _type;
   final _messageController = TextEditingController();
-  ContactMethod _contactMethod = ContactMethod.inApp;
+  // WhatsApp par défaut : c'est là que l'équipe répond. « Dans l'application »
+  // n'est plus proposé tant que la messagerie in-app n'a pas de répondant
+  // (revue avant la 58, constats 33-34) ; la valeur reste décodée pour les
+  // anciens dossiers.
+  ContactMethod _contactMethod = ContactMethod.whatsapp;
   final Map<String, String> _attachedDocs = <String, String>{};
   final Map<String, String> _attachedDocSizes = <String, String>{};
 
@@ -185,7 +201,13 @@ class _CaseTunnelFlowState extends State<CaseTunnelFlow> {
   }
 
   void _submit() {
-    final message = _messageController.text.trim();
+    // Coupé comme le serveur compte (unités UTF-16) : la limite du champ
+    // compte des caractères visibles, et un récit chargé d'émojis pouvait
+    // dépasser ce que le serveur d'avant la 59 accepte.
+    final message = CaseApiCodec.clampText(
+      _messageController.text.trim(),
+      CaseApiCodec.messageInputMaxLength,
+    );
     final defaultTitle = widget.prefill.title;
     final descriptionParts = <String>[
       if (message.isNotEmpty)
@@ -969,7 +991,12 @@ class _MessageStepState extends State<_MessageStep> {
       onResult: (text, isFinal) {
         if (!mounted || text.trim().isEmpty) return;
         final prefix = _dictationBase.isEmpty ? '' : '$_dictationBase ';
-        widget.controller.text = '$prefix$text'.trim();
+        // `maxLength` ne borne que la frappe : un texte posé par la dictée
+        // passe outre. On le coupe ici à la même limite.
+        widget.controller.text = CaseApiCodec.clampText(
+          '$prefix$text'.trim(),
+          CaseApiCodec.messageInputMaxLength,
+        );
         widget.controller.selection = TextSelection.collapsed(
           offset: widget.controller.text.length,
         );
@@ -988,6 +1015,7 @@ class _MessageStepState extends State<_MessageStep> {
           controller: widget.controller,
           minLines: 4,
           maxLines: 8,
+          maxLength: CaseApiCodec.messageInputMaxLength,
           decoration: InputDecoration(
             labelText: 'description'.tr,
             hintText: 'case_description_hint'.tr,
@@ -1024,7 +1052,7 @@ class _MessageStepState extends State<_MessageStep> {
         const SizedBox(height: 8),
         Wrap(
           spacing: 8,
-          children: ContactMethod.values.map((method) {
+          children: kCaseTunnelContactMethods.map((method) {
             return ChoiceChip(
               label: Text(_contactLabel(method)),
               selected: widget.contactMethod == method,

@@ -12,6 +12,25 @@
 # can't OOM-kill the student-facing API. See docs/DEPLOYMENT.md.
 # ─────────────────────────────────────────────────────────────────────────────
 
+# Rotation des journaux, pour CHAQUE service.
+#
+# Sans bloc `logging`, Docker garde le journal d'un conteneur dans un seul
+# fichier `json-file` qui grossit sans limite, jusqu'à remplir le disque — celui
+# de la base de données et des pièces des élèves (audit avant la 59). Ici :
+# 5 fichiers de 10 Mo au plus par conteneur, soit 50 Mo ; le plus ancien est
+# supprimé quand un nouveau commence.
+#
+# Docker ne lit ce réglage qu'à la CRÉATION d'un conteneur. Un déploiement
+# recrée `api`, `admin` et `web` : eux le prennent tout de suite. `clamav`, `db`
+# et `db-backup` gardent leur journal sans limite jusqu'à leur prochaine
+# recréation (`recreate-clamav` pour le premier ; pour la base, une recréation
+# décidée, avec sa courte coupure).
+x-logging: &default-logging
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "5"
+
 services:
   api:
     build:
@@ -20,6 +39,11 @@ services:
     image: kpb-backend:${KPB_IMAGE_TAG:-local}
     container_name: kpb_api
     restart: always
+    # Délai entre SIGTERM et SIGKILL (10 s par défaut). L'API attend à l'arrêt
+    # la fin des campagnes push/e-mail en cours (envoi hors requête) ; au-delà,
+    # le cron de reprise passe la campagne coupée à `failed`.
+    stop_grace_period: 60s
+    logging: *default-logging
     # No host port: ingress is via the shared Traefik (labels below).
     mem_limit: 768m
     networks:
@@ -61,6 +85,7 @@ services:
       - LLM_MODEL=${LLM_MODEL:-}
       - LLM_CHAT_COMPLETIONS_URL=${LLM_CHAT_COMPLETIONS_URL:-}
       - LLM_TIMEOUT_MS=${LLM_TIMEOUT_MS:-}
+      - LLM_STREAM_TIMEOUT_MS=${LLM_STREAM_TIMEOUT_MS:-}
       - LLM_REASONING_ENABLED=${LLM_REASONING_ENABLED:-}
       - GROQ_API_KEY=${GROQ_API_KEY:-}
       - GROQ_MODEL=${GROQ_MODEL:-}
@@ -207,6 +232,7 @@ services:
       # routes /scholarships/match/* (404 `{ disabled: true }` tant qu'il est
       # coupé). FERMÉ par défaut : livré éteint, ouvert à la bascule.
       - KPB_SCHOLARSHIP_MATCH_ENABLED=${KPB_SCHOLARSHIP_MATCH_ENABLED:-false}
+      - KPB_CASE_MESSAGING_ENABLED=${KPB_CASE_MESSAGING_ENABLED:-false}
       # Onboarding « la valeur d'abord » (chantier I3) : `features.onboardingV2`.
       # FERMÉ par défaut : l'ancien parcours reste servi tant qu'il est coupé.
       - KPB_ONBOARDING_V2_ENABLED=${KPB_ONBOARDING_V2_ENABLED:-false}
@@ -248,6 +274,13 @@ services:
       # (bandeau NON bloquant). Vide = aucun bandeau. À ne pas confondre avec
       # KPB_MIN_APP_VERSION, qui bloque l'app derrière un écran qu'on ne ferme pas.
       - KPB_RECOMMENDED_APP_VERSION=${KPB_RECOMMENDED_APP_VERSION:-}
+      # Build 59 : deux leviers servis par /config/app, VIDES par défaut.
+      # Ligne WhatsApp officielle (vide = l'app garde son numéro compilé) ;
+      # avis affiché en haut de l'accueil (vide = aucun avis).
+      - KPB_APP_WHATSAPP_NUMBER=${KPB_APP_WHATSAPP_NUMBER:-}
+      - KPB_APP_NOTICE_FR=${KPB_APP_NOTICE_FR:-}
+      - KPB_APP_NOTICE_EN=${KPB_APP_NOTICE_EN:-}
+      - KPB_APP_NOTICE_URL=${KPB_APP_NOTICE_URL:-}
       # Visas étudiants américains suspendus par nationalité (avis des fiches
       # États-Unis). VIDES par défaut : le serveur sert alors la liste vérifiée
       # le 17/10/2026 et la page du Département d'État. `none` retire l'avis.
@@ -321,6 +354,7 @@ services:
     image: clamav/clamav:stable
     container_name: kpb_clamav
     restart: always
+    logging: *default-logging
     # 3 Go, pas 1,5. MESURÉ le 04/09/2026, clamd fraîchement redémarré et base
     # chargée : 956 Mo occupés sur les 1536 Mo du plafond, soit 62 %. Or clamd
     # détient DEUX copies de la base pendant un rechargement de signatures —
@@ -345,6 +379,7 @@ services:
     image: postgres:15-alpine
     container_name: kpb_db
     restart: always
+    logging: *default-logging
     mem_limit: 1g
     networks:
       - internal
@@ -366,10 +401,13 @@ services:
   # Automated PostgreSQL backups: one gzipped pg_dump per day into ./backups
   # (a host bind mount, so dumps survive `docker compose down -v`), with
   # retention. Copy ./backups off-site too — see docs/DEPLOYMENT.md.
+  # Le même passage archive le volume kpb-uploads (pièces de dossier des
+  # élèves, monté en lecture seule) en kpb-uploads-<horodatage>.tar.gz.
   db-backup:
     image: postgres:15-alpine
     container_name: kpb_db_backup
     restart: always
+    logging: *default-logging
     networks:
       - internal
     depends_on:
@@ -381,16 +419,19 @@ services:
       PGPASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
       PGDATABASE: ${POSTGRES_DB:-kpb}
       BACKUP_KEEP_DAYS: ${BACKUP_KEEP_DAYS:-14}
+      UPLOADS_DIR: /uploads
     volumes:
       - ./backend/scripts/backup-loop.sh:/usr/local/bin/backup-loop.sh:ro
       - ./backups:/backups
+      - kpb-uploads:/uploads:ro
     entrypoint: ["sh", "/usr/local/bin/backup-loop.sh"]
     # A running sleep loop is not proof of a backup. Healthy means a non-empty
-    # daily archive exists and is no older than 30 hours. The scheduled
-    # backup-readiness workflow additionally checks gzip integrity and records
-    # an optional isolated restore drill.
+    # daily archive exists and is no older than 30 hours — et qu'une archive
+    # des pièces de dossier (kpb-uploads-*.tar.gz) de moins de 30 heures existe
+    # aussi. The scheduled backup-readiness workflow additionally checks gzip
+    # integrity and records an optional isolated restore drill.
     healthcheck:
-      test: ["CMD-SHELL", "find /backups -maxdepth 1 -type f -name 'kpb-*.sql.gz' -mmin -1800 -size +1023c | grep -q ."]
+      test: ["CMD-SHELL", "find /backups -maxdepth 1 -type f -name 'kpb-*.sql.gz' -mmin -1800 -size +1023c | grep -q . && find /backups -maxdepth 1 -type f -name 'kpb-uploads-*.tar.gz' -mmin -1800 | grep -q ."]
       interval: 1h
       timeout: 10s
       retries: 2
@@ -409,6 +450,7 @@ services:
     image: kpb-admin:${KPB_IMAGE_TAG:-local}
     container_name: kpb_admin
     restart: always
+    logging: *default-logging
     mem_limit: 384m
     # Sans healthcheck, une image admin qui plante passait le déploiement
     # (le portail ne testait que l'API). La page de connexion est publique et
@@ -439,6 +481,7 @@ services:
     image: nginx:1.27-alpine
     container_name: kpb_web
     restart: always
+    logging: *default-logging
     mem_limit: 64m
     networks:
       - traefik

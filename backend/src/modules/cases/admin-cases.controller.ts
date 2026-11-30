@@ -6,6 +6,7 @@ import {
   Param,
   Patch,
   Post,
+  Query,
   Req,
   Res,
   UseGuards,
@@ -20,8 +21,10 @@ import { CasesService } from './cases.service';
 import { StorageService } from '../storage/storage.service';
 import { AssignCaseDto } from './dto/assign-case.dto';
 import { CreateCaseInternalNoteDto } from './dto/create-case-internal-note.dto';
+import { CreateCaseMessageDto } from './dto/create-case-message.dto';
 import { CreateCaseTaskDto } from './dto/create-case-task.dto';
 import { CreateCaseTimelineEventDto } from './dto/create-case-timeline-event.dto';
+import { ListAdminCasesQueryDto } from './dto/list-admin-cases.query.dto';
 import { UpdateCaseDto } from './dto/update-case.dto';
 
 @Controller('admin/cases')
@@ -38,9 +41,74 @@ export class AdminCasesController {
     private readonly storageService: StorageService,
   ) {}
 
+  /**
+   * Une page de dossiers (50 par défaut) : `{ items, nextCursor }`. Filtres
+   * `status`, `advisor`, `unassigned`, `awaiting` et recherche `q` appliqués
+   * par le serveur ; `cursor` = le `nextCursor` de la page précédente. Les
+   * éléments ne portent ni tâches, ni historique, ni pièces, ni notes : voir
+   * `GET :id`. Un conseiller ne voit que ses dossiers.
+   */
   @Get()
-  findAll(@Req() req: any) {
-    return this.casesService.findAllForAdmin(req.adminUser);
+  findAll(@Req() req: any, @Query() query: ListAdminCasesQueryDto) {
+    return this.casesService.findAllForAdmin(req.adminUser, {
+      cursor: query.cursor,
+      limit: query.limit,
+      status: query.status,
+      advisor: query.advisor,
+      unassigned: query.unassigned === 'true',
+      q: query.q,
+      awaiting: query.awaiting === 'true',
+    });
+  }
+
+  /**
+   * Le compteur « réponses attendues » et les conseillers du filtre, sur
+   * tous les dossiers de la portée. Déclarée AVANT `:id`.
+   */
+  @Get('summary')
+  summary(@Req() req: any) {
+    return this.casesService.adminCaseListSummary(req.adminUser);
+  }
+
+  /** Le dossier ouvert, avec ses tâches, pièces, notes et son historique. */
+  @Get(':id')
+  findOne(@Param('id') id: string, @Req() req: any) {
+    return this.casesService.findOneForAdmin(id, req.adminUser);
+  }
+
+  /**
+   * Le fil d'un dossier, page par page (50 messages, `before` = id du plus
+   * ancien déjà affiché). Un conseiller ne lit que ses dossiers.
+   */
+  @Get(':id/messages')
+  findMessages(
+    @Param('id') id: string,
+    @Req() req: any,
+    @Query('before') before?: string,
+    @Query('limit') limit?: string,
+  ) {
+    const parsed = limit === undefined ? undefined : Number(limit);
+    return this.casesService.findMessagesForAdmin(id, req.adminUser, {
+      before: before || undefined,
+      limit: Number.isFinite(parsed) ? parsed : undefined,
+    });
+  }
+
+  /**
+   * Réponse de l'équipe : enregistrée au nom de l'agent connecté (rôle et nom
+   * tirés de la session, jamais du corps), poussée à l'élève.
+   */
+  @Post(':id/messages')
+  createMessage(
+    @Param('id') id: string,
+    @Body() input: CreateCaseMessageDto,
+    @Req() req: any,
+  ) {
+    return this.casesService.createMessage(id, input, {
+      userId: req.adminUser.id,
+      role: req.adminUser.role,
+      fullName: req.adminUser.fullName,
+    });
   }
 
   @Get(':id/documents/:documentId/file')
@@ -81,7 +149,8 @@ export class AdminCasesController {
     @Req() req: any,
   ) {
     await this.casesService.assertStaffCanAccessCase(id, req.adminUser);
-    return this.casesService.update(id, input);
+    // L'acteur sert à refuser (403) qu'un conseiller réaffecte le dossier.
+    return this.casesService.updateAsStaff(id, input, req.adminUser);
   }
 
   // Affecter un dossier est une décision d'équipe : un conseiller pouvait

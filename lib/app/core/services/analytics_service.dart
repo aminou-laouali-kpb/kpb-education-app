@@ -170,12 +170,24 @@ class AnalyticsService {
     }
   }
 
-  /// Clears the PostHog identity so a subsequent user on the same device starts
-  /// a fresh, unlinked session. Called from [logLogout].
-  Future<void> _resetIdentity() async {
-    if (!AppConfig.posthogEnabled) return;
+  /// Remise à zéro de l'identité PostHog, REMPLAÇABLE par un test (même
+  /// raison que [posthogConsent] : l'appel au SDK n'est pas observable en
+  /// test). Nul en production : c'est `Posthog().reset()`.
+  @visibleForTesting
+  Future<void> Function() posthogReset = _resetPosthog;
+
+  static Future<void> _resetPosthog() => Posthog().reset();
+
+  /// Détache l'appareil de l'utilisateur PostHog courant : l'utilisateur
+  /// suivant sur le même téléphone (ou la session invitée) repart d'une
+  /// session vierge, et ses événements et replays ne sont plus rattachés au
+  /// compte parti. Appelée par [logLogout] et par la suppression de compte
+  /// (`AppController.deleteAccount`). Indépendante de Firebase : PostHog
+  /// démarre même quand `Firebase.initializeApp` a échoué. Ne lève jamais.
+  Future<void> resetIdentity() async {
+    if (!posthogWired) return;
     try {
-      await Posthog().reset();
+      await posthogReset();
     } catch (e, s) {
       _logError('resetIdentity', e, s);
     }
@@ -311,13 +323,14 @@ class AnalyticsService {
   Future<void> logLogout() async {
     try {
       await _analytics.logEvent(name: AnalyticsEventName.logout);
-      _mirror(AnalyticsEventName.logout);
-      // Unlink the device from the signed-out user so the next session (and any
-      // replay) is not attributed to them.
-      await _resetIdentity();
     } catch (e, s) {
       _logError('logLogout', e, s);
     }
+    // Hors du try Firebase : sans app Firebase (démarrage hors ligne),
+    // `logEvent` lève, et ni le miroir ni la remise à zéro de l'identité ne
+    // partaient — le compte suivant restait rattaché au compte parti.
+    _mirror(AnalyticsEventName.logout);
+    await resetIdentity();
   }
 
   // ── Guest / acquisition (KPB-156) ──────────────────────────────────────────
@@ -1052,6 +1065,56 @@ class AnalyticsService {
       _mirror(AnalyticsEventName.eefTourCompleted, params);
     } catch (e, s) {
       _logError('logEefTourCompleted', e, s);
+    }
+  }
+
+  /// Les propriétés de `app_tour_shown` : la seule clé `tour_trigger`.
+  @visibleForTesting
+  static Map<String, Object> appTourShownParams({required String trigger}) =>
+      <String, Object>{AnalyticsParamKey.tourTrigger: trigger};
+
+  /// La visite guidée de l'application s'est ouverte. [trigger] :
+  /// `first_open` ou `replay`.
+  Future<void> logAppTourShown({required String trigger}) async {
+    final params = appTourShownParams(trigger: trigger);
+    try {
+      await _logEvent(AnalyticsEventName.appTourShown, params);
+      _mirror(AnalyticsEventName.appTourShown, params);
+    } catch (e, s) {
+      _logError('logAppTourShown', e, s);
+    }
+  }
+
+  /// Les propriétés de `app_tour_completed` : `tour_exit`, `tour_cards_seen`
+  /// et `tour_steps_total` (deux ENTIERS).
+  @visibleForTesting
+  static Map<String, Object> appTourCompletedParams({
+    required String exit,
+    required int stepsSeen,
+    required int stepsTotal,
+  }) =>
+      <String, Object>{
+        AnalyticsParamKey.tourExit: exit,
+        AnalyticsParamKey.tourCardsSeen: stepsSeen,
+        AnalyticsParamKey.tourStepsTotal: stepsTotal,
+      };
+
+  /// La visite guidée de l'application s'est fermée.
+  Future<void> logAppTourCompleted({
+    required String exit,
+    required int stepsSeen,
+    required int stepsTotal,
+  }) async {
+    final params = appTourCompletedParams(
+      exit: exit,
+      stepsSeen: stepsSeen,
+      stepsTotal: stepsTotal,
+    );
+    try {
+      await _logEvent(AnalyticsEventName.appTourCompleted, params);
+      _mirror(AnalyticsEventName.appTourCompleted, params);
+    } catch (e, s) {
+      _logError('logAppTourCompleted', e, s);
     }
   }
 

@@ -148,8 +148,8 @@ export const VERIFIED_BACHELOR_RECORDS_V1: VerifiedScholarshipCatalogRecord[] = 
     fundingLabel: ['Financement complet des coûts universitaires publiés pendant quatre ans', 'Full published university-cost coverage for four years'],
     fundingType: 'fully_funded',
     deadlineLabel: [
-      'Clôturé — la campagne 2027 a fermé le 6 novembre 2026 (nomination du lycée le 9 octobre, admission OUAC le 16 octobre, dossier Pearson le 6 novembre) ; prochain cycle non annoncé',
-      'Closed — the 2027 campaign closed on 6 November 2026 (school nomination 9 October, OUAC admission 16 October, Pearson application 6 November); next cycle not yet announced',
+      'Clôturé — nomination du lycée (9 octobre 2026), demande OUAC (16 octobre 2026) et dossier Pearson (6 novembre 2026) sont clos ; prochain cycle non publié',
+      'Closed — school nomination (9 October 2026), OUAC application (16 October 2026) and Pearson application (6 November 2026) have closed; next cycle not published',
     ],
     description: [
       'Bourse de l’Université de Toronto pour environ 37 étudiants internationaux exceptionnels. Point décisif : on ne peut pas se présenter soi-même. Seul le lycée fréquenté peut nommer le candidat, via le portail officiel, et il ne peut nommer qu’un seul élève par an. Aucune agence ni aucun « agent » éducatif ne peut déposer de candidature.',
@@ -184,9 +184,8 @@ export const VERIFIED_BACHELOR_RECORDS_V1: VerifiedScholarshipCatalogRecord[] = 
     ],
     cycle: {
       academicYear: '2027-2028',
-      // Passé `closed` le 07/11/2026 après la clôture du 06/11 (23:59:59 UTC).
-      // La page officielle n'annonce pas encore le cycle 2028. checkedAt
-      // inchangé.
+      // Passé `closed` le 07/11/2026 : la clôture publiée (6 novembre) est
+      // échue. Aucune source relue pour ce geste : `checkedAt` ne bouge pas.
       status: 'closed',
       dateConfidence: 'confirmed',
       opensAt: '2026-07-06T00:00:00.000Z',

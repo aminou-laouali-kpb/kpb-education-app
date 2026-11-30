@@ -1139,8 +1139,8 @@ drapeau. Un backend plus ancien ne les sert pas : l'app lit une clé absente com
 | Clé | Variable d'environnement | Sens |
 |---|---|---|
 | `features.referralInstallReferrer` | `KPB_REFERRAL_INSTALL_REFERRER_ENABLED` | Android seulement : lecture **une fois par installation** du Play Install Referrer (paquet `play_install_referrer`), extraction stricte de `ref` (code personnel ou ambassadeur), gardé en local pour **préremplir** le champ « code de ton parrain ». Aucun rattachement sans confirmation de l'élève ; rien n'est transmis tant qu'il n'a pas validé. Fermé : aucune lecture. |
-| `features.referralOnboardingCode` | `KPB_REFERRAL_ONBOARDING_CODE_ENABLED` | Étape facultative « Tu as un code de parrain ? » à la fin de l'onboarding élève, APRÈS la synchro du profil (`POST /referrals/redeem`), bouton « Passer », ne bloque jamais l'entrée dans l'app. |
-| `features.referralLeaderboard` | `KPB_REFERRAL_LEADERBOARD_ENABLED` | Écran « Compétition ambassadeurs » (`GET /referrals/campaigns/current`, et `GET /public/campaigns/:slug/leaderboard` pour le seul `rulesUrl`) : phase, compte à rebours, rang, compteurs, code et partage. Point d'entrée : écran Parrainage (participant) et espace ambassadeur sans programme rémunéré. |
+| `features.referralOnboardingCode` | `KPB_REFERRAL_ONBOARDING_CODE_ENABLED` | Étape facultative « Tu as un code de parrainage ? » à la fin de l'onboarding élève, APRÈS la synchro du profil (`POST /referrals/redeem`), bouton « Passer », ne bloque jamais l'entrée dans l'app. |
+| `features.referralLeaderboard` | `KPB_REFERRAL_LEADERBOARD_ENABLED` | Écran « Compétition ambassadeurs » (`GET /referrals/campaigns/current`, et `GET /public/campaigns/:slug/leaderboard` pour le seul `rulesUrl`) : phase, compte à rebours, rang, compteurs, code et partage. Point d'entrée réel : écran Parrainage (participant). L'espace ambassadeur n'est joignable que dans une build compilée avec `KPB_AMBASSADOR_CASH_ENABLED=true` (jamais en boutique). |
 
 Purement côté app : les routes `/referrals/*` restent servies quel que soit leur état. L'en-tête
 `X-KPB-Device-Id` (identifiant d'installation, UUID v4 aléatoire stocké sur l'appareil) part sur
@@ -1161,6 +1161,27 @@ comme une valeur de repli :
 | `eefCampaign.platformUrl` | URL https | `KPB_EEF_PLATFORM_URL` | La plateforme officielle, affichée sous la date et dans la mention de non-affiliation. Repli serveur vérifié : `https://www.campusfrance.org/fr`. |
 | `eefCampaign.suspendedSources` | `[{country, url}]` | `KPB_EEF_SUSPENDED_SOURCES` (`Pays\|https://…;Autre\|https://…`) | La page officielle qui justifie la suspension d'un pays. **Un élément par pays de `suspendedCountries` seulement** : la source d'une suspension ne voyage pas sans suspension. Connue sans configuration : le Niger (`ne.diplomatie.gouv.fr/informations-visas`). |
 | `eefCatalog` | `{producer, producerUrl, licence, licenceUrl, sources[], updatedAt, catalogVersion}` | — (constante) | La mention de paternité de la Licence Ouverte 2.0, posée en pied de l'écran catalogue. `updatedAt` est un **jour nu** `AAAA-MM-JJ`. |
+
+### Les leviers de la build 59 : `support`, `notice`
+
+Route publique, sans authentification. Deux ajouts lus par la **59 et les
+suivantes** ; une build plus ancienne ignore ces clés, et une 59 devant un
+serveur plus ancien (clés absentes) se comporte comme avant.
+
+| Clé | Forme | Variable d'environnement | Sens |
+|---|---|---|---|
+| `support.whatsappNumber` | `"+33768674292"` ou `null` | `KPB_APP_WHATSAPP_NUMBER` | La ligne WhatsApp officielle. `null` : l'app garde le numéro compilé dans sa build. Un numéro qui n'est pas au format international (`+` puis 8 à 15 chiffres) vaut `null`. Action d'exploitation : `app-whatsapp-set`. |
+| `notice` | `{fr, en, url}` ou `null` | `KPB_APP_NOTICE_FR`, `KPB_APP_NOTICE_EN`, `KPB_APP_NOTICE_URL` | Un avis court (240 caractères) affiché en haut de l'accueil, **qu'on ferme**. Sans texte français, `null`. `en` et `url` sont facultatifs ; un lien qui n'est pas en https vaut `null`. Un avis fermé ne revient pas pour le même texte. Action d'exploitation : `app-notice-set` (constantes `APP_NOTICE_FR`, `APP_NOTICE_EN`, `APP_NOTICE_URL` de `.github/scripts/vps-ops.sh`, relues en PR ; vides, l'avis est retiré). |
+
+Depuis la 59, l'app **garde la dernière réponse** de cette route sur le
+téléphone (sept jours) et la relit au démarrage avant que le réseau réponde.
+Elle **relit la route** à chaque retour au premier plan, au plus toutes les
+cinq minutes. La garde de version (`minVersion`) est évaluée sur
+chaque réponse fraîche, jamais sur la réponse gardée.
+
+Gardé par `backend/src/modules/config/app-config.controller.spec.ts`,
+`test/core/services/remote_config_persistence_test.dart` et
+`test/core/services/app_version_gate_test.dart`.
 
 ### Suspension des visas étudiants américains : `usVisaSuspension` (17/10/2026)
 
@@ -2141,7 +2162,10 @@ Code : `backend/src/modules/referrals/` (`referrals.service.ts`, `campaigns/`). 
 
 ### `POST /referrals/redeem` (existante, étendue — compatible avec l'app 2.3.0)
 
-Corps inchangé `{ code }` (4 à 16 caractères), réponse inchangée `{attributed, alreadyReferred}`.
+Corps inchangé `{ code }` (4 à 16 caractères), réponse `{attributed, alreadyReferred,
+referredByOther}` (`referredByOther` ajouté en build 59 : `true` quand l'élève est déjà rattaché
+à un AUTRE parrain — le code saisi n'a rien changé ; avant, seul `attributed: false` avec
+`alreadyReferred: true` le laissait deviner).
 
 - **Codes unifiés** : `code` peut être le code personnel (`UserProfile.referralCode`) OU le code
   ambassadeur (`Ambassador.code`, « KTOU-AB-1a2b3c »). Recherche sur la forme normalisée
@@ -2151,8 +2175,11 @@ Corps inchangé `{ code }` (4 à 16 caractères), réponse inchangée `{attribut
 - Le filleul est rattaché au **profil** du parrain (`Referral`, seule source du comptage) ; si ce
   parrain a une ligne `Ambassador`, une `AmbassadorReferral` est créée (`refereeName` =
   « Prénom I. ») et `totalReferrals` incrémenté.
-- Inchangé : 404 code inconnu, 403 auto-parrainage, 403 parrainage croisé, 403 si un dossier
-  existe, idempotent (`alreadyReferred`).
+- 404 code inconnu, 403 auto-parrainage, 403 parrainage croisé, 403 si un dossier existe,
+  idempotent (`alreadyReferred`). **Build 59** : chaque refus porte un `code` machine à côté du
+  `message` anglais inchangé — `referral_unknown_code` (404), `referral_self`, `referral_cross`,
+  `referral_has_case` (403), `referral_code_rate_limited` (429). L'app lit le `code`, et retombe
+  sur le message avec un serveur plus ancien.
 - **Nouveau** : **429** `{code: "referral_code_rate_limited"}` au-delà de
   `REFERRAL_CODE_HOURLY_LIMIT` (30) rattachements au même parrain dans l'heure ; rien n'est créé.
 - **Nouveau** : empreintes anti-fraude relevées au mieux (jamais bloquantes) dans
@@ -2176,9 +2203,21 @@ non activé : l'app affiche l'écran de candidature, jamais des commissions prom
 
 ### `GET /referrals/campaigns/current` (élève, lue par la build 57 derrière `features.referralLeaderboard`)
 
-`{participating: false}` ou `{participating: true, campaign: {slug, nameFr, nameEn, status,
-phase, startsAt, endsAt, provisional}, me: {publicName, city, code, rank, qualified, toReview,
-pending, rankable}, serverTime}`. `Cache-Control: private, no-store`.
+`{participating: false, competition}` ou `{participating: true, campaign: {slug, nameFr, nameEn,
+status, phase, startsAt, endsAt, provisional, rulesUrl}, me: {publicName, city, code,
+ambassadorCode, rank, qualified, toReview, pending, ineligible, rankable}, serverTime}`.
+`Cache-Control: private, no-store`.
+
+Ajouts de la build 59 (tous facultatifs pour l'app) :
+- `competition` (non-participant) : `{phase: "upcoming"|"running"|"ended", endsAt}` de la
+  dernière campagne `live`/`frozen`/`closed`, ou `null` (aucune, ou terminée depuis plus de 30
+  jours). Rien de personnel, pas de slug.
+- `campaign.phase` vaut `ended` dès que la campagne est `frozen` ou `closed`.
+- `campaign.rulesUrl` : le règlement (https seulement, sinon `null`).
+- `me.code` : le code de parrainage PERSONNEL (celui de `GET /referrals/me`) quand il existe,
+  sinon le code « KTOU-… » ; `me.ambassadorCode` : le code « KTOU-… ». Les deux comptent.
+- `me.ineligible` : filleuls au statut `ineligible` — compte créé avant la fenêtre, qui ne
+  comptera jamais (avant, ils restaient « en attente »).
 
 ### `GET /public/campaigns/:slug/leaderboard` — sans authentification
 

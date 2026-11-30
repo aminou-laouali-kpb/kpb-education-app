@@ -11,6 +11,7 @@ import '../../core/navigation/app_boot_screen.dart';
 import '../../core/services/auth_service.dart';
 import '../../core/services/community_store.dart';
 import '../../core/services/remote_feature_flags.dart';
+import '../../core/services/security_service.dart';
 import '../../core/models/app_models.dart';
 import '../../core/ui/components/profile_fit_badge.dart';
 import '../../core/utils/country_utils.dart';
@@ -24,6 +25,7 @@ import '../eligibility/eligibility_simulator_screen.dart';
 import '../explore/program_detail_screen.dart';
 import '../parcours/parcours_screen.dart';
 import '../premium/premium_screen.dart';
+import '../premium/premium_waitlist_controller.dart';
 import '../referral/ambassador_screen.dart';
 import '../referral/referral_screen.dart';
 import '../legal/legal_links.dart';
@@ -46,6 +48,7 @@ import '../alumni/alumni_apply_screen.dart';
 import '../salon/salon_screen.dart';
 import '../../core/ui/app_tokens.dart';
 import '../../core/ui/shell_chrome.dart';
+import '../app_tour/app_tour.dart';
 import 'profile_avatar.dart';
 import '../../core/ui/components/kpb_toast.dart';
 
@@ -143,6 +146,8 @@ class ProfileScreen extends StatelessWidget {
                     children: [
                       _HeaderCard(profile: profile),
                       const SizedBox(height: 12),
+                      const _AppTourCard(),
+                      const SizedBox(height: 12),
                       _ProfileCompletionGuide(
                         profile: profile,
                         completion: completion,
@@ -157,9 +162,7 @@ class ProfileScreen extends StatelessWidget {
                         _ParentAccessCard(),
                         const SizedBox(height: 12),
                       ],
-                      _PremiumCard(
-                        onTap: () => Get.to(() => const PremiumScreen()),
-                      ),
+                      _PremiumCard(controller: controller),
                       const SizedBox(height: 12),
                       _AcademicInfoCard(profile: profile),
                       const SizedBox(height: 12),

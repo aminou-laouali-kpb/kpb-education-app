@@ -6,8 +6,10 @@ import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 
 import '../../core/config/app_config.dart';
+import '../../core/services/remote_feature_flags.dart';
 import '../../core/navigation/shell_tabs.dart';
 import '../../core/controllers/app_controller.dart';
+import '../../core/data/case_api_codec.dart';
 import '../../core/models/app_models.dart';
 import '../../core/observability/crashlytics_observability.dart';
 import '../../core/services/connectivity_service.dart';
@@ -17,7 +19,9 @@ import '../../core/services/document_upload_service.dart';
 import '../ai_advisor/ai_consent.dart';
 import '../services/service_packages_screen.dart';
 import '../tools/interview_simulator_screen.dart';
+import 'case_appointment.dart';
 import 'case_status_timeline.dart';
+import 'case_timeline_copy.dart';
 import 'post_decision_screen.dart';
 import 'case_timeline_definition.dart';
 import 'document_review_screen.dart';
@@ -116,6 +120,46 @@ Future<void> _openWhatsapp({
   );
 }
 
+/// Avec qui l'élève échange : le conseiller attribué, sinon le dernier membre
+/// de l'équipe qui lui a répondu dans le fil. Sur WhatsApp, son nom part dans
+/// le message pour que la même personne reprenne la conversation sur la ligne
+/// officielle KPB.
+String? caseContactName(StudentCase c) {
+  final assigned = c.assignedAdvisorName?.trim();
+  if (assigned != null && assigned.isNotEmpty) return assigned;
+  for (final m in c.messages.reversed) {
+    if (m.senderRole == 'student' || m.senderRole == 'system') continue;
+    final name = m.senderName.trim();
+    if (name.isEmpty || name == 'KPB' || name == 'KPB Operations') continue;
+    return name;
+  }
+  return null;
+}
+
+/// Le message pré-rempli de WhatsApp : la référence du dossier (ou son titre
+/// tant que la référence s'enregistre) et, quand on le connaît, le nom de la
+/// personne avec qui l'élève échange.
+String caseWhatsappPrefill(StudentCase c, String title) {
+  final name = caseContactName(c);
+  if (name != null && c.assignedAdvisorName == null) {
+    return c.isReferenceProvisional
+        ? 'case_whatsapp_continue_with_prefill_provisional'
+            .trParams({'name': name, 'title': title})
+        : 'case_whatsapp_continue_with_prefill'
+            .trParams({'name': name, 'reference': c.referenceCode});
+  }
+  if (c.assignedAdvisorName != null) {
+    return c.isReferenceProvisional
+        ? 'case_whatsapp_advisor_prefill_provisional'.trParams({'title': title})
+        : 'case_whatsapp_advisor_prefill'
+            .trParams({'reference': c.referenceCode});
+  }
+  return c.isReferenceProvisional
+      ? 'case_whatsapp_continue_prefill_provisional'.trParams({'title': title})
+      : 'case_whatsapp_continue_prefill'
+          .trParams({'reference': c.referenceCode});
+}
+
 class CaseDetailScreen extends StatefulWidget {
   const CaseDetailScreen({super.key, required this.caseId});
   final String caseId;
@@ -130,20 +174,29 @@ class _CaseDetailScreenState extends State<CaseDetailScreen> {
 
   AppController get _ctrl => Get.find<AppController>();
 
+  /// Le jeton de cet écran sur le socket temps réel du contrôleur : à sa
+  /// fermeture, seul CE jeton est rendu, et le dossier resté ouvert en
+  /// dessous garde son temps réel.
+  Object? _socketLease;
+
   @override
   void initState() {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
       _ctrl.markCaseMessagesRead(widget.caseId);
+      // Écran déjà fermé avant la première image : pas d'abonnement, sinon
+      // personne ne le rendrait.
+      if (!mounted) return;
       if (AppConfig.enableRemoteSync) {
-        _ctrl.connectCaseDetailSocket(widget.caseId);
+        _socketLease = _ctrl.connectCaseDetailSocket(widget.caseId);
       }
     });
   }
 
   @override
   void dispose() {
-    _ctrl.disconnectCaseDetailSocket();
+    final lease = _socketLease;
+    if (lease != null) unawaited(_ctrl.disconnectCaseDetailSocket(lease));
     _messageController.dispose();
     _scrollController.dispose();
     super.dispose();
@@ -334,10 +387,10 @@ class _CaseDetailScreenState extends State<CaseDetailScreen> {
   Widget build(BuildContext context) {
     return GetBuilder<AppController>(
       builder: (_) {
-        // The case can disappear from the list mid-session (e.g. its local id
-        // is swapped for the server id after a remote create), so look it up
-        // null-safely instead of crashing with a StateError.
-        final c = _ctrl.cases.firstWhereOrNull((e) => e.id == widget.caseId);
+        // Its local id is swapped for the server id after a remote create:
+        // resolve through the controller instead of showing « introuvable ».
+        // Still null-safe, a case can genuinely disappear mid-session.
+        final c = _ctrl.caseById(widget.caseId);
         if (c == null) {
           return Scaffold(
             backgroundColor: KpbColors.canvas,
@@ -428,8 +481,12 @@ class _CaseDetailScreenState extends State<CaseDetailScreen> {
                 // ── Next step (real: c.nextStep*) ────────────────────────────
                 _NextStepCard(
                   label: 'next_step'.tr,
-                  title: _ctrl.resolve(c.nextStepTitle),
-                  description: _ctrl.resolve(c.nextStepDescription),
+                  // Réécrits au « tu » s'ils datent d'avant la reprise
+                  // serveur, comme l'historique (2e relecture #407).
+                  title: _ctrl.nextStepTitleFor(c),
+                  description: _ctrl.nextStepDescriptionFor(c),
+                  appointment:
+                      caseAppointmentLabel(c.scheduledAt, _ctrl.localeCode),
                 ),
                 const SizedBox(height: 14),
 
@@ -537,12 +594,11 @@ class _CaseDetailScreenState extends State<CaseDetailScreen> {
                 // ── WhatsApp CTA (official KPB line; verified-advisor gate) ───
                 _GreenWhatsAppCta(
                   onTap: () => _openWhatsapp(
+                    // La fiche « conseiller vérifié (KYC) » ne nomme que le conseiller
+                    // attribué : un commercial n'a pas ce contrôle. Son nom
+                    // part dans le message pré-rempli.
                     advisorName: c.assignedAdvisorName,
-                    prefill: c.isReferenceProvisional
-                        ? 'case_whatsapp_continue_prefill_provisional'
-                            .trParams({'title': _ctrl.resolve(c.title)})
-                        : 'case_whatsapp_continue_prefill'
-                            .trParams({'reference': c.referenceCode}),
+                    prefill: caseWhatsappPrefill(c, _ctrl.resolve(c.title)),
                   ),
                 ),
                 const SizedBox(height: 10),
@@ -604,7 +660,11 @@ class _CaseDetailScreenState extends State<CaseDetailScreen> {
                     child: KpbEmptyState(
                       icon: Icons.chat_bubble_outline_rounded,
                       title: 'no_messages'.tr,
-                      subtitle: 'send_message_hint'.tr,
+                      subtitle: RemoteFeatureFlags.instance.caseMessagingEnabled
+                          ? 'send_message_hint'.tr
+                          : c.assignedAdvisorName != null
+                              ? 'case_messages_whatsapp_hint'.tr
+                              : 'case_messages_whatsapp_hint_team'.tr,
                     ),
                   )
                 else
@@ -615,97 +675,40 @@ class _CaseDetailScreenState extends State<CaseDetailScreen> {
                   ),
                 const SizedBox(height: 8),
 
-                // ── Typing indicator ─────────────────────────────────────────
-                AnimatedSwitcher(
-                  duration: const Duration(milliseconds: 200),
-                  child: _ctrl.isCaseAdvisorTyping
-                      ? Align(
-                          alignment: Alignment.centerLeft,
-                          child: Container(
-                            key: const ValueKey('typing'),
-                            margin: const EdgeInsets.only(bottom: 8),
-                            padding: const EdgeInsets.symmetric(
-                                horizontal: 14, vertical: 10),
-                            decoration: BoxDecoration(
-                              color: KpbColors.surface,
-                              borderRadius: const BorderRadius.only(
-                                topLeft: Radius.circular(16),
-                                topRight: Radius.circular(16),
-                                bottomRight: Radius.circular(16),
-                                bottomLeft: Radius.circular(4),
-                              ),
-                              border: Border.all(color: KpbColors.border),
-                              boxShadow: _cardShadow,
-                            ),
-                            child: Row(
-                              mainAxisSize: MainAxisSize.min,
-                              children: const [
-                                _TypingDot(delay: Duration.zero),
-                                SizedBox(width: 4),
-                                _TypingDot(delay: Duration(milliseconds: 200)),
-                                SizedBox(width: 4),
-                                _TypingDot(delay: Duration(milliseconds: 400)),
-                              ],
-                            ),
-                          ),
-                        )
-                      : const SizedBox.shrink(key: ValueKey('no-typing')),
-                ),
-
-                // ── Message input ────────────────────────────────────────────
-                Container(
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-                  decoration: BoxDecoration(
-                    color: KpbColors.surface,
-                    borderRadius: BorderRadius.circular(16),
-                    border: Border.all(color: KpbColors.border),
-                    boxShadow: _cardShadow,
+                if (RemoteFeatureFlags.instance.caseMessagingEnabled) ...[
+                  ..._messageComposer(c),
+                  const SizedBox(height: 8),
+                ],
+                // WhatsApp reste proposé, messagerie ouverte ou non : c'est le
+                // canal que l'élève connaît, et le seul quand elle est fermée.
+                // Sans conseiller attribué, on ne promet pas « ton
+                // conseiller » : la ligne officielle KPB générale, avec la
+                // référence du dossier (relecture de la PR #407).
+                if (caseContactName(c) != null &&
+                    c.assignedAdvisorName == null) ...[
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: 6),
+                    child: Text(
+                      'case_whatsapp_same_person_hint'
+                          .trParams({'name': caseContactName(c)!}),
+                      style: KpbTextStyles.caption
+                          .copyWith(color: KpbColors.textMuted),
+                    ),
                   ),
-                  child: Row(
-                    children: [
-                      Expanded(
-                        child: TextField(
-                          controller: _messageController,
-                          maxLines: 3,
-                          minLines: 1,
-                          decoration: InputDecoration(
-                            hintText: 'message_input_hint'.tr,
-                            hintStyle:
-                                const TextStyle(color: KpbColors.textFaint),
-                            border: InputBorder.none,
-                            contentPadding: const EdgeInsets.symmetric(
-                                horizontal: 4, vertical: 8),
-                          ),
-                          onChanged: (value) {
-                            _ctrl.sendCaseTyping(c.id, value.isNotEmpty);
-                          },
-                        ),
-                      ),
-                      const SizedBox(width: 8),
-                      Semantics(
-                        button: true,
-                        label: 'a11y_send_message'.tr,
-                        child: GestureDetector(
-                          onTap: () {
-                            final text = _messageController.text.trim();
-                            if (text.isEmpty) return;
-                            _ctrl.addCaseMessage(c.id, text);
-                            _messageController.clear();
-                          },
-                          child: Container(
-                            width: 40,
-                            height: 40,
-                            decoration: const BoxDecoration(
-                              color: KpbColors.actionPrimary,
-                              shape: BoxShape.circle,
-                            ),
-                            child: const Icon(Icons.send_rounded,
-                                color: Colors.white, size: 18),
-                          ),
-                        ),
-                      ),
-                    ],
+                ],
+                _WriteAdvisorOnWhatsAppButton(
+                  label: c.assignedAdvisorName != null
+                      ? 'case_write_advisor_whatsapp'.tr
+                      : caseContactName(c) != null
+                          ? 'case_continue_with_whatsapp'
+                              .trParams({'name': caseContactName(c)!})
+                          : 'case_write_kpb_whatsapp'.tr,
+                  onTap: () => _openWhatsapp(
+                    // La fiche « conseiller vérifié (KYC) » ne nomme que le conseiller
+                    // attribué : un commercial n'a pas ce contrôle. Son nom
+                    // part dans le message pré-rempli.
+                    advisorName: c.assignedAdvisorName,
+                    prefill: caseWhatsappPrefill(c, _ctrl.resolve(c.title)),
                   ),
                 ),
               ],
@@ -714,6 +717,119 @@ class _CaseDetailScreenState extends State<CaseDetailScreen> {
         );
       },
     );
+  }
+
+  /// Indicateur de saisie et champ d'envoi — derrière
+  /// le drapeau serveur `caseMessaging` (build 59), fermé tant que l'équipe ne
+  /// répond pas depuis l'administration.
+  List<Widget> _messageComposer(StudentCase c) {
+    return [
+      // ── Typing indicator ─────────────────────────────────────────
+      AnimatedSwitcher(
+        duration: const Duration(milliseconds: 200),
+        child: _ctrl.isCaseAdvisorTyping
+            ? Align(
+                alignment: Alignment.centerLeft,
+                child: Container(
+                  key: const ValueKey('typing'),
+                  margin: const EdgeInsets.only(bottom: 8),
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+                  decoration: BoxDecoration(
+                    color: KpbColors.surface,
+                    borderRadius: const BorderRadius.only(
+                      topLeft: Radius.circular(16),
+                      topRight: Radius.circular(16),
+                      bottomRight: Radius.circular(16),
+                      bottomLeft: Radius.circular(4),
+                    ),
+                    border: Border.all(color: KpbColors.border),
+                    boxShadow: _cardShadow,
+                  ),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: const [
+                      _TypingDot(delay: Duration.zero),
+                      SizedBox(width: 4),
+                      _TypingDot(delay: Duration(milliseconds: 200)),
+                      SizedBox(width: 4),
+                      _TypingDot(delay: Duration(milliseconds: 400)),
+                    ],
+                  ),
+                ),
+              )
+            : const SizedBox.shrink(key: ValueKey('no-typing')),
+      ),
+
+      // ── Message input ────────────────────────────────────────────
+      Container(
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+        decoration: BoxDecoration(
+          color: KpbColors.surface,
+          borderRadius: BorderRadius.circular(16),
+          border: Border.all(color: KpbColors.border),
+          boxShadow: _cardShadow,
+        ),
+        child: Row(
+          children: [
+            Expanded(
+              child: TextField(
+                controller: _messageController,
+                maxLines: 3,
+                minLines: 1,
+                // Un toucher hors du champ range le clavier : sinon il restait
+                // ouvert et cachait la réponse qui venait d'arriver.
+                onTapOutside: (_) => FocusScope.of(context).unfocus(),
+                // La limite du serveur : au-delà, le message était refusé pour
+                // de bon et « Réessayer » échouait à chaque fois. Sans
+                // compteur : une conversation n'est pas un formulaire.
+                maxLength: CaseApiCodec.messageMaxLength,
+                buildCounter: (
+                  context, {
+                  required currentLength,
+                  required isFocused,
+                  required maxLength,
+                }) =>
+                    null,
+                decoration: InputDecoration(
+                  hintText: 'message_input_hint'.tr,
+                  hintStyle: const TextStyle(color: KpbColors.textFaint),
+                  border: InputBorder.none,
+                  contentPadding:
+                      const EdgeInsets.symmetric(horizontal: 4, vertical: 8),
+                ),
+                onChanged: (value) {
+                  _ctrl.sendCaseTyping(c.id, value.isNotEmpty);
+                },
+              ),
+            ),
+            const SizedBox(width: 8),
+            Semantics(
+              button: true,
+              label: 'a11y_send_message'.tr,
+              child: GestureDetector(
+                onTap: () {
+                  final text = _messageController.text.trim();
+                  if (text.isEmpty) return;
+                  _ctrl.addCaseMessage(c.id, text);
+                  _messageController.clear();
+                },
+                child: Container(
+                  width: 40,
+                  height: 40,
+                  decoration: const BoxDecoration(
+                    color: KpbColors.actionPrimary,
+                    shape: BoxShape.circle,
+                  ),
+                  child: const Icon(Icons.send_rounded,
+                      color: Colors.white, size: 18),
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    ];
   }
 }
 

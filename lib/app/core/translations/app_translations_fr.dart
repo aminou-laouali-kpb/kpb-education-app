@@ -182,9 +182,9 @@ const Map<String, String> appTranslationsFr = {
   'flight_calendar_title': 'Prix par jour ce mois-ci',
   'flight_calendar_predicted': 'estimé',
   'flight_no_results':
-      'Aucun prix trouvé pour cette recherche. Essayez d\'autres dates.',
+      'Aucun prix trouvé pour cette recherche. Essaie d\'autres dates.',
   'flight_prices_unavailable':
-      'La recherche en direct est momentanément indisponible. Ouvrez Kayak pour comparer.',
+      'La recherche en direct est momentanément indisponible. Ouvre Kayak pour comparer.',
   'flight_picker_search_hint': 'Ville, aéroport ou pays',
   'flight_picker_no_match': 'Aucun aéroport ne correspond.',
   'flight_field_return_date': 'Date de retour',
@@ -306,12 +306,15 @@ const Map<String, String> appTranslationsFr = {
   'parent_msg_locked_title': 'Messages non partagés',
   'parent_msg_locked_body':
       'Les messages privés entre votre enfant et son conseiller ne sont pas partagés.',
-  'parent_pay_title': 'Paiements',
-  'parent_pay_sub': 'Payez pour votre enfant — via votre conseiller KPB',
+  'parent_pay_title': 'Accompagnement',
+  'parent_pay_sub':
+      'Les tarifs se demandent à votre conseiller KPB, sur WhatsApp',
   'parent_premium_title': 'Pass Karatou pour @child',
-  'parent_premium_sub': 'Copilote illimité · lettres illimitées · live VIP',
-  'parent_premium_item': 'Pass Karatou',
-  'parent_premium_cta': 'Activer via le conseiller KPB',
+  'parent_premium_sub':
+      'Bientôt : la candidature aux bourses de votre enfant préparée avec KPB Intelligence, puis relue par un conseiller KPB.',
+  'parent_premium_cta': 'En parler au conseiller KPB',
+  'parent_wa_pass':
+      'Bonjour, je souhaite en savoir plus sur le Pass Karatou pour mon enfant.',
   // --- App-engagement: Student Profil + honest Premium ---
   'profile_target_universities': 'Mes universités cibles',
   'profile_universities_see_all': 'Voir tout',
@@ -324,21 +327,24 @@ const Map<String, String> appTranslationsFr = {
       'Relie un parent avec un code d\'invitation pour partager ta progression. Tu choisis ce qu\'il peut voir, dossier par dossier.',
   'profile_parent_access_cta': 'Relier un parent',
   'profile_premium_card_title': 'Pass Karatou',
-  'profile_premium_card_sub': 'Bientôt — activez via un conseiller KPB',
+  'profile_premium_card_sub': 'Bientôt — inscris-toi pour être prévenu',
+  'profile_premium_card_sub_joined': 'Tu es sur la liste, on te prévient',
+  'profile_premium_card_sub_other':
+      'Bientôt disponible — accompagnement aux candidatures de bourses',
   'premium_screen_title': 'Pass Karatou',
   'premium_badge_soon': 'Bientôt disponible',
   'premium_hero_title': 'Passe au Pass Karatou',
   'premium_hero_sub':
-      'Premium arrive bientôt. En attendant, un conseiller KPB peut t\'accompagner — sans aucun paiement dans l\'application.',
+      'Le Pass arrive bientôt. En attendant, un conseiller KPB peut t\'accompagner — sans aucun paiement dans l\'application.',
   'premium_value_ai_coach':
       'KPB Intelligence illimité — l\'offre gratuite inclut @count messages par semaine.',
   'premium_value_advisors':
       'Accompagnement prioritaire par un conseiller KPB vérifié.',
-  'premium_value_more_soon': 'De nouveaux avantages Premium arrivent bientôt.',
-  'premium_compare_title': 'Gratuit vs Premium',
+  'premium_value_more_soon': 'De nouveaux avantages du Pass arrivent bientôt.',
+  'premium_compare_title': 'Gratuit ou Pass',
   'premium_compare_feature': 'Ce que tu obtiens',
   'premium_compare_free': 'Gratuit',
-  'premium_compare_premium': 'Premium',
+  'premium_compare_premium': 'Pass',
   'premium_row_ai_coach': 'Messages KPB Intelligence',
   'premium_free_ai_coach': '@count / sem.',
   'premium_unlimited_soon': 'Illimité (bientôt)',
@@ -348,7 +354,8 @@ const Map<String, String> appTranslationsFr = {
   'premium_wa_prefill':
       'Bonjour KPB, je souhaite en savoir plus sur le Pass Karatou.',
   'premium_advisor_cta': 'Parler à un conseiller KPB',
-  'premium_no_payment_note': 'Karatou ne propose aucun paiement intégré.',
+  'premium_no_payment_note':
+      'KPB Education ne propose aucun paiement dans l\'application.',
   // ── Ce qu'est le Pass, en une carte ──────────────────────────
   //
   // Décrit un service À VENIR, jamais un produit achetable ici : ni
@@ -385,6 +392,8 @@ const Map<String, String> appTranslationsFr = {
   'premium_waitlist_joined_body':
       'Inscrit le @date. Nous te préviendrons dès l\'ouverture du Pass.',
   'premium_waitlist_leave': 'Me retirer de la liste',
+  'premium_waitlist_leave_confirm_body':
+      'Tu ne seras plus prévenu à l\'ouverture du Pass. Tu pourras te réinscrire à tout moment.',
   'premium_waitlist_error_network':
       'Connexion impossible. Vérifie ton réseau et réessaie.',
   'premium_waitlist_error_unauthorized':
@@ -404,16 +413,14 @@ const Map<String, String> appTranslationsFr = {
   'parent_pack_full': 'Accompagnement complet',
   'parent_pack_full_desc':
       '3 sessions conseiller + suivi Campus France jusqu\'au dépôt',
-  'parent_pay_cta': 'Réserver',
-  'parent_pay_history_label': 'Historique',
-  'parent_pay_history_empty': 'Vos reçus apparaîtront ici',
+  'parent_pay_cta': 'Demander le tarif',
   'parent_pay_note':
-      'Paiement organisé avec votre conseiller KPB sur WhatsApp — reçu par message. Aucun paiement à des « agents » hors du circuit KPB.',
+      'Tarif et paiement se règlent uniquement avec votre conseiller KPB sur WhatsApp, reçu par message. Ne payez jamais un « agent » hors du circuit KPB.',
   'parent_ask_access': 'Demander l\'accès',
   'parent_nav_overview': 'Vue d\'ensemble',
   'parent_nav_case': 'Dossier',
   'parent_nav_updates': 'Actualités',
-  'parent_nav_pay': 'Paiements',
+  'parent_nav_pay': 'Accompagnement',
   'parent_onboarding_title': 'Suivez le parcours de votre enfant',
   'parent_onboarding_sub':
       'Générez un code d\'invitation et partagez-le avec votre enfant. Il l\'entre dans son app pour lier vos comptes.',
@@ -430,7 +437,7 @@ const Map<String, String> appTranslationsFr = {
   'parent_wa_upload':
       'Bonjour, je voudrais envoyer une preuve de financement pour le dossier de mon enfant.',
   'parent_wa_pay':
-      'Bonjour, je souhaite régler « @item » pour mon enfant via KPB.',
+      'Bonjour, je souhaite connaître le tarif de « @item » pour mon enfant.',
   'parent_invite_create_error': 'Impossible de créer l\'invitation.',
   'parent_invite_code_title': 'Code d\'invitation',
   'parent_code_copied': 'Code copié.',
@@ -570,7 +577,7 @@ const Map<String, String> appTranslationsFr = {
   'saved_none_yet': 'Aucun élément sauvegardé',
   'saved_empty_title': 'Rien de sauvegardé',
   'saved_empty_subtitle':
-      'Explorez des filières, pays, universités et programmes, puis sauvegardez-les pour les retrouver ici.',
+      'Explore des filières, pays, universités et programmes, puis sauvegarde-les pour les retrouver ici.',
   'saved_group_fields': 'Filières',
   'saved_group_countries': 'Pays',
   'saved_group_institutions': 'Universités',
@@ -621,6 +628,8 @@ const Map<String, String> appTranslationsFr = {
   'orientation_consultation_case_title': 'Séance de conseil KPB',
   'case_message_send_failed':
       'Ton message n\'a pas pu être envoyé. Vérifie-le puis réessaie.',
+  'case_message_pending': 'En attente d\'envoi',
+  'case_message_failed': 'Non envoyé',
   'orientation_consultation_case_context': 'Accompagnement orientation',
   'orientation_roadmap_heading': 'Ton parcours de candidature',
   'orientation_roadmap_create_case_button': 'Créer mon dossier',
@@ -796,7 +805,7 @@ const Map<String, String> appTranslationsFr = {
   'privacy_referral_title': 'Parrainage et compétition des ambassadeurs',
   'privacy_referral_body': '• Code de parrain : le code que vous saisissez n\'est envoyé à nos serveurs que lorsque vous appuyez sur « Valider le code », pour vous rattacher à ce parrain (une seule fois)\n'
       '• Lien d\'invitation (Android, fonction ouverte progressivement) : si vous avez installé l\'app depuis un lien d\'invitation Google Play, l\'app lit une fois, sur votre téléphone, l\'information de provenance que Google Play lui fournit (lien d\'origine, dates du clic et de l\'installation) et n\'en garde que le code du parrain, pour préremplir le champ. Rien n\'est transmis tant que vous ne confirmez pas ce code\n'
-      '• Identifiant d\'installation : au premier rattachement demandé, l\'app crée un identifiant aléatoire propre à cette installation (ni l\'IMEI, ni l\'identifiant publicitaire). Il est envoyé uniquement avec un code de parrain, pour la prévention de la fraude ; nos serveurs n\'en gardent qu\'une empreinte chiffrée. Il change à chaque réinstallation\n'
+      '• Identifiant d\'installation : au premier rattachement demandé, l\'app crée un identifiant aléatoire propre à cette installation (ni l\'IMEI, ni l\'identifiant publicitaire). Il est envoyé uniquement avec un code de parrainage, pour la prévention de la fraude ; nos serveurs n\'en gardent qu\'une empreinte chiffrée. Il change à chaque réinstallation\n'
       '• Empreintes anti-fraude : lors d\'un rattachement, nos serveurs calculent des empreintes chiffrées (HMAC) de votre adresse IP, de sa plage, de vos jetons de notifications et de l\'identifiant d\'installation — jamais conservés en clair — pour repérer les comptes multiples et les inscriptions en rafale. Elles sont conservées 180 jours, puis effacées\n'
       '• Compétition des ambassadeurs : organisée par KPB Global L.L.C-FZ, réservée aux ambassadeurs inscrits par l\'équipe KPB, selon un règlement publié. Le classement public affiche, pour les ambassadeurs classés, un nom sous la forme « Prénom I. — Ville » et le nombre de filleuls qualifiés, jamais l\'e-mail, le téléphone ni le nom des filleuls. Un ambassadeur de 16 ou 17 ans n\'est classé, et ne reçoit de prix, qu\'avec une autorisation parentale signée et vérifiée par l\'équipe : sans cette autorisation vérifiée, son nom public n\'apparaît pas au classement public ; son prix est versé à son représentant légal. L\'équipe voit l\'identité et l\'e-mail des ambassadeurs et de leurs filleuls, le statut de chaque filleul et les versements\n'
       '• Suppression de votre compte : votre participation, vos rattachements et vos empreintes sont supprimés ; seule la trace d\'un prix déjà versé (rang, nom public, montant, versement) est gardée pour la comptabilité, sans lien avec votre compte\n'
@@ -950,8 +959,9 @@ const Map<String, String> appTranslationsFr = {
   'community_see_all_articles': 'Voir tous les articles',
   'community_forum_section': 'Forum',
   'community_join_whatsapp_group': 'Rejoindre le groupe WhatsApp',
+  'service_price_on_request': 'Tarif sur demande, auprès de ton conseiller KPB',
   'whatsapp_open_failed':
-      'Impossible d\'ouvrir WhatsApp. Vérifiez que l\'app est installée.',
+      'Impossible d\'ouvrir WhatsApp. Vérifie que l\'app est installée.',
   // ── Lien externe qui ne s'ouvre pas (PARC-15) ──
   // Le bouton « Formulaire officiel » ne faisait RIEN quand le lien
   // était irrécupérable : ni message, ni repli. Sur l'action même sans
@@ -1229,7 +1239,7 @@ const Map<String, String> appTranslationsFr = {
   'search_suggestion_france': 'France',
   'search_suggestion_school': 'École',
   'search_suggestion_engineering': 'Ingénierie',
-  'search_no_results_subtitle': 'Essayez avec d\'autres mots-clés',
+  'search_no_results_subtitle': 'Essaie avec d\'autres mots-clés',
   'search_section_fields': 'Filières',
   'search_section_countries': 'Pays',
   'search_section_institutions': 'Universités',
@@ -1322,6 +1332,9 @@ const Map<String, String> appTranslationsFr = {
   'scholarships_sort_verified': 'Récemment vérifiées',
   'scholarships_sort_title': 'Nom (A-Z)',
   'scholarships_offline_count': '@count bourse(s) gardée(s) sur ton téléphone',
+  'scholarships_more_failed':
+      'Impossible de charger la suite. Vérifie ta connexion.',
+  'scholarships_more_retry': 'Réessayer',
   'scholarship_detail_title': 'Détails de la bourse',
   'scholarship_detail_not_found': 'Bourse introuvable',
   'scholarship_detail_not_found_body':
@@ -1416,9 +1429,23 @@ const Map<String, String> appTranslationsFr = {
       'Bonjour, je reviens vers toi au sujet du dossier @reference.',
   'case_whatsapp_continue_prefill_provisional':
       'Bonjour KPB, je souhaite continuer sur ma demande « @title » (référence en cours d\'enregistrement).',
+  'case_whatsapp_continue_with_prefill_provisional':
+      'Bonjour, je continue ici ma conversation de l\'app avec @name, au sujet de ma demande « @title » (référence en cours d\'enregistrement).',
+  'case_whatsapp_continue_with_prefill':
+      'Bonjour, je continue ici ma conversation de l\'app avec @name, au sujet du dossier @reference.',
+  'case_continue_with_whatsapp': 'Continuer avec @name sur WhatsApp',
+  'case_whatsapp_same_person_hint':
+      'Sur WhatsApp, ton message cite @name et ton dossier : c\'est la même personne qui te répond.',
   'case_whatsapp_continue_prefill':
       'Bonjour KPB, je souhaite continuer sur le dossier @reference.',
   'case_section_messages': 'Messages',
+  'case_write_advisor_whatsapp': 'Écrire à ton conseiller sur WhatsApp',
+  'case_messages_whatsapp_hint':
+      'Pour écrire à ton conseiller, passe par WhatsApp : c\'est là qu\'il te répond.',
+  'case_write_kpb_whatsapp': 'Écrire à l\'équipe KPB sur WhatsApp',
+  'case_messages_whatsapp_hint_team':
+      'Pour écrire à l\'équipe KPB, passe par WhatsApp : c\'est là qu\'on te répond.',
+  'case_next_step_appointment': 'Rendez-vous : @date',
   'case_unread_suffix': 'non lu(s)',
   'case_timeline_since_date': 'Depuis le @date',
   'case_timeline_on_date': 'Le @date',
@@ -1569,6 +1596,9 @@ const Map<String, String> appTranslationsFr = {
   'case_recap_contact': 'Contact',
   'phone_no_plus': 'Sans le « + » : l\'indicatif est déjà choisi à gauche.',
   'phone_digits_range': 'Entre 7 et 12 chiffres.',
+  'dial_code_other': 'Autre indicatif',
+  'dial_code_custom_label': 'Ton indicatif (ex. +254)',
+  'dial_code_custom_invalid': 'Un « + » suivi de 1 à 4 chiffres.',
   'cases_filter_all': 'Tous',
   'cases_filter_empty_title': 'Aucun dossier de ce type',
   'cases_filter_empty_body': 'Tes autres dossiers sont dans « Tous ».',
@@ -1659,15 +1689,15 @@ const Map<String, String> appTranslationsFr = {
   'explore_tab_support': 'Support',
   'explore_no_fields_title': 'Aucune filière disponible',
   'explore_no_fields_body':
-      'Revenez plus tard pour découvrir nos nouveaux programmes.',
+      'Reviens plus tard pour découvrir nos nouveaux programmes.',
   'explore_no_countries_title': 'Aucun pays disponible',
   'explore_no_countries_body':
       'Nous élargissons actuellement notre catalogue de destinations.',
   'explore_no_programs_title': 'Aucune formation disponible',
   'explore_no_programs_body':
-      'Synchronisez l’app avec le serveur pour charger le catalogue.',
+      'Synchronise l’app avec le serveur pour charger le catalogue.',
   'explore_search_program': 'Rechercher un programme',
-  'explore_share_university': 'Découvrez cette université sur KPB Education.',
+  'explore_share_university': 'Découvre cette université sur KPB Education.',
   'compare_selected_label': 'Sélectionné',
   'field_careers': 'Débouchés',
   'field_key_subjects': 'Matières clés',
@@ -1678,7 +1708,7 @@ const Map<String, String> appTranslationsFr = {
   'institution_kpb_expert': 'Expert KPB',
   'institution_enroll_via_kpb': 'S\'inscrire via KPB',
   'learn_more': 'En savoir plus',
-  'institution_premium_support': 'Accompagnement Premium',
+  'institution_premium_support': 'Accompagnement KPB',
   'institution_kpb_benefits': 'Avantages KPB Education',
   'institution_priority_admission': 'Admission Prioritaire',
   'institution_priority_admission_desc':
@@ -1695,11 +1725,10 @@ const Map<String, String> appTranslationsFr = {
   'account_type_commercial': 'Commercial KPB',
   'onboarding_consent_required_title': 'Consentement requis',
   'onboarding_consent_required_body':
-      'Veuillez accepter la politique de confidentialité et les conditions d\'utilisation.',
+      'Accepte la politique de confidentialité et les conditions d\'utilisation pour continuer.',
   'onboarding_selection_required_title': 'Sélection requise',
-  'onboarding_select_field_body': 'Choisissez au moins une filière d\'intérêt.',
-  'onboarding_select_country_body':
-      'Choisissez au moins un pays de destination.',
+  'onboarding_select_field_body': 'Choisis au moins une filière d\'intérêt.',
+  'onboarding_select_country_body': 'Choisis au moins un pays de destination.',
   // Onboarding V2 : l'erreur s'écrit SOUS le groupe de puces, en tu.
   'onboarding_fields_required_inline':
       'Choisis au moins une filière qui t\'intéresse.',
@@ -1722,7 +1751,7 @@ const Map<String, String> appTranslationsFr = {
   'onboarding_partnership_space': 'Espace partenariat',
   'intro_slide1_title': 'Explore tes destinations',
   'intro_slide1_body':
-      "Découvrez des centaines de programmes au Canada, en France et partout dans le monde.",
+      "Découvre des centaines de programmes au Canada, en France et partout dans le monde.",
   'intro_slide2_title': 'Bourses & accompagnement',
   'intro_slide2_body':
       'Trouve la bourse idéale et obtiens une feuille de route adaptée à ton profil.',
@@ -1816,7 +1845,7 @@ const Map<String, String> appTranslationsFr = {
   'profile_missing_budget_impact':
       'Écarte les programmes hors de portée et cible les bourses utiles',
   'universities_empty_sync_subtitle':
-      'Synchronisez l\'app avec le serveur pour charger le catalogue.',
+      'Synchronise l\'app avec le serveur pour charger le catalogue.',
   // --- KPB-89 home ---
   'home_greeting': 'Bonjour 👋',
   'home_greeting_named': 'Bonjour, @name 👋',
@@ -1840,7 +1869,7 @@ const Map<String, String> appTranslationsFr = {
   'home_hero_title_parent': 'Accompagnez\nvotre enfant',
   'home_hero_title_student': 'Ton parcours\nvers l\'étranger',
   'home_hero_subtitle_student': 'Une étape à la fois — on avance ensemble.',
-  'home_hero_subtitle_other': 'Démarrez dès aujourd\'hui.',
+  'home_hero_subtitle_other': 'C\'est le moment de commencer.',
   'home_hero_cta_consultation': 'Consultation',
   'home_hero_cta_become_partner': 'Devenir partenaire',
   // CTA du héros pour un INVITÉ : mène à l'onglet Bourses. Sans durée ni
@@ -2338,9 +2367,9 @@ const Map<String, String> appTranslationsFr = {
   'eef_pillar_endtoend_body':
       'Les échéances, les pièces à fournir, l\'avancement de ton '
           'dossier, et un conseiller KPB quand tu bloques.',
-  'eef_plans_heading': 'Gratuit et Premium',
+  'eef_plans_heading': 'Gratuit et Pass Karatou',
   'eef_plan_free_label': 'Gratuit',
-  'eef_plan_premium_label': 'Avec KPB Premium',
+  'eef_plan_premium_label': 'Avec le Pass Karatou',
   'eef_free_catalog': 'Le catalogue et les filtres de base',
   'eef_free_shortlist_preview': 'Un aperçu de ta sélection',
   'eef_free_letter_preview': 'Un modèle de lettre en aperçu',
@@ -2372,7 +2401,7 @@ const Map<String, String> appTranslationsFr = {
           'que nous devons préparer.',
   'eef_field_current_level': 'Ton niveau actuel',
   'eef_field_target_level': 'Le niveau que tu veux préparer',
-  'eef_field_wants_premium': 'La version Premium m\'intéresserait aussi',
+  'eef_field_wants_premium': 'Le Pass Karatou m\'intéresserait aussi',
   'eef_consent_notice':
       'En validant, tu acceptes qu\'un conseiller KPB te contacte au '
           'sujet de cet espace, et que ta réponse serve à préparer '
@@ -2466,7 +2495,7 @@ const Map<String, String> appTranslationsFr = {
   'catalog_filter_engineering': 'Ingénierie',
   'catalog_program_count': '@count programme(s)',
   'catalog_no_match_title': 'Aucun résultat',
-  'catalog_no_match_body': 'Essayez un autre mot-clé ou filtre.',
+  'catalog_no_match_body': 'Essaie un autre mot-clé ou filtre.',
   'catalog_partner_badge': 'Partenaire KPB',
   'm6_tab_partners': 'Partenaires KPB ⭐',
   'm6_tab_all': 'Toutes les écoles',
@@ -2544,7 +2573,7 @@ const Map<String, String> appTranslationsFr = {
       'Trouve ton école privée en France selon ton budget et tes objectifs. Discute instantanément !',
   'closing_label': 'Clôture',
   'home_apply_world_desc':
-      'Postulez dans les meilleures universités du monde (Canada, USA, UK, Allemagne, Maroc).',
+      'Postule dans les meilleures universités du monde (Canada, USA, UK, Allemagne, Maroc).',
   'discover': 'Découvrir',
   'home_destinations_desc':
       'Découvre les destinations d\'études où KPB Education t\'accompagne de A à Z : orientation, admission et visa.',
@@ -2638,6 +2667,8 @@ const Map<String, String> appTranslationsFr = {
       'Classées selon ton profil et tes objectifs académiques.',
   'profile_compatibility': 'Compatibilité avec ton profil',
   'protect_app_access': 'Protéger l\'accès à l\'application',
+  'security_lock_unavailable':
+      'Verrou non activé. Il faut un code ou une empreinte sur ton téléphone, puis le confirmer.',
   'logout_redirect_notice':
       'Tu seras redirigé vers l\'écran d\'accueil. Tes données locales seront effacées.',
   'profile_complete_optimized': 'Profil complet — recommandations optimisées ✨',
@@ -2645,7 +2676,7 @@ const Map<String, String> appTranslationsFr = {
   'academy_unlock_msg':
       'Tu vas débloquer la formation "@title" définitivement sur ton compte.',
   'coach_quota_exhausted':
-      'Quota épuisé — Premium bientôt disponible ou contacte un conseiller KPB.',
+      'Quota épuisé — le Pass arrive bientôt. En attendant, contacte un conseiller KPB.',
   'application_sent_admin':
       'Candidature envoyée. Un admin examinera ton dossier sous 48h.',
   'no_verified_mentor':
@@ -2654,7 +2685,7 @@ const Map<String, String> appTranslationsFr = {
       'Articles, guides et conseils de nos experts pour réussir ton projet d\'études.',
   'community_members': '+2 000 étudiants — Conseils, entraide & actu',
   'published_on': 'Publié le',
-  'choose_second_uni': 'Choisissez une 2ème université',
+  'choose_second_uni': 'Choisis une 2ème université',
   'compare_selected': '@n/2 sélectionnée(s)',
   'register_abroad_title': 'Inscriptions à l\'Étranger',
   'register_abroad_cta': 'S\'inscrire à l\'Étranger',
@@ -2808,6 +2839,8 @@ const Map<String, String> appTranslationsFr = {
   'auth_explore_guest': 'Explorer sans compte',
   'auth_intelligence_note': 'Gratuit · FCFA · pensé pour l’Afrique francophone',
   'auth_continue_google': 'Continuer avec Google',
+  'auth_have_account_hint':
+      'Déjà un compte ? Utilise le même Google ou le même e-mail : tu retrouves ton espace.',
   'auth_google_error': 'Connexion Google impossible. Réessaie.',
   'auth_continue_email': 'Continuer avec mon email',
   'auth_continue_guest': 'Explorer sans compte',
@@ -2825,10 +2858,27 @@ const Map<String, String> appTranslationsFr = {
   'auth_magic_verify_button': 'Valider',
   'auth_magic_resend': 'Renvoyer le code',
   'auth_magic_resend_wait': 'Renvoyer dans @seconds s',
-  'auth_magic_resend_cooldown': 'Veuillez patienter avant de renvoyer un code.',
+  'auth_magic_resend_cooldown': 'Patiente un peu avant de redemander un code.',
+  // Revue avant la 58 : une erreur réseau n'est plus « Code invalide ».
+  'auth_magic_verify_rate_limited':
+      'Trop d\'essais. Attends une minute, puis réessaie.',
+  'auth_magic_verify_network':
+      'Connexion impossible : ton code est peut-être encore valide. Vérifie ton réseau, puis touche « Valider ».',
+  'auth_magic_verify_network_resend':
+      'Connexion impossible. Vérifie ton réseau, puis réessaie.',
+  'auth_finishing_session': 'Connexion réussie, on prépare ton espace…',
+  // Session ouverte mais profil illisible : ni onboarding, ni écriture.
+  'auth_account_unavailable_title': 'Impossible de récupérer ton compte',
+  'auth_account_unavailable_body':
+      'Ta connexion a réussi, mais ton profil n\'a pas pu être chargé. Vérifie ton réseau, puis réessaie : rien n\'a été modifié sur ton compte.',
+  'auth_account_unavailable_still':
+      'Toujours impossible. Réessaie dans un instant.',
+  'auth_account_unavailable_retry': 'Réessayer',
+  'auth_account_unavailable_logout': 'Me déconnecter',
   'auth_guest_profile_title': 'Connecte-toi pour accéder à ton profil',
   'auth_guest_profile_body':
       'Crée un compte pour suivre tes dossiers, sauvegarder des programmes et personnaliser ton parcours.',
+  'auth_guest_profile_have_account': 'J\'ai déjà un compte : me connecter',
   // Match explanations
   'match_complete_profile': 'Complète ton profil pour un matching personnalisé',
   'match_field_in_interests': 'Filière dans tes intérêts',
@@ -2913,7 +2963,7 @@ const Map<String, String> appTranslationsFr = {
   'no_account_prompt': 'Pas encore de compte ? ',
   'create_account_link': 'Créer un compte',
   'create_account_title': 'Créer un compte',
-  'create_account_subtitle': 'Rejoignez +5 000 étudiants sur KPB Education',
+  'create_account_subtitle': 'Rejoins +5 000 étudiants sur KPB Education',
   'create_account_button': 'Créer mon compte',
   'already_have_account': 'Déjà un compte ? ',
   'login_link': 'Se connecter',
@@ -2923,7 +2973,7 @@ const Map<String, String> appTranslationsFr = {
   'email_invalid': 'Adresse email invalide',
   'phone_optional': 'Téléphone (optionnel)',
   'password_required': 'Entre ton mot de passe',
-  'password_choose': 'Choisissez un mot de passe',
+  'password_choose': 'Choisis un mot de passe',
   'password_min_length': 'Le mot de passe doit contenir au moins 8 caractères',
   'password_helper': 'Minimum 8 caractères',
   // Forgot password
@@ -2937,10 +2987,9 @@ const Map<String, String> appTranslationsFr = {
   'email_sent_title': 'Email envoyé !',
   'email_sent_body':
       'Vérifie ta boîte email et suis le lien pour réinitialiser ton mot de passe.',
-  'forgot_password_error':
-      'Une erreur est survenue. Vérifiez l\'adresse email.',
+  'forgot_password_error': 'Une erreur est survenue. Vérifie l\'adresse email.',
   // Register errors
-  'register_error_generic': 'Une erreur est survenue. Réessayez.',
+  'register_error_generic': 'Une erreur est survenue. Réessaie.',
   'register_error_email_exists': 'Un compte avec cet email existe déjà.',
   'register_error_network': 'Problème de connexion. Vérifie ton réseau.',
   // ── Parrainage (KPB-69) ──
@@ -3026,7 +3075,7 @@ const Map<String, String> appTranslationsFr = {
   // @link en fin de message, sur sa propre ligne : sans lien, le
   // destinataire devait chercher l'app lui-même (revue vidéo du 08/08).
   'amb_share_message':
-      'Rejoins KPB Éducation avec mon code @code et lance ton projet d\'études à l\'étranger 🎓\n@link',
+      'Rejoins KPB Education avec mon code @code et lance ton projet d\'études à l\'étranger 🎓\n@link',
   'amb_stat_active': 'Filleuls actifs',
   'amb_stat_placed': 'Placés 🎉',
   'amb_stat_earned': 'FCFA gagnés',
@@ -3064,7 +3113,7 @@ const Map<String, String> appTranslationsFr = {
       'Aucun filleul pour l\'instant. Partage ton code pour commencer !',
   'amb_history_empty': 'Aucun mouvement pour l\'instant.',
   'referral_intro':
-      'Invite tes amis sur KPB. Quand ils s\'inscrivent et lancent un dossier avec ton code, on suit ton impact.',
+      'Invite tes amis sur KPB : ils saisissent ton code de parrainage en s\'inscrivant. Chaque ami qui crée un dossier te rapporte un crédit. Si tu participes à la compétition des ambassadeurs, un ami y compte quand il crée un nouveau compte et complète son profil pendant la compétition.',
   'referral_your_code': 'Ton code de parrainage',
   'referral_invite_whatsapp': 'Inviter sur WhatsApp',
   'referral_invite_message':
@@ -3075,8 +3124,10 @@ const Map<String, String> appTranslationsFr = {
   'referral_code_hint': 'Saisis le code',
   'referral_redeem_cta': 'Valider le code',
   'referral_code_copied': 'Code copié',
-  'referral_redeemed_ok': 'Code validé — merci ! Ton parrain est crédité.',
-  'referral_redeemed_already': 'Tu as déjà utilisé un code de parrainage.',
+  'referral_redeemed_ok':
+      'Code validé — merci ! Ton parrain est bien rattaché.',
+  'referral_redeemed_already':
+      'Ce code est déjà enregistré : tu es bien rattaché à ce parrain.',
   'referral_redeem_error': 'Code invalide. Vérifie et réessaie.',
   // ── Récompenses parrainage no-cash (KPB-77) ──
   'referral_credits_title': 'Mes crédits parrainage',
@@ -3666,8 +3717,11 @@ const Map<String, String> appTranslationsFr = {
   'scholarship_match_entry_title': 'Test : quelles bourses pour moi ?',
   'scholarship_match_entry_body':
       '2 min · jusqu\'à 10 bourses · on t\'explique pourquoi',
+  'scholarship_match_entry_guest_title':
+      'Découvre les bourses pour lesquelles tu es éligible',
   'scholarship_match_entry_guest_body':
-      'Avec un compte, fais le test : jusqu\'à 10 bourses pour ton profil.',
+      'Crée ton compte gratuit, réponds à quelques questions : on te montre jusqu\'à 10 bourses qui correspondent à ton profil.',
+  'scholarship_match_entry_guest_cta': 'Créer mon compte et voir mes bourses',
   'scholarship_match_entry_cta': 'Faire le test',
   'scholarship_match_entry_run_title': 'Tes bourses : @counts',
   'scholarship_match_entry_run_body': 'Mis à jour le @date',
@@ -3987,7 +4041,7 @@ const Map<String, String> appTranslationsFr = {
   // le lien direct avec l'université. Toujours suivi de
   // `uni_partner_notice_caveat`.
   'uni_partner_notice_body':
-      'Cette vue montre les universités partenaires de KPB Éducation. KPB est en contact direct avec elles pour faciliter et accélérer ta procédure.',
+      'Cette vue montre les universités partenaires de KPB Education. KPB est en contact direct avec elles pour faciliter et accélérer ta procédure.',
   'uni_partner_notice_caveat': 'Attention : cela dépend de ton dossier.',
   'uni_partner_notice_switch_hint':
       'Pour voir toutes les universités et choisir n\'importe quelle destination, passe sur l\'onglet « Tous ».',
@@ -4342,9 +4396,9 @@ const Map<String, String> appTranslationsFr = {
   'scholarship_match_erase_nationality_error':
       'L\'effacement n\'a pas abouti. Vérifie ta connexion et réessaie.',
   // ── Parrainage côté app (build 57 / 2.3.1) ───────────────────────────────
-  'onb_ref_title': 'Tu as un code de parrain ?',
+  'onb_ref_title': 'Tu as un code de parrainage ?',
   'onb_ref_subtitle':
-      'Si un ami t’a invité, saisis son code pour qu’il soit crédité. C’est facultatif.',
+      'Si un ami t’a invité, saisis son code de parrainage pour qu’il soit rattaché à toi. C’est facultatif.',
   'onb_ref_prefilled_note':
       'Code repris de ton lien d’invitation. Vérifie-le avant de le valider.',
   'onb_ref_later_note':
@@ -4358,13 +4412,20 @@ const Map<String, String> appTranslationsFr = {
       'C’est ton propre code : il sert à inviter tes amis, pas à toi.',
   'referral_err_not_allowed':
       'Ce code ne peut pas être utilisé avec ton compte.',
+  'referral_err_other_referrer': 'Tu es déjà rattaché à un autre parrain.',
+  'referral_err_has_case':
+      'Ce code ne peut plus être ajouté : tu as déjà ouvert un dossier.',
+  'referral_err_cross':
+      'Ce code ne peut pas être utilisé : cette personne a déjà saisi ton code, et deux amis ne peuvent pas se parrainer l’un l’autre.',
+  'comp_over_note':
+      'La compétition des ambassadeurs est terminée : un code saisi maintenant ne compte plus pour elle. Il te rattache quand même à ton parrain.',
   'referral_err_rate_limited':
       'Ce code a beaucoup servi dans l’heure. Il est gardé : réessaie plus tard depuis Profil → Parrainer un ami.',
   'referral_err_offline':
       'Pas de connexion. Ton code est gardé : valide-le plus tard depuis Profil → Parrainer un ami.',
   'referral_err_generic':
       'Le code n’a pas pu être vérifié. Il est gardé : réessaie plus tard depuis Profil → Parrainer un ami.',
-  'comp_title': 'Compétition ambassadeurs',
+  'comp_title': 'Compétition des ambassadeurs',
   'comp_phase_upcoming': 'À venir',
   'comp_phase_running': 'En cours',
   'comp_phase_ended': 'Terminée',
@@ -4387,10 +4448,13 @@ const Map<String, String> appTranslationsFr = {
   'comp_to_review': 'À vérifier',
   'comp_to_review_hint': 'Vérifiés par l’équipe avant de compter',
   'comp_pending': 'En attente',
-  'comp_pending_hint': 'Inscrits, profil pas encore complété',
+  'comp_pending_hint': 'Nouveaux comptes, profil pas encore complété',
+  'comp_ineligible': 'Ne comptent pas',
+  'comp_ineligible_hint':
+      'Ces comptes existaient avant la compétition : ils ne comptent pas.',
   'comp_rule_explainer':
-      'Un filleul compte quand son profil est complété. Seuls les ambassadeurs sont classés : tes filleuls, eux, ne gagnent rien.',
-  'comp_your_code': 'Ton code ambassadeur',
+      'Un filleul compte seulement s’il crée un NOUVEAU compte pendant la compétition, saisit ton code et complète son profil pendant la compétition. Un compte créé avant ne compte pas. Seuls les ambassadeurs sont classés : tes filleuls, eux, ne gagnent rien.',
+  'comp_your_code': 'Ton code de parrainage',
   'comp_share_cta': 'Partager mon lien',
   'comp_share_message':
       'Rejoins-moi sur KPB Education ! Inscris-toi avec mon code @code : @link',
@@ -4413,4 +4477,62 @@ const Map<String, String> appTranslationsFr = {
       'Pas de connexion. Réessaie quand tu seras en ligne.',
   'referral_err_generic_here':
       'Le code n’a pas pu être vérifié. Réessaie plus tard.',
+  // ── Visite guidée de l'application (build 59) ────────────────────────────
+  'app_tour_title': 'Visite de l\'application',
+  'app_tour_step_counter': 'Étape @current sur @total',
+  'app_tour_skip': 'Passer',
+  'app_tour_back': 'Retour',
+  'app_tour_next': 'Suivant',
+  'app_tour_start': 'Commencer la visite',
+  'app_tour_finish': 'J\'ai compris',
+  'app_tour_skipped_hint':
+      'Tu pourras revoir la visite quand tu veux : onglet Profil, puis « Revoir la visite ».',
+  'app_tour_welcome_title': 'Bienvenue sur KPB Education !',
+  'app_tour_welcome_title_named': 'Bienvenue, @name !',
+  'app_tour_welcome_body':
+      'On te montre en 1 minute où se trouve chaque chose dans l\'application : les bourses, les écoles, tes outils et ton conseiller KPB.\n\nÀ chaque étape, regarde la partie éclairée de l\'écran, puis appuie sur le bouton bleu.',
+  'app_tour_home_title': 'L\'Accueil',
+  'app_tour_home_body':
+      'C\'est ta page de départ. Tu y trouves ta prochaine étape, les bourses qui te correspondent et les dates limites à ne pas rater.\n\nSi tu es perdu, appuie ici : tu reviens toujours à l\'Accueil.',
+  'app_tour_tools_title': 'Le menu : tes outils',
+  'app_tour_tools_body':
+      'Ce bouton aux trois traits, en haut à gauche de l\'Accueil, ouvre tes outils pour préparer ta candidature :',
+  'app_tour_universities_title': 'Universités',
+  'app_tour_universities_body':
+      'Cherche une école ou une formation. Choisis un pays, un niveau (licence, master…) et un domaine (santé, informatique, commerce…).\n\nAppuie sur une formation pour voir sa fiche, ou sur « Comparer » pour en mettre plusieurs côte à côte.',
+  'app_tour_scholarships_title': 'Bourses',
+  'app_tour_scholarships_body':
+      'Toutes les bourses ouvertes, avec leur date limite. Appuie sur une bourse pour lire les conditions.\n\nAppuie sur « Suivre » pour la garder : tu la retrouves dans l\'onglet Profil, rubrique « Mes suivis ».',
+  'app_tour_coach_title': 'KPB Intelligence',
+  'app_tour_coach_body':
+      'Tu as une question ? Appuie sur ce bouton et écris-la, comme à un ami. Notre assistant te répond tout de suite, de jour comme de nuit.\n\nExemple : « Quelles bourses pour un master en France ? »',
+  'app_tour_cases_title': 'Dossiers : ton conseiller KPB',
+  'app_tour_cases_body':
+      'Ici, tu demandes l\'aide d\'un vrai conseiller KPB. Appuie sur « Nouvelle demande », choisis ce dont tu as besoin et explique ta situation : un conseiller te répond.\n\nTu suis ensuite tous tes échanges ici. Un chiffre rouge sur cet onglet = un nouveau message pour toi.',
+  'app_tour_profile_title': 'Profil',
+  'app_tour_profile_body':
+      'Tes informations, la langue de l\'application (français ou anglais), tes bourses suivies et tes réglages.\n\nComplète bien ton profil : plus il est complet, mieux l\'application te propose les bonnes bourses et les bonnes écoles.',
+  'app_tour_done_title': 'C\'est tout, tu es prêt !',
+  'app_tour_done_body':
+      'Tu sais maintenant où trouver chaque chose. Si tu oublies, pas de souci : tu peux revoir cette visite quand tu veux : onglet Profil, puis « Revoir la visite ».',
+  'app_tour_profile_card_title': 'Comment utiliser l\'application ?',
+  'app_tour_profile_card_body':
+      'Revois la visite guidée : en 1 minute, on te montre où se trouve chaque chose.',
+  'app_tour_replay': 'Revoir la visite',
+  'app_tour_tool_eef_title':
+      'tout pour candidater dans une université française (procédure Campus France).',
+  'app_tour_tool_tools_cv': 'crée ton CV en quelques minutes.',
+  'app_tour_tool_tools_motivation_letter':
+      'écris ta lettre de motivation avec de l\'aide.',
+  'app_tour_tool_tools_interview':
+      'entraîne-toi à l\'entretien, avec des questions comme le jour J.',
+  'app_tour_tool_tools_doc_scanner':
+      'photographie tes papiers et transforme-les en un fichier PDF propre.',
+  'app_tour_tool_tools_doc_review':
+      'fais relire un document avant de l\'envoyer.',
+  'app_tour_tool_tools_budget':
+      'calcule combien coûtera ta vie d\'étudiant à l\'étranger.',
+  'app_tour_tool_tools_flight': 'estime le prix de ton billet d\'avion.',
+  'app_tour_tool_tools_housing': 'estime le prix d\'un logement.',
+  'app_tour_tool_tools_impact': 'les résultats obtenus par les élèves KPB.',
 };

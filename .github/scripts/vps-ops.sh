@@ -33,10 +33,34 @@ require_relay() {
 # Pose ou REMPLACE une clé dans .env. Remplacer plutôt qu'ajouter : un .env
 # avec deux fois la même clé garde la dernière, et devient illisible pour la
 # personne qui le relit.
+#
+# La valeur est écrite TELLE QUELLE, octet pour octet. Avant, elle passait par
+# `sed "s|^clé=.*|clé=valeur|"` : un `|` dans la valeur coupait la commande, un
+# `&` y recopiait l'ancienne ligne, un `\` s'y perdait. Sans conséquence tant
+# que les valeurs étaient `true`, une date ou un numéro ; l'avis de l'app
+# (`app-notice-set`) est la première valeur en texte libre (audit avant la 59).
+# Seul un retour à la ligne est refusé : il ferait de la valeur deux lignes du
+# fichier, dont la seconde serait lue comme une autre clé.
 set_env_key() {
-  local key="$1" value="$2"
+  local key="$1" value="$2" line tmp
+  case "$value" in
+    *$'\n'*|*$'\r'*)
+      echo "::error::${key} : une valeur du .env tient sur UNE ligne — retour à la ligne refusé, rien n'est écrit."
+      exit 1
+      ;;
+  esac
   if grep -qE "^${key}=" .env; then
-    sed -i.bak "s|^${key}=.*|${key}=${value}|" .env
+    # Copie d'abord (elle prend les droits du .env, qui porte des secrets),
+    # contenu ensuite, renommage enfin : le .env n'est jamais vu à moitié écrit.
+    tmp=".env.tmp.$$"
+    cp -p .env "$tmp"
+    while IFS= read -r line || [ -n "$line" ]; do
+      case "$line" in
+        "${key}="*) printf '%s=%s\n' "$key" "$value" ;;
+        *) printf '%s\n' "$line" ;;
+      esac
+    done < .env > "$tmp"
+    mv -f "$tmp" .env
   else
     # Un .env dont la dernière ligne n'est pas terminée : sans ce saut de ligne,
     # la clé se collerait au bout de cette ligne (souvent un secret) et le
@@ -496,6 +520,131 @@ EEF_CAMPAIGN_SUSPENDED="Niger,NE"
 # qui n'a encore rien. Vide = aucun bandeau (et l'action RETIRE la clé du .env).
 RECOMMENDED_APP_VERSION=""
 
+# La ligne WhatsApp officielle SERVIE à l'app (`/config/app` →
+# `support.whatsappNumber`, build 59 et suivantes), posée par
+# `app-whatsapp-set`.
+#
+# **VIDE par défaut, et c'est voulu.** Vide, l'action écrit la clé SANS valeur
+# dans le .env : le serveur sert alors `null`, et l'app garde le numéro compilé
+# dans sa build. À remplir — par PR — le jour où
+# la ligne est restreinte par WhatsApp ou change : toutes les apps 59 et
+# suivantes basculent alors sur ce numéro au prochain lancement ou au prochain
+# retour dans l'app, sans nouvelle build. Les builds d'avant la 59 ne lisent pas
+# cette clé : elles gardent leur numéro compilé.
+#
+# Format international, sans espace : `+` puis 8 à 15 chiffres (+33768674292).
+APP_WHATSAPP_NUMBER=""
+
+# ── L'avis de l'app ─────────────────────────────────────────────────────────
+#
+# Le message court affiché en haut de l'accueil, qu'on ferme (`/config/app` →
+# `notice`, build 59 et suivantes), posé par `app-notice-set`. C'est le seul
+# moyen de parler à tous les téléphones installés sans nouvelle build ni
+# notification : une date limite qui approche, un incident, un changement de
+# contact.
+#
+# **VIDES par défaut, et c'est voulu.** Vides, l'action écrit les trois clés
+# sans valeur : le serveur sert `notice: null`, l'app n'affiche rien — c'est
+# aussi comme cela qu'on RETIRE un avis. Les textes s'écrivent ici, par PR,
+# relus comme tout ce qui s'affiche à des élèves ; l'action n'accepte aucune
+# valeur libre.
+#
+#   • FR  : obligatoire dès qu'il y a un avis (langue de base de l'app). 240
+#           caractères au plus : au-delà, le serveur couperait la phrase.
+#   • EN  : facultatif ; vide, les téléphones en anglais lisent le français.
+#   • URL : facultatif, `https://…` — le bouton « ouvrir » de l'avis.
+#
+# Entre apostrophes droites, pour que le shell n'y touche pas. Une apostrophe
+# du texte s'écrit donc `'\''` (« l'\''app »), ou mieux : l'apostrophe
+# typographique « ’ », qui ne demande rien.
+#
+# Ce qu'un texte ne peut pas contenir — l'action le refuse, voir
+# `check_app_notice` : `$`, `\`, `#`, un guillemet ou une apostrophe droite EN
+# TÊTE, un retour à la ligne, des espaces en trop.
+APP_NOTICE_FR=''
+APP_NOTICE_EN=''
+APP_NOTICE_URL=''
+
+# Longueur d'un texte comme le serveur la compte (`String.length` : un par
+# caractère, deux pour un émoji). Comptée sur les octets, donc la même quelle
+# que soit la langue du shell du VPS — `${#texte}` y compte des octets en
+# locale C et des caractères en UTF-8.
+utf16_length() {
+  local points astral
+  points=$(printf '%s' "$1" | LC_ALL=C tr -d '\200-\277' | wc -c)
+  astral=$(printf '%s' "$1" | LC_ALL=C tr -cd '\360-\367' | wc -c)
+  echo $((points + astral))
+}
+
+APP_NOTICE_MAX_LENGTH=240
+
+# Pourquoi un texte d'avis est refusé (rien si le texte convient).
+#
+# Chaque règle vient d'un endroit précis de la chaîne `.env` → Docker Compose →
+# conteneur → `/config/app`, relevé avec le vrai `docker compose config` :
+#   • `$`  : Compose remplace `$NOM` et `${NOM}` par une variable du serveur
+#            (« Voir $HOME » devient « Voir /root ») ;
+#   • ` #` : Compose coupe la valeur au premier dièse précédé d'une espace ;
+#   • `"` ou `'` en tête : Compose lit une valeur entre guillemets, puis ÉCHOUE
+#            sur la suite — le `.env` entier devient illisible et l'API ne
+#            repart pas ;
+#   • `\`  : aucun usage dans un avis, et un `\$` désarmerait la règle du `$` ;
+#   • au-delà de 240 caractères, ou avec des espaces en trop, le serveur
+#     servirait autre chose que ce qui est écrit ici.
+# `|` et `&` sont PERMIS (« Bourses & visas ») : `set_env_key` écrit la valeur
+# sans la faire passer par `sed`.
+notice_text_refusal() { # valeur
+  local value="$1" length
+  local LC_ALL=C
+  [ -n "$value" ] || return 0
+  if [[ "$value" == *[[:cntrl:]]* ]]; then
+    echo "contient un retour à la ligne, une tabulation ou un caractère de contrôle (le texte tient sur une ligne)"; return 0
+  fi
+  case "$value" in
+    *'$'*) echo "contient « \$ » (Docker Compose le remplacerait par une variable du serveur)"; return 0 ;;
+    *'\'*) echo "contient une barre oblique inverse « \\ »"; return 0 ;;
+    *'#'*) echo "contient « # » (Docker Compose couperait le texte à cet endroit)"; return 0 ;;
+    '"'*|"'"*) echo "commence par un guillemet ou une apostrophe droite (Docker Compose ne pourrait plus lire le .env) — utiliser « » ou ’"; return 0 ;;
+    ' '*|*' '|*'  '*) echo "commence ou finit par une espace, ou contient deux espaces de suite (le serveur les retirerait)"; return 0 ;;
+  esac
+  length=$(utf16_length "$value")
+  if [ "$length" -gt "$APP_NOTICE_MAX_LENGTH" ]; then
+    echo "fait ${length} caractères, ${APP_NOTICE_MAX_LENGTH} au plus (le serveur couperait la phrase)"; return 0
+  fi
+}
+
+# Pourquoi le lien d'un avis est refusé (rien s'il convient). Le serveur
+# n'accepte qu'une adresse `https://` sans identifiant ; une adresse refusée
+# par lui donnerait un avis SANS bouton, en silence.
+notice_url_refusal() { # valeur
+  local value="$1" shape='^https://[A-Za-z0-9.-]+(:[0-9]+)?(/[!-~]*)?$'
+  local LC_ALL=C
+  [ -n "$value" ] || return 0
+  if [ "${#value}" -gt 500 ] || ! [[ "$value" =~ $shape ]]; then
+    echo "n'est pas une adresse « https://… » sans espace ni caractère accentué"; return 0
+  fi
+  case "$value" in
+    *'$'*|*'\'*|*'"'*|*"'"*|*'`'*) echo "contient « \$ », « \\ », un guillemet, une apostrophe ou un accent grave"; return 0 ;;
+  esac
+}
+
+# Contrôle les trois constantes de l'avis. Tout refus est dit, puis l'action
+# s'arrête : un avis s'affiche à tous les élèves, on ne l'écrit pas à moitié.
+check_app_notice() {
+  local refused=0 reason
+  reason=$(notice_text_refusal "$APP_NOTICE_FR")
+  [ -z "$reason" ] || { echo "::error::APP_NOTICE_FR ${reason}."; refused=1; }
+  reason=$(notice_text_refusal "$APP_NOTICE_EN")
+  [ -z "$reason" ] || { echo "::error::APP_NOTICE_EN ${reason}."; refused=1; }
+  reason=$(notice_url_refusal "$APP_NOTICE_URL")
+  [ -z "$reason" ] || { echo "::error::APP_NOTICE_URL ${reason}."; refused=1; }
+  if [ -z "$APP_NOTICE_FR" ] && { [ -n "$APP_NOTICE_EN" ] || [ -n "$APP_NOTICE_URL" ]; }; then
+    echo "::error::APP_NOTICE_FR est vide alors que APP_NOTICE_EN ou APP_NOTICE_URL ne l'est pas : sans texte français, le serveur ne sert AUCUN avis. Remplir le français, ou vider les trois."
+    refused=1
+  fi
+  [ "$refused" -eq 0 ] || exit 1
+}
+
 # Nombre de formations de l'import que la recherche SERVIRAIT : active, sous un
 # établissement actif, du périmètre de l'import (même définition que
 # `eefProgramWhere` côté serveur). Zéro = un espace qui s'ouvrirait VIDE.
@@ -583,13 +732,13 @@ eef_flag_off() {
 #
 # Valeurs permises, relues dans le code qui les lit :
 #   KPB_REFERRAL_*_ENABLED, KPB_COMMUNITY_ENABLED, KPB_SCHOLARSHIP_MATCH_ENABLED,
-#   KPB_ONBOARDING_V2_ENABLED : seule `true` ouvre (app-config.controller.ts,
-#     `enabled`) ;
+#   KPB_ONBOARDING_V2_ENABLED, KPB_CASE_MESSAGING_ENABLED : seule `true` ouvre
+#     (app-config.controller.ts, `enabled`) ;
 #   KPB_ASSIST_BRIDGE_MODE : shadow (défaut) | on | off — `features.assistBridge`
 #     n'est vrai qu'à `on` (assist-bridge.config.ts) ;
 #   KPB_COMMUNITY_VERIF_BOT_MODE : review (défaut) | auto | off
 #     (community-verif-bot.config.ts).
-FLAGS57_ENV_RE='^KPB_(REFERRAL_(INSTALL_REFERRER|ONBOARDING_CODE|LEADERBOARD)_ENABLED|COMMUNITY_ENABLED|ASSIST_BRIDGE_MODE|COMMUNITY_VERIF_BOT_MODE|SCHOLARSHIP_MATCH_ENABLED|ONBOARDING_V2_ENABLED)='
+FLAGS57_ENV_RE='^KPB_(REFERRAL_(INSTALL_REFERRER|ONBOARDING_CODE|LEADERBOARD)_ENABLED|COMMUNITY_ENABLED|ASSIST_BRIDGE_MODE|COMMUNITY_VERIF_BOT_MODE|SCHOLARSHIP_MATCH_ENABLED|ONBOARDING_V2_ENABLED|CASE_MESSAGING_ENABLED)='
 
 # Les drapeaux de la 57 dans le `.env` : des drapeaux publics, jamais un secret.
 show_flags57() {
@@ -656,7 +805,10 @@ show_state() {
   echo "── Portes de version dans le .env (jamais de valeur libre ici) ──"
   grep -E '^KPB_(MIN|RECOMMENDED)_APP_VERSION=' .env || echo "(aucune : minVersion 0.0.0, aucun bandeau)"
   echo
-  echo "── Drapeaux de la 57 dans le .env (parrainage, communauté, bots, « Mes 10 bourses », onboarding V2) ──"
+  echo "── Ligne WhatsApp et avis servis à l'app (build 59 ; publics, affichés aux élèves) ──"
+  grep -E '^KPB_APP_(WHATSAPP_NUMBER|NOTICE_(FR|EN|URL))=' .env || echo "(aucun : numéro compilé dans l'app, aucun avis)"
+  echo
+  echo "── Drapeaux de la 57 dans le .env (parrainage, communauté, bots, « Mes 10 bourses », onboarding V2, messagerie du dossier) ──"
   show_flags57
   echo
   show_push_state
@@ -808,6 +960,79 @@ case "$ACTION" in
     set_env_key KPB_RECOMMENDED_APP_VERSION "$RECOMMENDED_APP_VERSION"
     echo "── .env après écriture ──"; grep -E '^KPB_RECOMMENDED_APP_VERSION' .env
     recreate_api_same_image
+    ;;
+
+  app-whatsapp-set)
+    # Pose (ou, si la constante est vide, VIDE) le numéro WhatsApp servi à
+    # l'app. Ne touche à aucun interrupteur. Le serveur ignore un numéro mal
+    # formé (l'app garderait alors son numéro compilé) : on le refuse ici pour
+    # que l'échec se voie. Le FORMAT seul est contrôlé : un numéro bien écrit
+    # mais faux enverrait tous les élèves vers une ligne morte.
+    require_relay KPB_APP_WHATSAPP_NUMBER
+    if [ -n "$APP_WHATSAPP_NUMBER" ] && ! printf '%s' "$APP_WHATSAPP_NUMBER" | grep -qE '^\+[1-9][0-9]{7,14}$'; then
+      echo "::error::APP_WHATSAPP_NUMBER doit être au format international « +33768674292 » (reçu « ${APP_WHATSAPP_NUMBER} ») — le serveur l'ignorerait."
+      exit 1
+    fi
+    echo "── Numéro WhatsApp à servir (relu en PR) ──"
+    echo "KPB_APP_WHATSAPP_NUMBER=${APP_WHATSAPP_NUMBER}"
+    if [ -n "$APP_WHATSAPP_NUMBER" ]; then
+      echo "AVANT D'APPLIQUER : écrire à ce numéro sur WhatsApp et obtenir une réponse. Seul son format est vérifié ici."
+    else
+      echo "(vide : les apps gardent le numéro compilé dans leur build)"
+    fi
+    if [ "$DRY_RUN" = "true" ]; then
+      echo "── SIMULATION : rien n'est écrit. Décocher « dry_run » pour appliquer. ──"
+      exit 0
+    fi
+    cp -p .env ".env.bak.$(date -u +%Y%m%dT%H%M%SZ)"
+    set_env_key KPB_APP_WHATSAPP_NUMBER "$APP_WHATSAPP_NUMBER"
+    echo "── .env après écriture ──"; grep -E '^KPB_APP_WHATSAPP_NUMBER' .env
+    recreate_api_same_image
+    ;;
+
+  app-notice-set)
+    # Pose (ou, si les trois constantes sont vides, RETIRE) l'avis affiché en
+    # haut de l'accueil des apps 59 et suivantes. Ne touche à aucun
+    # interrupteur ni au numéro WhatsApp. Les textes sont contrôlés AVANT
+    # toute écriture : un caractère que Docker Compose réinterprète servirait
+    # un autre texte que celui relu en PR, ou rendrait le .env illisible.
+    require_relay KPB_APP_NOTICE_FR KPB_APP_NOTICE_EN KPB_APP_NOTICE_URL
+    check_app_notice
+    echo "── Avis à servir (relu en PR) ──"
+    printf 'KPB_APP_NOTICE_FR=%s\n' "$APP_NOTICE_FR"
+    printf 'KPB_APP_NOTICE_EN=%s\n' "$APP_NOTICE_EN"
+    printf 'KPB_APP_NOTICE_URL=%s\n' "$APP_NOTICE_URL"
+    if [ -n "$APP_NOTICE_FR" ]; then
+      # Le backend déployé doit SERVIR l'avis : sinon l'action « réussit » et
+      # aucun téléphone n'affiche rien. Retirer un avis, lui, ne dépend pas du
+      # code déployé — on doit toujours pouvoir revenir en arrière.
+      if ! docker compose exec -T api grep -q KPB_APP_NOTICE_FR dist/modules/config/app-config.controller.js; then
+        echo "::error::Le backend déployé ne sert pas l'avis (dist/modules/config/app-config.controller.js ne lit pas KPB_APP_NOTICE_FR) : app-notice-set n'aurait aucun effet visible. Déployer d'abord le backend de la build 59 (deploy.yml, scope=full)."
+        exit 1
+      fi
+      echo "Longueur : $(utf16_length "$APP_NOTICE_FR") caractère(s) en français, $(utf16_length "$APP_NOTICE_EN") en anglais (${APP_NOTICE_MAX_LENGTH} au plus)."
+      echo "AVANT D'APPLIQUER : relire le texte tel qu'il est affiché ci-dessus, et ouvrir le lien. Tous les élèves en 59 et suivantes le verront à leur prochain lancement ou retour dans l'app."
+    else
+      echo "(vide : aucun avis — s'il y en a un d'affiché, il est retiré)"
+    fi
+    # N'écrit que sur un « false » EXPLICITE : toute autre valeur de DRY_RUN
+    # (vide, faute de frappe) simule. Un texte montré à tous les élèves ne
+    # part pas sur une coquille.
+    if [ "$DRY_RUN" != "false" ]; then
+      echo "── SIMULATION : les contrôles passent, rien n'est écrit. Décocher « dry_run » pour appliquer. ──"
+      exit 0
+    fi
+    cp -p .env ".env.bak.$(date -u +%Y%m%dT%H%M%SZ)"
+    set_env_key KPB_APP_NOTICE_FR "$APP_NOTICE_FR"
+    set_env_key KPB_APP_NOTICE_EN "$APP_NOTICE_EN"
+    set_env_key KPB_APP_NOTICE_URL "$APP_NOTICE_URL"
+    echo "── .env après écriture ──"; grep -E '^KPB_APP_NOTICE_(FR|EN|URL)=' .env
+    recreate_api_same_image
+    # Ce que le PROCESSUS lit, comparé à ce qui est écrit ici : c'est la preuve
+    # que Docker Compose n'a rien changé au texte en relisant le .env.
+    prove_container_env KPB_APP_NOTICE_FR "$APP_NOTICE_FR"
+    prove_container_env KPB_APP_NOTICE_EN "$APP_NOTICE_EN"
+    prove_container_env KPB_APP_NOTICE_URL "$APP_NOTICE_URL"
     ;;
 
   eef-teaser-off)
@@ -991,6 +1216,26 @@ case "$ACTION" in
     fi
     ;;
 
+  import-europe)
+    # Crée des universités NON partenaires de Belgique (UCLouvain, ULiège,
+    # ULB, UNamur) et d'Allemagne (Hochschule Rhein-Waal, TU Dresden) et leurs
+    # formations, depuis `backend/scripts/data/europe-2027.json` (provenance :
+    # `europe-2027.sources.md` ; critères : docs/catalogue-amerique-du-nord.md,
+    # section « Europe »). Crée aussi le pays Belgique (`bel`) s'il manque,
+    # depuis m5-countries.seed.ts, sans jamais réécrire un pays existant.
+    # CRÉATION SEULE, rejouable : « 0 écriture » une fois appliqué.
+    if [ "$DRY_RUN" = "true" ]; then
+      echo "── SIMULATION (rien n'est écrit) ──"
+      docker compose exec -T api npm run import:europe
+    else
+      echo "── APPLICATION ──"
+      docker compose exec -T api npm run import:europe -- --apply
+      echo
+      echo "── Intégrité du catalogue ──"
+      docker compose exec -T api npm run verify:catalog
+    fi
+    ;;
+
   import-north-america)
     # Crée des universités NON partenaires (`isPartner: false`) du Canada et
     # des États-Unis et leurs formations phares, depuis
@@ -1002,16 +1247,23 @@ case "$ACTION" in
     # ids des formations manquantes sont ajoutés à `programIds`), un homonyme
     # déjà en base sous un autre id (Université d'Ottawa, `uottawa`) bloque la
     # création. Rejouable : « 0 écriture » une fois appliqué. Seconde passe
-    # Canada (17/10/2026, 16 établissements) : si la première est déjà en base,
-    # la garde de production refuse l'application sans
-    # KPB_ALLOW_PRODUCTION_SEED=1 — procédure dans le runbook :
-    # docs/runbook-catalogue-amerique-du-nord.md.
+    # Canada (17/10/2026) et troisième passe (12/11/2026) : la garde de
+    # production refuserait l'application une fois des lignes `na-*` en base ;
+    # l'action passe KPB_ALLOW_PRODUCTION_SEED=1 à l'application (voir plus bas).
+    # Runbook : docs/runbook-catalogue-amerique-du-nord.md.
     if [ "$DRY_RUN" = "true" ]; then
       echo "── SIMULATION (rien n'est écrit) ──"
       docker compose exec -T api npm run import:north-america
     else
       echo "── APPLICATION ──"
-      docker compose exec -T api npm run import:north-america -- --apply
+      # Les passes suivantes (seconde passe du 17/10, troisième du 12/11/2026)
+      # s'appliquent sur une base qui a déjà des lignes `na-*` : la garde de
+      # production les refuserait. L'import est création seule, ses corrections
+      # ne réécrivent qu'une valeur encore à l'état du passage précédent, et il
+      # est rejouable à 0 écriture : la dérogation est passée ici, pour cette
+      # seule commande (décision du propriétaire, 13/11/2026), plutôt que
+      # depuis une session SSH sur le VPS.
+      docker compose exec -T -e KPB_ALLOW_PRODUCTION_SEED=1 api npm run import:north-america -- --apply
       echo
       echo "── Intégrité du catalogue ──"
       docker compose exec -T api npm run verify:catalog
@@ -1034,6 +1286,102 @@ case "$ACTION" in
     else
       echo "── APPLICATION ──"
       docker compose exec -T api npm run backfill:tuition-eur -- --apply
+    fi
+    ;;
+
+  backfill-cases-fr)
+    # Reprise des dossiers créés avant la PR #392 (audit de la 57) : titres,
+    # étapes et pièces en anglais passent en français, et la pièce « Profil
+    # académique » créée d'office (jamais fournie, sans fichier ni revue, née
+    # dans les 5 s du dossier) est supprimée. Script :
+    # backend/scripts/backfill-cases-french-copy.ts. Rejouable : « 0 »
+    # une fois appliqué. À passer APRÈS le déploiement de #392.
+    if [ "$DRY_RUN" = "true" ]; then
+      echo "── SIMULATION (rien n'est écrit) ──"
+      docker compose exec -T api npm run backfill:cases-fr
+    else
+      echo "── APPLICATION ──"
+      docker compose exec -T api npm run backfill:cases-fr -- --apply
+    fi
+    ;;
+
+  reclassify-omnes-fields)
+    # Reclasse le domaine (d01..d12) des formations OMNES déjà en base avec le
+    # classifieur corrigé en PR #392 (`inferFieldId` : d01 exige un signal
+    # fort, la communication va en d06). Script :
+    # backend/scripts/reclassify-omnes-fields.ts. La simulation liste chaque
+    # changement. Rejouable : « 0 » une fois appliqué.
+    if [ "$DRY_RUN" = "true" ]; then
+      echo "── SIMULATION (rien n'est écrit) ──"
+      docker compose exec -T api npm run reclassify:omnes-fields
+    else
+      echo "── APPLICATION ──"
+      docker compose exec -T api npm run reclassify:omnes-fields -- --apply
+      echo
+      echo "── Intégrité du catalogue ──"
+      docker compose exec -T api npm run verify:catalog
+    fi
+    ;;
+
+  cleanup-reassigned-events)
+    # Supprime les « Dossier réattribué » écrits en boucle avant la PR #397
+    # (07/11/2026 : ~81 800 lignes pour 1 241 dossiers, ~66 par dossier, dans
+    # l'historique que voit l'étudiant). Par dossier, seule la plus récente
+    # reste : elle nomme le conseiller actuel et la tâche corrigée la relit.
+    # Script : backend/scripts/cleanup-reassigned-events.ts ; une transaction,
+    # revérifiée avant validation. Rejouable : « 0 » une fois appliqué.
+    # À passer APRÈS le déploiement de #397, sinon la boucle en réécrit.
+    # Suppression définitive : en application, la table CaseTimelineEvent est
+    # d'abord sauvegardée dans backups/ (restauration : pg_restore -t).
+    if [ "$DRY_RUN" = "true" ]; then
+      echo "── SIMULATION (rien n'est écrit) ──"
+      docker compose exec -T api npm run cleanup:reassigned-events
+    else
+      echo "── SAUVEGARDE de CaseTimelineEvent ──"
+      mkdir -p backups
+      DUMP="backups/pre-cleanup-reassigned-$(date +%Y%m%d-%H%M%S).dump"
+      docker compose exec -T db sh -c \
+        'pg_dump -U "$POSTGRES_USER" -d "${POSTGRES_DB:-kpb}" --format=custom -t "\"CaseTimelineEvent\""' \
+        < /dev/null > "$DUMP"
+      if [ ! -s "$DUMP" ]; then
+        echo "::error::sauvegarde vide ($DUMP) — rien n'est supprimé"
+        exit 1
+      fi
+      ls -l "$DUMP"
+      echo
+      echo "── APPLICATION ──"
+      docker compose exec -T api npm run cleanup:reassigned-events -- --apply
+    fi
+    ;;
+
+  backfill-birthdates)
+    # Ramène les dates de naissance au minuit UTC du jour saisi (audit de la
+    # 57, T4-06) : avant le correctif, le serveur (TZ=Africa/Niamey) gardait
+    # 23:00Z la veille et l'app affichait la veille. Script :
+    # backend/scripts/backfill-birthdates.ts. La simulation compte les dates
+    # hors minuit par heure. Rejouable : « 0 » une fois appliqué. À passer
+    # APRÈS le déploiement du correctif, sinon l'app en réécrit.
+    if [ "$DRY_RUN" = "true" ]; then
+      echo "── SIMULATION (rien n'est écrit) ──"
+      docker compose exec -T api npm run backfill:birthdates
+    else
+      echo "── APPLICATION ──"
+      docker compose exec -T api npm run backfill:birthdates -- --apply
+    fi
+    ;;
+
+  fix-france-copy)
+    # Texte du pays France en base (audit de la 57, T5-10) : « Campus France
+    # — Bientôt disponible · Septembre 2026 » retiré, description qui cite la
+    # procédure Études en France. Ne réécrit QUE les champs encore à l'ancien
+    # texte du seed (une retouche admin est gardée). Script :
+    # backend/scripts/fix-france-country-copy.ts. Rejouable : « 0 ».
+    if [ "$DRY_RUN" = "true" ]; then
+      echo "── SIMULATION (rien n'est écrit) ──"
+      docker compose exec -T api npm run fix:france-copy
+    else
+      echo "── APPLICATION ──"
+      docker compose exec -T api npm run fix:france-copy -- --apply
     fi
     ;;
 
@@ -1401,6 +1749,21 @@ case "$ACTION" in
 
   scholarship-match-off)
     flag57_set KPB_SCHOLARSHIP_MATCH_ENABLED false scholarship-match-off close
+    ;;
+
+  case-messaging-on)
+    # Messagerie DANS le dossier (`features.caseMessaging`, build 59) : la saisie
+    # élève et le fil. Fermée, l'app renvoie vers WhatsApp comme la 58. On
+    # n'ouvre que quand l'équipe répond depuis l'administration
+    # (/admin/cases/:id/messages) : un message laissé sans réponse vaut pire que
+    # le renvoi vers WhatsApp (docs/mise-a-jour-59-checklist.md §9).
+    echo "Rappel : ouvrir seulement quand l'équipe est prête à répondre depuis l'administration (fil du dossier, /admin/cases/:id/messages) ; WhatsApp reste affiché, le retour arrière est case-messaging-off."
+    flag57_set KPB_CASE_MESSAGING_ENABLED true case-messaging-on open \
+      dist/modules/config/app-config.controller.js KPB_CASE_MESSAGING_ENABLED
+    ;;
+
+  case-messaging-off)
+    flag57_set KPB_CASE_MESSAGING_ENABLED false case-messaging-off close
     ;;
 
   *)
