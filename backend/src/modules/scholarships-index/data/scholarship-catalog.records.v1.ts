@@ -21,7 +21,10 @@ import type {
 // Form, dépôt des pièces du 1er au 31 décembre uniquement).
 // Relues de nouveau le 24/10/2026 (vague mensuelle) : les trois pages de
 // chaque comité sont inchangées, aucune correction.
-const CHECKED_AT_UWC_2026_10_24 = '2026-10-24T07:10:00.000Z';
+// Relues le 30/11/2026 (vague mensuelle, docs/catalog-verification-2026-11-30.md) :
+// Burkina Faso est ouvert (depuis le 25/10), la Tanzanie publie ses dates 2027
+// (1er décembre – 8 janvier), le Kenya est inchangé.
+const CHECKED_AT_UWC_2026_11_30 = '2026-11-30T18:03:43.000Z';
 const VERIFIED_BY = 'KPB Education official-source review';
 
 function officialSource(
@@ -61,13 +64,13 @@ export const VERIFIED_SCHOLARSHIP_RECORDS_V1: VerifiedScholarshipCatalogRecord[]
       fundingType: 'partially_funded',
       applicationRequirement: 'separate_application',
       deadlineLabelFr:
-        'Pas encore ouvert — ouverture le 1er novembre 2026, clôture le 3 janvier 2027',
+        'Ouvert — clôture le 3 janvier 2027',
       deadlineLabelEn:
-        'Not yet open — opens 1 November 2026, closes 3 January 2027',
+        'Open — closes 3 January 2027',
       descriptionFr:
-        'Sélection nationale pour une place dans un établissement UWC et le programme de deux ans du Baccalauréat International. Le financement attribué peut être complet ou partiel après évaluation du besoin financier. Le comité national publie désormais les dates officielles de l’entrée 2027 : dépôt du 1er novembre 2026 au 3 janvier 2027, activités de sélection en février 2027 et décisions finales en mars 2027.',
+        'Sélection nationale pour une place dans un établissement UWC et le programme de deux ans du Baccalauréat International. Le financement attribué peut être complet ou partiel après évaluation du besoin financier. Les candidatures pour l’entrée 2027 sont ouvertes : dépôt du 25 octobre 2026 au 3 janvier 2027, activités de sélection en février 2027 et décisions finales en mars 2027.',
       descriptionEn:
-        'National selection for a place at a UWC school and the two-year International Baccalaureate programme. Awarded funding may be full or partial after a financial-needs assessment. The national committee now publishes the official 2027-entry dates: applications from 1 November 2026 to 3 January 2027, selection activities in February 2027 and final decisions in March 2027.',
+        'National selection for a place at a UWC school and the two-year International Baccalaureate programme. Awarded funding may be full or partial after a financial-needs assessment. Applications for 2027 entry are open: submissions from 25 October 2026 to 3 January 2027, selection activities in February 2027 and final decisions in March 2027.',
       advantagesFr: [
         'Placement dans un établissement du réseau international UWC',
         'Cursus résidentiel de deux ans préparant au Baccalauréat International',
@@ -122,7 +125,7 @@ export const VERIFIED_SCHOLARSHIP_RECORDS_V1: VerifiedScholarshipCatalogRecord[]
         'ib',
         'route-burkina-faso',
         'needs-based',
-        'forecast',
+        'open',
       ],
     },
     applicationSteps: [
@@ -151,9 +154,9 @@ export const VERIFIED_SCHOLARSHIP_RECORDS_V1: VerifiedScholarshipCatalogRecord[]
         titleFr: 'Déposer en ligne',
         titleEn: 'Submit online',
         descriptionFr:
-          'Créer son dossier sur la plateforme UWC dès l’ouverture le 1er novembre 2026 et le soumettre au plus tard le 3 janvier 2027.',
+          'Créer son dossier sur la plateforme UWC (candidatures ouvertes depuis le 25 octobre 2026) et le soumettre au plus tard le 3 janvier 2027.',
         descriptionEn:
-          'Create the application on the UWC platform once it opens on 1 November 2026 and submit it by 3 January 2027 at the latest.',
+          'Create the application on the UWC platform (applications open since 25 October 2026) and submit it by 3 January 2027 at the latest.',
         estimatedDurationDays: 1,
       },
       {
@@ -169,13 +172,13 @@ export const VERIFIED_SCHOLARSHIP_RECORDS_V1: VerifiedScholarshipCatalogRecord[]
     ],
     cycle: {
       academicYear: '2027-2028',
-      // Statut « forecast » avec dates confirmées : le comité national publie
-      // les dates exactes de l'entrée 2027, mais la fenêtre n'ouvre que le
-      // 1er novembre 2026 et le site affiche « Applications are currently
-      // closed » au 10 août 2026.
-      status: 'forecast',
+      // Relu le 30/11/2026 : « The application window is open! Deadline for
+      // applications is 03/01/2027 ». La page publie désormais l'ouverture au
+      // 25 octobre 2026 (« Application Open: October 25th, 2026 ») et non plus
+      // au 1er novembre ; aucune heure n'est publiée.
+      status: 'open',
       dateConfidence: 'confirmed',
-      opensAt: '2026-11-01T00:00:00.000Z',
+      opensAt: '2026-10-25T00:00:00.000Z',
       closesAt: '2027-01-03T20:59:59.000Z',
       sourceUrl: 'https://bf.uwc.org/how-to-apply/',
     },
@@ -184,34 +187,34 @@ export const VERIFIED_SCHOLARSHIP_RECORDS_V1: VerifiedScholarshipCatalogRecord[]
         'overview',
         'https://bf.uwc.org/',
         'UWC Burkina Faso — official home page',
-        CHECKED_AT_UWC_2026_10_24,
+        CHECKED_AT_UWC_2026_11_30,
       ),
       officialSource(
         'eligibility',
         'https://bf.uwc.org/eligibility-criteria/',
         'UWC Burkina Faso — official eligibility criteria',
-        CHECKED_AT_UWC_2026_10_24,
+        CHECKED_AT_UWC_2026_11_30,
       ),
       officialSource(
         'benefits',
         'https://bf.uwc.org/how-to-apply/',
         'UWC Burkina Faso — official nomination and funding description',
-        CHECKED_AT_UWC_2026_10_24,
+        CHECKED_AT_UWC_2026_11_30,
       ),
       officialSource(
         'application',
         'https://apply.uwc.org/',
         'UWC official application platform',
-        CHECKED_AT_UWC_2026_10_24,
+        CHECKED_AT_UWC_2026_11_30,
       ),
       officialSource(
         'cycle',
         'https://bf.uwc.org/how-to-apply/',
-        'UWC Burkina Faso — official 2027-entry application dates (1 Nov 2026 – 3 Jan 2027)',
-        CHECKED_AT_UWC_2026_10_24,
+        'UWC Burkina Faso — official 2027-entry application dates (25 Oct 2026 – 3 Jan 2027)',
+        CHECKED_AT_UWC_2026_11_30,
       ),
     ],
-    verifiedAt: CHECKED_AT_UWC_2026_10_24,
+    verifiedAt: CHECKED_AT_UWC_2026_11_30,
     verifiedBy: VERIFIED_BY,
   },
   {
@@ -347,34 +350,34 @@ export const VERIFIED_SCHOLARSHIP_RECORDS_V1: VerifiedScholarshipCatalogRecord[]
         'overview',
         'https://ke.uwc.org/',
         'UWC Kenya — official home page',
-        CHECKED_AT_UWC_2026_10_24,
+        CHECKED_AT_UWC_2026_11_30,
       ),
       officialSource(
         'eligibility',
         'https://ke.uwc.org/eligibility-criteria/',
         'UWC Kenya — official entry 2027 eligibility criteria',
-        CHECKED_AT_UWC_2026_10_24,
+        CHECKED_AT_UWC_2026_11_30,
       ),
       officialSource(
         'benefits',
         'https://ke.uwc.org/how-to-apply/',
         'UWC Kenya — official nomination and needs-based funding description',
-        CHECKED_AT_UWC_2026_10_24,
+        CHECKED_AT_UWC_2026_11_30,
       ),
       officialSource(
         'application',
         'https://ke.uwc.org/how-to-apply/',
         'UWC Kenya — official application instructions',
-        CHECKED_AT_UWC_2026_10_24,
+        CHECKED_AT_UWC_2026_11_30,
       ),
       officialSource(
         'cycle',
         'https://ke.uwc.org/how-to-apply/',
         'UWC Kenya — confirmed entry 2027 application window (1 Jul – 31 Dec 2026)',
-        CHECKED_AT_UWC_2026_10_24,
+        CHECKED_AT_UWC_2026_11_30,
       ),
     ],
-    verifiedAt: CHECKED_AT_UWC_2026_10_24,
+    verifiedAt: CHECKED_AT_UWC_2026_11_30,
     verifiedBy: VERIFIED_BY,
   },
   {
@@ -394,13 +397,13 @@ export const VERIFIED_SCHOLARSHIP_RECORDS_V1: VerifiedScholarshipCatalogRecord[]
       fundingType: 'partially_funded',
       applicationRequirement: 'separate_application',
       deadlineLabelFr:
-        'Candidatures closes — réouverture estimée en décembre 2026, clôture estimée en janvier 2027',
+        'Pas encore ouvert — ouverture le 1er décembre 2026, clôture le 8 janvier 2027',
       deadlineLabelEn:
-        'Applications closed — reopening estimated December 2026, closing estimated January 2027',
+        'Not yet open — opens 1 December 2026, closes 8 January 2027',
       descriptionFr:
-        'Sélection du comité national UWC Tanzanie pour un placement dans le réseau UWC. La nomination peut être entièrement ou partiellement financée après évaluation du besoin. Au 29 septembre 2026, le site officiel affiche « Applications are currently closed » et propose de s’inscrire pour être notifié de la réouverture : aucune date d’entrée 2027 n’est publiée. Les seules dates affichées restent celles du cycle précédent (8 décembre 2025 au 16 janvier 2026), d’où une fenêtre 2027 estimée au mois près.',
+        'Sélection du comité national UWC Tanzanie pour un placement dans le réseau UWC. La nomination peut être entièrement ou partiellement financée après évaluation du besoin. Le comité national publie désormais les dates officielles de l’entrée 2027 : candidature en ligne du 1er décembre 2026 au 8 janvier 2027, activités de sélection les 30 et 31 janvier 2027 à Dar es Salaam et décisions finales le 22 février 2027.',
       descriptionEn:
-        'Tanzania UWC national committee selection for a placement in the UWC network. A nomination may be fully or partially funded following a needs assessment. As of 29 September 2026 the official site states "Applications are currently closed" and offers a form to be notified when they reopen: no 2027-entry date is published. The only dates still shown are those of the previous cycle (8 December 2025 to 16 January 2026), so the 2027 window is estimated to the month only.',
+        'Tanzania UWC national committee selection for a placement in the UWC network. A nomination may be fully or partially funded following a needs assessment. The national committee now publishes the official 2027-entry dates: online application from 1 December 2026 to 8 January 2027, selection activities on 30–31 January 2027 in Dar es Salaam and final decisions on 22 February 2027.',
       advantagesFr: [
         'Placement dans un établissement du réseau international UWC',
         'Cursus résidentiel de deux ans préparant au Baccalauréat International',
@@ -488,9 +491,9 @@ export const VERIFIED_SCHOLARSHIP_RECORDS_V1: VerifiedScholarshipCatalogRecord[]
         titleFr: 'Soumettre la candidature',
         titleEn: 'Submit the application',
         descriptionFr:
-          'S’inscrire au formulaire de notification du site officiel pour être averti de la réouverture, puis utiliser le lien de candidature publié par le comité national avant la date limite annoncée.',
+          'Remplir le formulaire de candidature en ligne, dont le lien est ajouté à la page officielle How to Apply le 1er décembre 2026, et le soumettre au plus tard le 8 janvier 2027.',
         descriptionEn:
-          'Register on the official site’s notification form to be told when applications reopen, then use the application link published by the national committee before the announced deadline.',
+          'Complete the online application form, whose link is added to the official How to Apply page on 1 December 2026, and submit it by 8 January 2027 at the latest.',
         estimatedDurationDays: 1,
       },
       {
@@ -498,60 +501,59 @@ export const VERIFIED_SCHOLARSHIP_RECORDS_V1: VerifiedScholarshipCatalogRecord[]
         titleFr: 'Passer la sélection',
         titleEn: 'Complete selection',
         descriptionFr:
-          'En cas de présélection, participer à Dar es Salaam aux tests écrits (raisonnement, résolution de problèmes et anglais), aux activités de groupe, à l’entretien de panel, à une présentation éventuelle de projet et à l’évaluation financière.',
+          'En cas de présélection, participer à Dar es Salaam aux tests écrits (raisonnement, résolution de problèmes et anglais), aux activités de groupe, à l’entretien de panel, à une présentation éventuelle de projet et à l’évaluation financière. Les activités de sélection ont lieu les 30 et 31 janvier 2027 ; les décisions finales sont annoncées le 22 février 2027.',
         descriptionEn:
-          'If shortlisted, attend in Dar es Salaam the written assessments (logical reasoning, problem-solving and English), group activities, panel interview, a possible project presentation and the financial assessment.',
+          'If shortlisted, attend in Dar es Salaam the written assessments (logical reasoning, problem-solving and English), group activities, panel interview, a possible project presentation and the financial assessment. Selection activities take place on 30–31 January 2027; final decisions are announced on 22 February 2027.',
         estimatedDurationDays: 42,
       },
     ],
     cycle: {
       academicYear: '2027-2028',
-      // Le comité national n'a publié AUCUNE date pour l'entrée 2027 : la page
-      // « How to Apply » affiche encore les dates du cycle précédent (8 déc.
-      // 2025 – 16 janv. 2026) et l'accueil indique « Applications are
-      // currently closed ». Les bornes ci-dessous sont donc ce cycle décalé
-      // d'un an, gardées au niveau du mois dans le deadlineLabel. Statut
-      // « forecast » et non « suspended » : le site annonce explicitement une
-      // réouverture et propose de s'y inscrire.
+      // Relu le 30/11/2026 : le comité national publie les dates de l'entrée
+      // 2027 (« Application open: December 1st, 2026 », « Application
+      // deadline: January 8th, 2027 », sans heure). Elles remplacent
+      // l'estimation tirée du cycle précédent (8 déc. – 16 janv.). `forecast`
+      // le jour de la lecture : le formulaire n'ouvre que le 1er décembre —
+      // à passer `open` à la prochaine relecture.
       status: 'forecast',
-      dateConfidence: 'estimated',
-      estimatedOpenAt: '2026-12-08T00:00:00.000Z',
-      estimatedCloseAt: '2027-01-16T20:59:59.000Z',
+      dateConfidence: 'confirmed',
+      opensAt: '2026-12-01T00:00:00.000Z',
+      closesAt: '2027-01-08T20:59:59.000Z',
       sourceUrl: 'https://tz.uwc.org/how-to-apply/',
     },
     officialSources: [
       officialSource(
         'overview',
         'https://tz.uwc.org/',
-        'Tanzania UWC National Committee — official home page (states applications are currently closed)',
-        CHECKED_AT_UWC_2026_10_24,
+        'Tanzania UWC National Committee — official home page (announces opening on 1 Dec 2026)',
+        CHECKED_AT_UWC_2026_11_30,
       ),
       officialSource(
         'eligibility',
         'https://tz.uwc.org/eligibility-criteria/',
         'Tanzania UWC National Committee — official eligibility criteria',
-        CHECKED_AT_UWC_2026_10_24,
+        CHECKED_AT_UWC_2026_11_30,
       ),
       officialSource(
         'benefits',
         'https://tz.uwc.org/how-to-apply/',
         'Tanzania UWC National Committee — nomination and funding description',
-        CHECKED_AT_UWC_2026_10_24,
+        CHECKED_AT_UWC_2026_11_30,
       ),
       officialSource(
         'application',
         'https://tz.uwc.org/how-to-apply/',
         'Tanzania UWC National Committee — official application instructions',
-        CHECKED_AT_UWC_2026_10_24,
+        CHECKED_AT_UWC_2026_11_30,
       ),
       officialSource(
         'cycle',
         'https://tz.uwc.org/how-to-apply/',
-        'Tanzania UWC National Committee — previous-cycle dates only (8 Dec 2025 – 16 Jan 2026); no 2027-entry dates published',
-        CHECKED_AT_UWC_2026_10_24,
+        'Tanzania UWC National Committee — official 2027-entry dates (1 Dec 2026 – 8 Jan 2027)',
+        CHECKED_AT_UWC_2026_11_30,
       ),
     ],
-    verifiedAt: CHECKED_AT_UWC_2026_10_24,
+    verifiedAt: CHECKED_AT_UWC_2026_11_30,
     verifiedBy: VERIFIED_BY,
   },
 ];

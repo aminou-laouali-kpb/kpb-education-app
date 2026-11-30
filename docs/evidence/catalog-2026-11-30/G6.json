@@ -1,0 +1,277 @@
+{
+ "group": "G6",
+ "records": [
+  {
+   "catalogId": "australia_awards_africa_2028_forecast",
+   "verdict": "confirmed",
+   "readAt": "2026-11-30T18:04:52Z",
+   "cycleToday": "Rentrée 2027 close ; l'appel pour la rentrée 2028 ouvrira le 1er février 2027 (page « types » : « from 1 February 2027 » ; page « apply » : « in February 2027 ») ; aucune date de clôture publiée — la fiche reste `forecast`.",
+   "sources": [
+    {
+     "kind": "overview",
+     "url": "https://australiaawardsafrica.org/awards/types-of-awards/",
+     "readVia": "snapshot",
+     "textFile": "txt/c031be367f.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "The next round of applications will open from 1 February 2027.",
+     "replacementUrl": null,
+     "note": "Ouverture du 01/02/2027 et les cinq domaines prioritaires confirmés."
+    },
+    {
+     "kind": "eligibility",
+     "url": "https://australiaawardsafrica.org/resources/Africa-Profile-2027-Intake.pdf",
+     "readVia": "snapshot",
+     "textFile": "txt/5f454bc107.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "Be a minimum of 25 years of age on 1 February 2027.",
+     "replacementUrl": null,
+     "note": "Profil Afrique rentrée 2027 (appel de référence), inchangé : 25 pays, 25 ans, 5 ans d'expérience, emploi, pas de Master, IELTS 6,5/6,0, TOEFL 84/21, PTE 58/50, pièces. Le texte extrait du PDF contient des espaces parasites (« f or »)."
+    },
+    {
+     "kind": "benefits",
+     "url": "https://australiaawardsafrica.org/resources/Africa-Profile-2027-Intake.pdf",
+     "readVia": "snapshot",
+     "textFile": "txt/5f454bc107.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "a one-of f establishment allowance on arrival",
+     "replacementUrl": null,
+     "note": "Les avantages listés dans la fiche correspondent à la liste du profil (voyage, installation, scolarité, frais de vie, programme d'introduction, OSHC, soutien académique, terrain)."
+    },
+    {
+     "kind": "application",
+     "url": "https://oasis.dfat.gov.au/",
+     "readVia": "none",
+     "textFile": "agent_pages/australia_awards_africa_2028_forecast_application.txt",
+     "readable": false,
+     "supportsClaims": false,
+     "evidence": "",
+     "replacementUrl": null,
+     "note": "NON LUE. 503 « OASIS website you are trying to access is currently unavailable » à chaque tentative entre 18:02 et 18:05 UTC (curl avec UA navigateur, 3 fois ; Playwright, 2 fois). Page de maintenance DFAT, pas un anti-robot ; rien contourné. Simple portail de dépôt : les 4 autres sources suffisent pour dates, critères et avantages. Le fichier texte contient la page de maintenance."
+    },
+    {
+     "kind": "cycle",
+     "url": "https://australiaawardsafrica.org/awards/apply/",
+     "readVia": "snapshot",
+     "textFile": "txt/2136a649e4.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "Applications for the Australia Awards Scholarships 2027 Intake are now closed. Applications for the 2028 Intake will open in February 2027.",
+     "replacementUrl": null,
+     "note": "La page ajoute « Opening dates will be announced here. » : pas de date de clôture publiée."
+    }
+   ],
+   "corrections": [],
+   "notes": "Confirmée sur 4 sources sur 5 ; la 5e (OASIS) est un simple portail de dépôt, en 503 aujourd'hui. Seul point non revérifiable ce jour : la description attribue au « portail OASIS » la confirmation que la rentrée 2027 est close ; le fait lui-même est confirmé mot pour mot par la page « apply » (source cycle). Si le rédacteur veut une fiche entièrement prouvée aujourd'hui, il peut remplacer « Le portail OASIS confirme » par « Le site officiel confirme » — facultatif, non compté comme correction. Clôture au 30/04/2027 : toujours une estimation tirée de l'appel précédent (« Closing date: 30 April 2026 (11:59PM AEST) ») ; à noter que 23:59 AEST = 13:59 UTC, alors que `estimatedCloseAt` vaut 20:59:59Z — sans conséquence tant que la date est estimée, à régler quand l'appel 2028 publiera date et heure. Prochaine échéance de la fiche : passage `forecast` → `open` au 01/02/2027, avec le nouveau profil pays (âge, pays, domaines) à relire."
+  },
+  {
+   "catalogId": "gates_cambridge_2027",
+   "verdict": "confirmed",
+   "readAt": "2026-11-30T18:04:52Z",
+   "cycleToday": "Candidatures 2027/8 ouvertes ; tour international : date limite selon la formation, « usually either » mardi 8 décembre 2026 ou mercredi 6 janvier 2027, 23:59 heure du Royaume-Uni.",
+   "sources": [
+    {
+     "kind": "overview",
+     "url": "https://www.gatescambridge.org/programme/the-scholarship/",
+     "readVia": "snapshot",
+     "textFile": "txt/0a36a6c221.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "Each year Gates Cambridge offers around 70 full-cost scholarships to outstanding applicants from countries outside the UK to pursue a postgraduate degree in any subject available at the University of Cambridge.",
+     "replacementUrl": null,
+     "note": "Environ 70 bourses, deux tiers pour des doctorants : confirmé."
+    },
+    {
+     "kind": "eligibility",
+     "url": "https://www.gatescambridge.org/apply/eligibility/",
+     "readVia": "snapshot",
+     "textFile": "txt/2eb764497e.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "a citizen of any country outside the United Kingdom",
+     "replacementUrl": null,
+     "note": "PhD, MLitt, formation d'un an à temps plein ; exclusions MASt, MBA, PGCE, second BA, temps partiel hors PhD : confirmé. Le PhD à temps partiel reste éligible (pilote), ce que la fiche ne contredit pas."
+    },
+    {
+     "kind": "benefits",
+     "url": "https://www.gatescambridge.org/programme/the-scholarship/",
+     "readVia": "snapshot",
+     "textFile": "txt/0a36a6c221.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "a maintenance allowance for a single student (£23,152 for 12 months at the 2026-27 rate; pro rata for courses shorter than 12 months)",
+     "replacementUrl": null,
+     "note": "Montants inchangés : 23 152 £, développement académique 750–4 000 £, enfant à charge 12 793 £, rien pour un conjoint, bench fees non couverts."
+    },
+    {
+     "kind": "application",
+     "url": "https://www.gatescambridge.org/apply/how-to-apply/",
+     "readVia": "snapshot",
+     "textFile": "txt/cbce55a0bc.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "Applicants submit their application for admission and funding (Gates Cambridge and any other funding) via the University’s Graduate Application Portal.",
+     "replacementUrl": null,
+     "note": "Quatre questions (≈200/200/300/300 mots), référence Gates en plus de deux références académiques, projet de recherche pour les PhD seulement : confirmé."
+    },
+    {
+     "kind": "cycle",
+     "url": "https://www.gatescambridge.org/apply/timeline/",
+     "readVia": "snapshot",
+     "textFile": "txt/6de6e2ed9c.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "Dependent on your course – usually either Tuesday 8th December 2026 or Wednesday 6th January 2027 (see Course Directory).",
+     "replacementUrl": null,
+     "note": "Ouverture 11/09/2026, notification au plus tard le 08/03/2027, jurys 22–23/03/2027, offres début avril, acceptation sous 72 h : identiques à la fiche."
+    }
+   ],
+   "corrections": [],
+   "notes": "Rien à changer ; dates par formation toujours exactes, `open` jusqu'au 06/01/2027 23:59 GMT (closesAt 2027-01-06T23:59:00Z correct). Deux remarques sans correction : (1) la page Timeline avertit que si la « Course Application Deadline » est antérieure à la « Course Funding Deadline » (souvent PhD in Law et MLitt), tout le dossier doit être déposé à la première — la fiche ne le dit pas, ajout possible ; (2) la première des deux dates (8 décembre) tombe dans 8 jours : le libellé restera exact mais les formations concernées seront closes. Non vérifiables sur les 5 pages sources (probablement FAQ / « How we select », non contredits) : binationaux britanniques éligibles, pas de moyenne minimale, « needs-blind », exclusion PGDip, entretien de 25–30 minutes."
+  },
+  {
+   "catalogId": "cmu_africa_mastercard_2027",
+   "verdict": "needs_changes",
+   "readAt": "2026-11-30T18:04:52Z",
+   "cycleToday": "« Applications are open! » — échéance anticipée le 15 décembre, échéance finale le 15 janvier (FAQ « Updated for fall 2027 application »), aucune heure publiée.",
+   "sources": [
+    {
+     "kind": "overview",
+     "url": "https://www.africa.engineering.cmu.edu/impact/mastercard-foundation-scholars.html",
+     "readVia": "snapshot",
+     "textFile": "txt/48ea2412c9.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "In order to be considered for the Mastercard Foundation Scholars Program, students must first be admitted to one of CMU-Africa's degree programs.",
+     "replacementUrl": null,
+     "note": "Trois Masters, admission préalable, critères (talent académique, engagement, leadership) : confirmés."
+    },
+    {
+     "kind": "eligibility",
+     "url": "https://www.africa.engineering.cmu.edu/admissions/faq.html",
+     "readVia": "snapshot",
+     "textFile": "txt/3d03f03a45.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "Please note that only admitted applicants of African nationality are eligible for financial aid.",
+     "replacementUrl": null,
+     "note": "Pas de plancher de moyenne (3,0 le plus souvent), trois quarts du cursus, TOEFL 81 / IELTS 6,5 / DET 120, un seul programme, pas de frais de dossier, formulaire d'aide financière séparé après dépôt : confirmés. La FAQ dit toujours « GRE is not required for the fall 2026 intake » (libellé non mis à jour par l'établissement, déjà noté le 06/11)."
+    },
+    {
+     "kind": "benefits",
+     "url": "https://www.africa.engineering.cmu.edu/impact/mastercard-foundation-scholars.html",
+     "readVia": "snapshot",
+     "textFile": "txt/48ea2412c9.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "The scholarship covers application preparation support, orientation, tuition and fees, health insurance, travel and basic living expenses, project, and entrepreneurship support.",
+     "replacementUrl": null,
+     "note": "Avantages identiques à la fiche."
+    },
+    {
+     "kind": "application",
+     "url": "https://www.africa.engineering.cmu.edu/admissions/how-to-apply/index.html",
+     "readVia": "snapshot",
+     "textFile": "txt/6cd953e0f3.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "January 15: Final application deadline. Any application received after the early application deadline will only be considered if submitted with valid DET/IELTS/TOEFL.",
+     "replacementUrl": null,
+     "note": "Page lue sans erreur TLS. Les sous-pages officielles step-1 et step-2 ont aussi été lues (curl, 200) : agent_pages/cmu_africa_mastercard_2027_step-1.txt et _step-2.txt."
+    },
+    {
+     "kind": "cycle",
+     "url": "https://www.africa.engineering.cmu.edu/admissions/how-to-apply/index.html",
+     "readVia": "snapshot",
+     "textFile": "txt/6cd953e0f3.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "December 15: Early application deadline. Submit your application by the December 15 early application deadline, and CMU-Africa will cover your Duolingo English Test (DET) fee.",
+     "replacementUrl": null,
+     "note": "Calendrier complet identique à la fiche : examen janvier–avril, décisions avril–mai, intégration mai–août, rentrée en septembre."
+    }
+   ],
+   "corrections": [
+    {
+     "field": "requirements[1]",
+     "current": "Essais écrits (lettre de motivation pour MS ECE ; trois essais de 300 mots au plus pour MSIT et MS EAI) et un essai vidéo / Written essays (statement of purpose for MS ECE; three essays of up to 300 words for MSIT and MS EAI) and a video essay",
+     "proposedFr": "Trois essais courts de 300 mots au plus chacun, quel que soit le programme (une quatrième question est facultative), et un essai vidéo",
+     "proposedEn": "Three short essays of up to 300 words each, whatever the programme (a fourth question is optional), and a video essay",
+     "proposedValue": null,
+     "evidence": "All program applications require you to answer three short essay questions (with an optional fourth question), submitted through your application portal. The maximum word count for each essay is 300 words.",
+     "evidenceFile": "agent_pages/cmu_africa_mastercard_2027_step-1.txt",
+     "url": "https://www.africa.engineering.cmu.edu/admissions/how-to-apply/step-1.html"
+    }
+   ],
+   "notes": "Cycle confirmé : `open`, anticipée 15/12/2026, finale 15/01/2027 (closesAt 2027-01-15T20:59:59Z conforme, pas d'heure publiée). Une correction, tirée de la sous-page officielle « Step 1 » (liée depuis la source application, mais qui n'est pas l'une des 5 URL de la fiche — elle n'avait pas été lue le 06/11) : les trois essais de 300 mots valent désormais pour tous les programmes ; la « lettre de motivation pour MS ECE » n'y figure plus. Précisions sans correction : (a) ce que CMU-Africa prend en charge avant le 15/12, c'est le Duolingo English Test, pour les primo-candidats seulement (« CMU-Africa covers DET test fees for first-time applicants ») ; le test technique est pris en charge pour tous — le libellé « tests de compétence pris en charge » est donc un peu large, à resserrer si souhaité ; (b) après le 15/12, la page how-to-apply exige un score valide, la FAQ admet aussi d'« indicate a date you plan to take the test » — la fiche suit la version la plus stricte ; (c) la vidéo : 30 s de préparation, 3 min maximum, sans reprise (step-1) ; (d) durées des programmes (16–20 / 10–16 mois) non publiées sur les pages lues, non revérifiées. Le libellé devra changer après le 15/12 (échéance anticipée passée)."
+  },
+  {
+   "catalogId": "knight_hennessy_2027",
+   "verdict": "confirmed",
+   "readAt": "2026-11-30T18:04:52Z",
+   "cycleToday": "Cycle cohorte 2027 : candidature KHS close depuis le 6 octobre 2026, 13:00 heure du Pacifique ; finalistes notifiés le 27 janvier 2027, boursiers le 16 mars 2027 ; aucun cycle 2028 annoncé.",
+   "sources": [
+    {
+     "kind": "overview",
+     "url": "https://knight-hennessy.stanford.edu/",
+     "readVia": "snapshot",
+     "textFile": "txt/758d0247f2.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "Scholars receive a fellowship for up to three years of tuition, depending upon their degree length.",
+     "replacementUrl": null,
+     "note": "Programme de leadership multidisciplinaire, jusqu'à trois ans : confirmé. Aucune annonce d'un cycle 2028 en page d'accueil."
+    },
+    {
+     "kind": "eligibility",
+     "url": "https://knight-hennessy.stanford.edu/admission/before-you-apply/eligibility",
+     "readVia": "snapshot",
+     "textFile": "txt/b2ba18f717.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "you must have earned your degree in January 2018 or later to enroll in 2027. Current college students are eligible if you will earn your first degree by September 2027.",
+     "replacementUrl": null,
+     "note": "Janvier 2020 (2018 pour les militaires), septembre 2027, programmes exclus (HCP, MLA, JSD, MLS, coterminaux) : confirmés. La page ne cite pas la nationalité dans sa liste « no restrictions based on age, college or university, field of study, or career aspiration » et porte une note « Note for applicants in Iran » (licences OFAC suspendues le 24/08/2026)."
+    },
+    {
+     "kind": "benefits",
+     "url": "https://knight-hennessy.stanford.edu/program-overview/funding",
+     "readVia": "snapshot",
+     "textFile": "txt/87bbd2efc4.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "A travel stipend intended to cover an economy-class ticket for one annual trip to and from Stanford",
+     "replacementUrl": null,
+     "note": "Scolarité et frais, allocation de vie, voyage annuel, allocation d'installation/technologie, fonds d'enrichissement en 2e et 3e années : confirmés."
+    },
+    {
+     "kind": "application",
+     "url": "https://apply.knight-hennessy.stanford.edu/apply/",
+     "readVia": "snapshot",
+     "textFile": "txt/b428c87539.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "Apply to join the 2027 cohort",
+     "replacementUrl": null,
+     "note": "Portail de connexion (Slate) : affiche seulement le titre de la cohorte 2027 et les liens de connexion ; ne dit ni ouvert ni fermé, et rien sur 2028."
+    },
+    {
+     "kind": "cycle",
+     "url": "https://knight-hennessy.stanford.edu/admission/preparing-your-applications/your-applications",
+     "readVia": "snapshot",
+     "textFile": "txt/9ef97b9868.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "Varies by program. The earlier of these two dates: the degree program application deadline for KHS applicants or December 1, 2026",
+     "replacementUrl": null,
+     "note": "Tableau : ouverture June 1, 2026 ; Application Deadline October 6, 2026, 1:00 pm Pacific Time (cellules séparées dans le texte) ; « Finalists notified on January 27, 2027 », « Scholars notified on March 16, 2027 »."
+    }
+   ],
+   "corrections": [],
+   "notes": "`closed` confirmé (closesAt 2026-10-06T20:00:00Z = 13:00 PDT, correct). À prévoir, sans correction aujourd'hui : (1) le libellé dit que les candidats « doivent encore déposer le programme Stanford » au plus tard le 1er décembre 2026 — c'est demain ; à partir du 2 décembre cette partie sera périmée et peut être retirée ou mise au passé ; on peut y substituer les dates publiées (finalistes 27/01/2027, boursiers 16/03/2027) ; (2) eligibility[5] affirme que la nationalité n'est pas restreinte : la page d'éligibilité ne le dit pas en ces termes (elle cite âge, université, domaine, projet professionnel) et précise désormais que Stanford ne peut pas traiter les candidatures de personnes situées ou résidant habituellement en Iran — sans incidence probable pour le public de l'app, à la discrétion du rédacteur ; (3) « prochain cycle non annoncé » reste vrai : aucune mention de 2028 sur les pages lues."
+  }
+ ],
+ "readAt": "2026-11-30"
+}

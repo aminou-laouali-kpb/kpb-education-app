@@ -1,0 +1,330 @@
+{
+ "group": "G8",
+ "records": [
+  {
+   "catalogId": "alu_scholarship_2027",
+   "verdict": "needs_changes",
+   "readAt": "2026-11-30T18:08:00Z",
+   "cycleToday": "Aucun appel pour la rentrée de septembre 2027 n'est publié : la page Apply n'affiche que « January 2027 — Applications closes 30 November 2026 » (aujourd'hui) ; dépôt en continu, le cycle reste `forecast`.",
+   "sources": [
+    {
+     "kind": "overview",
+     "url": "https://www.alueducation.com/financial-aid-at-alu/",
+     "readVia": "snapshot",
+     "textFile": "txt/315685d3ef.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "All ALU sponsored aid is based primarily on demonstrated financial need but is subject to meeting all other eligibility requirements and availability.",
+     "replacementUrl": null,
+     "note": ""
+    },
+    {
+     "kind": "eligibility",
+     "url": "https://help.alueducation.com/support/solutions/articles/204000012922-who-is-eligible-for-financial-aid-",
+     "readVia": "snapshot",
+     "textFile": "txt/43713d7f9d.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "Aged 23 and below. Individuals meeting the following descriptions are especially encouraged to apply;",
+     "replacementUrl": null,
+     "note": "Article modifié le 25/09/2025. Écart 23 ans (centre d'aide) / 26 ans (page Financial Aid) toujours présent, déjà signalé dans la fiche. Le centre d'aide écrit « at least a B average », la page Financial Aid « at least a B »."
+    },
+    {
+     "kind": "benefits",
+     "url": "https://www.alueducation.com/financial-aid-at-alu/",
+     "readVia": "snapshot",
+     "textFile": "txt/315685d3ef.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "Our grants apply to tuition fees only and are applied as a fee waiver to a student’s invoice only, and are not redeemable in cash.",
+     "replacementUrl": null,
+     "note": ""
+    },
+    {
+     "kind": "application",
+     "url": "https://www.alueducation.com/apply-now/",
+     "readVia": "snapshot",
+     "textFile": "txt/d2adbade72.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "Stage 3 – Finances: This final stage will help you to understand the financial contribution you will need to make in order to support your ALU studies.",
+     "replacementUrl": null,
+     "note": "Frais 3 000 / 4 000 US$ et avertissement anti-intermédiaire confirmés."
+    },
+    {
+     "kind": "cycle",
+     "url": "https://www.alueducation.com/apply-now/",
+     "readVia": "snapshot",
+     "textFile": "txt/d2adbade72.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "January 2027 Applications closes 30 November 2026",
+     "replacementUrl": null,
+     "note": "Seule échéance affichée ; le menu du formulaire propose « January 2027 » et « May 2027 », pas septembre 2027."
+    }
+   ],
+   "corrections": [
+    {
+     "field": "description",
+     "current": "… la seule échéance publiée à ce jour est le 30 novembre 2026 pour la rentrée de janvier 2027.",
+     "proposedFr": "… la dernière échéance publiée, le 30 novembre 2026 pour la rentrée de janvier 2027, est passée ; aucune échéance n’est encore publiée pour les rentrées suivantes de 2027.",
+     "proposedEn": "… the last published deadline, 30 November 2026 for the January 2027 intake, has passed; no deadline is published yet for the later 2027 intakes.",
+     "proposedValue": null,
+     "evidence": "January 2027 Applications closes 30 November 2026",
+     "evidenceFile": "txt/d2adbade72.txt",
+     "url": "https://www.alueducation.com/apply-now/"
+    }
+   ],
+   "notes": "L'échéance du 30/11/2026 tombe AUJOURD'HUI : la phrase de la description reste exacte ce soir mais sera fausse dès demain, d'où la correction (à appliquer si la fusion a lieu après le 30/11). `cycle.estimatedOpenAt` = 2026-12-01 : dès demain la fiche sera un `forecast` à ouverture estimée passée ; aucune date pour septembre 2027 n'est publiée, je n'en propose donc pas — au rédacteur de décider (repousser l'estimation ou la retirer). Page liée lue en plus (centre d'aide « What are the application timelines? », modifiée le 29 oct., enregistrée dans agent_pages/alu_scholarship_2027_timelines.txt) : « Applications are currently open for our January 2027 intake », examen en continu, dossiers tardifs reportés à la rentrée suivante, IBT seulement en mai et septembre. Non retrouvés dans les 5 sources : « décisions sous deux semaines » (steps[3]) et « ALC Maurice n'accueille pas de nouvelle cohorte » (description) — non contredits, simplement non sourcés ici."
+  },
+  {
+   "catalogId": "auc_excellence_2027",
+   "verdict": "needs_changes",
+   "readAt": "2026-11-30T18:08:00Z",
+   "cycleToday": "Ouvert pour Fall 2027 : admission anticipée 1er février 2027, admission régulière 1er juin 2027 (confirmé) ; l'échéance Spring 2027 du 1er novembre 2026 est passée.",
+   "sources": [
+    {
+     "kind": "overview",
+     "url": "https://www.aucegypt.edu/admissions/scholarships",
+     "readVia": "snapshot",
+     "textFile": "txt/d322174542.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "The more scholarships you combine, the higher the percentage of your tuition coverage — up to 100%.",
+     "replacementUrl": null,
+     "note": ""
+    },
+    {
+     "kind": "eligibility",
+     "url": "https://www.aucegypt.edu/admissions/undergraduate",
+     "readVia": "snapshot",
+     "textFile": "txt/de453eaf98.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "Transfer applicants who completed less than 60 credit hours (less than two years) in an accredited university, with an acceptable score, are eligible to apply for the Excellence Scholarship.",
+     "replacementUrl": null,
+     "note": "Page « Last Updated : Oct 05, 2026 ». Anglais, deux lettres, anti-plagiat, code TOEFL 0903 confirmés."
+    },
+    {
+     "kind": "benefits",
+     "url": "https://www.aucegypt.edu/admissions/tuition-and-financial-assistance",
+     "readVia": "snapshot",
+     "textFile": "txt/71b1902f97.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "The more scholarships you combine, the higher the percentage of your tuition coverage — up to 100%.",
+     "replacementUrl": null,
+     "note": "Page « Last Updated : Jul 29, 2026 » ; 700 $/crédit (Égyptiens), 735 $ (internationaux)."
+    },
+    {
+     "kind": "application",
+     "url": "https://www.aucegypt.edu/admissions/scholarships/excellence-program",
+     "readVia": "snapshot",
+     "textFile": "txt/5a58c73553.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "Any applications submitted after June 1, 2027, will be put on a waiting list pending the availability of vacant slots.",
+     "replacementUrl": null,
+     "note": "Page « Last Updated : Oct 27, 2026 ». Catégories et pourcentages (20–100 %, jusqu'à 30 %) confirmés. Le détail « case bourse / lien par courriel » se trouve sur la page liée « Application Steps », non incluse dans les sources de la fiche et non relue."
+    },
+    {
+     "kind": "cycle",
+     "url": "https://www.aucegypt.edu/admissions/undergraduate",
+     "readVia": "snapshot",
+     "textFile": "txt/de453eaf98.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "1 Feb Fall 2027 Early Admission 1 Jun Fall 2027 Regular Admission",
+     "replacementUrl": null,
+     "note": "Aucune heure publiée → 2027-06-01T20:59:59Z correct."
+    }
+   ],
+   "corrections": [
+    {
+     "field": "advantages[5]",
+     "current": "… (anthropologie, études arabes, égyptologie, littérature anglaise et comparée, cinéma, histoire, études du Moyen-Orient, musique, philosophie, sociologie, théâtre, arts visuels)",
+     "proposedFr": "Catégorie majeures d’arts libéraux sélectionnées : jusqu’à 30 % (anthropologie, études arabes, égyptologie, littérature anglaise et comparée, cinéma, histoire, musique, philosophie, sociologie, théâtre, arts visuels)",
+     "proposedEn": "Selected liberal arts majors category: up to 30% (Anthropology, Arabic Studies, Egyptology, English and Comparative Literature, Film, History, Music, Philosophy, Sociology, Theatre, Visual Arts)",
+     "proposedValue": null,
+     "evidence": "The selected set of liberal arts majors include Anthropology, Arabic Studies, Egyptology, English and Comparative Literature, Film, History, Music, Philosophy, Sociology, Theatre, and Visual Arts.",
+     "evidenceFile": "txt/5a58c73553.txt",
+     "url": "https://www.aucegypt.edu/admissions/scholarships/excellence-program"
+    },
+    {
+     "field": "description",
+     "current": "La page du programme, mise à jour le 15 octobre 2026, publie désormais les échéances de bourse Spring 2027 et Fall 2027, et la page des exigences de Licence publie le 1er novembre pour Spring 2027, …",
+     "proposedFr": "… La page du programme, mise à jour le 27 octobre 2026, publie les échéances de bourse Fall 2027 (l’échéance Spring 2027 du 1er novembre 2026 est passée), et la page des exigences de Licence publie le 1er février pour l’admission anticipée Fall 2027 et le 1er juin pour l’admission régulière Fall 2027.",
+     "proposedEn": "… The programme page, updated on 27 October 2026, publishes the Fall 2027 scholarship deadlines (the Spring 2027 deadline of 1 November 2026 has passed), and the undergraduate requirements page publishes 1 February for Fall 2027 early admission and 1 June for Fall 2027 regular admission.",
+     "proposedValue": null,
+     "evidence": "Last Updated : Oct 27, 2026",
+     "evidenceFile": "txt/5a58c73553.txt",
+     "url": "https://www.aucegypt.edu/admissions/scholarships/excellence-program"
+    }
+   ],
+   "notes": "Statut `open` jusqu'au 01/06/2027 confirmé, deadlineLabel exact. « Middle East Studies » ne figure plus dans la liste des majeures d'arts libéraux de la page Excellence (mise à jour le 27/10/2026) : à retirer en FR et EN. Le commentaire de code du cycle (« page Excellence mise à jour le 06/10/2026 ») est lui aussi périmé (27/10)."
+  },
+  {
+   "catalogId": "eiffel_excellence_master_2027",
+   "verdict": "needs_changes",
+   "readAt": "2026-11-30T18:08:00Z",
+   "cycleToday": "Appel 2027 ouvert (ouverture « October 2026 ») ; réception des dossiers par Campus France jusqu'au 6 janvier 2027 inclus ; résultats à partir du 12 avril 2027.",
+   "sources": [
+    {
+     "kind": "overview",
+     "url": "https://www.campusfrance.org/en/france-excellence-eiffel-scholarship-program",
+     "readVia": "snapshot",
+     "textFile": "txt/ae308ceda1.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "Deadline for the reception of applications by Campus France: January 6, 2027 included.",
+     "replacementUrl": null,
+     "note": "« Call for application 2027 is open. » ; 29 ans au niveau master confirmé ; résultats « from the 12th of April, 2027 »."
+    },
+    {
+     "kind": "eligibility",
+     "url": "https://www.campusfrance.org/en/the-france-excellence-eiffel-scholarship-program",
+     "readVia": "snapshot",
+     "textFile": "txt/2542b76989.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "Applications sent directly by students or by foreign institutions will be declared ineligible.",
+     "replacementUrl": null,
+     "note": "Durées 12/24/36 mois et 1 200 € confirmés. Binationaux français, programmes délocalisés et boursiers BGF figurent dans le règlement PDF (« Eiffel Programme rules – 2027 Session »), non relu ici."
+    },
+    {
+     "kind": "benefits",
+     "url": "https://www.campusfrance.org/en/france-excellence-eiffel-scholarship-implementation",
+     "readVia": "snapshot",
+     "textFile": "txt/2545b3a446.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "Master level: Eiffel scholarship recipients receive a monthly allowance of €1,200 (from January 2026) in addition to certain direct services, as explained previously.",
+     "replacementUrl": null,
+     "note": "Billets (50 % du tarif MEAE), assurance, exonération R719-49, logement confirmés. « Frais de visa non facturés » non retrouvé sur cette page."
+    },
+    {
+     "kind": "application",
+     "url": "https://www.campusfrance.org/fr/faq-appel-a-candidature-a-la-bourse-eiffel",
+     "readVia": "snapshot",
+     "textFile": "txt/2f2e47a151.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "En revanche, chaque établissement ne pourra présenter plus de 40 candidatures par domaine et par volet.",
+     "replacementUrl": null,
+     "note": "Carte d'identité provisoire, langue optionnelle, sept collèges d'experts, résidence à l'étranger pour le volet Master confirmés."
+    },
+    {
+     "kind": "cycle",
+     "url": "https://www.campusfrance.org/en/actu/call-for-france-excellence-eiffel-applications-2027",
+     "readVia": "snapshot",
+     "textFile": "txt/f817d5bd9a.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "The call for applications for the France Excellence Eiffel Scholarship program is open until January 6, 2027, and is exclusively for French higher education institutions.",
+     "replacementUrl": null,
+     "note": "Actualité « Updated : 09/10/2026 à 16:55 » ; le chapeau dit toujours « until January 8, 2027 » : garder le 6 (confirmé par la page programme)."
+    }
+   ],
+   "corrections": [
+    {
+     "field": "deadlineLabel",
+     "current": "Ouvert — on postule auprès d’un établissement français, dont la date limite interne tombe dès fin octobre (UTBM : 28 octobre 2026) et le plus souvent en novembre ; l’établissement dépose ensuite le dossier à Campus France au plus tard le 6 janvier 2027 (la page officielle cite aussi le 8 janvier : retenir le 6)",
+     "proposedFr": "Ouvert côté Campus France jusqu’au 6 janvier 2027 inclus (dépôt par l’établissement français uniquement ; la page officielle cite aussi le 8 janvier : retenir le 6) — attention : les dates limites internes des établissements, fixées dès fin octobre et le plus souvent en novembre, sont pour la plupart déjà passées ; vérifier sans attendre auprès de l’établissement visé",
+     "proposedEn": "Open on the Campus France side until 6 January 2027 inclusive (submission by the French institution only; the official page also mentions 8 January: rely on 6 January) — note: institutions’ internal deadlines, set from late October and most often in November, have mostly already passed; check with your target institution without delay",
+     "proposedValue": null,
+     "evidence": "Deadline for the reception of applications by Campus France: January 6, 2027 included.",
+     "evidenceFile": "txt/ae308ceda1.txt",
+     "url": "https://www.campusfrance.org/en/france-excellence-eiffel-scholarship-program"
+    }
+   ],
+   "notes": "`cycle.status: open` et `closesAt: 2027-01-06T20:59:59Z` confirmés. Seul le libellé est périmé : il cite la date interne UTBM du 28/10/2026, désormais passée, et « le plus souvent en novembre » alors que novembre s'achève ; aucune source de la fiche ne publie les dates internes des établissements, la reformulation proposée n'en cite donc plus. Facultatif : steps[3] pourrait remplacer « au printemps » par « à partir du 12 avril 2027 » (page programme). Le commentaire de code du cycle date l'actualité du 06/10 ; elle affiche maintenant « Updated : 09/10/2026 »."
+  },
+  {
+   "catalogId": "daad_epos_2027",
+   "verdict": "needs_changes",
+   "readAt": "2026-11-30T18:08:00Z",
+   "cycleToday": "Le PDF officiel (« Application Deadlines for Intake 2027/2028 », Stand 06/2026) ne donne aucune date : « see website of the course » pour chacun des cursus ; pas de date limite centrale, candidatures en cours selon les cursus.",
+   "sources": [
+    {
+     "kind": "overview",
+     "url": "https://www.daad.de/en/information-services-for-higher-education-institutions/further-information-on-daad-programmes/epos/",
+     "readVia": "snapshot",
+     "textFile": "txt/44c7febebc.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "The EPOS programme offers individual scholarships to participants from developing countries so that they may study development-related postgraduate courses at selected universities in Germany.",
+     "replacementUrl": null,
+     "note": "Lu par navigateur (packets)."
+    },
+    {
+     "kind": "eligibility",
+     "url": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?detail=50076777",
+     "readVia": "browser",
+     "textFile": "agent_pages/daad_epos_2027_db_textContent.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "His/her academic degrees should normally not be more than six years old.",
+     "replacementUrl": null,
+     "note": "L'instantané ne contenait que l'onglet « Overview » ; relu par Playwright (document.body.textContent, les trois onglets). Deux ans d'expérience, licence 4 ans, tiers supérieur, 15 mois en Allemagne, B1 / DSH 2 / TestDaF 4 confirmés."
+    },
+    {
+     "kind": "benefits",
+     "url": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?detail=50076777",
+     "readVia": "snapshot",
+     "textFile": "txt/552f41ebf2.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "Depending on academic level, monthly payments of 992 euros for graduates or 1,300 euros (1,400 euros beginning with February 2026) for doctoral candidates",
+     "replacementUrl": null,
+     "note": "Assurances, voyage, loyer, famille, 12 à 42 mois confirmés."
+    },
+    {
+     "kind": "application",
+     "url": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?detail=50076777",
+     "readVia": "browser",
+     "textFile": "agent_pages/daad_epos_2027_db_textContent.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "Applications sent to the DAAD will not be forwarded to the respective course/university.",
+     "replacementUrl": null,
+     "note": "Onglet « Application Procedure » lu par Playwright. Trois cursus max, lettre de motivation unique, Europass, lettre de l'employeur, attestation d'emploi confirmés."
+    },
+    {
+     "kind": "cycle",
+     "url": "https://static.daad.de/media/daad_de/pdfs_nicht_barrierefrei/in-deutschland-studieren-forschen-lehren/daad_epos_deadlines.pdf",
+     "readVia": "browser",
+     "textFile": "agent_pages/daad_epos_2027_cycle.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "MSc Development Economics GAU Göttingen English MSc 24 months see website of the course see website of the course",
+     "replacementUrl": null,
+     "note": "PDF OBTENU : curl 403, premier `context.request.get` 503, second essai 200 (application/pdf, 115 108 octets, Last-Modified 12/08/2026), converti par pdftotext. Pied de page « ST42 - EPOS Deadlines - Stand 06/2026 ». Aucun anti-robot contourné."
+    }
+   ],
+   "corrections": [
+    {
+     "field": "requirements[5]",
+     "current": "Copies certifiées des diplômes et des relevés de notes, avec traductions certifiées si nécessaire, et preuve du niveau de langue",
+     "proposedFr": "Copies des diplômes et de l’ensemble des relevés de notes, avec traduction certifiée si l’original n’est ni en allemand ni en anglais, et preuve récente du niveau de langue ; vérifier auprès de chaque université si des copies certifiées sont exigées",
+     "proposedEn": "Copies of degree certificates and the full set of transcripts, with a certified translation if the original is not in German or English, and recent proof of language level; check with each university whether certified copies are required",
+     "proposedValue": null,
+     "evidence": "Please check with the requirements of the according University whether certified copies are required.",
+     "evidenceFile": "agent_pages/daad_epos_2027_db_textContent.txt",
+     "url": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?detail=50076777"
+    },
+    {
+     "field": "deadlineLabel",
+     "current": "Ouverture estimée — une date limite par cursus, du printemps 2026 à fin janvier 2027 selon le programme choisi",
+     "proposedFr": "Candidatures en cours selon les cursus — aucune date commune : chaque cursus fixe sa date limite, à lire sur son propre site (dates estimées entre le printemps 2026 et fin janvier 2027)",
+     "proposedEn": "Applications under way depending on the course — no common date: each course sets its own deadline, to be read on its own website (dates estimated between spring 2026 and late January 2027)",
+     "proposedValue": null,
+     "evidence": "Depending on chosen study programme; please check scholarship brochure or the website of your chosen study programme.",
+     "evidenceFile": "agent_pages/daad_epos_2027_db_textContent.txt",
+     "url": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?detail=50076777"
+    }
+   ],
+   "notes": "Les 5 sources sont lues cette fois, y compris le PDF des dates. Le cycle reste `forecast`/`estimated` avec `estimatedOpenAt` 2026-05-15 passé : exception connue (journal du 24/10 : pas de date limite centrale, le validateur exige une clôture confirmée pour `open`) — je ne propose pas de changement de statut, seulement un libellé qui ne dise plus « Ouverture estimée » six mois après. La fourchette « printemps 2026 – fin janvier 2027 » n'est publiée par aucune source DAAD : elle reste une estimation, à présenter comme telle. Requirements : la page demande aussi une « Completed and signed checklist » (absente de la fiche) et une lettre de motivation « with detailed reference to academic, professional and personal reasons » (la fiche dit « rattachée à l'emploi actuel »). FAQ officielle lue en plus (agent_pages/daad_epos_2027_faq.txt) : confirme steps[3] (« You will be informed by the according course… The majority of the selection process will be finished in March »). La liste PDF donne des durées de 12 à 24 mois hors cours d'allemand ; « 12 to 42 months » vient de la base de bourses."
+  }
+ ],
+ "readAt": "2026-11-30"
+}

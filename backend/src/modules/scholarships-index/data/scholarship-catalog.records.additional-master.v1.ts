@@ -65,7 +65,7 @@ export const VERIFIED_ADDITIONAL_MASTER_RECORDS_V1: VerifiedScholarshipCatalogRe
       cycle: 'https://knight-hennessy.stanford.edu/admission/preparing-your-applications/your-applications',
     },
     tags: ['master', 'usa', 'stanford', 'closed', 'leadership', 'fully-funded'],
-    checkedAt: '2026-10-24T07:15:00.000Z',
+    checkedAt: '2026-11-30T18:04:52.000Z',
   }),
   record({
     id: 'rhodes_southern_africa_2027',
@@ -131,7 +131,7 @@ export const VERIFIED_ADDITIONAL_MASTER_RECORDS_V1: VerifiedScholarshipCatalogRe
       cycle: 'https://www.rhodeshouse.ox.ac.uk/media/y4plyclm/southern-africa-information-for-candidates-document-2027-final.pdf',
     },
     tags: ['master', 'uk', 'oxford', 'southern-africa', 'closed', 'fully-funded'],
-    checkedAt: '2026-10-24T07:11:00.000Z',
+    checkedAt: '2026-11-30T18:04:20.000Z',
   }),
   record({
     id: 'eth_zurich_esop_2027',
@@ -141,7 +141,7 @@ export const VERIFIED_ADDITIONAL_MASTER_RECORDS_V1: VerifiedScholarshipCatalogRe
     levelLabel: ['Master ETH Zurich, hors MAS', 'ETH Zurich Master, excluding MAS'],
     fundingLabel: ['Financement complet des études et de la vie selon le barème ESOP', 'Full study and living funding under the ESOP terms'],
     fundingType: 'fully_funded',
-    deadlineLabel: ['Prochain cycle confirmé — 1er au 30 novembre 2026 à 11 h 59 CET', 'Confirmed next cycle — 1 to 30 November 2026 at 11:59 CET'],
+    deadlineLabel: ['Clôturé — les candidatures ESOP 2027–2028 ont fermé le 30 novembre 2026 à 11 h 59 CET ; date du prochain cycle non publiée', 'Closed — ESOP 2027–2028 applications closed on 30 November 2026 at 11:59 CET; next cycle date not published'],
     description: [
       'Programme d’excellence d’ETH Zurich combinant bourse, mentorat et réseau pour environ 60 nouveaux étudiants de Master en 2027–2028.',
       'ETH Zurich excellence programme combining scholarship, mentorship and network support for approximately 60 new Master students in 2027–2028.',
@@ -177,7 +177,10 @@ export const VERIFIED_ADDITIONAL_MASTER_RECORDS_V1: VerifiedScholarshipCatalogRe
     ],
     cycle: {
       academicYear: '2027-2028',
-      status: 'forecast',
+      // Relu le 30/11/2026 à 18:04 UTC : la fenêtre publiée (« Nov, 1 - Nov, 30
+      // 2026, 11.59h, MEZ ») est passée ; `closed` découle de la date et de
+      // l'heure publiées, la page n'annonce aucun cycle suivant.
+      status: 'closed',
       dateConfidence: 'confirmed',
       opensAt: '2026-11-01T00:00:00.000Z',
       closesAt: '2026-11-30T10:59:00.000Z',
@@ -190,8 +193,8 @@ export const VERIFIED_ADDITIONAL_MASTER_RECORDS_V1: VerifiedScholarshipCatalogRe
       application: 'https://ethz.ch/students/en/studies/financial/scholarships/excellencescholarship.html',
       cycle: 'https://ethz.ch/students/en/studies/financial/scholarships/excellencescholarship.html',
     },
-    tags: ['master', 'switzerland', 'eth-zurich', 'future-cycle', 'fully-funded'],
-    checkedAt: '2026-10-24T07:11:00.000Z',
+    tags: ['master', 'switzerland', 'eth-zurich', 'closed', 'fully-funded'],
+    checkedAt: '2026-11-30T18:04:20.000Z',
   }),
   record({
     id: 'jj_wbgsp_2027_forecast',
@@ -258,6 +261,6 @@ export const VERIFIED_ADDITIONAL_MASTER_RECORDS_V1: VerifiedScholarshipCatalogRe
       cycle: 'https://www.worldbank.org/en/programs/scholarships/jj-wbgsp',
     },
     tags: ['master', 'development', 'world-bank', 'forecast', 'fully-funded'],
-    checkedAt: '2026-10-24T07:11:00.000Z',
+    checkedAt: '2026-11-30T18:04:20.000Z',
   }),
 ];
