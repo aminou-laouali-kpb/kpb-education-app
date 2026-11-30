@@ -27,6 +27,11 @@ export function recordAsOf(
   }
   if (cycle.status !== 'closed' || !cycle.closesAt) return record;
   if (new Date(cycle.closesAt).getTime() <= now.getTime()) return record;
+  // Close aujourd'hui, mais pas encore ouverte à `now` (ETH ESOP : ouverte le
+  // 01/11, close le 30/11/2026) : à cette date, elle était encore à venir.
+  if (cycle.opensAt && new Date(cycle.opensAt).getTime() > now.getTime()) {
+    return { ...record, cycle: { ...cycle, status: 'forecast' } };
+  }
   return { ...record, cycle: { ...cycle, status: 'open' } };
 }
 
