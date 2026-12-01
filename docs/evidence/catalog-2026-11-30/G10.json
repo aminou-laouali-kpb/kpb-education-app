@@ -1,0 +1,71 @@
+{
+ "group": "G10",
+ "readAt": "2026-11-30",
+ "records": [
+  {
+   "catalogId": "qatar_university_international_2027_forecast",
+   "verdict": "confirmed",
+   "readAt": "2026-11-30T18:13:38Z",
+   "cycleToday": "Seul le calendrier Spring 2027 (bourses résidents, employés, étudiants actuels) est publié ; aucune fenêtre International Students Scholarship pour Fall 2027.",
+   "sources": [
+    {
+     "kind": "overview",
+     "url": "https://www.qu.edu.qa/en-us/students/admission/scholarships/Pages/types.aspx",
+     "readVia": "curl",
+     "textFile": "txt/8def81dab7.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "Qatar University offers this scholarship to international students who apply to undergraduate programs",
+     "replacementUrl": null,
+     "note": "Redirige vers /students/admission/scholarships#scholarships-types."
+    },
+    {
+     "kind": "eligibility",
+     "url": "https://www.qu.edu.qa/en-us/students/admission/scholarships/Pages/types.aspx",
+     "readVia": "curl",
+     "textFile": "txt/8def81dab7.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "A minimum high school average of 95%.",
+     "replacementUrl": null,
+     "note": "Admission finale, critères du collège, non-cumul, GPA 3.0 et 12 heures : inchangés."
+    },
+    {
+     "kind": "benefits",
+     "url": "https://www.qu.edu.qa/en-us/students/admission/scholarships/Pages/types.aspx",
+     "readVia": "curl",
+     "textFile": "txt/8def81dab7.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "Annual round trip air fare ticket",
+     "replacementUrl": null,
+     "note": "Scolarité, manuels, 500 QR, logement et transport, permis de résidence : inchangés."
+    },
+    {
+     "kind": "application",
+     "url": "https://www.qu.edu.qa/en-us/students/admission/undergraduate/apply",
+     "readVia": "curl",
+     "textFile": "txt/ae94c2c8cc.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "Pay the application fee (QR 200) through the online admission application.",
+     "replacementUrl": null,
+     "note": "Redirige vers /students/admission/apply. Copie certifiée du relevé et originaux après admission toujours exigés."
+    },
+    {
+     "kind": "cycle",
+     "url": "https://www.qu.edu.qa/en-us/students/admission/scholarships/Pages/scholarships-timeline.aspx",
+     "readVia": "curl",
+     "textFile": "txt/8def81dab7.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "Timeline to apply for scholarship in Spring 2027 semester",
+     "replacementUrl": null,
+     "note": "Redirige vers /students/admission/scholarships#scholarship-timeline. Aucune date Fall 2027 : forecast/estimated reste juste."
+    }
+   ],
+   "corrections": [],
+   "notes": "Relue par le rédacteur après le rapport G4 (verdict unreadable). Le serveur www.qu.edu.qa n'envoie pas son certificat intermédiaire (DigiCert Global G2 TLS RSA SHA256 2020 CA1) ; il a été téléchargé à l'adresse AIA publiée dans le certificat (cacerts.digicert.com) et ajouté au magasin de confiance de curl, comme le fait un navigateur. La vérification TLS n'a jamais été désactivée."
+  }
+ ]
+}

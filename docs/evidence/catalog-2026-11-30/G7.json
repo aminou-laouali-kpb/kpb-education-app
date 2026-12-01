@@ -1,0 +1,308 @@
+{
+ "group": "G7",
+ "records": [
+  {
+   "catalogId": "rhodes_southern_africa_2027",
+   "verdict": "confirmed",
+   "readAt": "2026-11-30T18:04:20Z",
+   "cycleToday": "Clos : la page Rhodes indique que les candidatures sont fermées et rouvriront en 2027 pour une entrée à Oxford en 2028 ; aucune date du prochain cycle publiée.",
+   "sources": [
+    {
+     "kind": "overview",
+     "url": "https://www.rhodeshouse.ox.ac.uk/scholarships/the-rhodes-scholarship/",
+     "readVia": "snapshot",
+     "textFile": "txt/717921972c.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "Applications for the Rhodes Scholarship are now closed. You can sign up to our mailing list to be notified when applications reopen in 2027, for entry to University of Oxford in 2028.",
+     "replacementUrl": null,
+     "note": ""
+    },
+    {
+     "kind": "eligibility",
+     "url": "https://www.rhodeshouse.ox.ac.uk/media/y4plyclm/southern-africa-information-for-candidates-document-2027-final.pdf",
+     "readVia": "snapshot",
+     "textFile": "txt/1a1ea55bef.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "Nationality/citizenship: You must be a citizen or legal permanent resident of South Africa,",
+     "replacementUrl": null,
+     "note": "PDF 2027 inchangé : 5 ans sur 10, 19 ans / moins de 25 au 01/10/2027, Licence avant juillet 2027, First Class ou GPA 3,70/4,0, 4 référents, CV 2 pages."
+    },
+    {
+     "kind": "benefits",
+     "url": "https://www.rhodeshouse.ox.ac.uk/scholarships/the-rhodes-scholarship/",
+     "readVia": "snapshot",
+     "textFile": "txt/717921972c.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "For the 2025-26 academic year, the stipend is £20,400 per annum (£1,700 per month) from which Scholars pay all living expenses, including accommodation.",
+     "replacementUrl": null,
+     "note": "Le montant publié reste celui de 2025-26, comme dans la fiche."
+    },
+    {
+     "kind": "application",
+     "url": "https://www.rhodeshouse.ox.ac.uk/scholarships/the-rhodes-scholarship/",
+     "readVia": "snapshot",
+     "textFile": "txt/717921972c.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "Rhodes Scholars come to the UK for two or more years and can apply to study most full-time postgraduate courses in almost any field offered by Oxford University.",
+     "replacementUrl": null,
+     "note": ""
+    },
+    {
+     "kind": "cycle",
+     "url": "https://www.rhodeshouse.ox.ac.uk/media/y4plyclm/southern-africa-information-for-candidates-document-2027-final.pdf",
+     "readVia": "snapshot",
+     "textFile": "txt/1a1ea55bef.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "Applications Close: 23:59 SAST, Monday 03 August 2026",
+     "replacementUrl": null,
+     "note": "Ouverture 00:01 SAST 01/06/2026 (= 2026-05-31T22:01Z) et clôture 23:59 SAST 03/08/2026 (= 21:59Z) : identiques à la fiche. Références : 23:59 SAST 17/08/2026."
+    }
+   ],
+   "corrections": [],
+   "notes": "Rien à changer sur le fond. Remarque de style facultative (non comptée comme correction) : le libellé dit « les références restent attendues jusqu’au 17 août 2026 » / « references remain due until 17 August 2026 », formulation au présent pour une date passée depuis plus de trois mois ; un rédacteur peut la passer au passé ou la retirer. « Prochain cycle attendu vers juin 2027 » reste une attente : la source dit seulement « reopen in 2027, for entry to University of Oxford in 2028 », sans date."
+  },
+  {
+   "catalogId": "eth_zurich_esop_2027",
+   "verdict": "needs_changes",
+   "readAt": "2026-11-30T18:04:20Z",
+   "cycleToday": "La seule fenêtre ESOP publiée (1er–30 novembre 2026, 11.59h MEZ = 11:59 CET = 10:59 UTC) est échue depuis ce matin ; la page n’annonce aucune autre date (pas de 15 décembre pour ESOP) ni de cycle suivant.",
+   "sources": [
+    {
+     "kind": "overview",
+     "url": "https://ethz.ch/students/en/studies/financial/scholarships/excellencescholarship.html",
+     "readVia": "snapshot",
+     "textFile": "txt/41e41a5808.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "The Excellence Scholarship & Opportunity Programme (ESOP) supports students with a scholarship, mentorship and a network of the ETH Foundation.",
+     "replacementUrl": null,
+     "note": ""
+    },
+    {
+     "kind": "eligibility",
+     "url": "https://ethz.ch/students/en/studies/financial/scholarships/excellencescholarship.html",
+     "readVia": "snapshot",
+     "textFile": "txt/41e41a5808.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "If you are already enrolled in a Master's degree programme, or hold a Master degree, you are not eligible for ESOP.",
+     "replacementUrl": null,
+     "note": ""
+    },
+    {
+     "kind": "benefits",
+     "url": "https://ethz.ch/students/en/studies/financial/scholarships/excellencescholarship.html",
+     "readVia": "snapshot",
+     "textFile": "txt/41e41a5808.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "The Excellence Scholarship/ESOP consists of a scholarship covering living and study expenses (CHF 12'000 per semester, from HS27 onwards 13'500 CHF) as well as a tuition fee waiver.",
+     "replacementUrl": null,
+     "note": ""
+    },
+    {
+     "kind": "application",
+     "url": "https://ethz.ch/students/en/studies/financial/scholarships/excellencescholarship.html",
+     "readVia": "snapshot",
+     "textFile": "txt/41e41a5808.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "ESOP applications are supplied via eApply (online Master application).",
+     "replacementUrl": null,
+     "note": ""
+    },
+    {
+     "kind": "cycle",
+     "url": "https://ethz.ch/students/en/studies/financial/scholarships/excellencescholarship.html",
+     "readVia": "snapshot",
+     "textFile": "txt/41e41a5808.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "The next application window is open Nov, 1 - Nov, 30 2026, 11.59h, MEZ for a start in the Master programme in HS27.",
+     "replacementUrl": null,
+     "note": "Page relue aussi en direct par curl à 18:03 UTC (agent_pages/eth_zurich_esop_2027_cycle.txt) : texte identique, toujours rédigé au présent (« is open ») alors que l’heure est passée. Version allemande (agent_pages/eth_zurich_esop_2027_cycle_de.txt) : « Das nächste Bewerbungsfenster ist geöffnet vom 1. bis 30. November (MEZ 11.59 Uhr) 2026 ». MEZ = heure d’Europe centrale (UTC+1) ; 11.59 = fin de matinée, donc closesAt 2026-11-30T10:59:00Z est correct."
+    }
+   ],
+   "corrections": [
+    {
+     "field": "cycle.status",
+     "current": "forecast",
+     "proposedFr": null,
+     "proposedEn": null,
+     "proposedValue": "closed",
+     "evidence": "The next application window is open Nov, 1 - Nov, 30 2026, 11.59h, MEZ for a start in the Master programme in HS27.",
+     "evidenceFile": "txt/41e41a5808.txt",
+     "url": "https://ethz.ch/students/en/studies/financial/scholarships/excellencescholarship.html"
+    },
+    {
+     "field": "deadlineLabel",
+     "current": "Prochain cycle confirmé — 1er au 30 novembre 2026 à 11 h 59 CET / Confirmed next cycle — 1 to 30 November 2026 at 11:59 CET",
+     "proposedFr": "Clôturé — les candidatures ESOP 2027–2028 ont fermé le 30 novembre 2026 à 11 h 59 CET ; date du prochain cycle non publiée",
+     "proposedEn": "Closed — ESOP 2027–2028 applications closed on 30 November 2026 at 11:59 CET; next cycle date not published",
+     "proposedValue": null,
+     "evidence": "November 1 - 30 (11.59 MEZ)",
+     "evidenceFile": "txt/41e41a5808.txt",
+     "url": "https://ethz.ch/students/en/studies/financial/scholarships/excellencescholarship.html"
+    },
+    {
+     "field": "tags",
+     "current": "['master', 'switzerland', 'eth-zurich', 'future-cycle', 'fully-funded']",
+     "proposedFr": null,
+     "proposedEn": null,
+     "proposedValue": "['master', 'switzerland', 'eth-zurich', 'closed', 'fully-funded']",
+     "evidence": "The next application window is open Nov, 1 - Nov, 30 2026, 11.59h, MEZ for a start in the Master programme in HS27.",
+     "evidenceFile": "txt/41e41a5808.txt",
+     "url": "https://ethz.ch/students/en/studies/financial/scholarships/excellencescholarship.html"
+    }
+   ],
+   "notes": "Correction sensible : la fenêtre a fermé aujourd’hui 30/11/2026 à 10:59 UTC ; relecture faite à 18:03 UTC, donc statut `closed`. opensAt/closesAt (2026-11-01 / 2026-11-30T10:59:00Z), dateConfidence `confirmed`, montants (13 500 CHF dès HS27), ~60 bourses, décision fin mars, entretien en février, pré-projet, deux référents : tous conformes, à ne pas modifier. La page ne mentionne aucune échéance au 15 décembre pour ESOP ; elle dit au contraire qu’il faut postuler dans la première fenêtre « November 1 - 30 (11.59 MEZ) ». La page elle-même n’écrit pas le mot « closed » : le statut découle de la date et de l’heure publiées. À noter pour le suivi : la fiche est restée `forecast` pendant tout le mois d’ouverture (aucune vague entre le 06/11 et aujourd’hui ne l’a passée à `open`). Les étapes (texte au présent, sans date) peuvent rester telles quelles."
+  },
+  {
+   "catalogId": "jj_wbgsp_2027_forecast",
+   "verdict": "confirmed",
+   "readAt": "2026-11-30T18:04:20Z",
+   "cycleToday": "Pas encore ouvert : la Banque mondiale annonce toujours la fenêtre 1 du 18 janvier au 26 février 2027 et la fenêtre 2 du 29 mars au 21 mai 2027.",
+   "sources": [
+    {
+     "kind": "overview",
+     "url": "https://www.worldbank.org/en/programs/scholarships/jj-wbgsp",
+     "readVia": "snapshot",
+     "textFile": "txt/0e1fa16b5e.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "Subject to available funding, JJ/WBGSP offers scholarships for 44 Participating Master’s Programs in 24 universities in the U.S., Europe, Africa, Oceania and Japan",
+     "replacementUrl": null,
+     "note": ""
+    },
+    {
+     "kind": "eligibility",
+     "url": "https://thedocs.worldbank.org/en/doc/fb18adc82a2cc6746503a520fe18a3f9-0050052026/original/2027-Application-Guidelines-for-DevelopingCountryNationals-W1.pdf",
+     "readVia": "snapshot",
+     "textFile": "txt/0636cdded1.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "application site by the Application Deadline: February 26, 2027 (for Window 1",
+     "replacementUrl": null,
+     "note": "Directives W1 « Updated August 2026 » : inchangées ; aucune heure de clôture publiée (20:59:59Z conservé). Les dix pays cités par la fiche figurent dans la liste."
+    },
+    {
+     "kind": "benefits",
+     "url": "https://www.worldbank.org/en/programs/scholarships/jj-wbgsp",
+     "readVia": "snapshot",
+     "textFile": "txt/0e1fa16b5e.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "In addition to the two-way air travel, scholars will receive a US $600 travel allowance for each trip;",
+     "replacementUrl": null,
+     "note": ""
+    },
+    {
+     "kind": "application",
+     "url": "https://www.worldbank.org/en/programs/scholarships/jj-wbgsp",
+     "readVia": "snapshot",
+     "textFile": "txt/0e1fa16b5e.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "The link to the JJ/WBGSP application form will only be communicated to candidates admitted unconditionally (except for finance) to one of the JJ/WBGSP participating master’s programs",
+     "replacementUrl": null,
+     "note": ""
+    },
+    {
+     "kind": "cycle",
+     "url": "https://www.worldbank.org/en/programs/scholarships/jj-wbgsp",
+     "readVia": "snapshot",
+     "textFile": "txt/0e1fa16b5e.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "Application Window #1 from January 18 to February 26, 2027",
+     "replacementUrl": null,
+     "note": "Fenêtre 2 : « Application Window #2 from March 29 to May 21, 2027 »."
+    }
+   ],
+   "corrections": [],
+   "notes": "Rien à changer : dates, statut `forecast`/`confirmed`, 44 Masters / 24 universités, avantages, critères et pièces conformes. La description porte la mention « relevé le 29/09/2026 », toujours exacte comme date du premier relevé. Prochaine relecture utile juste après le 18/01/2027 pour passer à `open`."
+  },
+  {
+   "catalogId": "ashesi_scholarship_2027",
+   "verdict": "needs_changes",
+   "readAt": "2026-11-30T18:04:20Z",
+   "cycleToday": "Aucune date 2027–2028 publiée ; le portail d’admission affiche pour l’année 2026/27 une échéance au 6 décembre 2026 à 23:59:59 GMT (et non plus le 16 novembre), cours débutant le 11 janvier 2027.",
+   "sources": [
+    {
+     "kind": "overview",
+     "url": "https://ashesi.edu.gh/scholarships/",
+     "readVia": "snapshot",
+     "textFile": "txt/cdc857d3e9.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "Based on the proven financial need, applicants are placed into one of four categories: Extreme Need, High Need, Medium Need or Low Need.",
+     "replacementUrl": null,
+     "note": ""
+    },
+    {
+     "kind": "eligibility",
+     "url": "https://admissions.ashesi.edu.gh/courses/course/257-first-year-student",
+     "readVia": "snapshot",
+     "textFile": "txt/baaa0bc232.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "We also do not accept scholarship and international applications for the Late Admissions period.",
+     "replacementUrl": null,
+     "note": "Portail lu sur l’instantané du jour (200, pas de blocage Sucuri) ; aucune nouvelle tentative lancée."
+    },
+    {
+     "kind": "benefits",
+     "url": "https://ashesi.edu.gh/scholarships/",
+     "readVia": "snapshot",
+     "textFile": "txt/cdc857d3e9.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "Some categories of scholarships cover not only the full tuition, but also cover housing, meals on campus, learning materials, and support for basic living expenses.",
+     "replacementUrl": null,
+     "note": ""
+    },
+    {
+     "kind": "application",
+     "url": "https://ashesi.edu.gh/how-to-apply/",
+     "readVia": "snapshot",
+     "textFile": "txt/fc1102876f.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "Please note that Ashesi does not grant merit-based scholarships for undergraduate programs.",
+     "replacementUrl": null,
+     "note": ""
+    },
+    {
+     "kind": "cycle",
+     "url": "https://ashesi.edu.gh/our-two-intake-cycle/",
+     "readVia": "snapshot",
+     "textFile": "txt/e931bb959a.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "students looking to join the September intake must submit all documents—including exam results—by the August deadline.",
+     "replacementUrl": null,
+     "note": "Quatre tours (juin, août, octobre, décembre) inchangés ; aucune date 2027–2028."
+    }
+   ],
+   "corrections": [
+    {
+     "field": "description",
+     "current": "… il publie une échéance datée du 16 novembre 2026 pour l’entrée de janvier 2027 (année 2026/27), les tours du cycle 2027–2028 restent donc estimés. / … it publishes a dated 16 November 2026 deadline for the January 2027 entry (2026/27 year), so the 2027–2028 rounds remain estimated.",
+     "proposedFr": "Aide financière propre à Ashesi University, entièrement fondée sur le besoin : l’université précise qu’elle n’accorde aucune bourse au mérite en Licence. Le portail officiel n’affiche pas encore de date pour 2027–2028 ; il publie désormais une échéance au 6 décembre 2026 (23 h 59 GMT) pour l’entrée de janvier 2027 (année 2026/27), tout en rappelant « January Intake (Deadline: Mid Nov) » et que les candidatures avec bourse ne sont pas acceptées en période « Late Admissions ». Les tours du cycle 2027–2028 restent donc estimés.",
+     "proposedEn": "Ashesi University’s own financial aid, entirely need-based: the university states it grants no merit scholarships for undergraduate programmes. The official portal does not yet publish a 2027–2028 date; it now publishes a 6 December 2026 (23:59 GMT) deadline for the January 2027 entry (2026/27 year), while still stating “January Intake (Deadline: Mid Nov)” and that scholarship applications are not accepted during the Late Admissions period. The 2027–2028 rounds therefore remain estimated.",
+     "proposedValue": null,
+     "evidence": "Application deadline Dec 6, 2026, 11:59:59 PM Greenwich Mean Time",
+     "evidenceFile": "txt/baaa0bc232.txt",
+     "url": "https://admissions.ashesi.edu.gh/courses/course/257-first-year-student"
+    }
+   ],
+   "notes": "Seule la date de l’échéance 2026/27 citée dans la description a changé (16/11/2026 → 06/12/2026 23:59:59 GMT sur le portail ; « Studies commence Jan 11, 2027 »). Le portail ne dit PAS si le 6 décembre correspond au tour 4 normal ou à la période « Late Admissions » (où bourses et candidats internationaux sont exclus) : la formulation proposée ne tranche pas, ne pas écrire qu’une demande de bourse reste possible jusqu’au 6 décembre. Le commentaire d’en-tête du fichier africa-bachelor.v1.ts cite aussi « Ashesi: 16 November 2026 » (commentaire de code, à aligner si le rédacteur le souhaite). Cycle (forecast / estimated, 01/09/2026 → 15/08/2027), libellé, avantages, critères, pièces, frais (25 US$ / 150 GHs), étapes : conformes. Détail non repris par la fiche, sans erreur : le portail exige un IB d’au moins 24 points et cite encore le « National Accreditation Board » là où la page how-to-apply dit GTEC."
+  }
+ ],
+ "readAt": "2026-11-30"
+}

@@ -141,7 +141,10 @@ describe('scholarships-catalog CLI', () => {
     // `verifiedAt`) : aucune clôture entre le 07/10 et le 24/10, les comptes
     // publiables ne bougent pas. 06/11 depuis la relecture de CMU-Africa :
     // Open Doors Russie, confirmée, est close depuis le 1er novembre.
-    const now = new Date('2026-11-07T08:00:00.000Z');
+    // 30/11 à 18:30 UTC depuis la relecture mensuelle du même jour (dernière
+    // lecture à 18:14 ; UP Mastercard, non relue, périme le 01/12 mais est déjà
+    // `closed`). ETH ESOP a clos le 30/11 à 10:59 UTC.
+    const now = new Date('2026-11-30T18:30:00.000Z');
 
     // POURQUOI CES CHIFFRES ONT CHANGÉ LE 20/08/2026 — 31 → 30 et 11 → 10.
     //
@@ -167,18 +170,20 @@ describe('scholarships-catalog CLI', () => {
     // de la porte de qualité, ce compte tombe à 25. « Les tests passent » ne
     // l'aurait pas montré.
     // 27 depuis le 06/11 : Open Doors Russie est close (1er novembre) ;
-    // 26 depuis le 07/11 : UofT Pearson est close (6 novembre).
-    it('publishes exactly the 26 eligible records of catalog 1.3.0', () => {
+    // 26 depuis le 07/11 : UofT Pearson est close (6 novembre) ;
+    // 25 depuis le 30/11 : ETH ESOP est close (30 novembre).
+    it('publishes exactly the 25 eligible records of catalog 1.3.0', () => {
       const decisions = SCHOLARSHIP_CATALOG_V1.records.map((_, index) =>
         decidePublication(rowFromRecord(index), now, false),
       );
       const published = decisions.filter((item) => item.publish).map((i) => i.id);
 
-      expect(published).toHaveLength(26);
+      expect(published).toHaveLength(25);
       expect(published).not.toContain('mccall_macbain_2027');
       expect(decisions.filter((item) => !item.publish).map((i) => i.id).sort()).toEqual([
         'chevening_2027',
         'daad_helmut_schmidt_2027',
+        'eth_zurich_esop_2027',
         'knight_hennessy_2027',
         'mccall_macbain_2027',
         'open_doors_russia_2027',
@@ -199,7 +204,9 @@ describe('scholarships-catalog CLI', () => {
     // 12 le même jour : Gates Cambridge et CMU-Africa entrent, dates confirmées ;
     // 13 depuis le 24/10 : le Swedish Institute publie ses dates 2027 ;
     // 12 depuis le 06/11 : Open Doors Russie, confirmée, est close ;
-    // 11 depuis le 07/11 : UofT Pearson, confirmée, est close.
+    // 11 depuis le 07/11 : UofT Pearson, confirmée, est close ;
+    // 11 encore le 30/11 : ETH ESOP, confirmée, est close, et UWC Tanzanie
+    // publie ses dates 2027 (confirmée).
     it('publishes only the 11 confirmed-date records under --confirmed-only', () => {
       const published = SCHOLARSHIP_CATALOG_V1.records
         .map((_, index) => decidePublication(rowFromRecord(index), now, true))

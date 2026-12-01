@@ -1,0 +1,266 @@
+{
+ "group": "G5",
+ "records": [
+  {
+   "catalogId": "mccall_macbain_2027",
+   "verdict": "confirmed",
+   "readAt": "2026-11-30T18:04:42Z",
+   "cycleToday": "Clos : la page « Apply » et le portail écrivent que les candidatures Summer/Fall 2027 sont fermées (international 19/08/2026, Canada/États-Unis 23/09/2026, 16 h ET) ; aucune date du cycle 2028 n'est publiée.",
+   "sources": [
+    {
+     "kind": "overview",
+     "url": "https://mccallmacbainscholars.org/",
+     "readVia": "snapshot",
+     "textFile": "txt/8b7bd22579.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "McCall MacBain Scholars connect with mentors and participate in an interdisciplinary leadership program while pursuing a fully funded master’s or professional degree at McGill University.",
+     "replacementUrl": null,
+     "note": "Attention : la page d'accueil affiche encore « Applications are open for Summer/Fall 2027 entry. » — bandeau périmé du site, contredit par /apply/ et par le portail. La fiche (closed) suit /apply/."
+    },
+    {
+     "kind": "eligibility",
+     "url": "https://mccallmacbainscholars.org/apply/",
+     "readVia": "snapshot",
+     "textFile": "txt/6bc8ea3860.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "You earned your first bachelor’s degree more than five years ago, and were 30 years or younger on January 1st, 2026",
+     "replacementUrl": null,
+     "note": "Les trois voies (août 2027, janvier 2021, 30 ans au 01/01/2026) et les 5 critères de sélection sont identiques à la fiche."
+    },
+    {
+     "kind": "benefits",
+     "url": "https://mccallmacbainscholars.org/faq/",
+     "readVia": "snapshot",
+     "textFile": "txt/eac4f839d0.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "a living stipend of $2,300 CAD per month during academic terms, a one-time relocation grant, and options for summer funding",
+     "replacementUrl": null,
+     "note": "2 300 CAD/mois, subvention de déménagement, jusqu'à 5 000 $ l'été, deux formulaires de référence, endossement : conformes. (La FAQ contient aussi une ancienne section archivée à 2 000 CAD — ignorée.)"
+    },
+    {
+     "kind": "application",
+     "url": "https://apply.mccallmacbainscholars.org/apply/",
+     "readVia": "snapshot",
+     "textFile": "txt/889efaf392.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "Applications are closed for the 2027 cohort of McCall MacBain Scholars. Applicants may check their status portal for updates.",
+     "replacementUrl": null,
+     "note": "Portail de candidature : message de fermeture seulement."
+    },
+    {
+     "kind": "cycle",
+     "url": "https://mccallmacbainscholars.org/apply/",
+     "readVia": "snapshot",
+     "textFile": "txt/6bc8ea3860.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "Students and graduates of universities located in other countries had the following deadline: August 19, 2026 4:00 PM Eastern Time",
+     "replacementUrl": null,
+     "note": "Citation à cheval sur plusieurs lignes du fichier (espaces normalisés). Même page : « Applications for Summer/Fall 2027 are closed. » et Canada/États-Unis « September 23, 2026 ». closesAt 2026-08-19T20:00Z = 16 h EDT, exact."
+    }
+   ],
+   "corrections": [],
+   "notes": "Rien à changer. Cycle suivant NON annoncé : aucune date 2027/2028 sur le site. La mention du libellé « prochain cycle attendu vers juin 2027, date non publiée » est une déduction du calendrier 2026 (« available online from June to August / September 2026 »), pas une annonce de la source ; elle est formulée comme telle, je la laisse, au rédacteur de décider s'il la garde. Anomalie du site à connaître : l'accueil dit encore « Applications are open »."
+  },
+  {
+   "catalogId": "schwarzman_scholars_2027",
+   "verdict": "confirmed",
+   "readAt": "2026-11-30T18:04:42Z",
+   "cycleToday": "Clos : la fenêtre de la classe 2027-2028 est fermée ; la candidature U.S./Global 2028-2029 est annoncée d'avril à septembre 2027 (mois seulement, aucun jour publié).",
+   "sources": [
+    {
+     "kind": "overview",
+     "url": "https://www.schwarzmanscholars.org/program-experience/",
+     "readVia": "snapshot",
+     "textFile": "txt/c946725fba.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "Schwarzman Scholars is a fully-funded, one-year master’s degree and leadership program at Tsinghua University in Beijing, China.",
+     "replacementUrl": null,
+     "note": ""
+    },
+    {
+     "kind": "eligibility",
+     "url": "https://www.schwarzmanscholars.org/admissions/application-instructions/",
+     "readVia": "snapshot",
+     "textFile": "txt/38d336d59c.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "Candidates must be at least 18 but not yet 29 years of age as of August 1 of their Schwarzman Scholars enrollment year",
+     "replacementUrl": null,
+     "note": "La règle est confirmée ; la page est désormais rédigée pour la classe 2028-2029 (1er août 2028). Les dates « 1er août 2027 » de la fiche découlent de la même règle appliquée à la classe 2027-2028, mais ne sont plus écrites telles quelles sur la page."
+    },
+    {
+     "kind": "benefits",
+     "url": "https://www.schwarzmanscholars.org/program-experience/",
+     "readVia": "snapshot",
+     "textFile": "txt/c946725fba.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "Scholars will receive a comprehensive scholarship, including: Tuition & Fees Room & Board in-country study tour Travel to and from Beijing Health Insurance Stipend for personal expenses",
+     "replacementUrl": null,
+     "note": "Citation sur plusieurs lignes (liste), espaces normalisés. Les six avantages de la fiche, mot pour mot."
+    },
+    {
+     "kind": "application",
+     "url": "https://www.schwarzmanscholars.org/admissions/application-instructions/",
+     "readVia": "snapshot",
+     "textFile": "txt/38d336d59c.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "The two required essays are a Leadership Essay (750 words) and a Statement of Purpose (500 words).",
+     "replacementUrl": null,
+     "note": "Aussi confirmés : bio 100 mots, CV 2 pages max, deux réponses courtes de 100 mots, trois recommandants hors famille, vidéo d'une minute recommandée non obligatoire, relevés traduits."
+    },
+    {
+     "kind": "cycle",
+     "url": "https://www.schwarzmanscholars.org/admissions/application-instructions/",
+     "readVia": "snapshot",
+     "textFile": "txt/38d336d59c.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "The application window for the class of 2027-2028 is now closed. The U.S. and Global application for the class of 2028-2029 will be open from April 2027 to September 2027.",
+     "replacementUrl": null,
+     "note": "Bloc « Next Selection Cycle » : Application Period: Apr 2027 - Sep 2027 ; Program Begins: Aug 2028. La date précise de clôture 2026 (9 septembre, 15 h EDT) n'apparaît plus sur la page : fait passé, non revérifiable aujourd'hui, inchangé."
+    }
+   ],
+   "corrections": [],
+   "notes": "Rien à changer : statut closed confirmé, et le libellé annonce déjà 2028-2029 « d'avril à septembre 2027 », exactement ce que publie la source. Aucun jour précis n'est publié pour 2027 : ne pas créer de fiche 2028-2029 datée pour l'instant. Pour information, la page précise aussi une fenêtre mars-mai 2027 pour les candidats de citoyenneté chinoise (hors public KPB)."
+  },
+  {
+   "catalogId": "si_global_professionals_2027_forecast",
+   "verdict": "confirmed",
+   "readAt": "2026-11-30T18:04:42Z",
+   "cycleToday": "À venir : le portail SI ouvre du 8 au 24 février 2027 (fermeture 14:59 CET le dernier jour) ; la page affiche « Opens for applications 8 February ». Candidature aux Masters en cours sur University Admissions jusqu'au 15 janvier 2027.",
+   "sources": [
+    {
+     "kind": "overview",
+     "url": "https://si.se/en/apply/scholarships/swedish-institute-scholarships-for-global-professionals/",
+     "readVia": "snapshot",
+     "textFile": "txt/ef56a94794.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "The scholarship supports full-time, one- or two-year master’s studies at Swedish universities within the following study fields:",
+     "replacementUrl": null,
+     "note": "34 pays (Sénégal et Maroc listés), quatre domaines : conformes."
+    },
+    {
+     "kind": "eligibility",
+     "url": "https://si.se/en/apply/scholarships/swedish-institute-scholarships-for-global-professionals/",
+     "readVia": "snapshot",
+     "textFile": "txt/ef56a94794.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "must have at least 3,000 hours of work experience prior to February 2027. You do not have to meet the requirement within one period of employment. The 3,000 hours must have been accumulated from a maximum of three employers.",
+     "replacementUrl": null,
+     "note": "Citoyenneté sans obligation de résidence, frais de scolarité dus, leadership, exclusions (Suède/UE, bourse SI antérieure) : conformes."
+    },
+    {
+     "kind": "benefits",
+     "url": "https://si.se/en/apply/scholarships/swedish-institute-scholarships-for-global-professionals/",
+     "readVia": "snapshot",
+     "textFile": "txt/ef56a94794.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "A monthly allowance of SEK 12,000 to cover your living expenses throughout the study period.",
+     "replacementUrl": null,
+     "note": "Voyage 15 000 SEK (10 000 pour six pays d'Europe orientale/Caucase), pas d'assurance, pas de famille, pas de frais University Admissions : conformes."
+    },
+    {
+     "kind": "application",
+     "url": "https://si.se/en/apply/scholarships/swedish-institute-scholarships-for-global-professionals/",
+     "readVia": "snapshot",
+     "textFile": "txt/ef56a94794.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "You must use SI’s provided template for CV 2027/2028. The CV should not exceed three pages.",
+     "replacementUrl": null,
+     "note": "Deux lettres de référence signées et tamponnées, preuve de travail/leadership, passeport, motivation dans le portail : conformes. Les modèles et la liste des Masters 2027/2028 sont maintenant en ligne (liens « here »)."
+    },
+    {
+     "kind": "cycle",
+     "url": "https://si.se/en/apply/scholarships/swedish-institute-scholarships-for-global-professionals/",
+     "readVia": "snapshot",
+     "textFile": "txt/ef56a94794.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "Submit your SI Scholarship application here between 8-24 February 2027. The application portal closes at 14:59 CET on the final day.",
+     "replacementUrl": null,
+     "note": "opensAt 2027-02-07T23:00Z (minuit CET le 8) et closesAt 2027-02-24T13:59Z (14:59 CET) exacts. Dates clés identiques : 16/10/2026-15/01/2027, 13/11/2026, 01/04/2027, 22/04/2027."
+    }
+   ],
+   "corrections": [],
+   "notes": "Toujours exact : forecast, ouverture 08/02/2027, clôture 24/02/2027 14:59 CET. Aucun champ faux. Retouches facultatives de rédaction, sans erreur de fond : (1) steps[0] dit « À publication de la liste » alors que la liste des Masters admissibles 2027/2028 est publiée depuis le 13/11/2026 (« Find the list of eligible master’s programmes for the Scholarship for Global professionals academic year 2027/2028 here. ») ; (2) la description porte « (relevé le 24/10/2026) », à actualiser si checkedAt est avancé. La page prévient : « The information may be subject to changes. »"
+  },
+  {
+   "catalogId": "daad_helmut_schmidt_2027",
+   "verdict": "confirmed",
+   "readAt": "2026-11-30T18:04:42Z",
+   "cycleToday": "Clos : l'appel 2027 (ST42, édition 05/2026, toujours le PDF en ligne) fixait la période du 1er juin au 31 juillet 2026 ; sélection en octobre-novembre 2026, réponses attendues en décembre 2026-janvier 2027. Aucun appel 2028 publié.",
+   "sources": [
+    {
+     "kind": "overview",
+     "url": "https://www.daad.de/en/information-services-for-higher-education-institutions/further-information-on-daad-programmes/ppgg/",
+     "readVia": "snapshot",
+     "textFile": "txt/370df8f78c.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "The Helmut-Schmidt-Programme supports future leaders from developing countries who strive to promote democracy and social justice.",
+     "replacementUrl": null,
+     "note": "Sept Masters listés, identiques à la fiche."
+    },
+    {
+     "kind": "eligibility",
+     "url": "https://static.daad.de/media/daad_de/pdfs_nicht_barrierefrei/in-deutschland-studieren-forschen-lehren/daad_helmut_schmidt_programme_current_announcement.pdf",
+     "readVia": "browser",
+     "textFile": "agent_pages/daad_helmut_schmidt_2027_eligibility.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "Candidates who have spent more than the past 15 months in a country not listed on the DAC list are not eligible.",
+     "replacementUrl": null,
+     "note": "PDF obtenu par navigation Playwright (téléchargement), converti avec pdftotext. Tiers supérieur, diplôme de six ans au plus (pas avant le 1er janvier 2020), second Master à argumenter : conformes."
+    },
+    {
+     "kind": "benefits",
+     "url": "https://static.daad.de/media/daad_de/pdfs_nicht_barrierefrei/in-deutschland-studieren-forschen-lehren/daad_helmut_schmidt_programme_current_announcement.pdf",
+     "readVia": "browser",
+     "textFile": "agent_pages/daad_helmut_schmidt_2027_benefits.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "scholarships (of currently € 992 per month) for master’s courses at German higher education institutions",
+     "replacementUrl": null,
+     "note": "Citation sur deux lignes du fichier (espaces normalisés). Assurance, forfaits voyage, subvention d'études, loyer/famille, cours d'allemand jusqu'à 4 mois obligatoire, 500 EUR sur place au 4e semestre de Social Protection : conformes."
+    },
+    {
+     "kind": "application",
+     "url": "https://static.daad.de/media/daad_de/pdfs_nicht_barrierefrei/in-deutschland-studieren-forschen-lehren/daad_helmut_schmidt_programme_current_announcement.pdf",
+     "readVia": "browser",
+     "textFile": "agent_pages/daad_helmut_schmidt_2027_application.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "Scholarship applications must be sent directly to the master’s courses.",
+     "replacementUrl": null,
+     "note": "Citation sur deux lignes (espaces normalisés). Checklist signée à la main, lettre unique de deux pages max, CV Europass, jusqu'à deux Masters, ne rien téléverser au DAAD sans nomination : conformes."
+    },
+    {
+     "kind": "cycle",
+     "url": "https://static.daad.de/media/daad_de/pdfs_nicht_barrierefrei/in-deutschland-studieren-forschen-lehren/daad_helmut_schmidt_programme_current_announcement.pdf",
+     "readVia": "browser",
+     "textFile": "agent_pages/daad_helmut_schmidt_2027_cycle.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "The application period for all seven higher education institutions is from 1 June until 31 July 2026.",
+     "replacementUrl": null,
+     "note": "Citation sur deux lignes (espaces normalisés). Pied de page : « ST42 Helmut-Schmidt-Programm – Stipendienausschreibung – 05/2026 » — même édition que le 31/10."
+    }
+   ],
+   "corrections": [],
+   "notes": "Les 5 sources sont lues, la fiche N'EST PAS unreadable. Accès au PDF static.daad.de aujourd'hui : curl avec User-Agent navigateur = 403 (« Request forbidden by administrative rules »), Playwright context.request.get = 503 (deux essais), navigation Playwright page.goto = téléchargement réussi (203 770 octets, PDF 6 pages). Pas d'anti-robot contourné : simple téléchargement par navigateur. Texte : agent_pages/daad_helmut_schmidt_2027_cycle.txt (copies _eligibility/_benefits/_application ; version mise en page : _call_layout.txt). Rien à changer. « Prochain appel attendu vers juin 2027 » dans le libellé est une déduction du rythme annuel, non publiée par le DAAD — formulée comme attente, laissée telle quelle. Pour la prochaine vague : utiliser directement la navigation navigateur pour ce PDF."
+  }
+ ],
+ "readAt": "2026-11-30"
+}

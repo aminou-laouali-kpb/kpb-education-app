@@ -47,8 +47,8 @@ export const VERIFIED_EUROPE_MASTER_RECORDS_V1: VerifiedScholarshipCatalogRecord
       ],
       fundingType: 'partially_funded',
       deadlineLabel: [
-        'Ouvert — on postule auprès d’un établissement français, dont la date limite interne tombe dès fin octobre (UTBM : 28 octobre 2026) et le plus souvent en novembre ; l’établissement dépose ensuite le dossier à Campus France au plus tard le 6 janvier 2027 (la page officielle cite aussi le 8 janvier : retenir le 6)',
-        'Open — you apply through a French institution, whose internal deadline falls as early as late October (UTBM: 28 October 2026) and most often in November; the institution then submits the file to Campus France by 6 January 2027 at the latest (the official page also mentions 8 January: rely on 6 January)',
+        'Ouvert côté Campus France jusqu’au 6 janvier 2027 inclus (dépôt par l’établissement français uniquement ; la page officielle cite aussi le 8 janvier : retenir le 6) — attention : les dates limites internes des établissements, fixées dès fin octobre et le plus souvent en novembre, sont pour la plupart déjà passées ; vérifier sans attendre auprès de l’établissement visé',
+        'Open on the Campus France side until 6 January 2027 inclusive (submission by the French institution only; the official page also mentions 8 January: rely on 6 January) — note: institutions’ internal deadlines, set from late October and most often in November, have mostly already passed; check with your target institution without delay',
       ],
       description: [
         'Bourse du ministère de l’Europe et des Affaires étrangères, gérée par Campus France, destinée à attirer les meilleurs étudiants étrangers dans les masters et diplômes d’ingénieur français. Point décisif : la candidature est déposée uniquement par l’établissement français qui présente l’étudiant, jamais par l’étudiant lui-même — l’étudiant doit donc se faire présélectionner par un établissement, plusieurs mois avant la date limite nationale. Un volet doctorat existe mais n’est pas couvert par cette fiche.',
@@ -192,7 +192,7 @@ export const VERIFIED_EUROPE_MASTER_RECORDS_V1: VerifiedScholarshipCatalogRecord
         'open',
       ],
       relatedFieldIds: ['d01', 'd02', 'd03', 'd04', 'd07', 'd08', 'd09'],
-      checkedAt: '2026-10-24T07:14:00.000Z',
+      checkedAt: '2026-11-30T18:08:00.000Z',
     }),
     record({
       id: 'daad_epos_2027',
@@ -212,8 +212,8 @@ export const VERIFIED_EUROPE_MASTER_RECORDS_V1: VerifiedScholarshipCatalogRecord
       ],
       fundingType: 'fully_funded',
       deadlineLabel: [
-        'Ouverture estimée — une date limite par cursus, du printemps 2026 à fin janvier 2027 selon le programme choisi',
-        'Estimated opening — one deadline per course, from spring 2026 to late January 2027 depending on the chosen programme',
+        'Candidatures en cours selon les cursus — aucune date commune : chaque cursus fixe sa date limite, à lire sur son propre site (dates estimées entre le printemps 2026 et fin janvier 2027)',
+        'Applications under way depending on the course — no common date: each course sets its own deadline, to be read on its own website (dates estimated between spring 2026 and late January 2027)',
       ],
       description: [
         'Bourses individuelles du DAAD pour des diplômés de pays en développement et émergents qui suivent un Master lié au développement dans une liste de cursus sélectionnés en Allemagne. Programme distinct du Helmut-Schmidt-Programme. Il n’existe aucune date limite unique : chaque cursus fixe la sienne, et la liste officielle du DAAD pour l’admission 2027/2028 inscrit littéralement « see website of the course » en face de chaque programme. Le dossier part directement à l’université, jamais au DAAD.',
@@ -293,8 +293,8 @@ export const VERIFIED_EUROPE_MASTER_RECORDS_V1: VerifiedScholarshipCatalogRecord
           'Confirmation of employment in the home country and, where possible, a guarantee of reemployment',
         ],
         [
-          'Copies certifiées des diplômes et des relevés de notes, avec traductions certifiées si nécessaire, et preuve du niveau de langue',
-          'Certified copies of degrees and transcripts, with certified translations where needed, and proof of language level',
+          'Copies des diplômes et de l’ensemble des relevés de notes, avec traduction certifiée si l’original n’est ni en allemand ni en anglais, et preuve récente du niveau de langue ; vérifier auprès de chaque université si des copies certifiées sont exigées',
+          'Copies of degree certificates and the full set of transcripts, with a certified translation if the original is not in German or English, and recent proof of language level; check with each university whether certified copies are required',
         ],
       ],
       steps: [
@@ -354,7 +354,7 @@ export const VERIFIED_EUROPE_MASTER_RECORDS_V1: VerifiedScholarshipCatalogRecord
         'estimated-open-date',
       ],
       relatedFieldIds: ['d02', 'd03', 'd04', 'd05', 'd08', 'd09'],
-      checkedAt: '2026-10-24T07:14:00.000Z',
+      checkedAt: '2026-11-30T18:08:00.000Z',
     }),
     record({
       id: 'erasmus_mundus_joint_masters_2027',
@@ -378,8 +378,8 @@ export const VERIFIED_EUROPE_MASTER_RECORDS_V1: VerifiedScholarshipCatalogRecord
       ],
       fundingType: 'fully_funded',
       deadlineLabel: [
-        'Ouverture estimée — un calendrier par consortium, généralement d’octobre 2026 à janvier 2027',
-        'Estimated opening — one calendar per consortium, generally October 2026 to January 2027',
+        'Pas de date commune — chaque consortium fixe son calendrier ; la plupart demandent un dépôt entre octobre 2026 et janvier 2027 : vérifier dès maintenant le site de chaque master',
+        'No common date — each consortium sets its own calendar; most require applications between October 2026 and January 2027: check each Master’s website now',
       ],
       description: [
         'Masters internationaux conçus et délivrés conjointement par au moins trois établissements de trois pays différents, avec des bourses complètes financées par la Commission européenne. Il n’existe ni candidature centralisée ni date limite commune : l’étudiant postule directement au consortium qui pilote le master choisi, chaque consortium publiant son propre calendrier et ses propres critères d’admission. Le catalogue officiel des masters est mis à jour chaque année, une nouvelle série de masters sélectionnés y étant ajoutée.',
@@ -421,8 +421,8 @@ export const VERIFIED_EUROPE_MASTER_RECORDS_V1: VerifiedScholarshipCatalogRecord
           'Being in the final year of a Bachelor is accepted, provided the degree is obtained before the Master starts',
         ],
         [
-          'Les bourses sont ouvertes aux étudiants du monde entier, sans condition de nationalité',
-          'Scholarships are open to students from all over the world, with no nationality condition',
+          'Les bourses sont ouvertes aux étudiants du monde entier, sans condition de nationalité ; seule exclusion publiée : les personnes résidant en Fédération de Russie (et dans les territoires d’Ukraine temporairement occupés, sauf ressortissants ukrainiens)',
+          'Scholarships are open to students from all over the world, with no nationality condition; the only published exclusion is for individuals residing in the Russian Federation (and in the temporarily occupied territories of Ukraine, except Ukrainian nationals)',
         ],
         [
           'Ne pas avoir déjà obtenu une bourse de master conjoint Erasmus Mundus',
@@ -531,6 +531,6 @@ export const VERIFIED_EUROPE_MASTER_RECORDS_V1: VerifiedScholarshipCatalogRecord
         'd09',
         'd11',
       ],
-      checkedAt: '2026-10-24T07:13:00.000Z',
+      checkedAt: '2026-11-30T18:04:37.000Z',
     }),
   ];
