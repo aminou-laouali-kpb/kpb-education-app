@@ -397,9 +397,9 @@ export const VERIFIED_SCHOLARSHIP_RECORDS_V1: VerifiedScholarshipCatalogRecord[]
       fundingType: 'partially_funded',
       applicationRequirement: 'separate_application',
       deadlineLabelFr:
-        'Pas encore ouvert — ouverture le 1er décembre 2026, clôture le 8 janvier 2027',
+        'Ouvert — clôture le 8 janvier 2027',
       deadlineLabelEn:
-        'Not yet open — opens 1 December 2026, closes 8 January 2027',
+        'Open — closes 8 January 2027',
       descriptionFr:
         'Sélection du comité national UWC Tanzanie pour un placement dans le réseau UWC. La nomination peut être entièrement ou partiellement financée après évaluation du besoin. Le comité national publie désormais les dates officielles de l’entrée 2027 : candidature en ligne du 1er décembre 2026 au 8 janvier 2027, activités de sélection les 30 et 31 janvier 2027 à Dar es Salaam et décisions finales le 22 février 2027.',
       descriptionEn:
@@ -462,7 +462,7 @@ export const VERIFIED_SCHOLARSHIP_RECORDS_V1: VerifiedScholarshipCatalogRecord[]
         'ib',
         'route-tanzania',
         'needs-based',
-        'forecast',
+        'open',
       ],
     },
     applicationSteps: [
@@ -512,10 +512,12 @@ export const VERIFIED_SCHOLARSHIP_RECORDS_V1: VerifiedScholarshipCatalogRecord[]
       // Relu le 30/11/2026 : le comité national publie les dates de l'entrée
       // 2027 (« Application open: December 1st, 2026 », « Application
       // deadline: January 8th, 2027 », sans heure). Elles remplacent
-      // l'estimation tirée du cycle précédent (8 déc. – 16 janv.). `forecast`
-      // le jour de la lecture : le formulaire n'ouvre que le 1er décembre —
-      // à passer `open` à la prochaine relecture.
-      status: 'forecast',
+      // l'estimation tirée du cycle précédent (8 déc. – 16 janv.).
+      // Passé `open` le 01/12/2026 à 08:01 UTC, sur la bannière d'accueil :
+      // « The application window is open! Deadline for applications is
+      // 08/01/2027 ». Seules l'accueil et « How to Apply » ont été rouvertes
+      // pour ce geste : `checkedAt` ne bouge pas.
+      status: 'open',
       dateConfidence: 'confirmed',
       opensAt: '2026-12-01T00:00:00.000Z',
       closesAt: '2027-01-08T20:59:59.000Z',
@@ -525,7 +527,7 @@ export const VERIFIED_SCHOLARSHIP_RECORDS_V1: VerifiedScholarshipCatalogRecord[]
       officialSource(
         'overview',
         'https://tz.uwc.org/',
-        'Tanzania UWC National Committee — official home page (announces opening on 1 Dec 2026)',
+        'Tanzania UWC National Committee — official home page (states the application window is open, deadline 8 Jan 2027)',
         CHECKED_AT_UWC_2026_11_30,
       ),
       officialSource(

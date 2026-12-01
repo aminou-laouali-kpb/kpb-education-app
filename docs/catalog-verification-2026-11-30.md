@@ -99,11 +99,11 @@ avantages et l'annonce éventuelle d'un appel 2028 ne sont pas relus.
 
 ## Proposé par les relecteurs, NON appliqué
 
-- **`uwc_tanzania_2027_forecast` et `taiwan_icdf_2027` ouvrent le 01/12/2026**,
-  le lendemain de la lecture. Elles restent `forecast` (vrai le 30/11) : à passer
-  `open` à la prochaine relecture. Le validateur ne signale pas un cycle
-  `forecast` dont l'ouverture confirmée est passée — York, UWC Burkina Faso et
-  ETH ESOP sont restés `forecast` tout novembre sans alerte.
+- `uwc_tanzania_2027_forecast` et `taiwan_icdf_2027` ouvraient le 01/12/2026,
+  le lendemain de la lecture : laissées `forecast` le 30/11, passées `open` le
+  01/12 (voir plus bas). Le validateur ne signale pas un cycle `forecast` dont
+  l'ouverture confirmée est passée — York, UWC Burkina Faso et ETH ESOP sont
+  restés `forecast` tout novembre sans alerte.
 - `uwc_burkina_faso` : l'âge est publié en dates de naissance (1er septembre
   2009 – 31 août 2011), compatible avec « 16 à 18 ans » ; la ligne est gardée
   pour ne pas décaler le critère d'âge structuré.
@@ -119,6 +119,24 @@ avantages et l'annonce éventuelle d'un appel 2028 ne sont pas relus.
   1er décembre 2026 », périmé dès le 02/12.
 - `erasmus_mundus` : passer en `open` reste impossible sans date de clôture
   confirmée (même décision que le 24/10 pour DAAD EPOS).
+
+## Suite du 01/12/2026 : UWC Tanzanie et TaiwanICDF passent `open`
+
+Les pages de cycle des deux fiches ont été rouvertes le 01/12 à 08:01 UTC
+(`curl`, 200) :
+
+| Fiche | Changement | Preuve |
+|---|---|---|
+| `uwc_tanzania_2027_forecast` | `forecast` → **`open`** ; libellé, tag | accueil : « The application window is open! Deadline for applications is 08/01/2027 » |
+| `taiwan_icdf_2027` | `forecast` → **`open`** ; libellé, tag | « (Application Dates: December 1, 2026 - March 15, 2027). » |
+
+- Tanzanie : à 08:01 UTC, la page « How to Apply » annonce encore que le lien
+  du formulaire « will be added here on 1 December 2026 » ; l'ouverture repose
+  sur la bannière d'accueil.
+- TaiwanICDF : aucune page n'écrit « now open » ; le statut découle de la
+  fenêtre publiée, comme la clôture d'ETH ESOP.
+- Seules ces pages ont été rouvertes : `checkedAt` ne bouge pas (même règle que
+  pour Chevening le 06/10).
 
 ## Rien à changer (pages relues, identiques à la fiche)
 

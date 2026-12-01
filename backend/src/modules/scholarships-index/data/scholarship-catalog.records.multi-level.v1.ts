@@ -417,7 +417,7 @@ export const VERIFIED_MULTI_LEVEL_RECORDS_V1: VerifiedScholarshipCatalogRecord[]
     levelLabel: ['Licence (pays diplomatiques seulement) et Master', 'Bachelor (diplomatic allies only) and Master'],
     fundingLabel: ['Financement complet selon le barème du programme', 'Comprehensive funding under the programme terms'],
     fundingType: 'fully_funded',
-    deadlineLabel: ['Prochain cycle confirmé — 1er décembre 2026 au 15 mars 2027', 'Confirmed next cycle — 1 December 2026 to 15 March 2027'],
+    deadlineLabel: ['Ouvert — candidatures du 1er décembre 2026 au 15 mars 2027', 'Open — applications from 1 December 2026 to 15 March 2027'],
     description: [
       'Programme de coopération internationale de TaiwanICDF pour des cursus partenaires en anglais. Pour l’Afrique, la Licence est limitée aux pays alliés diplomatiques indiqués ; le Master couvre une liste africaine plus large.',
       'TaiwanICDF international cooperation programme for partner degrees taught in English. In Africa, Bachelor eligibility is limited to listed diplomatic allies, while Master eligibility covers a broader African list.',
@@ -452,7 +452,11 @@ export const VERIFIED_MULTI_LEVEL_RECORDS_V1: VerifiedScholarshipCatalogRecord[]
     ],
     cycle: {
       academicYear: '2027-2028',
-      status: 'forecast',
+      // Passé `open` le 01/12/2026 à 08:01 UTC : les pages programme et
+      // « Apply Now » publient « Application Dates: December 1, 2026 - March
+      // 15, 2027 » ; le statut découle de la date publiée. Seules ces deux
+      // pages ont été rouvertes pour ce geste : `checkedAt` ne bouge pas.
+      status: 'open',
       dateConfidence: 'confirmed',
       opensAt: '2026-12-01T00:00:00.000Z',
       closesAt: '2027-03-15T20:59:59.000Z',
@@ -465,7 +469,7 @@ export const VERIFIED_MULTI_LEVEL_RECORDS_V1: VerifiedScholarshipCatalogRecord[]
       application: 'https://www.icdf.org.tw/wSite/ct?ctNode=31566&mp=2&xItem=69338',
       cycle: 'https://www.icdf.org.tw/wSite/ct?ctNode=31562&mp=2&xItem=12505',
     },
-    tags: ['bachelor', 'master', 'taiwan', 'icdf', 'future-cycle', 'fully-funded'],
+    tags: ['bachelor', 'master', 'taiwan', 'icdf', 'open', 'fully-funded'],
     checkedAt: '2026-11-30T18:05:29.000Z',
   }),
   record({
