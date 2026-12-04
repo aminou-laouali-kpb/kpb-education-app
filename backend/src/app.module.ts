@@ -50,6 +50,9 @@ import { AssistBridgeService } from './modules/assist-bridge/assist-bridge.servi
 import { CommunityEnabledGuard } from './modules/community/community.feature';
 import { ContentController } from './modules/content/content.controller';
 import { ContentService } from './modules/content/content.service';
+import { CourseAccessWebhookController } from './modules/courses/course-access-webhook.controller';
+import { CoursesController } from './modules/courses/courses.controller';
+import { CoursesService } from './modules/courses/courses.service';
 import { ParcoursController } from './modules/parcours/parcours.controller';
 import { ParcoursService } from './modules/parcours/parcours.service';
 import { ParcoursWeeklyService } from './modules/parcours/parcours-weekly.service';
@@ -259,6 +262,8 @@ import { SalonService } from './modules/salon/salon.service';
     AssistBridgeStudentController,
     ContentController,
     ParcoursController,
+    CoursesController,
+    CourseAccessWebhookController,
     DeviceTokensController,
     PushOpensController,
     PromotionsUnsubscribeController,
@@ -367,6 +372,7 @@ import { SalonService } from './modules/salon/salon.service';
     CommunityEnabledGuard,
     ContentService,
     ParcoursService,
+    CoursesService,
     ParcoursWeeklyService,
     OneSignalSenderService,
     FcmSenderService,

@@ -38,9 +38,17 @@ const _qaPath = 'docs/device-qa-build59.md';
 /// déployé après son envoi.
 const _production = '5332a128';
 
-/// La dernière migration du déploiement de la 58, et la seule de la 59.
+/// La dernière migration du déploiement de la 58, et la première de la 59
+/// (en production depuis le 13/11/2026). Les cours en ajoutent deux
+/// ([_courseMigrations59], décision du 04/12/2026).
 const _lastMigration58 = '20261108120000_case_message_client_id';
 const _migration59 = '20261109120000_case_message_case_created_idx';
+
+/// Les deux migrations du catalogue « Cours », dans l'ordre.
+const _courseMigrations59 = [
+  '20261128120000_course_catalog_access',
+  '20261204120000_course_pending_access',
+];
 
 const _reserveAddress = 40;
 const _reserveMethod = 120;
@@ -204,9 +212,16 @@ void main() {
           .allMatches(step)
           .map((m) => m.group(1)!)
           .toList();
-      expect(expected, ['-version: 2.3.1+58', '+version: 2.3.1+59']);
+      // Les cours (04/12/2026) ajoutent une dépendance native : les sons des
+      // quiz. Elle est nommée dans la checklist ET présente dans pubspec.yaml.
+      expect(expected, [
+        '-version: 2.3.1+58',
+        '+version: 2.3.1+59',
+        '+  just_audio: ^0.10.6',
+      ]);
       final pubspecLines = _read('pubspec.yaml').split('\n').toSet();
       expect(pubspecLines, contains('version: ${_pubspec().name}+59'));
+      expect(pubspecLines, contains('  just_audio: ^0.10.6'));
       expect(pubspecLines.contains('version: 2.3.1+58'), isFalse);
       final flatStep = _flat(step);
       // Les commits de la 59, nommés.
@@ -221,8 +236,11 @@ void main() {
       ]) {
         expect(flatStep, contains(commit));
       }
-      expect(flatStep,
-          contains('attendu : RIEN (aucune dépendance, aucun manifeste'));
+      expect(
+          flatStep,
+          contains('attendu : pubspec.lock et ios/Podfile.lock SEULEMENT, '
+              'pour just_audio'));
+      expect(flatStep, contains('aucun manifeste ne bouge depuis la 58'));
       expect(step, contains('ios/Podfile.lock'));
     });
 
@@ -260,16 +278,42 @@ void main() {
           _flat(_section(doc, '### 0.3')),
           contains(
               'plus rien ne se fusionne sur `main` et plus rien ne se déploie'));
-      // La seule migration de la 59, vérifiée sur le disque : une de plus ou
-      // de moins casse ce test.
+      // Les migrations de la 59, vérifiées sur le disque : une de plus ou de
+      // moins casse ce test.
       expect(step1, contains(_migration59));
+      for (final name in _courseMigrations59) {
+        expect(step1, contains(name));
+      }
       final migrations = Directory('backend/prisma/migrations')
           .listSync()
           .whereType<Directory>()
           .map((d) => d.uri.pathSegments.where((p) => p.isNotEmpty).last)
           .where((n) => n.compareTo(_lastMigration58) > 0)
           .toList();
-      expect(migrations, [_migration59]);
+      expect(migrations..sort(), [_migration59, ..._courseMigrations59]);
+      // Les migrations des cours sont additives : ni table, ni colonne, ni
+      // ligne supprimée.
+      for (final name in _courseMigrations59) {
+        final courseSql = _read('backend/prisma/migrations/$name/migration.sql')
+            .split('\n')
+            .where((l) => l.trim().isNotEmpty && !l.trim().startsWith('--'))
+            .join('\n')
+            .toUpperCase();
+        for (final destructive in [
+          'DROP TABLE',
+          'DROP COLUMN',
+          'DELETE FROM',
+          'TRUNCATE',
+        ]) {
+          expect(courseSql, isNot(contains(destructive)), reason: name);
+        }
+      }
+      // Un déploiement est de nouveau dû, drapeau fermé.
+      expect(
+          _flat(step1),
+          contains('**Les cours rendent un déploiement dû avant l\'archive '
+              '(04/12/2026).**'));
+      expect(_flat(step1), contains('`KPB_COURSES_ENABLED` reste à `false`'));
       // Additive : un index, rien d'autre.
       final sql = _read('backend/prisma/migrations/$_migration59/migration.sql')
           .split('\n')

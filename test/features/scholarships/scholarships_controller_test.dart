@@ -438,6 +438,25 @@ void main() {
       expect(controller.hasMore, isTrue);
     });
 
+    test('une fiche clôturée écartée de la liste n\'est pas comptée', () async {
+      final api = MockApiClient();
+      stubAny(
+        api,
+        (_) async => LiveScholarshipsPage(
+          items: <dynamic>[
+            scholarshipJson(1),
+            {...scholarshipJson(2), 'deadlineAt': '2020-01-01T00:00:00.000Z'},
+          ],
+          total: 2,
+          serverAppliedQuery: true,
+        ),
+      );
+      final controller = ScholarshipsController(apiClient: api, lang: 'fr');
+      await controller.loadInitial();
+      expect(controller.items.map((s) => s.id), ['sch-1']);
+      expect(controller.total, 1);
+    });
+
     test(
         'la feuille « Filtrer » part en UNE requête, avec statuts et '
         'financement ; rien ne part si rien ne change', () async {

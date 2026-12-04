@@ -242,6 +242,10 @@ services:
       # routes /scholarships/match/* (404 `{ disabled: true }` tant qu'il est
       # coupé). FERMÉ par défaut : livré éteint, ouvert à la bascule.
       - KPB_SCHOLARSHIP_MATCH_ENABLED=${KPB_SCHOLARSHIP_MATCH_ENABLED:-false}
+      - KPB_COURSES_ENABLED=${KPB_COURSES_ENABLED:-false}
+      # Entrée n8n des accès aux cours (formulaire → webhook). Vide = entrée
+      # fermée (404). Au moins 32 caractères, à garder secret.
+      - KPB_COURSE_ACCESS_WEBHOOK_SECRET=${KPB_COURSE_ACCESS_WEBHOOK_SECRET:-}
       - KPB_CASE_MESSAGING_ENABLED=${KPB_CASE_MESSAGING_ENABLED:-false}
       # Onboarding « la valeur d'abord » (chantier I3) : `features.onboardingV2`.
       # FERMÉ par défaut : l'ancien parcours reste servi tant qu'il est coupé.

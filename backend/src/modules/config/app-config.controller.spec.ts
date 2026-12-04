@@ -107,6 +107,7 @@ describe('AppConfigController', () => {
       homeParcours: true,
       homeCounselor: true,
       scholarshipMatch: false,
+      courses: false,
       onboardingV2: false,
       community: false,
       assistBridge: false,
@@ -830,6 +831,26 @@ describe('AppConfigController', () => {
       const opened = new AppConfigController().getAppConfig().features;
       expect(opened.scholarshipMatch).toBe(true);
       expect({ ...opened, scholarshipMatch: false }).toEqual(closed);
+    });
+  });
+
+  describe('courses — fermé par défaut', () => {
+    it('est fermé quand la variable est absente, vide ou mal tapée', () => {
+      for (const value of [undefined, '', 'false', '1', 'yes']) {
+        if (value === undefined) delete process.env.KPB_COURSES_ENABLED;
+        else process.env.KPB_COURSES_ENABLED = value;
+        expect(new AppConfigController().getAppConfig().features.courses).toBe(false);
+      }
+    });
+
+    it('s’ouvre sur « true » sans rien ouvrir d’autre', () => {
+      delete process.env.KPB_COURSES_ENABLED;
+      const closed = new AppConfigController().getAppConfig().features;
+      process.env.KPB_COURSES_ENABLED = 'true';
+      const opened = new AppConfigController().getAppConfig().features;
+      delete process.env.KPB_COURSES_ENABLED;
+      expect(opened.courses).toBe(true);
+      expect({ ...opened, courses: false }).toEqual(closed);
     });
   });
 

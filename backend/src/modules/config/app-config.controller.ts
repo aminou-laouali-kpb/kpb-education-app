@@ -417,6 +417,10 @@ export class AppConfigController {
         // même variable coupe les routes `/scholarships/match/*` (404
         // `{ disabled: true }`) : la carte et l'API s'allument ensemble.
         scholarshipMatch: enabled(process.env.KPB_SCHOLARSHIP_MATCH_ENABLED),
+        // Catalogue « Cours » (HSK 1 → 4) : l'entrée Outils, la carte de la
+        // page bourse CSC et l'espace Cours. FERMÉ par défaut — le code part
+        // éteint dans une build et s'ouvre ici, sans soumission store.
+        courses: enabled(process.env.KPB_COURSES_ENABLED),
         // Messagerie DANS le dossier (build 59) : la saisie élève et le fil.
         // FERMÉE par défaut : on l'ouvre quand l'équipe répond depuis
         // l'administration (`/admin/cases/:id/messages`). Fermée, l'app

@@ -174,9 +174,6 @@ mixin _SessionMixin on _AppControllerBase {
         ..clear()
         ..addAll(MockCatalog.scholarships);
     }
-    academyCourses
-      ..clear()
-      ..addAll(MockCatalog.academyCourses);
     _applyMvpCountryLock();
     // Sans synchro distante, l'état du catalogue est déjà définitif.
     if (!AppConfig.enableRemoteSync) catalogFirstSyncSettled = true;

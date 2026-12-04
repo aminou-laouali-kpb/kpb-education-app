@@ -101,6 +101,9 @@ class ScholarshipsController extends ChangeNotifier {
   /// quand on ne le connaît pas (backend ancien, données hors ligne).
   int? total;
 
+  /// Fiches servies par le serveur mais écartées par [_visible] (clôturées).
+  int _hiddenOnServer = 0;
+
   /// Non nul : la liste affichée vient du disque, faute de réseau, et date de
   /// cet instant (« Hors ligne — données du … »).
   DateTime? offlineSince;
@@ -183,7 +186,8 @@ class ScholarshipsController extends ChangeNotifier {
       }
       _filterStatusLocally =
           statusFilter.isNotEmpty && !page.serverAppliedQuery;
-      final parsed = _visible(_parse(page.items));
+      final all = _parse(page.items);
+      final parsed = _visible(all);
       _items
         ..clear()
         ..addAll(parsed);
@@ -192,7 +196,14 @@ class ScholarshipsController extends ChangeNotifier {
       hasMore = page.hasMore ?? page.items.length >= pageSize;
       // Un total que le serveur n'a pas calculé pour CE filtre (statut ignoré
       // par un backend ancien) serait faux : on ne l'affiche pas.
-      total = _filterStatusLocally ? null : page.total;
+      // Les fiches clôturées que [_visible] écarte ne sont pas comptées :
+      // « 2 bourses trouvées » au-dessus d'une seule carte faisait croire à
+      // une bourse perdue (vu en simulateur le 28/11/2026).
+      _hiddenOnServer = all.length - parsed.length;
+      final served = page.total;
+      total = _filterStatusLocally || served == null
+          ? null
+          : (served - _hiddenOnServer).clamp(parsed.length, served);
       offlineSince = null;
       unawaited(
         _cache.writeFirstPage(
@@ -329,9 +340,17 @@ class ScholarshipsController extends ChangeNotifier {
       final page = await _fetch(offset: _offset);
       if (generation != _requestGeneration) return;
       final knownIds = _items.map((item) => item.id).toSet();
-      final parsed = _visible(
-        _parse(page.items),
-      ).where((item) => knownIds.add(item.id)).toList(growable: false);
+      final all = _parse(page.items);
+      final visible = _visible(all);
+      final parsed = visible
+          .where((item) => knownIds.add(item.id))
+          .toList(growable: false);
+      final hiddenHere = all.length - visible.length;
+      if (hiddenHere > 0 && total != null) {
+        _hiddenOnServer += hiddenHere;
+        total =
+            (total! - hiddenHere).clamp(_items.length + parsed.length, total!);
+      }
       _items.addAll(parsed);
       _rememberAlerts(parsed);
       // Advance by the server page size rather than only unique rows; otherwise

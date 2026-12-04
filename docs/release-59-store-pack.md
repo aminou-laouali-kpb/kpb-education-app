@@ -177,6 +177,7 @@ Le tableau complet reste le **pack 57 §5**, qui liste désormais la clé de la 
 | Clé | Variable | Défaut | À la soumission de la 59 | Ouverture |
 |---|---|---|---|---|
 | `caseMessaging` | `KPB_CASE_MESSAGING_ENABLED` | fermé (`enabled`) | `false` | Après l'approbation, quand l'équipe est prête à répondre depuis l'administration : Actions → **VPS ops** → `case-messaging-on` (simulation, puis application) ; retour arrière `case-messaging-off`, qui agit même `dry_run` coché |
+| `courses` | `KPB_COURSES_ENABLED` | fermé | `false` | Ajout du 04/12/2026. Après la mise en vente de la 59, quand au moins le HSK 1 est importé (`npm run courses:import`) et publié dans l'administration : poser `KPB_COURSES_ENABLED=true` dans le `.env` du serveur puis recréer l'API (pas encore d'action **VPS ops** dédiée). Fermé, les routes élève des cours répondent 404 et l'app ne montre aucune entrée « Cours » |
 | `scholarshipMatch` | `KPB_SCHOLARSHIP_MATCH_ENABLED` | fermé | `false` | Inchangé : étape 4 du pack 57 §5 (nationalité, couverture d'au moins 90 %, recette en préproduction). C'est aussi lui qui montre la **carte invité** de la 59 : tant qu'il est fermé, elle n'apparaît pas |
 
 ---
@@ -190,4 +191,5 @@ Le tableau complet reste le **pack 57 §5**, qui liste désormais la clé de la 
 | La date d'ouverture de `caseMessaging`, et qui répond depuis l'administration (délai promis) | À VALIDER (propriétaire), **après l'approbation** | §5 ; checklist 59, §9 |
 | Une compétition ouverte pendant la revue (alors : notes à réécrire et recompter) | À VALIDER (propriétaire), **avant la soumission** | §3 |
 | L'état de la fiche de version 2.3.1 dans App Store Connect (créée pour la 57 ou la 58 ?) : y rattacher la 59 | À VALIDER (propriétaire) | checklist 59, §8 |
+| Les cours (ajout du 04/12/2026) : date d'ouverture de `courses` ; si le drapeau est ouvert **pendant** la revue, les « Notes for Review » (§3) doivent expliquer les cours réservés (accès donné gratuitement par l'équipe aux candidats suivis, aucun achat dans l'app, guideline 3.1.1) et fournir un compte de test qui a l'accès | À VALIDER (propriétaire), **avant la soumission** | §3, §5 ; checklist 59, §1 et §9 |
 | Les cas de `docs/device-qa-build59.md` | **Jamais joués sur appareil** : écrits d'après le code | Recette TestFlight / Play Internal |

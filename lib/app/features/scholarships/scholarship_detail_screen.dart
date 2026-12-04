@@ -28,6 +28,8 @@ import '../../core/models/community.dart';
 import '../community/hub/community_entity_section.dart';
 import '../../core/utils/external_link.dart';
 import '../../core/utils/whatsapp_utils.dart';
+import '../courses/courses_entry.dart';
+import '../courses/hsk_course_card.dart';
 
 class ScholarshipDetailScreen extends StatefulWidget {
   const ScholarshipDetailScreen({
@@ -482,6 +484,12 @@ class _ScholarshipDetailScreenState extends State<ScholarshipDetailScreen> {
         // « Mes 10 bourses » : le résultat du test pour CETTE
         // bourse, ou l'invitation à le faire (drapeau ouvert).
         ScholarshipMatchAssessmentBlock(scholarshipId: scholarship.id),
+        // Bourse en Chine / CSC : le niveau HSK demandé et l'accès aux cours.
+        if (CoursesEntry.isVisible &&
+            CoursesEntry.scholarshipNeedsHsk(scholarship)) ...[
+          const SizedBox(height: 10),
+          const HskCourseCard(),
+        ],
         const SizedBox(height: 10),
         // Dit d'emblée s'il y a quelque chose à faire (attribution automatique
         // ou candidature séparée) : le badge existait mais n'était posé nulle
