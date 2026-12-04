@@ -732,13 +732,16 @@ eef_flag_off() {
 #
 # Valeurs permises, relues dans le code qui les lit :
 #   KPB_REFERRAL_*_ENABLED, KPB_COMMUNITY_ENABLED, KPB_SCHOLARSHIP_MATCH_ENABLED,
-#   KPB_ONBOARDING_V2_ENABLED, KPB_CASE_MESSAGING_ENABLED : seule `true` ouvre
+#   KPB_ONBOARDING_V2_ENABLED, KPB_CASE_MESSAGING_ENABLED, KPB_COURSES_ENABLED,
+#   KPB_NEW_SCHOLARSHIP_PUSH_ENABLED, KPB_DAILY_CONTENT_ENABLED : seule `true` ouvre
 #     (app-config.controller.ts, `enabled`) ;
+#   KPB_COMMUNITY_NEW_POST_PUSH_ENABLED : seule `true` ouvre
+#     (community-notifications.service.ts, `envFlag`) — aucune clé servie ;
 #   KPB_ASSIST_BRIDGE_MODE : shadow (défaut) | on | off — `features.assistBridge`
 #     n'est vrai qu'à `on` (assist-bridge.config.ts) ;
 #   KPB_COMMUNITY_VERIF_BOT_MODE : review (défaut) | auto | off
 #     (community-verif-bot.config.ts).
-FLAGS57_ENV_RE='^KPB_(REFERRAL_(INSTALL_REFERRER|ONBOARDING_CODE|LEADERBOARD)_ENABLED|COMMUNITY_ENABLED|ASSIST_BRIDGE_MODE|COMMUNITY_VERIF_BOT_MODE|SCHOLARSHIP_MATCH_ENABLED|ONBOARDING_V2_ENABLED|CASE_MESSAGING_ENABLED)='
+FLAGS57_ENV_RE='^KPB_(REFERRAL_(INSTALL_REFERRER|ONBOARDING_CODE|LEADERBOARD)_ENABLED|COMMUNITY_ENABLED|ASSIST_BRIDGE_MODE|COMMUNITY_VERIF_BOT_MODE|SCHOLARSHIP_MATCH_ENABLED|ONBOARDING_V2_ENABLED|CASE_MESSAGING_ENABLED|COURSES_ENABLED|NEW_SCHOLARSHIP_PUSH_ENABLED|DAILY_CONTENT_ENABLED|COMMUNITY_NEW_POST_PUSH_ENABLED)='
 
 # Les drapeaux de la 57 dans le `.env` : des drapeaux publics, jamais un secret.
 show_flags57() {
@@ -808,7 +811,7 @@ show_state() {
   echo "── Ligne WhatsApp et avis servis à l'app (build 59 ; publics, affichés aux élèves) ──"
   grep -E '^KPB_APP_(WHATSAPP_NUMBER|NOTICE_(FR|EN|URL))=' .env || echo "(aucun : numéro compilé dans l'app, aucun avis)"
   echo
-  echo "── Drapeaux de la 57 dans le .env (parrainage, communauté, bots, « Mes 10 bourses », onboarding V2, messagerie du dossier) ──"
+  echo "── Drapeaux de la 57 dans le .env (parrainage, communauté, bots, « Mes 10 bourses », onboarding V2, messagerie du dossier, cours, annonces automatiques) ──"
   show_flags57
   echo
   show_push_state
@@ -1764,6 +1767,60 @@ case "$ACTION" in
 
   case-messaging-off)
     flag57_set KPB_CASE_MESSAGING_ENABLED false case-messaging-off close
+    ;;
+
+  courses-on)
+    # « Cours » (`features.courses` ET les routes élève /courses/*, fermées en 404
+    # sinon). L'ouvrir sans contenu montre une entrée vide : importer d'abord
+    # (`npm run courses:import`), publier dans l'administration, puis ouvrir
+    # (docs/cours-acces-eleves.md).
+    echo "Rappel : n'ouvrir qu'après l'import des cours et la publication de HSK 1 dans l'administration ; le retour arrière est courses-off."
+    flag57_set KPB_COURSES_ENABLED true courses-on open \
+      dist/modules/config/app-config.controller.js KPB_COURSES_ENABLED
+    ;;
+
+  courses-off)
+    flag57_set KPB_COURSES_ENABLED false courses-off close
+    ;;
+
+  new-scholarship-push-on)
+    # Annonce automatique « nouvelle bourse » à tous les comptes, à midi heure
+    # locale (docs/notifications-automatiques.md). Ouvrir fait partir de VRAIES
+    # notifications : toute bourse publique créée depuis moins de 14 jours est
+    # annoncée au passage suivant.
+    echo "Rappel : des notifications partent dès la prochaine heure d'envoi, pour chaque bourse publique créée depuis moins de 14 jours. Décision du propriétaire ; le retour arrière est new-scholarship-push-off."
+    flag57_set KPB_NEW_SCHOLARSHIP_PUSH_ENABLED true new-scholarship-push-on open \
+      dist/modules/config/app-config.controller.js KPB_NEW_SCHOLARSHIP_PUSH_ENABLED
+    ;;
+
+  new-scholarship-push-off)
+    flag57_set KPB_NEW_SCHOLARSHIP_PUSH_ENABLED false new-scholarship-push-off close
+    ;;
+
+  daily-content-on)
+    # Rendez-vous du jour : une notification par élève et par jour, à 18 h heure
+    # locale, au thème tournant (docs/notifications-automatiques.md).
+    echo "Rappel : chaque élève reçoit une notification par jour dès ce soir. Décision du propriétaire ; le retour arrière est daily-content-off."
+    flag57_set KPB_DAILY_CONTENT_ENABLED true daily-content-on open \
+      dist/modules/config/app-config.controller.js KPB_DAILY_CONTENT_ENABLED
+    ;;
+
+  daily-content-off)
+    flag57_set KPB_DAILY_CONTENT_ENABLED false daily-content-off close
+    ;;
+
+  community-new-post-push-on)
+    # Annonce d'une nouvelle publication de la communauté à ses membres (2 par
+    # membre et par 24 h). `/config/app` ne sert pas cette clé : la preuve est la
+    # valeur lue par le conteneur recréé.
+    echo "Rappel : chaque nouvelle publication visible est annoncée aux membres de la communauté. Décision du propriétaire ; le retour arrière est community-new-post-push-off."
+    warn_unless_true KPB_COMMUNITY_ENABLED "la communauté est fermée : aucune publication à annoncer."
+    flag57_set KPB_COMMUNITY_NEW_POST_PUSH_ENABLED true community-new-post-push-on open \
+      dist/modules/community/community-notifications.service.js KPB_COMMUNITY_NEW_POST_PUSH_ENABLED
+    ;;
+
+  community-new-post-push-off)
+    flag57_set KPB_COMMUNITY_NEW_POST_PUSH_ENABLED false community-new-post-push-off close
     ;;
 
   *)

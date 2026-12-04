@@ -20,6 +20,9 @@ const _scriptPath = '.github/scripts/vps-ops.sh';
 const _workflowPath = '.github/workflows/vps-ops.yml';
 const _controller = 'dist/modules/config/app-config.controller.js';
 const _verifBotConfig = 'dist/modules/community/community-verif-bot.config.js';
+const _communityNotifications =
+    'dist/modules/community/community-notifications.service.js';
+const _guardedFiles = {_controller, _verifBotConfig, _communityNotifications};
 
 /// Une action : la clé du `.env`, la valeur écrite, la clé `features.*` prouvée
 /// (null : `/config/app` ne la sert pas), si elle OUVRE (simulée par défaut), et
@@ -101,6 +104,34 @@ const _flags = <_Flag>[
       'caseMessaging', true, _controller, 'KPB_CASE_MESSAGING_ENABLED'),
   _Flag('case-messaging-off', 'KPB_CASE_MESSAGING_ENABLED', 'false',
       'caseMessaging', false),
+  // Cours et annonces automatiques (04/12/2026), même forme.
+  _Flag('courses-on', 'KPB_COURSES_ENABLED', 'true', 'courses', true,
+      _controller, 'KPB_COURSES_ENABLED'),
+  _Flag('courses-off', 'KPB_COURSES_ENABLED', 'false', 'courses', false),
+  _Flag(
+      'new-scholarship-push-on',
+      'KPB_NEW_SCHOLARSHIP_PUSH_ENABLED',
+      'true',
+      'newScholarshipAlerts',
+      true,
+      _controller,
+      'KPB_NEW_SCHOLARSHIP_PUSH_ENABLED'),
+  _Flag('new-scholarship-push-off', 'KPB_NEW_SCHOLARSHIP_PUSH_ENABLED', 'false',
+      'newScholarshipAlerts', false),
+  _Flag('daily-content-on', 'KPB_DAILY_CONTENT_ENABLED', 'true', 'dailyContent',
+      true, _controller, 'KPB_DAILY_CONTENT_ENABLED'),
+  _Flag('daily-content-off', 'KPB_DAILY_CONTENT_ENABLED', 'false',
+      'dailyContent', false),
+  _Flag(
+      'community-new-post-push-on',
+      'KPB_COMMUNITY_NEW_POST_PUSH_ENABLED',
+      'true',
+      null,
+      true,
+      _communityNotifications,
+      'KPB_COMMUNITY_NEW_POST_PUSH_ENABLED'),
+  _Flag('community-new-post-push-off', 'KPB_COMMUNITY_NEW_POST_PUSH_ENABLED',
+      'false', null, false),
 ];
 
 /// Un `.env` de production plausible : chaque drapeau de la 57 à son défaut, et
@@ -117,6 +148,10 @@ const _baseEnv = 'KPB_EEF_TEASER_ENABLED=true\n'
     'KPB_SCHOLARSHIP_MATCH_ENABLED=false\n'
     'KPB_ONBOARDING_V2_ENABLED=false\n'
     'KPB_CASE_MESSAGING_ENABLED=false\n'
+    'KPB_COURSES_ENABLED=false\n'
+    'KPB_NEW_SCHOLARSHIP_PUSH_ENABLED=false\n'
+    'KPB_DAILY_CONTENT_ENABLED=false\n'
+    'KPB_COMMUNITY_NEW_POST_PUSH_ENABLED=false\n'
     'POSTGRES_PASSWORD=s3cret\n';
 
 // ── Un faux `docker` ──────────────────────────────────────────────────────────
@@ -187,7 +222,7 @@ _Run _runOps(
           if (f.pattern != null) f.pattern!
       };
   final container = Directory('${root.path}/container')..createSync();
-  for (final file in {_controller, _verifBotConfig}) {
+  for (final file in _guardedFiles) {
     final patterns = _flags
         .where((f) => f.compiled == file && f.pattern != null)
         .map((f) => f.pattern!)
@@ -362,6 +397,9 @@ Map<String, Object?> _served(Map<String, Object?> over,
           'scholarshipMatch': false,
           'onboardingV2': false,
           'caseMessaging': false,
+          'courses': false,
+          'newScholarshipAlerts': false,
+          'dailyContent': false,
           ...over,
         }.entries)
           if (!absent.contains(e.key)) e.key: e.value,
@@ -526,6 +564,12 @@ void main() {
               .readAsStringSync(),
     };
 
+    final readers = {
+      'KPB_COMMUNITY_NEW_POST_PUSH_ENABLED': File(
+              'backend/src/modules/community/community-notifications.service.ts')
+          .readAsStringSync(),
+    };
+
     for (final f in _flags) {
       test('${f.action} : ${f.envKey}=${f.value} est une valeur reconnue', () {
         expect(compose, contains('- ${f.envKey}=\${${f.envKey}'),
@@ -533,7 +577,14 @@ void main() {
         final mode = modes[f.envKey];
         if (mode == null) {
           expect(f.value, anyOf('true', 'false'));
-          expect(controller, contains('process.env.${f.envKey}'));
+          // Lue par le contrôleur de `/config/app`, ou, pour une clé qu'il ne
+          // sert pas, par le service qui s'en sert.
+          final reader = readers[f.envKey];
+          if (reader == null) {
+            expect(controller, contains('process.env.${f.envKey}'));
+          } else {
+            expect(reader, contains("envFlag('${f.envKey}')"));
+          }
         } else {
           // Le type union du mode porte la valeur : une faute de frappe serait
           // ramenée au défaut par le serveur, en silence.
@@ -558,7 +609,7 @@ void main() {
     });
 
     test('les fichiers compilés visés par le garde existent en source', () {
-      for (final file in {_controller, _verifBotConfig}) {
+      for (final file in _guardedFiles) {
         expect(
             File('backend/src/${file.replaceFirst('dist/', '').replaceFirst('.js', '.ts')}')
                 .existsSync(),
@@ -781,6 +832,10 @@ void main() {
       expect(shown, contains('KPB_SCHOLARSHIP_MATCH_ENABLED=false'));
       expect(shown, contains('KPB_ONBOARDING_V2_ENABLED=false'));
       expect(shown, contains('KPB_CASE_MESSAGING_ENABLED=false'));
+      expect(shown, contains('KPB_COURSES_ENABLED=false'));
+      expect(shown, contains('KPB_NEW_SCHOLARSHIP_PUSH_ENABLED=false'));
+      expect(shown, contains('KPB_DAILY_CONTENT_ENABLED=false'));
+      expect(shown, contains('KPB_COMMUNITY_NEW_POST_PUSH_ENABLED=false'));
       expect(shown, isNot(contains('POSTGRES_PASSWORD')));
       // `show-state` passe par la même fonction.
       final showState =

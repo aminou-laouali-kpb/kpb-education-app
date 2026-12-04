@@ -151,6 +151,14 @@ void main() {
         'scholarship-match-off',
         'case-messaging-on',
         'case-messaging-off',
+        'courses-on',
+        'courses-off',
+        'new-scholarship-push-on',
+        'new-scholarship-push-off',
+        'daily-content-on',
+        'daily-content-off',
+        'community-new-post-push-on',
+        'community-new-post-push-off',
       ]) {
         expect(menuActions(), contains(action));
         expect(scriptBranches(), contains(action));

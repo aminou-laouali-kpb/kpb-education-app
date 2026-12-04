@@ -80,12 +80,16 @@ Ils s'appliquent à tout, sauf au message de l'équipe (réponse directe à l'é
 
 1. Vérifier d'abord, sur un vrai téléphone, qu'un push arrive (voir la recette de la 59).
    Tant que ce n'est pas prouvé, allumer ces variables n'envoie rien d'utile.
-2. `KPB_NEW_SCHOLARSHIP_PUSH_ENABLED=true` — peu d'envois, forte valeur.
-3. `KPB_DAILY_CONTENT_ENABLED=true` — un push par jour et par élève.
-4. `KPB_COMMUNITY_NEW_POST_PUSH_ENABLED=true` — seulement une fois la communauté ouverte.
+2. `KPB_NEW_SCHOLARSHIP_PUSH_ENABLED=true` — peu d'envois, forte valeur. Action
+   `new-scholarship-push-on`.
+3. `KPB_DAILY_CONTENT_ENABLED=true` — un push par jour et par élève. Action `daily-content-on`.
+4. `KPB_COMMUNITY_NEW_POST_PUSH_ENABLED=true` — seulement une fois la communauté ouverte. Action
+   `community-new-post-push-on`.
 
-Après chaque changement de variable : relancer le service `api`. Pour éteindre : remettre
-`false` et relancer.
+Chaque variable se pose depuis GitHub : Actions → **VPS ops** → choisir l'action. Une action
+`-on` simule d'abord (case « dry_run » cochée) ; décocher pour appliquer. Elle écrit la variable,
+relance le service `api` et vérifie que le serveur lit bien la nouvelle valeur. Pour éteindre :
+l'action `-off` du même nom, qui agit tout de suite.
 
 ## Ce qui n'est pas fait
 
