@@ -17,13 +17,18 @@ import '../../core/utils/external_link.dart';
 import 'course_quiz_screen.dart';
 
 /// Libellé d'un type de leçon du manifest (vocab, grammar, dialogue, exam).
-String courseLessonTypeLabel(String type) => switch (type) {
+/// Libellé d'un type de leçon : celui de l'app pour les types qu'elle
+/// connaît, sinon celui que sert le serveur ([served], déjà dans la langue
+/// de l'élève), sinon « Leçon ».
+String courseLessonTypeLabel(String type, {String? served}) => switch (type) {
       'vocab' => 'courses_type_vocab'.tr,
       'grammar' => 'courses_type_grammar'.tr,
       'dialogue' => 'courses_type_dialogue'.tr,
       'exam' || 'method' => 'courses_type_exam'.tr,
       'mock_exam' => 'courses_type_mock_exam'.tr,
-      _ => 'courses_type_lesson'.tr,
+      _ => (served != null && served.trim().isNotEmpty)
+          ? served
+          : 'courses_type_lesson'.tr,
     };
 
 /// Une leçon compte comme « vue » à 90 % de sa vidéo, ou à la fin.
@@ -529,7 +534,11 @@ class _CoursePlayerScreenState extends State<CoursePlayerScreen> {
       ),
       subtitle: Text(
         [
-          courseLessonTypeLabel(l.type),
+          courseLessonTypeLabel(
+            l.type,
+            served:
+                l.typeLabel == null ? null : controller.resolve(l.typeLabel!),
+          ),
           '${(l.durationSeconds / 60).ceil()} min',
           if (best != null)
             'courses_lesson_quiz_score'.trParams({'score': '$best'}),

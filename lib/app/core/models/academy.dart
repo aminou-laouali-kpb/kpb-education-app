@@ -23,6 +23,14 @@ enum CourseState {
       };
 }
 
+/// Un texte servi facultatif : `null` s'il est absent ou vide (l'app retombe
+/// alors sur son propre libellé).
+LocalizedText? _courseOptionalText(Object? value) {
+  if (value is! Map) return null;
+  final text = LocalizedText.fromJson(Map<String, dynamic>.from(value));
+  return text.fr.trim().isEmpty && text.en.trim().isEmpty ? null : text;
+}
+
 LocalizedText _courseText(Object? value) => value is Map
     ? LocalizedText.fromJson(Map<String, dynamic>.from(value))
     : const LocalizedText(fr: '', en: '');
@@ -43,11 +51,25 @@ class CourseSummary {
     required this.totalDurationSeconds,
     this.partCount = 0,
     this.guideMediaId,
+    this.trackTitle,
+    this.trackIntro,
+    this.trackRank,
+    this.pendingLessonCount = 0,
   });
 
   final String id;
   final String slug;
   final String track;
+
+  /// Titre, phrase d'introduction et rang de la famille, servis par le
+  /// serveur : une famille que cette version de l'app ne connaît pas
+  /// (l'anglais, demain une autre) s'affiche quand même correctement.
+  final LocalizedText? trackTitle;
+  final LocalizedText? trackIntro;
+  final int? trackRank;
+
+  /// Leçons dont la vidéo n'est pas encore en ligne (« N leçons à venir »).
+  final int pendingLessonCount;
   final int? level;
   final bool isReserved;
   final CourseState state;
@@ -75,6 +97,12 @@ class CourseSummary {
         totalDurationSeconds: _courseInt(json['totalDurationSeconds']),
         partCount: _courseInt(json['partCount']),
         guideMediaId: json['guideMediaId'] as String?,
+        trackTitle: _courseOptionalText(json['trackTitle']),
+        trackIntro: _courseOptionalText(json['trackIntro']),
+        trackRank: json['trackRank'] is num
+            ? (json['trackRank'] as num).toInt()
+            : null,
+        pendingLessonCount: _courseInt(json['pendingLessonCount']),
       );
 }
 
@@ -90,7 +118,12 @@ class CourseLesson {
     this.partIndex = 0,
     this.partTitle = const LocalizedText(fr: '', en: ''),
     this.quiz = const <CourseQuizQuestion>[],
+    this.typeLabel,
   });
+
+  /// Libellé du type de leçon servi par le serveur (« Écoute », « Révision »…),
+  /// pour les types que cette version de l'app ne connaît pas.
+  final LocalizedText? typeLabel;
 
   final String id;
   final String slug;
@@ -124,6 +157,7 @@ class CourseLesson {
       durationSeconds: _courseInt(json['durationSeconds']),
       partIndex: _courseInt(part['index']),
       partTitle: _courseText(part['title']),
+      typeLabel: _courseOptionalText(json['typeLabel']),
       quiz: rawQuiz is List
           ? rawQuiz
               .whereType<Map>()

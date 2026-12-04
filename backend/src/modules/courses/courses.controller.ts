@@ -6,8 +6,10 @@ import {
   Param,
   Patch,
   Post,
+  Query,
   Req,
   Res,
+  UseFilters,
   UseGuards,
 } from '@nestjs/common';
 import type { Response } from 'express';
@@ -18,8 +20,13 @@ import { AdminAuthGuard } from '../../common/guards/admin-auth.guard';
 import { RolesGuard } from '../../common/guards/roles.guard';
 import { StudentAuthGuard } from '../../common/guards/student-auth.guard';
 import type { AdminSessionUser } from '../auth/auth.service';
+import { CoursesDisabledFilter, CoursesEnabledGuard } from './courses.feature';
 import { CoursesService } from './courses.service';
-import { GrantCourseAccessDto, UpdateCourseDto } from './dto/course-admin.dto';
+import {
+  GrantCourseAccessDto,
+  SearchStudentsQueryDto,
+  UpdateCourseDto,
+} from './dto/course-admin.dto';
 
 /** `bytes=a-b`, `bytes=a-`, `bytes=-n` ; une seule plage. */
 export function parseByteRange(
@@ -48,13 +55,15 @@ type StudentRequest = { studentUser: { id: string } };
 type AdminRequest = { adminUser?: AdminSessionUser };
 
 // Catalogue « Cours » : connexion obligatoire pour l'élève (décision du
-// 28/11/2026), y compris pour le HSK 1 gratuit.
+// 28/11/2026), y compris pour le HSK 1 gratuit. Les routes élève sont fermées
+// (404 `courses_disabled`) tant que `KPB_COURSES_ENABLED` n'est pas ouvert.
 @Controller()
+@UseFilters(CoursesDisabledFilter)
 export class CoursesController {
   constructor(private readonly coursesService: CoursesService) {}
 
   @Get('content/courses')
-  @UseGuards(StudentAuthGuard)
+  @UseGuards(CoursesEnabledGuard, StudentAuthGuard)
   list(@Req() req: StudentRequest) {
     return this.coursesService.listForStudent(req.studentUser.id);
   }
@@ -63,6 +72,7 @@ export class CoursesController {
   // le lecteur audio de l'app les met en cache. L'empreinte n'est connue que
   // de qui a reçu les leçons.
   @Get('content/courses/media/:id')
+  @UseGuards(CoursesEnabledGuard)
   async media(
     @Param('id') id: string,
     @Req() req: { headers: Record<string, string | undefined> },
@@ -97,7 +107,7 @@ export class CoursesController {
   }
 
   @Get('content/courses/:slug')
-  @UseGuards(StudentAuthGuard)
+  @UseGuards(CoursesEnabledGuard, StudentAuthGuard)
   detail(@Param('slug') slug: string, @Req() req: StudentRequest) {
     return this.coursesService.getForStudent(req.studentUser.id, slug);
   }
@@ -107,6 +117,15 @@ export class CoursesController {
   @Roles(InternalRole.ContentManager, InternalRole.Admin, InternalRole.SuperAdmin)
   adminList() {
     return this.coursesService.listAdmin();
+  }
+
+  // Déclarée AVANT `admin/courses/:id/...` : recherche d'élèves par nom,
+  // prénom ou e-mail, avec leurs accès aux cours.
+  @Get('admin/courses/students')
+  @UseGuards(AdminAuthGuard, RolesGuard)
+  @Roles(InternalRole.ContentManager, InternalRole.Admin, InternalRole.SuperAdmin)
+  students(@Query() query: SearchStudentsQueryDto) {
+    return this.coursesService.searchStudents(query.q);
   }
 
   @Patch('admin/courses/:id')
@@ -136,6 +155,13 @@ export class CoursesController {
       input,
       req.adminUser?.email ?? 'unknown-admin',
     );
+  }
+
+  @Delete('admin/courses/pending-accesses/:pendingId')
+  @UseGuards(AdminAuthGuard, RolesGuard)
+  @Roles(InternalRole.ContentManager, InternalRole.Admin, InternalRole.SuperAdmin)
+  cancelPending(@Param('pendingId') pendingId: string) {
+    return this.coursesService.cancelPendingAccess(pendingId);
   }
 
   @Delete('admin/courses/accesses/:accessId')

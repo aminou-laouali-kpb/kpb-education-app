@@ -213,7 +213,9 @@ const Map<String, String> appTranslationsEn = {
   'courses_section_csca': 'CSCA test',
   'courses_csca_intro':
       'CSC scholarship applicants for a bachelor\'s degree take the CSCA. Maths is required for everyone: questions in English, no calculator.',
+  'courses_section_english': 'English',
   'courses_section_other': 'Other courses',
+  'courses_pending_lessons': '@count more lessons coming',
   'courses_goal_title': 'CSC scholarship goal: HSK 3 to 4',
   'courses_goal_body':
       'HSK 3 is required for a Bachelor (and the preparatory year), HSK 4 for a Master or a PhD. Move up one level at a time.',

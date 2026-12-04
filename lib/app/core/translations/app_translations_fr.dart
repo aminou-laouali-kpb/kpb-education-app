@@ -227,7 +227,9 @@ const Map<String, String> appTranslationsFr = {
   'courses_section_csca': 'Test CSCA',
   'courses_csca_intro':
       'Le CSCA est demandé aux candidats à la bourse CSC en Licence. Les maths sont obligatoires pour tous : énoncés en anglais, sans calculatrice.',
+  'courses_section_english': 'Anglais',
   'courses_section_other': 'Autres cours',
+  'courses_pending_lessons': '@count leçons à venir',
   'courses_goal_title': 'Objectif bourse CSC : HSK 3 à 4',
   'courses_goal_body':
       'Le niveau HSK 3 est demandé pour une Licence (et l\'année préparatoire), le niveau 4 pour un Master ou un Doctorat. Avance niveau par niveau.',

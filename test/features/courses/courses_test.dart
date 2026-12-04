@@ -481,6 +481,98 @@ void main() {
       expect(groups.first.courses.map((c) => c.slug), ['hsk-2', 'hsk-1']);
     });
 
+    test('une famille inconnue de l’app prend le rang servi par le serveur',
+        () {
+      final groups = groupCoursesByTrack([
+        CourseSummary.fromJson(
+          _course('z-1', 'available', track: 'zeta')..['trackRank'] = 1,
+        ),
+        CourseSummary.fromJson(
+          _course('anglais-1', 'available', track: 'english')
+            ..['trackRank'] = 2,
+        ),
+        CourseSummary.fromJson(_course('hsk-1', 'available')),
+      ]);
+      expect(groups.map((g) => g.track), ['hsk', 'zeta', 'english']);
+    });
+
+    test('titres et libellés : ceux de l’app, sinon ceux du serveur', () {
+      expect(courseTrackTitle('hsk', served: 'X'), 'courses_section_hsk');
+      expect(courseTrackTitle('english'), 'courses_section_english');
+      expect(courseTrackTitle('espagnol', served: 'Espagnol'), 'Espagnol');
+      expect(courseTrackTitle('espagnol'), 'courses_section_other');
+      expect(courseTrackIntro('csca'), 'courses_csca_intro');
+      expect(courseTrackIntro('english', served: 'Intro'), 'Intro');
+      expect(courseTrackIntro('hsk'), isNull);
+
+      expect(courseLessonTypeLabel('vocab', served: 'X'), 'courses_type_vocab');
+      expect(courseLessonTypeLabel('listening', served: 'Écoute'), 'Écoute');
+      expect(courseLessonTypeLabel('listening'), 'courses_type_lesson');
+      expect(courseLessonTypeLabel('listening', served: ' '),
+          'courses_type_lesson');
+    });
+
+    test('modèle : champs servis lus, absents tolérés (ancien serveur)', () {
+      final old = CourseSummary.fromJson(_course('hsk-1', 'available'));
+      expect(old.trackTitle, isNull);
+      expect(old.trackRank, isNull);
+      expect(old.pendingLessonCount, 0);
+      final recent = CourseSummary.fromJson(
+        _course('anglais-1', 'available', track: 'english')
+          ..addAll({
+            'trackTitle': {'fr': 'Anglais', 'en': 'English'},
+            'trackIntro': {'fr': '', 'en': ''},
+            'trackRank': 2,
+            'pendingLessonCount': 4,
+          }),
+      );
+      expect(recent.trackTitle?.fr, 'Anglais');
+      expect(recent.trackIntro, isNull);
+      expect(recent.trackRank, 2);
+      expect(recent.pendingLessonCount, 4);
+      final lesson = CourseLesson.fromJson({
+        'id': 'l',
+        'slug': 'l',
+        'type': 'listening',
+        'typeLabel': {'fr': 'Écoute', 'en': 'Listening'},
+        'youtubeVideoId': 'abcdefghijk',
+      });
+      expect(lesson.typeLabel?.en, 'Listening');
+      expect(CourseLesson.fromJson({'id': 'l'}).typeLabel, isNull);
+    });
+
+    testWidgets('famille servie par le serveur et leçons à venir : affichées', (
+      tester,
+    ) async {
+      final api = _MockApi();
+      when(api.listCourses).thenAnswer(
+        (_) async => [
+          CourseSummary.fromJson(_course('hsk-1', 'available')),
+          CourseSummary.fromJson(
+            _course('espagnol-1', 'available', track: 'espagnol', lessons: 3)
+              ..addAll({
+                'trackTitle': {'fr': 'Espagnol', 'en': 'Spanish'},
+                'trackIntro': {'fr': 'Bientôt complet.', 'en': 'Soon.'},
+                'trackRank': 5,
+                'pendingLessonCount': 7,
+              }),
+          ),
+        ],
+      );
+      await pumpTestApp(tester, child: CoursesScreen(apiClient: api));
+
+      expect(find.text('courses_section_other'), findsNothing);
+      expect(
+        find.byKey(const ValueKey('course-track-espagnol')),
+        findsOneWidget,
+      );
+      expect(
+        find.byKey(const ValueKey('course-pending-espagnol-1')),
+        findsOneWidget,
+      );
+      expect(find.byKey(const ValueKey('course-pending-hsk-1')), findsNothing);
+    });
+
     testWidgets('serveur sans les routes (404) : état vide, pas une erreur', (
       tester,
     ) async {

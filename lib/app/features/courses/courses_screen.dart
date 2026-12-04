@@ -194,6 +194,8 @@ class _CoursesScreenState extends State<CoursesScreen> {
                 _TrackHeader(
                   key: ValueKey<String>('course-track-${group.track}'),
                   track: group.track,
+                  servedTitle: _served(group.courses, (c) => c.trackTitle),
+                  servedIntro: _served(group.courses, (c) => c.trackIntro),
                 ),
               for (final course in group.courses) ...[
                 _CourseCard(
@@ -212,35 +214,77 @@ class _CoursesScreenState extends State<CoursesScreen> {
 }
 
 /// Cours rangés par famille : HSK d'abord, puis CSCA, puis le reste ; l'ordre
-/// du serveur est gardé à l'intérieur de chaque famille.
+/// du serveur est gardé à l'intérieur de chaque famille. Le rang servi par le
+/// serveur (`trackRank`) l'emporte : une famille ajoutée après la sortie de
+/// cette version prend la place que le serveur lui donne.
 List<({String track, List<CourseSummary> courses})> groupCoursesByTrack(
   List<CourseSummary> courses,
 ) {
-  const rank = {'hsk': 0, 'csca': 1};
+  const localRank = {'hsk': 0, 'csca': 1};
   final byTrack = <String, List<CourseSummary>>{};
   for (final c in courses) {
     byTrack.putIfAbsent(c.track, () => []).add(c);
   }
+  int rank(String track) {
+    for (final c in byTrack[track]!) {
+      if (c.trackRank != null) return c.trackRank!;
+    }
+    return localRank[track] ?? 99;
+  }
+
   final keys = byTrack.keys.toList()
     ..sort((a, b) {
-      final r = (rank[a] ?? 9).compareTo(rank[b] ?? 9);
+      final r = rank(a).compareTo(rank(b));
       return r != 0 ? r : a.compareTo(b);
     });
   return [for (final k in keys) (track: k, courses: byTrack[k]!)];
 }
 
+/// Titre d'une famille : celui de l'app pour les familles qu'elle connaît,
+/// sinon celui que sert le serveur ([served]), sinon « Autres cours ».
+String courseTrackTitle(String track, {String? served}) => switch (track) {
+      'hsk' => 'courses_section_hsk'.tr,
+      'csca' => 'courses_section_csca'.tr,
+      'english' => 'courses_section_english'.tr,
+      _ => (served != null && served.trim().isNotEmpty)
+          ? served
+          : 'courses_section_other'.tr,
+    };
+
+/// Phrase d'introduction d'une famille, ou `null` s'il n'y en a pas.
+String? courseTrackIntro(String track, {String? served}) {
+  if (track == 'csca') return 'courses_csca_intro'.tr;
+  return (served != null && served.trim().isNotEmpty) ? served : null;
+}
+
+/// Le premier texte servi non vide d'une famille, dans la langue de l'élève.
+String? _served(
+  List<CourseSummary> courses,
+  LocalizedText? Function(CourseSummary course) pick,
+) {
+  for (final c in courses) {
+    final text = pick(c);
+    if (text != null) return Get.find<AppController>().resolve(text);
+  }
+  return null;
+}
+
 class _TrackHeader extends StatelessWidget {
-  const _TrackHeader({super.key, required this.track});
+  const _TrackHeader({
+    super.key,
+    required this.track,
+    this.servedTitle,
+    this.servedIntro,
+  });
 
   final String track;
+  final String? servedTitle;
+  final String? servedIntro;
 
   @override
   Widget build(BuildContext context) {
-    final title = switch (track) {
-      'hsk' => 'courses_section_hsk'.tr,
-      'csca' => 'courses_section_csca'.tr,
-      _ => 'courses_section_other'.tr,
-    };
+    final title = courseTrackTitle(track, served: servedTitle);
+    final intro = courseTrackIntro(track, served: servedIntro);
     return Padding(
       padding: const EdgeInsets.only(top: KpbSpacing.sm, bottom: KpbSpacing.sm),
       child: Column(
@@ -252,10 +296,10 @@ class _TrackHeader extends StatelessWidget {
               color: context.kpb.textPrimary,
             ),
           ),
-          if (track == 'csca') ...[
+          if (intro != null) ...[
             const SizedBox(height: 4),
             Text(
-              'courses_csca_intro'.tr,
+              intro,
               style: KpbTextStyles.bodySm.copyWith(
                 color: context.kpb.textSecondary,
               ),
@@ -378,6 +422,18 @@ class _CourseCard extends StatelessWidget {
                 color: context.kpb.textSecondary,
               ),
             ),
+            if (course.pendingLessonCount > 0) ...[
+              const SizedBox(height: 2),
+              Text(
+                'courses_pending_lessons'.trParams({
+                  'count': '${course.pendingLessonCount}',
+                }),
+                key: ValueKey<String>('course-pending-${course.slug}'),
+                style: KpbTextStyles.caption.copyWith(
+                  color: context.kpb.textMuted,
+                ),
+              ),
+            ],
             if (course.lessonCount > 0) ...[
               const SizedBox(height: KpbSpacing.sm),
               ClipRRect(

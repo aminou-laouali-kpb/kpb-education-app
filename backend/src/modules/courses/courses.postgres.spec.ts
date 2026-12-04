@@ -188,13 +188,153 @@ describePostgres('Catalogue « Cours » — intégration PostgreSQL', () => {
     await prisma.academyMedia.delete({ where: { id: sha } });
   });
 
-  it("donner l'accès à un cours gratuit ou à un e-mail inconnu est refusé", async () => {
+  it("donner l'accès à un cours gratuit, ou à un compte qui n'existe pas, est refusé", async () => {
     await expect(
       service.grantAccess((await course(slug1)).id, { email: `cours-${suffix}@example.test` }, 'a'),
     ).rejects.toThrow(/free/);
     await expect(
-      service.grantAccess((await course(slug2)).id, { email: `inconnu-${suffix}@example.test` }, 'a'),
-    ).rejects.toThrow(/No student account/);
+      service.grantAccess((await course(slug2)).id, { userId: `absent-${suffix}` }, 'a'),
+    ).rejects.toThrow(/Student not found/);
+    await expect(service.grantAccess((await course(slug2)).id, {}, 'a')).rejects.toThrow(
+      /account or an email/,
+    );
+  });
+
+  it("recherche d'élèves par prénom, nom ou e-mail ; accès donné puis retiré par compte", async () => {
+    const c2 = await course(slug2);
+    const byName = await service.searchStudents(`test élève`);
+    expect(byName.students.map((s) => s.id)).toContain(studentId);
+    const byEmail = await service.searchStudents(`COURS-${suffix}`);
+    expect(byEmail.students).toHaveLength(1);
+    expect(byEmail.students[0]).toMatchObject({ id: studentId, fullName: 'Élève test cours' });
+    expect((await service.searchStudents(`introuvable-${suffix}`)).students).toEqual([]);
+    expect((await service.searchStudents(' a ')).students).toEqual([]);
+
+    const granted = await service.grantAccess(c2.id, { userId: studentId }, 'admin@test');
+    expect(granted).toMatchObject({ pending: false, active: true });
+    const [found] = (await service.searchStudents(`cours-${suffix}`)).students;
+    expect(found.accesses).toEqual([
+      expect.objectContaining({ id: granted.id, courseId: c2.id, active: true }),
+    ]);
+    await service.revokeAccess(granted.id);
+    const [after] = (await service.searchStudents(`cours-${suffix}`)).students;
+    expect(after.accesses[0].active).toBe(false);
+  });
+
+  it("e-mail sans compte : accès en attente, appliqué dès que l'élève ouvre les cours", async () => {
+    const c2 = await course(slug2);
+    const lateEmail = `Plus-Tard-${suffix}@example.test`;
+    const pending = await service.grantAccess(c2.id, { email: lateEmail, reason: 'formulaire' }, 'admin@test');
+    expect(pending).toMatchObject({ pending: true, user: null, active: false });
+    // Deux demandes pour la même adresse : une seule ligne en attente.
+    await service.grantAccess(c2.id, { email: lateEmail.toLowerCase() }, 'admin@test');
+    const listed = await service.listAccesses(c2.id);
+    expect(listed.pending.map((p) => p.email)).toEqual([lateEmail.toLowerCase()]);
+
+    const late = await prisma.userProfile.create({
+      data: {
+        accountType: AccountType.student,
+        preferredLanguage: 'fr',
+        fullName: 'Arrivé plus tard',
+        email: lateEmail,
+        phone: '',
+        countryOfResidence: 'NE',
+      } as never,
+    });
+    try {
+      const list = await service.listForStudent(late.id);
+      expect(list.courses.find((c) => c.slug === slug2)?.state).toBe('available');
+      expect((await service.listAccesses(c2.id)).pending).toEqual([]);
+      expect(
+        await prisma.academyCourseAccess.count({ where: { userId: late.id, courseId: c2.id } }),
+      ).toBe(1);
+    } finally {
+      await prisma.userProfile.delete({ where: { id: late.id } });
+    }
+
+    const again = await service.grantAccess(c2.id, { email: `jamais-${suffix}@example.test` }, 'a');
+    await service.cancelPendingAccess(again.id);
+    expect((await service.listAccesses(c2.id)).pending).toEqual([]);
+  });
+
+  it('entrée n8n : ouvre, met en attente, retire ; un cours inconnu refuse tout', async () => {
+    const email = `cours-${suffix}@example.test`;
+    await expect(
+      service.applyAccessWebhook({ email, courses: [slug2, `inconnu-${suffix}`] }, 'webhook:n8n'),
+    ).rejects.toThrow(/Unknown course/);
+    expect((await service.getForStudent(studentId, slug2)).course.state).toBe('locked');
+
+    const granted = await service.applyAccessWebhook(
+      { email: email.toUpperCase(), courses: [slug1, slug2] },
+      'webhook:n8n',
+    );
+    expect(granted).toEqual({
+      email,
+      accountFound: true,
+      results: [
+        { course: slug1, status: 'already_free' },
+        { course: slug2, status: 'granted' },
+      ],
+    });
+    expect((await service.getForStudent(studentId, slug2)).course.state).toBe('available');
+    const row = await prisma.academyCourseAccess.findFirstOrThrow({
+      where: { userId: studentId, courseId: (await course(slug2)).id },
+    });
+    expect(row.grantedBy).toBe('webhook:n8n');
+
+    const unknownEmail = `formulaire-${suffix}@example.test`;
+    const waiting = await service.applyAccessWebhook({ email: unknownEmail, courses: [slug2] }, 'webhook:n8n');
+    expect(waiting).toMatchObject({ accountFound: false, results: [{ course: slug2, status: 'pending' }] });
+
+    const revoked = await service.applyAccessWebhook(
+      { email, courses: [slug2], action: 'revoke' },
+      'webhook:n8n',
+    );
+    expect(revoked.results).toEqual([{ course: slug2, status: 'revoked' }]);
+    expect((await service.getForStudent(studentId, slug2)).course.state).toBe('locked');
+    const cleared = await service.applyAccessWebhook(
+      { email: unknownEmail, courses: [slug2], action: 'revoke' },
+      'webhook:n8n',
+    );
+    expect(cleared.results).toEqual([{ course: slug2, status: 'revoked' }]);
+    expect(
+      (await service.applyAccessWebhook({ email: unknownEmail, courses: [slug2], action: 'revoke' }, 'w'))
+        .results,
+    ).toEqual([{ course: slug2, status: 'nothing_to_revoke' }]);
+  });
+
+  it('leçon sans vidéo : refusée sans option ; avec, comptée « à venir » et jamais servie', async () => {
+    const noVideo = { ...lesson(9), youtubeVideoId: '' };
+    const refused = await importCourseManifest(prisma, manifest([lesson(1), noVideo]), { apply: true });
+    expect(refused.refused.join()).toMatch(/youtubeVideoId/);
+
+    const report = await importCourseManifest(prisma, manifest([lesson(1), lesson(2), noVideo]), {
+      apply: true,
+      allowMissingVideos: true,
+    });
+    expect(report.refused).toEqual([]);
+    expect(report.courses[0].missingVideos).toBe(1);
+    const detail = await service.getForStudent(studentId, slug1);
+    expect(detail.lessons.map((l) => l.slug)).toEqual(['l1', 'l2']);
+    expect(detail.course).toMatchObject({ lessonCount: 2, pendingLessonCount: 1 });
+    expect(detail.course.trackTitle).toEqual({ fr: 'Chinois · HSK', en: 'Chinese · HSK' });
+    expect(detail.lessons[0].typeLabel).toEqual({ fr: 'Vocabulaire', en: 'Vocabulary' });
+    const admin = (await service.listAdmin()).courses.find((c) => c.slug === slug1);
+    expect(admin).toMatchObject({ missingVideoCount: 1 });
+
+    // Le lien arrive : la leçon apparaît. Un fichier qui l'oublie ensuite ne
+    // retire pas la vidéo déjà en ligne.
+    await importCourseManifest(prisma, manifest([lesson(1), lesson(2), lesson(9)]), { apply: true });
+    expect((await service.getForStudent(studentId, slug1)).lessons).toHaveLength(3);
+    await importCourseManifest(prisma, manifest([lesson(1), lesson(2), noVideo]), {
+      apply: true,
+      allowMissingVideos: true,
+    });
+    const kept = await service.getForStudent(studentId, slug1);
+    expect(kept.lessons.map((l) => l.youtubeVideoId)).toEqual([
+      'abcdefghij1', 'abcdefghij2', 'abcdefghij9',
+    ]);
+    await importCourseManifest(prisma, manifest([lesson(1), lesson(2)]), { apply: true });
   });
 
   it("un réimport met à jour les leçons sans défaire statut ni accès ; publié vide refusé", async () => {

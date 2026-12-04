@@ -22,11 +22,19 @@ import {
   Input,
 } from "../../components/ui";
 import { apiFetch } from "../../lib/api-client";
+import {
+  isSearchableQuery,
+  studentCourseRows,
+  type StudentSearchResult,
+} from "../../lib/course-access";
 
 /**
- * Catalogue « Cours » (HSK 1 → 4) : publier, annoncer « bientôt », et ouvrir
- * un cours réservé élève par élève (candidats bourse CSC). Le contenu arrive
- * par `npm run courses:import` ; cette page ne crée ni n'édite de leçon.
+ * Catalogue « Cours » (HSK, CSCA, anglais…) : publier, annoncer « bientôt »,
+ * ouvrir un cours à tous ou le réserver, et donner ou retirer l'accès élève
+ * par élève — en cherchant l'élève par son nom ou son e-mail, ou depuis la
+ * fiche d'un cours. Une adresse sans compte reçoit un accès « en attente ».
+ * Le contenu arrive par `npm run courses:import` ; cette page ne crée ni
+ * n'édite de leçon.
  */
 
 interface CourseLesson {
@@ -50,7 +58,22 @@ interface AdminCourse {
   titleEn: string;
   contentVersion: string | null;
   activeAccessCount: number;
+  pendingAccessCount: number;
+  missingVideoCount: number;
   lessons: CourseLesson[];
+}
+
+interface PendingAccessRow {
+  id: string;
+  email: string;
+  grantedBy: string;
+  reason: string | null;
+  createdAt: string;
+}
+
+interface GrantResult {
+  pending: boolean;
+  email: string;
 }
 
 interface CourseAccessRow {
@@ -85,6 +108,10 @@ export default function CoursesPage() {
   const [busy, setBusy] = useState(false);
   const [email, setEmail] = useState("");
   const [reason, setReason] = useState("");
+  const [pending, setPending] = useState<PendingAccessRow[]>([]);
+  const [query, setQuery] = useState("");
+  const [students, setStudents] = useState<StudentSearchResult[] | null>(null);
+  const [openStudentId, setOpenStudentId] = useState<string | null>(null);
 
   const selected = courses.find((c) => c.id === selectedId) ?? null;
 
@@ -100,10 +127,12 @@ export default function CoursesPage() {
 
   const loadAccesses = useCallback(async (courseId: string) => {
     try {
-      const data = await apiFetch<{ accesses: CourseAccessRow[] }>(
-        `/admin/courses/${courseId}/accesses`,
-      );
+      const data = await apiFetch<{
+        accesses: CourseAccessRow[];
+        pending?: PendingAccessRow[];
+      }>(`/admin/courses/${courseId}/accesses`);
       setAccesses(data.accesses);
+      setPending(data.pending ?? []);
     } catch (e) {
       setError(e instanceof Error ? e.message : String(e));
     }
@@ -115,8 +144,76 @@ export default function CoursesPage() {
 
   useEffect(() => {
     if (selected?.access === "granted") void loadAccesses(selected.id);
-    else setAccesses([]);
+    else {
+      setAccesses([]);
+      setPending([]);
+    }
   }, [selected?.id, selected?.access, loadAccesses]);
+
+  const runSearch = useCallback(async (q: string) => {
+    if (!isSearchableQuery(q)) {
+      setStudents(null);
+      return;
+    }
+    try {
+      const data = await apiFetch<{ students: StudentSearchResult[] }>(
+        `/admin/courses/students?q=${encodeURIComponent(q.trim())}`,
+      );
+      setStudents(data.students);
+      setError(null);
+    } catch (e) {
+      setError(e instanceof Error ? e.message : String(e));
+    }
+  }, []);
+
+  async function search(event: FormEvent) {
+    event.preventDefault();
+    setNotice(null);
+    setBusy(true);
+    await runSearch(query);
+    setBusy(false);
+  }
+
+  async function refreshAfterAccessChange() {
+    await Promise.all([
+      loadCourses(),
+      selected?.access === "granted"
+        ? loadAccesses(selected.id)
+        : Promise.resolve(),
+      students ? runSearch(query) : Promise.resolve(),
+    ]);
+  }
+
+  async function grantToStudent(courseId: string, userId: string) {
+    setBusy(true);
+    setNotice(null);
+    try {
+      await apiFetch(`/admin/courses/${courseId}/accesses`, {
+        method: "POST",
+        body: { userId },
+      });
+      await refreshAfterAccessChange();
+      setNotice(t("courses.accessGranted"));
+    } catch (e) {
+      setError(e instanceof Error ? e.message : String(e));
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function cancelPending(pendingId: string) {
+    setBusy(true);
+    try {
+      await apiFetch(`/admin/courses/pending-accesses/${pendingId}`, {
+        method: "DELETE",
+      });
+      await refreshAfterAccessChange();
+    } catch (e) {
+      setError(e instanceof Error ? e.message : String(e));
+    } finally {
+      setBusy(false);
+    }
+  }
 
   async function patchCourse(course: AdminCourse, body: Partial<AdminCourse>) {
     setBusy(true);
@@ -138,14 +235,21 @@ export default function CoursesPage() {
     setBusy(true);
     setNotice(null);
     try {
-      await apiFetch(`/admin/courses/${selected.id}/accesses`, {
-        method: "POST",
-        body: { email: email.trim(), reason: reason.trim() || undefined },
-      });
+      const result = await apiFetch<GrantResult>(
+        `/admin/courses/${selected.id}/accesses`,
+        {
+          method: "POST",
+          body: { email: email.trim(), reason: reason.trim() || undefined },
+        },
+      );
       setEmail("");
       setReason("");
-      await Promise.all([loadAccesses(selected.id), loadCourses()]);
-      setNotice(t("courses.accessGranted"));
+      await refreshAfterAccessChange();
+      setNotice(
+        result.pending
+          ? t("courses.accessPending")
+          : t("courses.accessGranted"),
+      );
     } catch (e) {
       setError(e instanceof Error ? e.message : String(e));
     } finally {
@@ -154,14 +258,13 @@ export default function CoursesPage() {
   }
 
   async function revoke(accessId: string) {
-    if (!selected) return;
     if (!window.confirm(t("courses.revokeConfirm"))) return;
     setBusy(true);
     try {
       await apiFetch(`/admin/courses/accesses/${accessId}`, {
         method: "DELETE",
       });
-      await Promise.all([loadAccesses(selected.id), loadCourses()]);
+      await refreshAfterAccessChange();
     } catch (e) {
       setError(e instanceof Error ? e.message : String(e));
     } finally {
@@ -199,13 +302,20 @@ export default function CoursesPage() {
               <Cell>
                 {c.lessons.length} ·{" "}
                 {minutes(c.lessons.reduce((s, l) => s + l.durationSeconds, 0))}
+                {c.missingVideoCount > 0
+                  ? ` · ${c.missingVideoCount} ${t("courses.withoutVideo")}`
+                  : ""}
               </Cell>
               <Cell>
                 {c.access === "free" ? (
                   <Badge variant="success">{t("courses.accessFree")}</Badge>
                 ) : (
                   <Badge variant="warning">
-                    {t("courses.accessGrantedLabel")} ({c.activeAccessCount})
+                    {t("courses.accessGrantedLabel")} ({c.activeAccessCount}
+                    {c.pendingAccessCount > 0
+                      ? ` + ${c.pendingAccessCount} ${t("courses.pendingShort")}`
+                      : ""}
+                    )
                   </Badge>
                 )}
               </Cell>
@@ -224,6 +334,122 @@ export default function CoursesPage() {
           ))}
         </AdminTable>
       )}
+
+      <section style={{ marginTop: 24, display: "grid", gap: 12 }}>
+        <h2 style={{ margin: 0 }}>{t("courses.studentsTitle")}</h2>
+        <p style={{ margin: 0 }}>{t("courses.studentsHelp")}</p>
+        <form
+          onSubmit={search}
+          style={{ display: "flex", gap: 8, flexWrap: "wrap", alignItems: "end" }}
+        >
+          <Field label={t("courses.studentSearch")}>
+            {({ id }) => (
+              <Input
+                id={id}
+                type="search"
+                value={query}
+                placeholder={t("courses.studentSearchPlaceholder")}
+                onChange={(e) => setQuery(e.target.value)}
+              />
+            )}
+          </Field>
+          <Button type="submit" disabled={busy || !isSearchableQuery(query)}>
+            {t("courses.searchAction")}
+          </Button>
+        </form>
+        {students === null ? null : students.length === 0 ? (
+          <EmptyState title={t("courses.noStudent")} />
+        ) : (
+          <AdminTable
+            columns={[
+              t("courses.colStudent"),
+              t("courses.colEmail"),
+              t("courses.colCourses"),
+            ]}
+            cols="1.5fr 2fr 1fr"
+            footnote={
+              students.length >= 25 ? t("courses.searchTruncated") : undefined
+            }
+          >
+            {students.map((s) => (
+              <AdminTableRow
+                key={s.id}
+                selected={s.id === openStudentId}
+                onSelect={() =>
+                  setOpenStudentId(s.id === openStudentId ? null : s.id)
+                }
+              >
+                <Cell>{s.fullName || "—"}</Cell>
+                <Cell>{s.email}</Cell>
+                <Cell>{s.accesses.filter((a) => a.active).length}</Cell>
+              </AdminTableRow>
+            ))}
+          </AdminTable>
+        )}
+        {(() => {
+          const student = students?.find((s) => s.id === openStudentId);
+          if (!student) return null;
+          const rows = studentCourseRows(student, courses);
+          return (
+            <div style={{ display: "grid", gap: 8 }}>
+              <h3 style={{ margin: 0 }}>
+                {student.fullName || student.email} — {student.email}
+              </h3>
+              {rows.length === 0 ? (
+                <p style={{ margin: 0 }}>{t("courses.noReservedCourse")}</p>
+              ) : (
+                <AdminTable
+                  columns={[
+                    t("courses.colCourse"),
+                    t("courses.colState"),
+                    "",
+                  ]}
+                  cols="2fr 1.2fr 1fr"
+                >
+                  {rows.map((r) => (
+                    <AdminTableRow key={r.course.id}>
+                      <Cell>{title(r.course)}</Cell>
+                      <Cell>
+                        {r.accessId ? (
+                          <Badge variant="success">
+                            {t("courses.accessActive")}
+                          </Badge>
+                        ) : (
+                          <Badge variant="neutral">
+                            {t("courses.accessNone")}
+                          </Badge>
+                        )}
+                      </Cell>
+                      <Cell>
+                        {r.accessId ? (
+                          <Button
+                            size="sm"
+                            variant="ghost"
+                            disabled={busy}
+                            onClick={() => void revoke(r.accessId!)}
+                          >
+                            {t("courses.revoke")}
+                          </Button>
+                        ) : (
+                          <Button
+                            size="sm"
+                            disabled={busy}
+                            onClick={() =>
+                              void grantToStudent(r.course.id, student.id)
+                            }
+                          >
+                            {t("courses.grant")}
+                          </Button>
+                        )}
+                      </Cell>
+                    </AdminTableRow>
+                  ))}
+                </AdminTable>
+              )}
+            </div>
+          );
+        })()}
+      </section>
 
       {selected ? (
         <section style={{ marginTop: 24, display: "grid", gap: 16 }}>
@@ -266,6 +492,30 @@ export default function CoursesPage() {
                   : t("courses.announce")}
               </Button>
             ) : null}
+            <Button
+              variant="secondary"
+              disabled={busy}
+              onClick={() => {
+                const toFree = selected.access === "granted";
+                if (
+                  window.confirm(
+                    t(
+                      toFree
+                        ? "courses.makeFreeConfirm"
+                        : "courses.makeReservedConfirm",
+                    ),
+                  )
+                ) {
+                  void patchCourse(selected, {
+                    access: toFree ? "free" : "granted",
+                  });
+                }
+              }}
+            >
+              {selected.access === "granted"
+                ? t("courses.makeFree")
+                : t("courses.makeReserved")}
+            </Button>
           </div>
 
           {selected.access === "granted" ? (
@@ -351,6 +601,31 @@ export default function CoursesPage() {
                   ))}
                 </AdminTable>
               )}
+              {pending.length > 0 ? (
+                <AdminTable
+                  title={t("courses.pendingTitle")}
+                  columns={[t("courses.colEmail"), t("courses.colReason"), ""]}
+                  cols="2fr 1.5fr 0.8fr"
+                  footnote={t("courses.pendingHelp")}
+                >
+                  {pending.map((p) => (
+                    <AdminTableRow key={p.id}>
+                      <Cell>{p.email}</Cell>
+                      <Cell>{p.reason ?? p.grantedBy}</Cell>
+                      <Cell>
+                        <Button
+                          size="sm"
+                          variant="ghost"
+                          disabled={busy}
+                          onClick={() => void cancelPending(p.id)}
+                        >
+                          {t("courses.cancelPending")}
+                        </Button>
+                      </Cell>
+                    </AdminTableRow>
+                  ))}
+                </AdminTable>
+              ) : null}
             </div>
           ) : (
             <p style={{ margin: 0 }}>{t("courses.freeHelp")}</p>
@@ -378,10 +653,11 @@ export default function CoursesPage() {
                     >
                       {locale === "en" ? l.title.en : l.title.fr}
                     </a>
-                  ) : locale === "en" ? (
-                    l.title.en
                   ) : (
-                    l.title.fr
+                    <>
+                      {locale === "en" ? l.title.en : l.title.fr}{" "}
+                      <Badge variant="warning">{t("courses.noVideoYet")}</Badge>
+                    </>
                   )}
                 </Cell>
                 <Cell>{l.type}</Cell>

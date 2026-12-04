@@ -193,4 +193,35 @@ describe('courses — familles de cours (HSK, CSCA)', () => {
     expect(defaultCourseAccess({ track: 'hsk', level: 2 })).toBe('granted');
     expect(defaultCourseAccess({ track: 'csca', level: null })).toBe('granted');
   });
+
+  it("anglais : les deux premiers cours sont gratuits, les suivants réservés", () => {
+    expect(defaultCourseAccess({ track: 'english', level: 1 })).toBe('free');
+    expect(defaultCourseAccess({ track: 'english', level: 2 })).toBe('free');
+    expect(defaultCourseAccess({ track: 'english', level: 3 })).toBe('granted');
+    expect(defaultCourseAccess({ track: 'english', level: null })).toBe('granted');
+  });
+
+  it("une leçon sans vidéo n'est acceptée qu'avec l'option ; un lien mal formé jamais", () => {
+    const manifest = (youtubeVideoId: string) => ({
+      modules: [
+        {
+          id: 'anglais-1',
+          track: 'english',
+          level: 1,
+          titleFr: 'Anglais 1',
+          titleEn: 'English 1',
+          lessons: [
+            { slug: 'l1', order: 1, titleFr: 'a', titleEn: 'a', durationSeconds: 60, youtubeVideoId },
+          ],
+        },
+      ],
+    });
+    expect(parseCourseManifest(manifest('')).errors.join()).toMatch(/youtubeVideoId/);
+    const allowed = parseCourseManifest(manifest(''), { allowMissingVideos: true });
+    expect(allowed.errors).toEqual([]);
+    expect(allowed.courses[0].lessons[0].youtubeVideoId).toBeNull();
+    expect(
+      parseCourseManifest(manifest('trop-court'), { allowMissingVideos: true }).errors.join(),
+    ).toMatch(/youtubeVideoId/);
+  });
 });

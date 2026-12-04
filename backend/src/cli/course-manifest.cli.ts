@@ -42,14 +42,19 @@ const YOUTUBE_ID = /^[A-Za-z0-9_-]{11}$/;
 const TRACK = /^[a-z0-9-]{2,30}$/;
 
 /**
- * Accès d'un cours qui arrive pour la première fois : seul le niveau 1 du
- * HSK est gratuit ; tout le reste (HSK 2+, CSCA…) est réservé, ouvert par
- * l'équipe. L'admin peut ensuite changer ce choix ; un import ne le défait pas.
+ * Accès d'un cours qui arrive pour la première fois : le niveau 1 du HSK et
+ * les deux premiers cours d'anglais sont gratuits ; tout le reste (HSK 2+,
+ * CSCA, anglais 3+…) est réservé, ouvert par l'équipe. L'admin peut ensuite
+ * changer ce choix ; un import ne le défait pas.
  */
 export function defaultCourseAccess(
   course: Pick<ManifestCourse, 'track' | 'level'>,
 ): 'free' | 'granted' {
-  return course.track === 'hsk' && (course.level ?? 1) <= 1 ? 'free' : 'granted';
+  if (course.track === 'hsk') return (course.level ?? 1) <= 1 ? 'free' : 'granted';
+  if (course.track === 'english') {
+    return course.level !== null && course.level <= 2 ? 'free' : 'granted';
+  }
+  return 'granted';
 }
 const MEDIA_ID = /^[a-f0-9]{64}$/;
 
@@ -88,7 +93,8 @@ export interface ManifestLesson {
   titleEn: string;
   type: string;
   durationSeconds: number;
-  youtubeVideoId: string;
+  /** `null` : vidéo pas encore en ligne (import `--allow-missing-videos`). */
+  youtubeVideoId: string | null;
   part?: LessonPart;
   quiz: QuizQuestion[];
 }
@@ -216,7 +222,10 @@ function quizErrors(where: string, quiz: QuizQuestion[], media: Set<string> | nu
 }
 
 /** Lit et valide un manifest ou un bundle ; renvoie les cours ou les erreurs. */
-export function parseCourseManifest(raw: unknown): {
+export function parseCourseManifest(
+  raw: unknown,
+  { allowMissingVideos = false }: { allowMissingVideos?: boolean } = {},
+): {
   courses: ManifestCourse[];
   version: string | null;
   media: Map<string, { mime: string; base64: string }>;
@@ -260,8 +269,14 @@ export function parseCourseManifest(raw: unknown): {
       if (!lslug) errors.push(`${lw} : slug vide`);
       if (lessonSlugs.has(lslug)) errors.push(`${lw} : slug en double`);
       lessonSlugs.add(lslug);
-      const youtubeVideoId = text(l.youtubeVideoId);
-      if (!YOUTUBE_ID.test(youtubeVideoId)) errors.push(`${lw} : youtubeVideoId absent ou invalide`);
+      // Sans `--allow-missing-videos`, toute leçon doit avoir sa vidéo. Avec,
+      // une leçon SANS identifiant est acceptée (« à venir », non servie aux
+      // élèves) ; un identifiant présent mais mal formé reste refusé.
+      const rawVideoId = text(l.youtubeVideoId);
+      const youtubeVideoId = rawVideoId || null;
+      if (rawVideoId ? !YOUTUBE_ID.test(rawVideoId) : !allowMissingVideos) {
+        errors.push(`${lw} : youtubeVideoId absent ou invalide`);
+      }
       const order = Number(l.order);
       if (!Number.isInteger(order) || order < 0) errors.push(`${lw} : ordre invalide`);
       const durationSeconds = Math.round(Number(l.durationSeconds));
@@ -328,6 +343,8 @@ export interface ImportReport {
     action: 'create' | 'update';
     parts: number;
     quizQuestions: number;
+    /** Leçons sans vidéo dans le fichier (« à venir », non servies). */
+    missingVideos: number;
     lessons: { created: number; updated: number; removed: number };
   }>;
 }
@@ -335,9 +352,12 @@ export interface ImportReport {
 export async function importCourseManifest(
   prisma: PrismaClient,
   raw: unknown,
-  { apply }: { apply: boolean },
+  {
+    apply,
+    allowMissingVideos = false,
+  }: { apply: boolean; allowMissingVideos?: boolean },
 ): Promise<ImportReport> {
-  const parsed = parseCourseManifest(raw);
+  const parsed = parseCourseManifest(raw, { allowMissingVideos });
   const report: ImportReport = {
     apply,
     refused: [...parsed.errors],
@@ -393,6 +413,7 @@ export async function importCourseManifest(
       action: current ? 'update' : 'create',
       parts: new Set(course.lessons.map((l) => l.part?.index)).size,
       quizQuestions: course.lessons.reduce((n, l) => n + l.quiz.length, 0),
+      missingVideos: course.lessons.filter((l) => !l.youtubeVideoId).length,
       lessons: {
         created: course.lessons.filter((l) => !currentSlugs.has(l.slug)).length,
         updated: course.lessons.filter((l) => currentSlugs.has(l.slug)).length,
@@ -430,14 +451,18 @@ export async function importCourseManifest(
         });
       }
       for (const lesson of course.lessons) {
+        const video = lesson.youtubeVideoId
+          ? {
+              youtubeVideoId: lesson.youtubeVideoId,
+              videoUrl: `https://www.youtube.com/watch?v=${lesson.youtubeVideoId}`,
+            }
+          : null;
         const data = {
           order: lesson.order,
           type: lesson.type,
           titleFr: lesson.titleFr,
           titleEn: lesson.titleEn,
           durationSeconds: lesson.durationSeconds,
-          youtubeVideoId: lesson.youtubeVideoId,
-          videoUrl: `https://www.youtube.com/watch?v=${lesson.youtubeVideoId}`,
           partIndex: lesson.part?.index ?? 0,
           partTitleFr: lesson.part?.titleFr ?? null,
           partTitleEn: lesson.part?.titleEn ?? null,
@@ -447,8 +472,16 @@ export async function importCourseManifest(
         };
         await tx.academyLesson.upsert({
           where: { courseId_slug: { courseId: saved.id, slug: lesson.slug } },
-          create: { courseId: saved.id, slug: lesson.slug, ...data },
-          update: data,
+          create: {
+            courseId: saved.id,
+            slug: lesson.slug,
+            ...data,
+            youtubeVideoId: video?.youtubeVideoId ?? null,
+            videoUrl: video?.videoUrl ?? '',
+          },
+          // Une leçon sans vidéo dans le fichier ne retire jamais une vidéo
+          // déjà en ligne : le lien existant est gardé.
+          update: { ...data, ...(video ?? {}) },
         });
       }
     });
@@ -559,7 +592,9 @@ function encodeWithFfmpeg(wavPath: string): Buffer {
 const USAGE = [
   'Usage :',
   '  courses:bundle -- <dossier-du-cours> <sortie.json>',
-  '  courses:import -- <bundle.json | manifest.json> [--apply]  (défaut : aperçu)',
+  '  courses:import -- <bundle.json | manifest.json> [--apply] [--allow-missing-videos]',
+  '      défaut : aperçu ; --allow-missing-videos accepte les leçons sans vidéo',
+  '      (comptées « à venir », non montrées aux élèves)',
 ].join('\n');
 
 async function main(argv = process.argv.slice(2)) {
@@ -582,7 +617,9 @@ async function main(argv = process.argv.slice(2)) {
     return;
   }
   const file = rest.find((a) => !a.startsWith('--'));
-  const unknown = rest.filter((a) => a.startsWith('--') && a !== '--apply');
+  const unknown = rest.filter(
+    (a) => a.startsWith('--') && a !== '--apply' && a !== '--allow-missing-videos',
+  );
   if (!file || unknown.length) {
     console.error(USAGE);
     process.exitCode = 2;
@@ -592,7 +629,10 @@ async function main(argv = process.argv.slice(2)) {
   const raw: unknown = JSON.parse(readFileSync(file, 'utf8'));
   const prisma = new PrismaClient();
   try {
-    const report = await importCourseManifest(prisma, raw, { apply: rest.includes('--apply') });
+    const report = await importCourseManifest(prisma, raw, {
+      apply: rest.includes('--apply'),
+      allowMissingVideos: rest.includes('--allow-missing-videos'),
+    });
     console.log(JSON.stringify(report, null, 2));
     if (report.refused.length) {
       console.error('Import refusé : rien n’a été écrit.');

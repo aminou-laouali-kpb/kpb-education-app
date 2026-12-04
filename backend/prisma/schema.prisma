@@ -1618,33 +1618,34 @@ enum CourseAccess {
 }
 
 model AcademyCourse {
-  id             String                @id @default(cuid())
-  slug           String                @unique
-  track          String                @default("hsk")
-  level          Int?
-  order          Int                   @default(0)
-  access         CourseAccess          @default(free)
+  id              String                       @id @default(cuid())
+  slug            String                       @unique
+  track           String                       @default("hsk")
+  level           Int?
+  order           Int                          @default(0)
+  access          CourseAccess                 @default(free)
   // Montré dans l'app comme « bientôt » tant qu'il n'est pas publié.
-  announced      Boolean               @default(false)
-  titleFr        String
-  titleEn        String
-  descriptionFr  String
-  descriptionEn  String
-  coverImageUrl  String?
+  announced       Boolean                      @default(false)
+  titleFr         String
+  titleEn         String
+  descriptionFr   String
+  descriptionEn   String
+  coverImageUrl   String?
   // Hérités du premier modèle « Academy » (vente) : plus lus par l'app.
-  priceXOF       Int?
-  priceEUR       Float?
-  contentVersion String?
+  priceXOF        Int?
+  priceEUR        Float?
+  contentVersion  String?
   // Guide PDF imprimable du niveau (AcademyMedia), servi aux élèves qui ont
   // accès au cours.
-  guideMediaId   String?
-  status         PublicationStatus     @default(draft)
-  createdAt      DateTime              @default(now())
-  updatedAt      DateTime              @updatedAt
-  lessons        AcademyLesson[]
-  scholarships   Scholarship[]
-  purchases      AcademyPurchase[]
-  accesses       AcademyCourseAccess[]
+  guideMediaId    String?
+  status          PublicationStatus            @default(draft)
+  createdAt       DateTime                     @default(now())
+  updatedAt       DateTime                     @updatedAt
+  lessons         AcademyLesson[]
+  scholarships    Scholarship[]
+  purchases       AcademyPurchase[]
+  accesses        AcademyCourseAccess[]
+  pendingAccesses AcademyCoursePendingAccess[]
 
   @@index([track, order])
 }
@@ -1701,6 +1702,24 @@ model AcademyCourseAccess {
   course    AcademyCourse @relation(fields: [courseId], references: [id], onDelete: Cascade)
 
   @@unique([userId, courseId])
+  @@index([courseId])
+}
+
+// Accès promis à une adresse e-mail qui n'a pas encore de compte (formulaire
+// → n8n, ou saisie dans l'admin). Dès que l'élève se connecte avec cette
+// adresse et ouvre les cours, la promesse devient un `AcademyCourseAccess`
+// et la ligne est supprimée. L'adresse est gardée en minuscules.
+model AcademyCoursePendingAccess {
+  id        String        @id @default(cuid())
+  email     String
+  courseId  String
+  grantedBy String
+  reason    String?
+  expiresAt DateTime?
+  createdAt DateTime      @default(now())
+  course    AcademyCourse @relation(fields: [courseId], references: [id], onDelete: Cascade)
+
+  @@unique([email, courseId])
   @@index([courseId])
 }
 
