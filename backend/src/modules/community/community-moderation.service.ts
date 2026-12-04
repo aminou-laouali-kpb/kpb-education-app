@@ -874,6 +874,10 @@ export class CommunityModerationService {
 
     if (targetType === 'post' && next?.status === 'visible') {
       await this.verifBotQueue?.enqueue(id, { reset: true });
+      // Publication retenue par le filtre puis validée : c'est maintenant
+      // qu'elle paraît. Sans effet si elle a déjà été annoncée ou si elle a
+      // plus de 48 h.
+      this.notifications.announceNewPost(id, now);
     }
     if (next?.status === 'visible') await this.assistBridgeQueue?.enqueueCommunity(targetType, id);
     if (event && input.notifyAuthor !== false && current.authorMemberId) {
@@ -1190,7 +1194,7 @@ export class CommunityModerationService {
     if (post.status === 'visible') {
       await this.notifications.replyPosted({
         post: { id: post.id, title: post.title, type: post.type, authorMemberId: post.authorMemberId },
-        reply: { id: replyId, authorMemberId: null },
+        reply: { id: replyId, authorMemberId: null, body: prepared.body },
         now,
       });
       if (input.verified) {
@@ -1344,6 +1348,7 @@ export class CommunityModerationService {
         return post.id;
       }),
     );
+    this.notifications.announceNewPost(postId, now);
     return this.adminContent('post', postId, lang, now, actor.role);
   }
 

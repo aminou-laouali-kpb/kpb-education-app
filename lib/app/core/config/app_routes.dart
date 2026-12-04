@@ -7,10 +7,12 @@ import '../../features/cases/case_detail_screen.dart';
 import '../../features/community/hub/community_hub_screen.dart';
 import '../../features/community/hub/community_post_screen.dart';
 import '../../features/deadlines/deadline_calendar_screen.dart';
+import '../../features/destinations/destinations_screen.dart';
 import '../../features/eligibility/eligibility_simulator_screen.dart';
 import '../../features/legal/legal_pages.dart';
 import '../../features/etudes_en_france/eef_catalog_screen.dart';
 import '../../features/etudes_en_france/eef_entry.dart';
+import '../../features/explore/country_detail_screen.dart';
 import '../../features/orientation/orientation_screen.dart';
 import '../../features/parcours/parcours_link_screen.dart';
 import '../../features/parcours/parcours_screen.dart';
@@ -65,6 +67,16 @@ class AppRoutes {
   /// `normalizeExternalRoute` la rejetait et l'élève restait sur l'accueil.
   static const String parcoursDetail = '/parcours/:slug';
   static const String _parcoursPrefix = '/parcours/';
+
+  /// Une destination (fiche pays) par son identifiant de catalogue. Le
+  /// rendez-vous du jour vise `/destinations/<id>` quand le thème est
+  /// « destination ». Une build plus ancienne ne connaît pas cette route :
+  /// `normalizeExternalRoute` la rejette et l'élève arrive sur l'accueil.
+  static const String destinationDetail = '/destinations/:id';
+  static const String _destinationPrefix = '/destinations/';
+
+  static String destinationDetailPath(String countryId) =>
+      '$_destinationPrefix${Uri.encodeComponent(countryId)}';
 
   /// La communauté (drapeau distant `community`). Les notifications
   /// `community_*` visent `/community/posts/<postId>` (contrat §11).
@@ -162,6 +174,12 @@ class AppRoutes {
       final postId = route.substring(_communityPostPrefix.length);
       if (postId.isEmpty || postId.contains('/')) return null;
       return '$_communityPostPrefix$postId';
+    }
+
+    if (route.startsWith(_destinationPrefix)) {
+      final countryId = route.substring(_destinationPrefix.length);
+      if (countryId.isEmpty || countryId.contains('/')) return null;
+      return '$_destinationPrefix$countryId';
     }
 
     if (route.startsWith(_parcoursPrefix)) {
@@ -265,6 +283,16 @@ class AppRoutes {
           return const CommunityHubScreen(source: 'deep_link');
         }
         return CommunityPostScreen(postId: postId, source: 'notification');
+      },
+    ),
+    GetPage(
+      name: destinationDetail,
+      page: () {
+        final countryId = Get.parameters['id'];
+        if (countryId == null || countryId.isEmpty) {
+          return const DestinationsScreen();
+        }
+        return CountryDetailScreen(countryId: countryId);
       },
     ),
     GetPage(

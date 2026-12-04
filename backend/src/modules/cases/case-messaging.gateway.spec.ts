@@ -4,7 +4,6 @@ import type { Server, Socket } from 'socket.io';
 
 import { InternalRole } from '../../common/enums/internal-role.enum';
 import type { SupabaseAuthService } from '../auth/supabase-auth.service';
-import type { PushSenderService } from '../notifications/push-sender.service';
 import {
   CASE_SOCKET_RATE_LIMITS,
   CaseMessagingGateway,
@@ -52,17 +51,15 @@ function makeGateway() {
       userId: 'student-1',
     }),
   };
-  const pushService = { sendToUser: jest.fn() };
   const gateway = new CaseMessagingGateway(
     { verifyAndResolve } as unknown as SupabaseAuthService,
     casesService as unknown as CasesService,
-    pushService as unknown as PushSenderService,
   );
   const serverEmit = jest.fn();
   gateway.server = {
     to: jest.fn(() => ({ emit: serverEmit })),
   } as unknown as Server;
-  return { gateway, verifyAndResolve, casesService, pushService, serverEmit };
+  return { gateway, verifyAndResolve, casesService, serverEmit };
 }
 
 describe('CaseMessagingGateway security', () => {

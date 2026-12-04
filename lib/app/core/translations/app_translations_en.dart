@@ -2570,6 +2570,12 @@ const Map<String, String> appTranslationsEn = {
   'daily_scholarship_pref_title': 'Scholarship of the day',
   'daily_scholarship_pref_subtitle':
       'One featured scholarship each day. Does not affect other notifications.',
+  'new_scholarship_pref_title': 'New scholarships',
+  'new_scholarship_pref_subtitle':
+      'A message when a new scholarship is added to the app. Does not affect other notifications.',
+  'daily_content_pref_title': 'Daily pick',
+  'daily_content_pref_subtitle':
+      'One idea a day: a scholarship, a destination or a story. Does not affect other notifications.',
   'weekly_digest_pref_title': 'Weekly digest',
   'weekly_digest_pref_subtitle':
       'Every Monday morning: scholarships, deadlines and your next dossier step. Nothing is sent when there is nothing new.',

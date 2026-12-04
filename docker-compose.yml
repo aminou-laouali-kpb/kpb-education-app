@@ -118,6 +118,16 @@ services:
       - KPB_WEEKLY_DIGEST_ENABLED=${KPB_WEEKLY_DIGEST_ENABLED:-false}
       - KPB_MATCH_RECOMPUTE_ENABLED=${KPB_MATCH_RECOMPUTE_ENABLED:-false}
       - KPB_PARCOURS_WEEKLY_ENABLED=${KPB_PARCOURS_WEEKLY_ENABLED:-false}
+      # Automatisation des notifications (04/12/2026), fermée par défaut :
+      # nouvelle bourse → tous, rendez-vous du jour, nouvelle publication de la
+      # communauté. Voir docs/notifications-automatiques.md.
+      - KPB_NEW_SCHOLARSHIP_PUSH_ENABLED=${KPB_NEW_SCHOLARSHIP_PUSH_ENABLED:-false}
+      - KPB_NEW_SCHOLARSHIP_HOUR=${KPB_NEW_SCHOLARSHIP_HOUR:-12}
+      - KPB_NEW_SCHOLARSHIP_MAX_AGE_DAYS=${KPB_NEW_SCHOLARSHIP_MAX_AGE_DAYS:-14}
+      - KPB_DAILY_CONTENT_ENABLED=${KPB_DAILY_CONTENT_ENABLED:-false}
+      - KPB_DAILY_CONTENT_HOUR=${KPB_DAILY_CONTENT_HOUR:-18}
+      - KPB_COMMUNITY_NEW_POST_PUSH_ENABLED=${KPB_COMMUNITY_NEW_POST_PUSH_ENABLED:-false}
+      - KPB_COMMUNITY_NEW_POST_DAILY_MAX=${KPB_COMMUNITY_NEW_POST_DAILY_MAX:-2}
       # Annonce d'ouverture des bourses suivies (chantier C). Le mode reste
       # `legacy` (le chemin d'avant) tant que l'exploitation ne bascule pas ;
       # KPB_PUSH_OUTBOX_ENABLED=false est l'arrêt d'urgence du worker. Les

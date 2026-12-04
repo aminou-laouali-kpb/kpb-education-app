@@ -1018,9 +1018,10 @@ export class CasesService {
   }
 
   /**
-   * L'équipe a répondu : l'élève reçoit un push qui ouvre SON dossier. Hors
-   * `NotificationDispatchService` (pas d'heures calmes ni de plafond) : c'est
-   * la réponse à une question qu'il vient de poser. Un échec d'envoi ne
+   * L'équipe a répondu : l'élève reçoit un push qui ouvre SON dossier, et une
+   * ligne dans son fil de notifications. Hors `NotificationDispatchService`
+   * (pas d'heures calmes ni de plafond) : c'est la réponse à une question
+   * qu'il vient de poser. Un échec d'envoi ne
    * rejette jamais la réponse, déjà enregistrée.
    */
   private async notifyStudentOfReply(
@@ -1062,14 +1063,69 @@ export class CasesService {
         message.body.length > 120
           ? `${message.body.slice(0, 117).trimEnd()}…`
           : message.body;
-      await this.pushService.sendToUser(
+      const title = {
+        fr: `${message.senderName} t’a répondu`,
+        en: `${message.senderName} replied to you`,
+      };
+      const route = `/cases/${caseId}`;
+      // La réponse entre aussi dans le fil de notifications de l'app : sans
+      // cette ligne, un élève qui a manqué le push (ou l'a coupé) ne voyait la
+      // réponse qu'en rouvrant son dossier. Une ligne par message, jamais deux.
+      const dedupeKey = `case-message:${message.id}`;
+      const recorded = await this.prismaService
+        .execute((prisma) =>
+          prisma.userNotification.createMany({
+            data: [
+              {
+                userId: owner.userId as string,
+                kind: "case_message",
+                dedupeKey,
+                titleFr: title.fr,
+                titleEn: title.en,
+                bodyFr: preview,
+                bodyEn: preview,
+                route,
+                data: { caseId, messageId: message.id },
+              },
+            ],
+            skipDuplicates: true,
+          }),
+        )
+        // Le fil est un plus : s'il échoue, le push part quand même.
+        .catch(() => null);
+      // Ligne déjà là : ce message a déjà été annoncé, on n'envoie rien.
+      if (recorded && recorded.count === 0) return;
+      // Clé de tap = identifiant opaque de la ligne du fil, comme le fait
+      // `NotificationDispatchService` : la charge part chez Google (FCM).
+      const feedRow = recorded
+        ? await this.prismaService
+            .execute((prisma) =>
+              prisma.userNotification.findUnique({
+                where: { dedupeKey },
+                select: { id: true },
+              }),
+            )
+            .catch(() => null)
+        : null;
+      const delivered = await this.pushService.sendToUser(
         owner.userId,
-        english
-          ? `${message.senderName} replied to you`
-          : `${message.senderName} t’a répondu`,
+        english ? title.en : title.fr,
         preview,
-        { type: "case_message", caseId, route: `/cases/${caseId}` },
+        {
+          type: "case_message",
+          caseId,
+          route,
+          ...(feedRow ? { notificationKey: feedRow.id } : {}),
+        },
       );
+      if (delivered && recorded) {
+        await this.prismaService.execute((prisma) =>
+          prisma.userNotification.updateMany({
+            where: { dedupeKey },
+            data: { pushedAt: new Date() },
+          }),
+        );
+      }
     } catch {
       this.logger.warn(`Reply push failed for case ${caseId}.`);
     }

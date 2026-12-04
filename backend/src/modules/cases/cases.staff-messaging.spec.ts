@@ -30,10 +30,13 @@ function makeWorld(opts: {
   caseRow?: Record<string, unknown> | null;
   messages?: Row[];
   language?: string;
+  feed?: Array<Record<string, unknown>>;
+  pushDelivered?: boolean;
 }) {
   const messages: Row[] = [...(opts.messages ?? [])];
   const pushes: any[] = [];
   const mails: any[] = [];
+  const feed: any[] = [...(opts.feed ?? [])];
   const caseRow =
     opts.caseRow === undefined
       ? {
@@ -72,6 +75,28 @@ function makeWorld(opts: {
         timeOk(m.createdAt, where.createdAt),
     );
   const client = {
+    userNotification: {
+      createMany: async ({ data }: any) => {
+        const fresh = data.filter(
+          (d: any) => !feed.some((f) => f.dedupeKey === d.dedupeKey),
+        );
+        feed.push(
+          ...fresh.map((d: any, i: number) => ({
+            id: `feedrow${feed.length + i + 1}`,
+            ...d,
+            pushedAt: null,
+          })),
+        );
+        return { count: fresh.length };
+      },
+      findUnique: async ({ where }: any) =>
+        feed.find((f) => f.dedupeKey === where.dedupeKey) ?? null,
+      updateMany: async ({ where, data }: any) => {
+        const hit = feed.filter((f) => f.dedupeKey === where.dedupeKey);
+        hit.forEach((f) => Object.assign(f, data));
+        return { count: hit.length };
+      },
+    },
     case: { findUnique: async () => caseRow },
     caseMessage: {
       findUnique: async () => null,
@@ -122,6 +147,7 @@ function makeWorld(opts: {
   const push = {
     sendToUser: async (...args: any[]) => {
       pushes.push(args);
+      return opts.pushDelivered ?? true;
     },
   } as unknown as PushSenderService;
   const leadMail = {
@@ -137,7 +163,7 @@ function makeWorld(opts: {
     push,
     leadMail,
   );
-  return { svc, messages, pushes, mails };
+  return { svc, messages, pushes, mails, feed };
 }
 
 const row = (i: number, role = "student"): Row => ({
@@ -313,5 +339,67 @@ describe("CasesService — alertes", () => {
     );
     await svc.pendingAlert;
     expect(pushes[0][1]).toBe("Jojo replied to you");
+  });
+
+  it("la réponse de l’équipe entre aussi dans le fil de notifications de l’app", async () => {
+    const { svc, feed, pushes } = makeWorld({});
+    await svc.createMessage(
+      "case-1",
+      { body: "Bonjour Awa, voici la suite." },
+      { userId: "admin-jojo", role: InternalRole.Commercial, fullName: "Jojo" },
+    );
+    await svc.pendingAlert;
+    expect(feed).toHaveLength(1);
+    expect(feed[0]).toMatchObject({
+      userId: "user-1",
+      kind: "case_message",
+      dedupeKey: "case-message:msg-1",
+      titleFr: "Jojo t’a répondu",
+      titleEn: "Jojo replied to you",
+      bodyFr: "Bonjour Awa, voici la suite.",
+      route: "/cases/case-1",
+    });
+    // Push parti : la ligne est horodatée, elle compte dans le plafond du jour.
+    expect(feed[0].pushedAt).toBeInstanceOf(Date);
+    // La clé de tap est l'identifiant opaque de la ligne, pas la clé d'unicité.
+    expect(pushes[0][3].notificationKey).toBe("feedrow1");
+  });
+
+  it("push refusé par le fournisseur : la ligne du fil reste, sans horodatage d’envoi", async () => {
+    const { svc, feed, pushes } = makeWorld({ pushDelivered: false });
+    await svc.createMessage(
+      "case-1",
+      { body: "Bonjour" },
+      { userId: "admin-jojo", role: InternalRole.Commercial, fullName: "Jojo" },
+    );
+    await svc.pendingAlert;
+    expect(pushes).toHaveLength(1);
+    expect(feed).toHaveLength(1);
+    expect(feed[0].pushedAt).toBeNull();
+  });
+
+  it("un message déjà annoncé n’est jamais poussé une seconde fois", async () => {
+    const { svc, feed, pushes } = makeWorld({
+      feed: [{ dedupeKey: "case-message:msg-1", pushedAt: null }],
+    });
+    await svc.createMessage(
+      "case-1",
+      { body: "Bonjour" },
+      { userId: "admin-jojo", role: InternalRole.Commercial, fullName: "Jojo" },
+    );
+    await svc.pendingAlert;
+    expect(pushes).toHaveLength(0);
+    expect(feed).toHaveLength(1);
+  });
+
+  it("plusieurs réponses à la suite : pas de seconde ligne dans le fil non plus", async () => {
+    const { svc, feed } = makeWorld({ messages: [row(59, "commercial")] });
+    await svc.createMessage(
+      "case-1",
+      { body: "Et aussi ceci." },
+      { userId: "admin-jojo", role: InternalRole.Commercial, fullName: "Jojo" },
+    );
+    await svc.pendingAlert;
+    expect(feed).toHaveLength(0);
   });
 });

@@ -481,6 +481,18 @@ class RemoteFeatureFlags {
   /// quel que soit ce drapeau.
   bool get assistBridgeEnabled => _flag('assistBridge', false);
 
+  /// Les annonces automatiques « nouvelle bourse dans l'app » sont-elles
+  /// allumées côté serveur ? Clé `newScholarshipAlerts`, FERMÉE par défaut.
+  /// Elle ne sert qu'à afficher l'interrupteur « Nouvelles bourses » des
+  /// préférences : rien n'est envoyé tant qu'elle est fermée, et un backend
+  /// plus ancien retirerait la clé `new_scholarship` à l'écriture.
+  bool get newScholarshipAlertsEnabled => _flag('newScholarshipAlerts', false);
+
+  /// Le rendez-vous du jour (une notification quotidienne au thème tournant)
+  /// est-il allumé côté serveur ? Clé `dailyContent`, FERMÉE par défaut ; même
+  /// rôle que ci-dessus pour l'interrupteur « Rendez-vous du jour ».
+  bool get dailyContentEnabled => _flag('dailyContent', false);
+
   // ── Parrainage côté app (build 57, compétition ambassadeurs) ─────────────
   //
   // Trois clés FERMÉES par défaut et INDÉPENDANTES : absentes (backend plus

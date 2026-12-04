@@ -82,6 +82,19 @@ void main() {
       expect(AppRoutes.normalizeExternalRoute('/parcours/a/b'), isNull);
     });
 
+    test('normalizes a destination route (daily pick push)', () {
+      expect(
+        AppRoutes.normalizeExternalRoute('/destinations/cmc0untry1d'),
+        '/destinations/cmc0untry1d',
+      );
+      expect(
+        AppRoutes.destinationDetailPath('c n'),
+        '/destinations/c%20n',
+      );
+      expect(AppRoutes.normalizeExternalRoute('/destinations/'), isNull);
+      expect(AppRoutes.normalizeExternalRoute('/destinations/a/b'), isNull);
+    });
+
     test('normalizes Success Lab list and workspace routes', () {
       expect(
         AppRoutes.normalizeExternalRoute(AppRoutes.successLab),
@@ -212,6 +225,8 @@ void main() {
       expect(names, contains(AppRoutes.successLabOutcome));
       // Le push hebdomadaire « récit de la semaine » vise `/parcours/<slug>`.
       expect(names, contains(AppRoutes.parcoursDetail));
+      // Le rendez-vous du jour vise `/destinations/<id>` (thème destination).
+      expect(names, contains(AppRoutes.destinationDetail));
       // High-intent re-engagement targets (KPB-63).
       for (final route in [
         AppRoutes.orientation,
@@ -244,7 +259,7 @@ void main() {
       expect(names, contains(AppRoutes.communityPost));
       // Campagne « Notre politique évolue » (audit 57, F11).
       expect(names, contains(AppRoutes.legalPrivacy));
-      expect(names.length, equals(28));
+      expect(names.length, equals(29));
     });
   });
 }

@@ -246,6 +246,22 @@ class _StoredNotification {
       ctaKey: 'notif_cta_open_scholarship',
     );
   }
+  if (k == NotificationOptOutType.newScholarship) {
+    return (
+      icon: Icons.new_releases_rounded,
+      color: KpbColors.success,
+      background: KpbColors.successLight,
+      ctaKey: 'notif_cta_open_scholarship',
+    );
+  }
+  if (k == NotificationOptOutType.dailyContent) {
+    return (
+      icon: Icons.wb_sunny_rounded,
+      color: KpbColors.actionPrimary,
+      background: KpbColors.actionPrimarySoft,
+      ctaKey: 'notif_cta_open',
+    );
+  }
   if (k == NotificationOptOutType.weeklyDigest) {
     return (
       icon: Icons.calendar_month_rounded,
@@ -988,6 +1004,28 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                 titleKey: 'parcours_weekly_pref_title',
                 subtitleKey: 'parcours_weekly_pref_subtitle',
               ),
+              // Notifications automatiques (04/12/2026) : chaque ligne ne
+              // s'affiche que si le serveur a allumé l'envoi correspondant —
+              // sinon il n'y a rien à couper, et un backend plus ancien
+              // retirerait la clé à l'écriture.
+              if (RemoteFeatureFlags.instance.newScholarshipAlertsEnabled) ...[
+                const SizedBox(height: 12),
+                _optOutRow(
+                  icon: Icons.new_releases_rounded,
+                  type: NotificationOptOutType.newScholarship,
+                  titleKey: 'new_scholarship_pref_title',
+                  subtitleKey: 'new_scholarship_pref_subtitle',
+                ),
+              ],
+              if (RemoteFeatureFlags.instance.dailyContentEnabled) ...[
+                const SizedBox(height: 12),
+                _optOutRow(
+                  icon: Icons.wb_sunny_rounded,
+                  type: NotificationOptOutType.dailyContent,
+                  titleKey: 'daily_content_pref_title',
+                  subtitleKey: 'daily_content_pref_subtitle',
+                ),
+              ],
               // Un backend antérieur au chantier C retire cette clé à
               // l'écriture : l'interrupteur reviendrait tout seul. Il ne
               // s'affiche donc que si le serveur a prouvé qu'il la connaît.

@@ -111,6 +111,8 @@ describe('AppConfigController', () => {
       onboardingV2: false,
       community: false,
       assistBridge: false,
+      newScholarshipAlerts: false,
+      dailyContent: false,
       caseMessaging: false,
       referralInstallReferrer: false,
       referralOnboardingCode: false,
@@ -898,6 +900,30 @@ describe('AppConfigController', () => {
       expect(new AppConfigController().getAppConfig().features.community).toBe(false);
       if (previous === undefined) delete process.env.KPB_MVP_ONLY;
       else process.env.KPB_MVP_ONLY = previous;
+    });
+  });
+
+  describe('interrupteurs des notifications automatiques', () => {
+    const keys = ['KPB_NEW_SCHOLARSHIP_PUSH_ENABLED', 'KPB_DAILY_CONTENT_ENABLED'] as const;
+    const before = keys.map((k) => process.env[k]);
+    afterEach(() => {
+      keys.forEach((k, i) => {
+        if (before[i] === undefined) delete process.env[k];
+        else process.env[k] = before[i];
+      });
+    });
+
+    it('fermés par défaut ; chacun s’ouvre seul, sans rien ouvrir d’autre', () => {
+      keys.forEach((k) => delete process.env[k]);
+      const closed = new AppConfigController().getAppConfig().features;
+      expect(closed.newScholarshipAlerts).toBe(false);
+      expect(closed.dailyContent).toBe(false);
+      process.env.KPB_NEW_SCHOLARSHIP_PUSH_ENABLED = 'true';
+      const one = new AppConfigController().getAppConfig().features;
+      expect(one).toEqual({ ...closed, newScholarshipAlerts: true });
+      process.env.KPB_DAILY_CONTENT_ENABLED = 'true';
+      const two = new AppConfigController().getAppConfig().features;
+      expect(two).toEqual({ ...closed, newScholarshipAlerts: true, dailyContent: true });
     });
   });
 

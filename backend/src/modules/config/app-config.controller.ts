@@ -444,6 +444,14 @@ export class AppConfigController {
         // `assist_bridge` et l'interrupteur reviendrait seul. En `shadow`, rien
         // n'est envoyé : rien à couper, rien à afficher.
         assistBridge: assistBridgeMode() === 'on',
+        // Automatisation des notifications (04/12/2026). Ces deux clés ne
+        // servent qu'à AFFICHER l'interrupteur correspondant dans les
+        // préférences de l'app (« Nouvelles bourses », « Rendez-vous du jour ») :
+        // rien n'est envoyé tant que la variable est fermée, donc rien à couper.
+        // Un backend plus ancien ne connaît pas les clés `new_scholarship` et
+        // `daily_content` et les retirerait à l'écriture.
+        newScholarshipAlerts: enabled(process.env.KPB_NEW_SCHOLARSHIP_PUSH_ENABLED),
+        dailyContent: enabled(process.env.KPB_DAILY_CONTENT_ENABLED),
         // Parrainage côté app (build 57, compétition ambassadeurs) : trois
         // interrupteurs FERMÉS par défaut et INDÉPENDANTS — seule `true` ouvre
         // chacun, et aucun ne dérive d'un autre. Les routes serveur
