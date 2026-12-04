@@ -149,3 +149,13 @@ npm run courses:import -- anglais.app.json --allow-missing-videos --apply    # �
   dans l'app sans nouvelle version.
 - Essai du 04/12/2026 sur une base jetable : 6 cours, 117 leçons créées, aucune vidéo en ligne
   (les 117 liens sont encore vides).
+
+## Ouvrir ou fermer « Cours » dans l'app
+
+L'entrée « Cours » de l'app et les routes des cours sont fermées tant que `KPB_COURSES_ENABLED`
+ne vaut pas `true`. Depuis GitHub : Actions → **VPS ops** → `courses-on` (simulation d'abord,
+puis décocher « dry_run » pour appliquer) ; `courses-off` referme tout de suite. À ouvrir
+seulement après l'import des cours et la publication de HSK 1 dans l'administration.
+
+L'import lui-même se lance encore sur le serveur (`npm run courses:import`) : le fichier d'un
+cours pèse une dizaine de Mo (sons des quiz compris) et n'est pas dans le dépôt.
