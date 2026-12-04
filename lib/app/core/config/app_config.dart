@@ -321,6 +321,18 @@ class AppConfig {
   static set eefPrivateSchoolsEnabledOverride(bool? value) =>
       _eefPrivateSchoolsEnabledOverride = value;
 
+  /// Catalogue « Cours » (HSK 1 → 4) : entrée Outils, carte des bourses
+  /// Chine / CSC, espace Cours. FERMÉ, et sans variable de compilation :
+  /// seul le serveur l'ouvre (`features.courses`, KPB_COURSES_ENABLED), le
+  /// jour où le contenu est importé et publié dans l'admin.
+  static bool get coursesEnabled => _coursesEnabledOverride ?? false;
+
+  static bool? _coursesEnabledOverride;
+
+  @visibleForTesting
+  static set coursesEnabledOverride(bool? value) =>
+      _coursesEnabledOverride = value;
+
   /// Repli local du test « Mes 10 bourses » (`features.scholarshipMatch`).
   ///
   /// FERMÉ par défaut : la collecte de la nationalité attend une validation

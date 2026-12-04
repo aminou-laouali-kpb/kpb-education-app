@@ -61,7 +61,6 @@ part 'app_controller/search.dart';
 part 'app_controller/roadmap.dart';
 part 'app_controller/commercial.dart';
 part 'app_controller/parcours.dart';
-part 'app_controller/academy.dart';
 part 'app_controller/referral_credits.dart';
 part 'app_controller/session.dart';
 part 'app_controller/preferences.dart';
@@ -137,7 +136,6 @@ class AppController extends _AppControllerBase
         _RoadmapMixin,
         _CommercialMixin,
         _ParcoursMixin,
-        _AcademyMixin,
         _ReferralCreditsMixin,
         _SessionMixin,
         _PreferencesMixin,
@@ -327,7 +325,6 @@ abstract class _AppControllerBase extends GetxController {
   final List<InstitutionModel> institutions = <InstitutionModel>[];
   final List<ProgramModel> programs = <ProgramModel>[];
   final List<ScholarshipModel> scholarships = <ScholarshipModel>[];
-  final List<AcademyCourseModel> academyCourses = <AcademyCourseModel>[];
   final List<ServiceOffer> serviceOffers =
       List<ServiceOffer>.of(MockCatalog.serviceOffers);
   final List<SupportDestination> supportDestinations =

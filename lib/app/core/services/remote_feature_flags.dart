@@ -435,6 +435,11 @@ class RemoteFeatureFlags {
   bool get scholarshipMatchEnabled =>
       _flag('scholarshipMatch', AppConfig.scholarshipMatchEnabled);
 
+  /// Le catalogue « Cours » (HSK) est-il ouvert ? Clé `courses`, FERMÉE par
+  /// défaut : absente (backend plus ancien), illisible ou serveur injoignable,
+  /// elle vaut `false`.
+  bool get coursesEnabled => _flag('courses', AppConfig.coursesEnabled);
+
   /// La messagerie DANS le dossier (saisie élève, réponses de l'équipe) est-elle
   /// ouverte ?
   ///

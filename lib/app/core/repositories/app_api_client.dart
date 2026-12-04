@@ -32,6 +32,7 @@ part 'app_api_client/cases.dart';
 part 'app_api_client/marketplace.dart';
 part 'app_api_client/scholarship_match.dart';
 part 'app_api_client/community.dart';
+part 'app_api_client/courses.dart';
 
 /// Dio CONCATENATES `baseUrl + path` (`dio/lib/src/options.dart`) — it does
 /// not resolve URIs. Since `resolveApiBaseUrl` ends in `/api` with no trailing
@@ -93,7 +94,8 @@ class AppApiClient extends _ApiClientBase
         _CasesApi,
         _MarketplaceApi,
         _ScholarshipMatchApi,
-        _CommunityApi
+        _CommunityApi,
+        _CoursesApi
     implements PushBackend, NotificationRouterBackend {
   AppApiClient({Dio? dio, Duration? aiReceiveTimeout})
       : _aiReceiveTimeout = aiReceiveTimeout ??

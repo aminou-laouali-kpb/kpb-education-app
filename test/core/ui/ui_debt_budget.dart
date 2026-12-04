@@ -17,7 +17,6 @@ const fontSizeBudget = <String, int>{
   'lib/app/core/ui/components/section_header.dart': 1,
   'lib/app/core/ui/components/source_link.dart': 1,
   'lib/app/core/ui/components/verified_advisor_sheet.dart': 3,
-  'lib/app/features/academy/academy_player_screen.dart': 2,
   'lib/app/features/ai_advisor/ai_chat_screen.dart': 13,
   'lib/app/features/ai_advisor/ai_disclosure_banner.dart': 1,
   'lib/app/features/auth/app_lock_screen.dart': 4,
