@@ -298,7 +298,7 @@ export default function CoursesPage() {
               selected={c.id === selectedId}
               onSelect={() => setSelectedId(c.id)}
             >
-              <Cell>{title(c)}</Cell>
+              <CellText primary={title(c)} sub={c.slug} />
               <Cell>
                 {c.lessons.length} ·{" "}
                 {minutes(c.lessons.reduce((s, l) => s + l.durationSeconds, 0))}

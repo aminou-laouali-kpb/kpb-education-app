@@ -39,13 +39,24 @@
 > la redéployer (🔒, feu vert du propriétaire), puis relever `RELEASE` (§0.3) — jamais
 > `92a5fea1` écrit de mémoire.
 >
+> **Mise à jour du 04/12/2026 — les cours entrent dans la 59.** Décision du propriétaire du
+> 04/12/2026 : la 59 part **avec** la partie « Cours » (HSK, CSCA, anglais), derrière le drapeau
+> `features.courses` (`KPB_COURSES_ENABLED`, **fermé** par défaut) ; les liens YouTube arrivent
+> ensuite par import côté serveur, sans nouvelle build. Conséquences, toutes reprises plus bas :
+> **un déploiement est de nouveau dû** avant l'archive (🔒) ; **deux migrations additives de
+> plus** (`20261128120000_course_catalog_access`, `20261204120000_course_pending_access`) ; **une
+> dépendance native de plus** (`just_audio`, sons des quiz : `pubspec.lock` et `ios/Podfile.lock`
+> bougent) ; la recette appareil gagne une section « Cours » (`docs/device-qa-build59.md`).
+> L'accès aux cours réservés se donne dans l'admin (recherche d'élèves) ou par l'entrée n8n
+> (`KPB_COURSE_ACCESS_WEBHOOK_SECRET`, vide = fermée) : jamais contre un paiement dans l'app.
+>
 > **🔒 = étape de distribution ou de production.** Déploiement du backend, AAB importé, IPA
 > envoyée, soumission, élargissement d'un palier, ouverture d'un drapeau :
 > **aucune ne se fait sans le feu vert explicite du propriétaire, donné pour cette étape.** Le reste (lire, comparer,
 > lancer un préflight en lecture seule) se fait librement.
 >
 > **Ce que la mise à jour ne fait PAS** : déployer un autre commit que `RELEASE` avant la fin du
-> préflight, ouvrir
+> préflight, ouvrir `features.courses` avant la mise en vente de la 59 et l'import des cours, ouvrir
 > `features.caseMessaging` en dehors d'une fenêtre de recette refermée avant la soumission, ouvrir
 > `features.scholarshipMatch`, `features.onboardingV2`, `features.community`,
 > `features.assistBridge` ou les drapeaux du parrainage, passer le mode d'ouverture hors de
@@ -168,16 +179,21 @@ git log --oneline --first-parent 5332a128.."$RELEASE"
 #   14/11/2026 : #417 (runbook du catalogue), #418 (CI), #419 (cette checklist), #420 (tests
 #   Postgres en UTC), #421 (SQL brut indépendant du fuseau) — puis #422 (cette checklist),
 #   #423 (tests serveur hors UTC), #424 (visite guidée : plus d'erreur sur un shell démonté,
-#   trouvée au simulateur le 14/11/2026 ; app seulement) — et rien d'autre.
+#   trouvée au simulateur le 14/11/2026 ; app seulement) — puis, relevé du 04/12/2026 : #429
+#   (messagerie), #430 à #432 (audit du 22/11/2026), #435 (catalogue des bourses), #436 (bourse UP
+#   Mastercard) si elle est fusionnée, et la PR des cours (branche feat/cours-hsk : catalogue
+#   « Cours », accès par élève, entrée n8n) — et rien d'autre.
 #   Une PR de plus : la nommer ici et arbitrer avant d'archiver.
 git diff --stat 5332a128 "$RELEASE" -- pubspec.lock ios/Runner/Info.plist \
   ios/Runner/PrivacyInfo.xcprivacy android/app/src/main/AndroidManifest.xml android/app/build.gradle \
   ios/Podfile.lock
-#   attendu : RIEN (aucune dépendance, aucun manifeste ne bouge depuis la 58).
+#   attendu : pubspec.lock et ios/Podfile.lock SEULEMENT, pour just_audio et ses dépendances
+#   (sons des quiz des cours, 04/12/2026) ; aucun manifeste ne bouge depuis la 58.
 git diff -U0 5332a128 "$RELEASE" -- pubspec.yaml | grep '^[+-]' | grep -v '^+++\|^---' | grep -v '^[+-][[:space:]]*#'
-#   exactement deux lignes :
+#   exactement trois lignes :
 #     -version: 2.3.1+58
 #     +version: 2.3.1+59
+#     +  just_audio: ^0.10.6
 git ls-tree -r --name-only "$RELEASE" | grep -c '^pubspec_overrides.yaml$'   # 0 : le fichier ne doit pas être suivi
 git show "$RELEASE:pubspec.lock" | grep -c 'onesignal_flutter'                # 0
 ```
@@ -218,7 +234,8 @@ git diff --stat 5332a128 "$RELEASE" -- backend admin docker-compose.yml
 #   SQL brut (outbox, budget IA, révisions d'études, envoi des push, suivi et ouverture des
 #   bourses, #421), backend/jest.config.js et jest.postgres-utc.js (tests, #420).
 git diff --stat 5332a128 "$RELEASE" -- backend/prisma/migrations
-#   attendu : une seule migration, 20261109120000_case_message_case_created_idx.
+#   attendu : trois migrations, 20261109120000_case_message_case_created_idx (déjà appliquée),
+#   20261128120000_course_catalog_access et 20261204120000_course_pending_access (les cours).
 ```
 
 - **Ne déployer aucun autre commit avant la fin du préflight.** `requires-new` exige que la
@@ -228,9 +245,20 @@ git diff --stat 5332a128 "$RELEASE" -- backend/prisma/migrations
   **avant** l'archive.
 - Le serveur de la 59 ne casse pas la 2.3.0 en vente : une clé de plus dans `features`, un index,
   des routes admin (vérifié par sa revue du 09/11/2026 ; en production depuis le 13/11/2026).
-- Une seule migration est attendue, additive (un index, `CREATE INDEX IF NOT EXISTS`, sans verrou
-  long sur une table de quelques milliers de lignes) : `20261109120000_case_message_case_created_idx`.
-  `deploy.yml` l'applique (`prisma migrate deploy`).
+- Trois migrations sont attendues, toutes additives. La première est en production depuis le
+  13/11/2026 (un index, `CREATE INDEX IF NOT EXISTS`, sans verrou long sur une table de quelques
+  milliers de lignes) : `20261109120000_case_message_case_created_idx`. Les deux autres arrivent
+  avec les cours (04/12/2026) : `20261128120000_course_catalog_access` (colonnes et tables du
+  catalogue « Cours », tables `Academy*` vides en production) et
+  `20261204120000_course_pending_access` (une table neuve). Aucune ne supprime de table, de
+  colonne ni de ligne. `deploy.yml` les applique (`prisma migrate deploy`).
+- **Les cours rendent un déploiement dû avant l'archive (04/12/2026).** La production ne sert pas
+  encore le module « Cours » : fusionner la PR des cours, puis `deploy.yml`, `ref` = tête de
+  `main`, `scope` = `full` (🔒, feu vert du propriétaire), puis relever `RELEASE` (§0.3).
+  `KPB_COURSES_ENABLED` reste à `false` : tant qu'il est fermé, les routes élève des cours
+  répondent 404 et l'app ne montre aucune entrée « Cours ». L'import des cours
+  (`npm run courses:import`), leur publication dans l'admin et l'ouverture du drapeau sont des
+  décisions d'exploitation (étape 9), jamais une étape du déploiement.
 - **Aucune opération serveur obligatoire après le déploiement.** `KPB_CASE_MESSAGING_ENABLED` et
   `KPB_SCHOLARSHIP_MATCH_ENABLED` restent à `false` (défaut de `docker-compose.yml`). Leur ouverture
   est une décision d'exploitation (étape 9), jamais une étape du déploiement.

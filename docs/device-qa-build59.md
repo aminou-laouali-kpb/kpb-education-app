@@ -102,6 +102,29 @@
 | Nouveau-30 | **Visite : Passer, Retour, texte 1,5, VoiceOver / TalkBack, 360 dp** | « Passer » ferme et affiche « Tu pourras revoir la visite… » ; Retour du téléphone = étape précédente ; un tap sur le voile ne fait rien ; à 1,5 la bulle reste lisible (elle défile) sans recouvrir le bouton ; le lecteur d'écran lit le titre de chaque étape | ☐ | ☐ |
 | Nouveau-31 | **Profil → « Revoir la visite »** (élève et invité) | La visite repart de l'étape 1 et, fermée, rend l'élève au Profil | ☐ | ☐ |
 
+## Cours (ajout du 04/12/2026) — ce que seul un appareil prouve
+
+> À jouer contre un serveur où `KPB_COURSES_ENABLED=true` et où au moins le HSK 1 est importé et
+> publié (fenêtre de recette, 🔒), puis à refermer si la 59 n'est pas encore en vente. Sans cela,
+> ne vérifier que la première ligne.
+
+- [ ] Drapeau **fermé** : aucune entrée « Cours » dans Outils, aucune carte HSK ; l'app se
+      comporte comme la 2.3.0.
+- [ ] Drapeau ouvert, **invité** : l'écran « Cours » demande de créer un compte ; aucun contenu.
+- [ ] Élève connecté : le HSK 1 est marqué « Gratuit », s'ouvre, la vidéo YouTube se lit, la
+      leçon passe « vue » vers 90 %, la reprise revient à la bonne leçon après fermeture de l'app.
+- [ ] **Son des quiz (dépendance native `just_audio`)** : « Écouter » et « Lentement » jouent sur
+      iPhone ET sur Android, y compris en mode silencieux coupé, puis après un appel entrant.
+- [ ] Cours **réservé** sans accès : marqué « Réservé », aucune leçon, bouton « En parler à un
+      conseiller » vers WhatsApp ; **aucun prix, aucun mot « acheter »** (Apple 3.1.1).
+- [ ] Accès donné dans l'admin (recherche de l'élève par son nom) : après un tirer-pour-rafraîchir,
+      le cours passe « Accès ouvert » ; accès retiré : il se referme.
+- [ ] Accès demandé par e-mail **avant** la création du compte (admin ou entrée n8n) : après
+      inscription avec la même adresse, le cours est ouvert dès la première visite de « Cours ».
+- [ ] Cours partiel (leçons sans vidéo) : seules les leçons en ligne sont listées, la carte dit
+      « N leçons à venir ».
+- [ ] Guide PDF : s'ouvre pour qui a l'accès, absent sinon.
+
 ## Correctifs de l'audit (#387, #389) — ce que seul un appareil prouve
 
 Les numéros entre parenthèses renvoient au rapport d'audit du 28/10/2026 (top 10 : « n° » ;
