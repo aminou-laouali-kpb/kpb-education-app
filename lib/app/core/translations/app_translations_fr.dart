@@ -2743,6 +2743,12 @@ const Map<String, String> appTranslationsFr = {
   'daily_scholarship_pref_title': 'Bourse du jour',
   'daily_scholarship_pref_subtitle':
       'Une bourse mise en avant chaque jour. N\'affecte pas les autres notifications.',
+  'new_scholarship_pref_title': 'Nouvelles bourses',
+  'new_scholarship_pref_subtitle':
+      'Un message quand une nouvelle bourse arrive dans l\'app. N\'affecte pas les autres notifications.',
+  'daily_content_pref_title': 'Rendez-vous du jour',
+  'daily_content_pref_subtitle':
+      'Une idée par jour : une bourse, une destination ou un parcours. N\'affecte pas les autres notifications.',
   'weekly_digest_pref_title': 'Résumé hebdo',
   'weekly_digest_pref_subtitle':
       'Chaque lundi matin : bourses, échéances et prochaine étape de ton dossier. Rien ne t\'est envoyé s\'il n\'y a rien de neuf.',

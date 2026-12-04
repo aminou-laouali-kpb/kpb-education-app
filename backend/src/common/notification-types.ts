@@ -47,6 +47,13 @@ export const NOTIFICATION_OPT_OUT_TYPES = [
   // service (`informational`) ne la lisent pas. L'e-mail promotionnel, lui, est
   // un OPT-IN distinct (`UserProfile.promotionsEmailOptIn`), pas une clé ici.
   'kpb_promotions',
+  // Automatisation des notifications (04/12/2026) — kind `new_scholarship` :
+  // « une nouvelle bourse est dans l'app », envoyée à tous les comptes. La clé
+  // coupe TOUT (ni push, ni ligne du fil).
+  'new_scholarship',
+  // Même chantier — kind `daily_content` : le rendez-vous du jour, au thème
+  // tournant (bourse, destination, parcours). La clé coupe TOUT.
+  'daily_content',
 ] as const;
 
 export type NotificationOptOutType = (typeof NOTIFICATION_OPT_OUT_TYPES)[number];

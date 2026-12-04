@@ -17,7 +17,6 @@ import { Namespace, Server, Socket } from 'socket.io';
 import { resolveCorsOrigins } from '../../common/cors-origins';
 import { InternalRole } from '../../common/enums/internal-role.enum';
 import { SupabaseAuthService } from '../auth/supabase-auth.service';
-import { PushSenderService } from '../notifications/push-sender.service';
 import { CasesService } from './cases.service';
 import type { CaseMessagingActor } from './cases.service';
 import {
@@ -73,7 +72,6 @@ export class CaseMessagingGateway
     private readonly supabaseAuthService: SupabaseAuthService,
     @Inject(forwardRef(() => CasesService))
     private readonly casesService: CasesService,
-    private readonly pushService: PushSenderService,
   ) {}
 
   /**
@@ -187,15 +185,9 @@ export class CaseMessagingGateway
     }
     client.emit('messageAck', { messageId: message.id, status: 'delivered' });
 
-    const caseRecord = await this.casesService.findOne(data.caseId);
-    if (caseRecord?.userId && caseRecord.userId !== actor.userId) {
-      await this.pushService.sendToUser(
-        caseRecord.userId,
-        'Nouveau message',
-        data.body.trim().substring(0, 100),
-        { type: 'case_message', caseId: data.caseId },
-      );
-    }
+    // Pas de push ici. `CasesService.createMessage` prévient déjà l'élève quand
+    // l'équipe écrit (`notifyStudentOfReply`) ; un second envoi depuis le socket
+    // lui faisait recevoir deux notifications pour le même message.
 
     return { event: 'messageAccepted', data: { messageId: message.id } };
   }

@@ -266,6 +266,34 @@ void main() {
   });
 
   testWidgets(
+      'lignes « Nouvelles bourses » et « Rendez-vous du jour » : absentes '
+      'tant que le serveur n\'a pas allumé ces envois', (tester) async {
+    await _pump(tester);
+    expect(find.text('new_scholarship_pref_title'), findsNothing);
+    expect(find.text('daily_content_pref_title'), findsNothing);
+  });
+
+  testWidgets('… chacune présente quand son drapeau est ouvert',
+      (tester) async {
+    RemoteFeatureFlags.instance.debugSetFeaturesForTest(
+        const <String, bool>{'newScholarshipAlerts': true});
+    await _pump(tester);
+    expect(find.text('new_scholarship_pref_title'), findsOneWidget);
+    expect(find.text('new_scholarship_pref_subtitle'), findsOneWidget);
+    expect(find.text('daily_content_pref_title'), findsNothing);
+  });
+
+  testWidgets('… « Rendez-vous du jour » drapeau `dailyContent` ouvert',
+      (tester) async {
+    RemoteFeatureFlags.instance
+        .debugSetFeaturesForTest(const <String, bool>{'dailyContent': true});
+    await _pump(tester);
+    expect(find.text('daily_content_pref_title'), findsOneWidget);
+    expect(find.text('daily_content_pref_subtitle'), findsOneWidget);
+    expect(find.text('new_scholarship_pref_title'), findsNothing);
+  });
+
+  testWidgets(
       'une suggestion `assist_bridge` du fil : son appel à l\'action, et au '
       'tap la feuille (pas une page)', (tester) async {
     final api = await _pump(tester, unread: 1, rows: [

@@ -94,6 +94,15 @@ void main() {
       ]);
     });
 
+    test('the automatic-notification keys match the server vocabulary', () {
+      expect(NotificationOptOutType.newScholarship, 'new_scholarship');
+      expect(NotificationOptOutType.dailyContent, 'daily_content');
+      expect(
+        NotificationOptOutType.all,
+        containsAll(<String>['new_scholarship', 'daily_content']),
+      );
+    });
+
     test('a profile with no preference at all is opted IN to everything', () {
       final profile = ProfileApiCodec.userProfileFromApi(
         base(const {}),

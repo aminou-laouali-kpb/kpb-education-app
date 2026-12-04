@@ -1,17 +1,20 @@
 import { Injectable, Logger } from '@nestjs/common';
 import { Prisma } from '@prisma/client';
 
+import { envFlag, envInt } from '../../common/env-read';
 import { NotificationDispatchService } from '../notifications/notification-dispatch.service';
 import { PrismaService } from '../prisma/prisma.service';
 import {
   COMMUNITY_NOTIFICATION_GROUP_HOURS,
   COMMUNITY_NOTIFICATION_OPT_OUT,
 } from './community.constants';
+import { excerptOf } from './community-text';
 
 export type CommunityNotificationKind =
   | 'community_reply'
   | 'community_followed_reply'
   | 'community_verified_answer'
+  | 'community_new_post'
   | 'community_moderation';
 
 export type ModerationEvent =
@@ -47,6 +50,26 @@ function quoteEn(title: string): string {
   return `“${t.length > 80 ? `${t.slice(0, 79)}…` : t}”`;
 }
 
+/** Aperçu d'un texte de membre pour un push : une ligne, 120 caractères au plus. */
+export function pushPreview(body: string, max = 120): string {
+  return excerptOf(body, new Map(), 'fr', max);
+}
+
+/** `KPB_COMMUNITY_NEW_POST_PUSH_ENABLED=true` : fermé par défaut. */
+export function isCommunityNewPostPushEnabled(): boolean {
+  return envFlag('KPB_COMMUNITY_NEW_POST_PUSH_ENABLED');
+}
+
+/** Annonces de nouvelles publications reçues par membre et par 24 h (1 à 10, défaut 2). */
+export function communityNewPostDailyMax(): number {
+  return envInt('KPB_COMMUNITY_NEW_POST_DAILY_MAX', 2, 1, 10);
+}
+
+/** Une publication remise en ligne plus tard que cela n'est plus une nouveauté. */
+export const COMMUNITY_NEW_POST_MAX_AGE_HOURS = 48;
+
+const NEW_POST_PAGE = 500;
+
 export function postRoute(postId: string): string {
   return `/community/posts/${postId}`;
 }
@@ -63,6 +86,11 @@ export function postRoute(postId: string): string {
  *   (« 3 nouvelles réponses ») sans nouveau push.
  * - Jamais de notification causée par un membre bloqué (dans un sens ou
  *   l'autre), ni envoyée à l'auteur de l'action.
+ * - Nouvelle publication (`postPublished`, derrière
+ *   `KPB_COMMUNITY_NEW_POST_PUSH_ENABLED`) : annoncée à tous les membres, avec
+ *   un extrait. Un membre qui a coupé « communauté » ne reçoit rien (ni push ni
+ *   ligne) ; personne n'en reçoit plus de `KPB_COMMUNITY_NEW_POST_DAILY_MAX`
+ *   par 24 h.
  *
  * Une erreur ici ne fait JAMAIS échouer l'écriture qui l'a déclenchée.
  */
@@ -212,7 +240,8 @@ export class CommunityNotificationsService {
   /** Une réponse VISIBLE vient d'être publiée (membre ou équipe). */
   async replyPosted(input: {
     post: { id: string; title: string; type: string; authorMemberId: string | null };
-    reply: { id: string; authorMemberId: string | null };
+    /** `body` : le texte de la réponse, pour l'aperçu de la notification. */
+    reply: { id: string; authorMemberId: string | null; body?: string | null };
     now?: Date;
   }): Promise<void> {
     const now = input.now ?? new Date();
@@ -227,6 +256,13 @@ export class CommunityNotificationsService {
       ];
       const recipients = await this.recipients(ids, input.reply.authorMemberId);
       const isQuestion = input.post.type === 'question';
+      // Une seule réponse : on montre ce qui a été écrit. Plusieurs regroupées :
+      // on revient au titre de la publication, aucun extrait ne les résume.
+      const preview = input.reply.body ? pushPreview(input.reply.body) : '';
+      const bodyFor = (n: number) =>
+        n === 1 && preview
+          ? { fr: preview, en: preview }
+          : { fr: quote(input.post.title), en: quoteEn(input.post.title) };
       for (const r of recipients) {
         if (r.memberId === input.post.authorMemberId) {
           await this.groupedReply(r, 'community_reply', input.post.id, input.reply.id, (n) => ({
@@ -240,7 +276,7 @@ export class CommunityNotificationsService {
                     fr: `${n} nouvelles réponses à ta ${isQuestion ? 'question' : 'publication'}`,
                     en: `${n} new replies to your ${isQuestion ? 'question' : 'post'}`,
                   },
-            body: { fr: quote(input.post.title), en: quoteEn(input.post.title) },
+            body: bodyFor(n),
           }), now);
         } else {
           await this.groupedReply(r, 'community_followed_reply', input.post.id, input.reply.id, (n) => ({
@@ -248,12 +284,119 @@ export class CommunityNotificationsService {
               n === 1
                 ? { fr: 'Nouvelle réponse dans une discussion suivie', en: 'New reply in a discussion you follow' }
                 : { fr: `${n} nouvelles réponses dans une discussion suivie`, en: `${n} new replies in a discussion you follow` },
-            body: { fr: quote(input.post.title), en: quoteEn(input.post.title) },
+            body: bodyFor(n),
           }), now);
         }
       }
     } catch (error) {
       this.logger.error(`Notification de réponse en échec (${error instanceof Error ? error.name : 'erreur'}).`);
+    }
+  }
+
+  /** Dernier envoi `postPublished` lancé sans être attendu (les tests l'attendent). */
+  pendingNewPost: Promise<void> = Promise.resolve();
+
+  /**
+   * Une publication vient de devenir VISIBLE (membre, équipe, ou remise en
+   * ligne par la modération) : on l'annonce aux membres. Lancé sans être
+   * attendu — l'envoi à toute la communauté ne retient jamais la requête.
+   */
+  announceNewPost(postId: string, now: Date = new Date()): void {
+    if (!isCommunityNewPostPushEnabled()) return;
+    this.pendingNewPost = this.postPublished(postId, now);
+  }
+
+  async postPublished(postId: string, now: Date = new Date()): Promise<void> {
+    if (!isCommunityNewPostPushEnabled()) return;
+    try {
+      const post = await this.prisma.execute((db) =>
+        db.communityPost.findUnique({
+          where: { id: postId },
+          select: {
+            id: true,
+            title: true,
+            body: true,
+            type: true,
+            status: true,
+            authorKind: true,
+            authorMemberId: true,
+            createdAt: true,
+          },
+        }),
+      );
+      if (!post || post.status !== 'visible') return;
+      if (now.getTime() - post.createdAt.getTime() > COMMUNITY_NEW_POST_MAX_AGE_HOURS * HOUR_MS) return;
+
+      const byTeam = post.authorKind !== 'member';
+      const isQuestion = post.type === 'question';
+      const title = byTeam
+        ? { fr: 'L’équipe KPB a publié dans la communauté', en: 'The KPB team posted in the community' }
+        : isQuestion
+          ? { fr: 'Nouvelle question dans la communauté', en: 'New question in the community' }
+          : { fr: 'Nouvelle discussion dans la communauté', en: 'New discussion in the community' };
+      const heading = post.title.replace(/\s+/g, ' ').trim();
+      const excerpt = pushPreview(post.body, 100);
+      const text = excerpt ? `${heading} — ${excerpt}` : heading;
+      const texts: Texts = { title, body: { fr: text, en: text } };
+
+      const max = communityNewPostDailyMax();
+      const since = new Date(now.getTime() - 24 * HOUR_MS);
+      let cursor: string | undefined;
+      for (;;) {
+        const page: Array<{ id: string }> =
+          (await this.prisma.execute((db) =>
+            db.communityMember.findMany({
+              where: {
+                charterAcceptedAt: { not: null },
+                // Un membre banni ne lit plus la communauté : rien à lui annoncer.
+                sanctions: {
+                  none: { kind: 'ban', revokedAt: null, OR: [{ endsAt: null }, { endsAt: { gt: now } }] },
+                },
+              },
+              select: { id: true },
+              orderBy: { id: 'asc' },
+              take: NEW_POST_PAGE,
+              ...(cursor ? { cursor: { id: cursor }, skip: 1 } : {}),
+            }),
+          )) ?? [];
+        if (!page.length) break;
+        cursor = page[page.length - 1].id;
+
+        const recipients = (await this.recipients(page.map((m) => m.id), post.authorMemberId)).filter(
+          (r) => !r.optedOut,
+        );
+        if (recipients.length) {
+          const counts =
+            (await this.prisma.execute((db) =>
+              db.userNotification.groupBy({
+                by: ['userId'],
+                where: {
+                  userId: { in: recipients.map((r) => r.userId) },
+                  kind: 'community_new_post',
+                  createdAt: { gte: since },
+                },
+                _count: { _all: true },
+              }),
+            )) ?? [];
+          const already = new Map(counts.map((c) => [c.userId, c._count._all]));
+          for (const r of recipients) {
+            if ((already.get(r.userId) ?? 0) >= max) continue;
+            await this.deliver(
+              r,
+              'community_new_post',
+              `community_new_post:${post.id}:${r.userId}`,
+              texts,
+              postRoute(post.id),
+              { postId: post.id },
+              false,
+              now,
+            );
+          }
+        }
+        if (page.length < NEW_POST_PAGE) break;
+      }
+    } catch (error) {
+      this.logger.error(`Annonce de nouvelle publication en échec (${error instanceof Error ? error.name : 'erreur'}).`);
     }
   }
 
