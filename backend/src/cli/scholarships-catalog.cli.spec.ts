@@ -144,7 +144,7 @@ describe('scholarships-catalog CLI', () => {
     // 30/11 à 18:30 UTC depuis la relecture mensuelle du même jour (dernière
     // lecture à 18:14 ; UP Mastercard, non relue, périme le 01/12 mais est déjà
     // `closed`). ETH ESOP a clos le 30/11 à 10:59 UTC.
-    const now = new Date('2026-11-30T18:30:00.000Z');
+    const now = new Date('2026-12-04T08:00:00.000Z');
 
     // POURQUOI CES CHIFFRES ONT CHANGÉ LE 20/08/2026 — 31 → 30 et 11 → 10.
     //

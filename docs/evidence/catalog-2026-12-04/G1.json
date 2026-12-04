@@ -1,0 +1,58 @@
+{
+ "group": "G1",
+ "records": [
+  {
+   "catalogId": "up_mastercard_scholars_2027",
+   "verdict": "needs_changes",
+   "readAt": "2026-12-04T07:46:00Z",
+   "cycleToday": "Candidatures CLOSES : la page How to apply publie toujours « Undergraduate: 31 August 2026 Postgraduate: 30 September 2026 » et les formulaires nommés 2027. Aucun cycle 2028 n'est publié.",
+   "sources": [
+    {
+     "kind": "overview",
+     "url": "https://www.up.ac.za/mastercard-foundation-scholars-program",
+     "readVia": "browser",
+     "textFile": null,
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "Programme à UP depuis janvier 2014, phase 2 depuis décembre 2023 (texte de la page affichée, relu le 04/12/2026).",
+     "replacementUrl": null,
+     "note": "Aucune date de candidature sur cette page ; seules des dates d'actualités (dernière : November 26, 2026)."
+    },
+    {
+     "kind": "eligibility",
+     "url": "https://www.up.ac.za/mastercard-foundation-scholars-program/application-instructions",
+     "readVia": "browser",
+     "textFile": null,
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "Étudiants admis, à temps plein, ne pouvant pas payer les frais ; liste de facultés en postgrade ; vérification SAQA.",
+     "replacementUrl": null,
+     "note": "Page sans aucune date. Le désaccord relevé le 31/10 avec les formulaires 2027 (Honours, liste de facultés plus courte) subsiste ; la fiche suit les formulaires."
+    },
+    {
+     "kind": "benefits",
+     "url": "https://www.up.ac.za/mastercard-foundation-scholars-program/what-program-covers",
+     "readVia": "browser",
+     "textFile": null,
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "Start-up funds, visa fees, stipend, tuition, books, medical aid, one Africa-based summer internship, room and board.",
+     "replacementUrl": null,
+     "note": "Inchangé."
+    },
+    {
+     "kind": "application",
+     "url": "https://www.up.ac.za/mastercard-foundation-scholars-program/how-apply",
+     "readVia": "browser",
+     "textFile": null,
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "Undergraduate: 31 August 2026 Postgraduate: 30 September 2026",
+     "replacementUrl": null,
+     "note": "La page dit aussi « Eligible candidates can apply until the 30th of September 2026 ». Le « 30 juin 2026 » de l'étape 1 n'y figure pas : il vient du formulaire undergraduate 2027, point 6 (« Apply by 30 June 2026 for admission into a faculty at the University of Pretoria »), PDF lié depuis cette page, même VersionId qu'en octobre. Libellé de l'étape corrigé."
+    }
+   ]
+  }
+ ],
+ "readAt": "2026-12-04T07:46:00Z"
+}
