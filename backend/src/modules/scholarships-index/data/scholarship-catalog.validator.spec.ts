@@ -41,7 +41,10 @@ const NOW = new Date('2026-08-10T12:00:00.000Z');
 // n'a PAS été relue (blocage Cloudflare ; lue le 31/10 à 18:46) : elle dépasse
 // le plafond le 01/12/2026 à 18:46 UTC, et le test à horloge réelle rougit
 // alors pour elle seule, à raison (docs/catalog-verification-2026-11-30.md).
-const CATALOG_NOW = new Date('2026-11-30T18:30:00.000Z');
+// Elle a été relue au navigateur le 04/12/2026 à 07:46 UTC
+// (docs/catalog-verification-2026-12-04.md) : l'horloge est avancée juste
+// après cette lecture, une date de lecture postérieure à `now` étant refusée.
+const CATALOG_NOW = new Date('2026-12-04T08:00:00.000Z');
 
 function validRecord(): VerifiedScholarshipCatalogRecord {
   const checkedAt = '2026-07-15T12:00:00.000Z';
