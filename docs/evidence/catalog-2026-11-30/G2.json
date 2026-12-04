@@ -1,0 +1,297 @@
+{
+ "group": "G2",
+ "records": [
+  {
+   "catalogId": "turkiye_isdb_joint_2027_forecast",
+   "verdict": "confirmed",
+   "readAt": "2026-11-30T18:04:15Z",
+   "cycleToday": "Seul l'appel 2026 est publié (candidatures du 10 janvier au 20 février 2026, clos) ; aucun appel 2027 annoncé : la fiche reste une prévision, ouverture estimée le 10/01/2027 encore à venir.",
+   "sources": [
+    {
+     "kind": "overview",
+     "url": "https://www.turkiyeburslari.gov.tr/announcements/ytb-islamic-development-bank-isdb-joint-scholarship-program-2026-applicaiton-period-122",
+     "readVia": "snapshot",
+     "textFile": "txt/5265ecf767.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "The scholarship covers a monthly stipend, accommodation support, tuition fees, health insurance, a one-year Turkish language course, and a one-time round-trip airfare.",
+     "replacementUrl": null,
+     "note": ""
+    },
+    {
+     "kind": "eligibility",
+     "url": "https://www.turkiyeburslari.gov.tr/scholarshipsprograms",
+     "readVia": "snapshot",
+     "textFile": "txt/f6ca1ec43d.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "Graduates or those who will graduate at the end of the current academic year (before August)",
+     "replacementUrl": null,
+     "note": "Critères généraux Türkiye (70 %/75 %, <21/<30 ans, non-citoyens turcs) inchangés."
+    },
+    {
+     "kind": "benefits",
+     "url": "https://www.turkiyeburslari.gov.tr/partneredprograms",
+     "readVia": "snapshot",
+     "textFile": "txt/ada955e2cd.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "Associate degree and bachelor degree students are required to repay the loan after graduation and employment, in easy installments, to the IsDB Education Trust (IET)",
+     "replacementUrl": null,
+     "note": ""
+    },
+    {
+     "kind": "application",
+     "url": "https://tbbs.turkiyeburslari.gov.tr/",
+     "readVia": "snapshot",
+     "textFile": "txt/b40035b64b.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "Signing up is free of charge and will take approximately 2 minutes. Signing up only once will be sufficient.",
+     "replacementUrl": null,
+     "note": "Portail de connexion TBBS : confirme seulement inscription gratuite."
+    },
+    {
+     "kind": "cycle",
+     "url": "https://www.turkiyeburslari.gov.tr/announcements/ytb-islamic-development-bank-isdb-joint-scholarship-program-2026-applicaiton-period-122",
+     "readVia": "snapshot",
+     "textFile": "txt/5265ecf767.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "Application Dates: 10 January – 20 February 2026",
+     "replacementUrl": null,
+     "note": "Dernière annonce IsDB = 29/01/2026 ; la page /calendar (relue en curl) affiche toujours « January 10 – February 20 » sans année."
+    }
+   ],
+   "corrections": [],
+   "notes": "Rien à changer. L'annonce 2026 dit aussi que le programme couvre Associate et PhD ; la fiche se limite à Licence/Master (choix éditorial). Mettre à jour checkedAt."
+  },
+  {
+   "catalogId": "stipendium_hungaricum_2027_forecast",
+   "verdict": "needs_changes",
+   "readAt": "2026-11-30T18:04:15Z",
+   "cycleToday": "L'appel 2027-2028 n'est PAS encore publié ni ouvert au 30/11/2026 : le site annonce depuis le 26/11/2026 que les candidatures « will open soon », sans date ; /apply/ montre encore l'appel et le calendrier 2026-27 et l'accueil dit « Application is closed for the 2026/27 academic year ».",
+   "sources": [
+    {
+     "kind": "overview",
+     "url": "https://stipendiumhungaricum.hu/about/",
+     "readVia": "snapshot",
+     "textFile": "txt/9d503e6074.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "It is based on bilateral education agreements between Hungary and the governments of the sending countries.",
+     "replacementUrl": null,
+     "note": ""
+    },
+    {
+     "kind": "eligibility",
+     "url": "https://stipendiumhungaricum.hu/apply/",
+     "readVia": "snapshot",
+     "textFile": "txt/151912a602.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "Yes, only the nominated applicants can proceed with their applications.",
+     "replacementUrl": null,
+     "note": "56 points/100, deux programmes, certificat médical des seuls boursiers : relus dans l'appel BA/MA 2026-27 (PDF toujours lié depuis /apply/, texte dans agent_pages/stipendium_hungaricum_2027_forecast_call_2026_27.txt)."
+    },
+    {
+     "kind": "benefits",
+     "url": "https://stipendiumhungaricum.hu/about/",
+     "readVia": "snapshot",
+     "textFile": "txt/9d503e6074.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "monthly amount of HUF 43,700 (cca EUR 110) contribution to the living expenses in Hungary, for 12 months a year, until the completion of studies",
+     "replacementUrl": null,
+     "note": "Logement 40 000 HUF et assurance jusqu’à 65 000 HUF également confirmés."
+    },
+    {
+     "kind": "application",
+     "url": "https://apply.stipendiumhungaricum.hu/",
+     "readVia": "snapshot",
+     "textFile": "txt/8863f9dddd.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "We are pleased to inform you that application for the Stipendium Hungaricum Scholarship Programme as well as the Students at Risk Subprogramme for the 2026/2027 academic year has started!",
+     "replacementUrl": null,
+     "note": "Portail DreamApply : dernière actualité du 25/02/2026 ; aucune annonce « Call for Applications 2027/2028 » ni « system is open » pour 2027-28 (les années précédentes : appel fin octobre, ouverture 15-17 novembre). Le cycle est donc en retard sur le rythme habituel."
+    },
+    {
+     "kind": "cycle",
+     "url": "https://stipendiumhungaricum.hu/apply/",
+     "readVia": "snapshot",
+     "textFile": "txt/151912a602.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "Submitting application: to TPF and to Sendiong partner",
+     "replacementUrl": null,
+     "note": "La page /apply/ affiche encore le calendrier 2026 (2026-01-15) et renvoie au PDF d'appel 2026_27 ; elle ne prouve rien pour 2027-28. La preuve de l'état actuel est l'actualité du 26/11/2026 (voir corrections). replacementUrl possible pour suivre l'ouverture : https://stipendiumhungaricum.hu/news/"
+    }
+   ],
+   "corrections": [
+    {
+     "field": "description",
+     "current": "Au 31 octobre 2026, seul le cycle 2026–2027 est publié (clôture le 15 janvier 2026 à 14 h CET) : la fenêtre suivante est estimée depuis ce calendrier. / As of 31 October 2026 only the 2026–2027 cycle is published (closing 15 January 2026 at 2 pm CET), so the next window is estimated from that schedule.",
+     "proposedFr": "Programme du gouvernement hongrois accessible via les partenaires d’envoi, pour des cursus admissibles en Hongrie. Au 30 novembre 2026, l’appel 2027–2028 n’est pas encore publié : le site officiel annonce depuis le 26 novembre 2026 que les candidatures ouvriront « bientôt », sans date. Le dernier cycle publié (2026–2027) a clôturé le 15 janvier 2026 à 14 h CET : la clôture suivante est estimée depuis ce calendrier.",
+     "proposedEn": "Hungarian government programme accessed through sending partners for eligible study programmes in Hungary. As of 30 November 2026 the 2027–2028 call is not yet published: since 26 November 2026 the official site says applications “will open soon”, with no date. The last published cycle (2026–2027) closed on 15 January 2026 at 2 pm CET, so the next closing date is estimated from that schedule.",
+     "proposedValue": null,
+     "evidence": "Applications for the 2027/2028 Stipendium Hungaricum Scholarship Programme will open soon. Stay tuned!",
+     "evidenceFile": "agent_pages/stipendium_hungaricum_2027_forecast_news_opening_soon.txt",
+     "url": "https://stipendiumhungaricum.hu/news/stipendium-hungaricum-scholarship-applications-opening-soon/"
+    },
+    {
+     "field": "deadlineLabel",
+     "current": "Prévision 2027–2028 — ouverture estimée en novembre-décembre 2026, clôture estimée vers le 15 janvier 2027 à 14 h CET, à reconfirmer",
+     "proposedFr": "Prévision 2027–2028 — ouverture annoncée « bientôt » par le site officiel (26 novembre 2026), date non publiée ; clôture estimée vers le 15 janvier 2027 à 14 h CET, à reconfirmer",
+     "proposedEn": "2027–2028 forecast — opening announced as “soon” by the official site (26 November 2026), date not published; closing estimated around 15 January 2027 at 2 pm CET, to be reconfirmed",
+     "proposedValue": null,
+     "evidence": "Applications for the 2027/2028 Stipendium Hungaricum Scholarship Programme will open soon. Stay tuned!",
+     "evidenceFile": "agent_pages/stipendium_hungaricum_2027_forecast_news_opening_soon.txt",
+     "url": "https://stipendiumhungaricum.hu/news/stipendium-hungaricum-scholarship-applications-opening-soon/"
+    },
+    {
+     "field": "cycle.estimatedOpenAt",
+     "current": "2026-11-01T00:00:00.000Z",
+     "proposedFr": null,
+     "proposedEn": null,
+     "proposedValue": "Aucune date publiée : l'estimation du 01/11/2026 est dépassée alors que le système n'est pas ouvert. Au rédacteur de la repousser (estimation, p. ex. décembre 2026) ; ne pas passer en open. status reste forecast, dateConfidence reste estimated.",
+     "evidence": "Application for the 2027/28 academic year",
+     "evidenceFile": "agent_pages/stipendium_hungaricum_2027_forecast_home.txt",
+     "url": "https://stipendiumhungaricum.hu/"
+    }
+   ],
+   "notes": "Réponse au point d'attention : NON, l'appel 2027-2028 n'est pas publié au 30/11/2026 ; aucune date d'ouverture ni de clôture (ni heure, ni fuseau) n'est publiée. Seule annonce : actualité du 26/11/2026 « will open soon » + bandeau d'accueil « Application for the 2027/28 academic year will open soon ». Les URL devinées du PDF d'appel 2027_28 renvoient 404. L'ouverture est en retard d'au moins deux semaines sur les trois cycles précédents (15/11/2023, 15/11/2024, 17/11/2025) : la clôture estimée au 15/01/2027 14 h CET (13:00Z) reste l'hypothèse par défaut mais pourrait glisser — à revérifier dès la publication de l'appel (relecture rapprochée conseillée, pas dans un mois). Montants (43 700 / 40 000 / 65 000 HUF), 56 points, deux programmes, certificat médical : inchangés. Pages lues en plus (curl, UA navigateur) : accueil, /news/, l'actualité du 26/11, PDF d'appel 2026-27 — textes dans agent_pages/."
+  },
+  {
+   "catalogId": "romania_mfa_scholarship_2027_forecast",
+   "verdict": "confirmed",
+   "readAt": "2026-11-30T18:04:15Z",
+   "cycleToday": "Aucun appel 2027 publié : la page affiche toujours le cycle 2026 (16 février – 31 mars 2026, résultats vers le 15 juillet 2026) et l'accueil porte un bandeau « closed » ; la fiche reste une prévision.",
+   "sources": [
+    {
+     "kind": "overview",
+     "url": "https://scholarships.studyinromania.gov.ro/scholarship-about",
+     "readVia": "snapshot",
+     "textFile": "txt/02f5927a73.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "Each year, the Romanian Government, through the Ministry of Foreign Affairs, provides a number of scholarships to citizens from non-EU countries.",
+     "replacementUrl": null,
+     "note": ""
+    },
+    {
+     "kind": "eligibility",
+     "url": "https://scholarships.studyinromania.gov.ro/scholarship-about",
+     "readVia": "snapshot",
+     "textFile": "txt/02f5927a73.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "Please note that scholarships are NOT awarded in the fields of MEDICINE, DENTAL MEDICINE and PHARMACY.",
+     "replacementUrl": null,
+     "note": "Moyenne 7 / « Good », exclusions, études en roumain, apostille : inchangés."
+    },
+    {
+     "kind": "benefits",
+     "url": "https://scholarships.studyinromania.gov.ro/scholarship-about",
+     "readVia": "snapshot",
+     "textFile": "txt/02f5927a73.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "financing the tuition expenses for the actual studies, but not more than the duration of a university cycle, corresponding to the study programme followed;",
+     "replacementUrl": null,
+     "note": ""
+    },
+    {
+     "kind": "application",
+     "url": "https://scholarships.studyinromania.gov.ro/",
+     "readVia": "snapshot",
+     "textFile": "txt/4fd3a114a0.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "Ministry of Foreign Affairs Scholarships for non-EU citizens",
+     "replacementUrl": null,
+     "note": "Page d'accueil de la plateforme ; images « banner closed » = candidatures fermées."
+    },
+    {
+     "kind": "cycle",
+     "url": "https://scholarships.studyinromania.gov.ro/scholarship-about",
+     "readVia": "snapshot",
+     "textFile": "txt/02f5927a73.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "The enrolment period begins on 16 February 2026. The deadline for submitting applications is 31 March 2026.",
+     "replacementUrl": null,
+     "note": ""
+    }
+   ],
+   "corrections": [],
+   "notes": "Rien à changer ; nouvel appel non publié. Détail mineur non bloquant : la page accepte les traductions en anglais, français, espagnol ou roumain. Mettre à jour checkedAt."
+  },
+  {
+   "catalogId": "brunei_government_scholarship_2027_forecast",
+   "verdict": "confirmed",
+   "readAt": "2026-11-30T18:04:15Z",
+   "cycleToday": "Aucun appel 2027/2028 publié : la page du ministère affiche toujours la session 2026/2027 (ouverture 15 décembre 2025, clôture 15 février 2026) ; l'ouverture estimée au 15/12/2026 est encore à venir, la fiche reste une prévision.",
+   "sources": [
+    {
+     "kind": "overview",
+     "url": "https://www.mfa.gov.bn/pages/online-bdgs.aspx",
+     "readVia": "snapshot",
+     "textFile": "txt/0c389bf5d3.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "The Ministry of Foreign Affairs is pleased to invite applications for the Government of Brunei Darussalam Scholarship to Foreign Students Tenable in Brunei Darussalam for the 2026/2027 academic session.",
+     "replacementUrl": null,
+     "note": ""
+    },
+    {
+     "kind": "eligibility",
+     "url": "https://www.mfa.gov.bn/pages/online-bdgs.aspx",
+     "readVia": "snapshot",
+     "textFile": "agent_pages/brunei_government_scholarship_2027_forecast_overview.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "Be proficient in English with a Credit 6 at GCE ‘O’ Level Examination or a Grade ‘C” in IGCSE English (as a second language) or an IELTS score of 6.0 or a TOEFL minimum score of 550.",
+     "replacementUrl": null,
+     "note": "Le fichier texte du snapshot avait perdu les blocs repliables (éligibilité, procédure) ; texte ré-extrait du même HTML brut du snapshot (raw/0c389bf5d3) dans agent_pages. Âge 25/35 au 1er juillet, non-Brunéiens, première étude au Brunei : confirmés."
+    },
+    {
+     "kind": "benefits",
+     "url": "https://www.mfa.gov.bn/pages/online-bdgs.aspx",
+     "readVia": "snapshot",
+     "textFile": "txt/0c389bf5d3.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "a monthly personal allowance of BND$500.00;",
+     "replacementUrl": null,
+     "note": "Repas 150 BND/mois, livres 600 BND/an, vols, résidence, bagages, assurance : confirmés."
+    },
+    {
+     "kind": "application",
+     "url": "https://www.mfa.gov.bn/pages/online-bdgs.aspx",
+     "readVia": "snapshot",
+     "textFile": "agent_pages/brunei_government_scholarship_2027_forecast_overview.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "Applicants applying to Universiti Brunei Darussalam (UBD) must also complete an online application through",
+     "replacementUrl": null,
+     "note": "Formulaire Google lié depuis la page ; pièces (identité, copies certifiées, traductions, acte de naissance, références C1/C2) confirmées."
+    },
+    {
+     "kind": "cycle",
+     "url": "https://www.mfa.gov.bn/pages/online-bdgs.aspx",
+     "readVia": "snapshot",
+     "textFile": "txt/0c389bf5d3.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "for the academic session 2026 / 2027 will open on 15 December 2025",
+     "replacementUrl": null,
+     "note": "Clôture publiée du cycle précédent : « 15 February 2026 » (dans agent_pages). Rien pour 2027/2028."
+    }
+   ],
+   "corrections": [],
+   "notes": "Rien à changer ; nouvel appel non publié. L'ouverture estimée tombe le 15/12/2026, AVANT la prochaine vague mensuelle : prévoir une relecture vers le 15 décembre. La page publie aussi le niveau Diploma (non couvert par la fiche). Mettre à jour checkedAt."
+  }
+ ],
+ "readAt": "2026-11-30"
+}

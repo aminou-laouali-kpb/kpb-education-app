@@ -59,7 +59,7 @@ export const VERIFIED_MULTI_LEVEL_RECORDS_V1: VerifiedScholarshipCatalogRecord[]
       cycle: 'https://www.turkiyeburslari.gov.tr/calendar',
     },
     tags: ['bachelor', 'master', 'turkiye', 'government', 'fully-funded'],
-    checkedAt: '2026-10-24T07:10:00.000Z',
+    checkedAt: '2026-11-30T18:03:43.000Z',
   }),
   record({
     id: 'turkiye_isdb_joint_2027_forecast',
@@ -116,7 +116,7 @@ export const VERIFIED_MULTI_LEVEL_RECORDS_V1: VerifiedScholarshipCatalogRecord[]
       cycle: 'https://www.turkiyeburslari.gov.tr/announcements/ytb-islamic-development-bank-isdb-joint-scholarship-program-2026-applicaiton-period-122',
     },
     tags: ['bachelor', 'master', 'turkiye', 'isdb'],
-    checkedAt: '2026-10-24T07:12:00.000Z',
+    checkedAt: '2026-11-30T18:04:15.000Z',
   }),
   record({
     id: 'stipendium_hungaricum_2027_forecast',
@@ -126,10 +126,10 @@ export const VERIFIED_MULTI_LEVEL_RECORDS_V1: VerifiedScholarshipCatalogRecord[]
     levelLabel: ['Licence et Master', 'Bachelor and Master'],
     fundingLabel: ['Financement important mais contribution personnelle possible', 'Substantial funding; personal contribution may still be needed'],
     fundingType: 'partially_funded',
-    deadlineLabel: ['Prévision 2027–2028 — ouverture estimée en novembre-décembre 2026, clôture estimée vers le 15 janvier 2027 à 14 h CET, à reconfirmer', '2027–2028 forecast — opening estimated in November–December 2026, closing estimated around 15 January 2027 at 2 pm CET, to be reconfirmed'],
+    deadlineLabel: ['Prévision 2027–2028 — ouverture annoncée « bientôt » par le site officiel (26 novembre 2026), date non publiée ; clôture estimée vers le 15 janvier 2027 à 14 h CET, à reconfirmer', '2027–2028 forecast — opening announced as “soon” by the official site (26 November 2026), date not published; closing estimated around 15 January 2027 at 2 pm CET, to be reconfirmed'],
     description: [
-      'Programme du gouvernement hongrois accessible via les partenaires d’envoi, pour des cursus admissibles en Hongrie. Au 31 octobre 2026, seul le cycle 2026–2027 est publié (clôture le 15 janvier 2026 à 14 h CET) : la fenêtre suivante est estimée depuis ce calendrier.',
-      'Hungarian government programme accessed through sending partners for eligible study programmes in Hungary. As of 31 October 2026 only the 2026–2027 cycle is published (closing 15 January 2026 at 2 pm CET), so the next window is estimated from that schedule.',
+      'Programme du gouvernement hongrois accessible via les partenaires d’envoi, pour des cursus admissibles en Hongrie. Au 30 novembre 2026, l’appel 2027–2028 n’est pas encore publié : le site officiel annonce depuis le 26 novembre 2026 que les candidatures ouvriront « bientôt », sans date. Le dernier cycle publié (2026–2027) a clôturé le 15 janvier 2026 à 14 h CET : la clôture suivante est estimée depuis ce calendrier.',
+      'Hungarian government programme accessed through sending partners for eligible study programmes in Hungary. As of 30 November 2026 the 2027–2028 call is not yet published: since 26 November 2026 the official site says applications “will open soon”, with no date. The last published cycle (2026–2027) closed on 15 January 2026 at 2 pm CET, so the next closing date is estimated from that schedule.',
     ],
     advantages: [
       ['Exonération des frais de scolarité', 'Tuition-free education'],
@@ -174,10 +174,9 @@ export const VERIFIED_MULTI_LEVEL_RECORDS_V1: VerifiedScholarshipCatalogRecord[]
       cycle: 'https://stipendiumhungaricum.hu/apply/',
     },
     tags: ['bachelor', 'master', 'hungary', 'government', 'sending-partner'],
-    // Relue au navigateur le 31/10/2026 (pages /about/, /apply/, portail de
-    // candidature) et dans l'appel officiel 2026-27 (PDF) : voir
-    // docs/catalog-verification-2026-10-31.md.
-    checkedAt: '2026-10-31T18:44:36.000Z',
+    // Relue le 30/11/2026 (pages /about/, /apply/, portail, actualité du
+    // 26/11 et appel officiel 2026-27) : docs/catalog-verification-2026-11-30.md.
+    checkedAt: '2026-11-30T18:04:15.000Z',
   }),
   record({
     id: 'romania_mfa_scholarship_2027_forecast',
@@ -234,7 +233,7 @@ export const VERIFIED_MULTI_LEVEL_RECORDS_V1: VerifiedScholarshipCatalogRecord[]
       cycle: 'https://scholarships.studyinromania.gov.ro/scholarship-about',
     },
     tags: ['bachelor', 'master', 'romania', 'government', 'romanian-language'],
-    checkedAt: '2026-10-24T07:12:00.000Z',
+    checkedAt: '2026-11-30T18:04:15.000Z',
   }),
   record({
     id: 'brunei_government_scholarship_2027_forecast',
@@ -292,7 +291,7 @@ export const VERIFIED_MULTI_LEVEL_RECORDS_V1: VerifiedScholarshipCatalogRecord[]
       cycle: 'https://www.mfa.gov.bn/pages/online-bdgs.aspx',
     },
     tags: ['bachelor', 'master', 'brunei', 'government', 'fully-funded'],
-    checkedAt: '2026-10-24T07:12:00.000Z',
+    checkedAt: '2026-11-30T18:04:15.000Z',
   }),
   record({
     id: 'kazakhstan_foreign_students_2027_forecast',
@@ -350,7 +349,7 @@ export const VERIFIED_MULTI_LEVEL_RECORDS_V1: VerifiedScholarshipCatalogRecord[]
       cycle: 'https://oq.gov.kz/en/news/1504',
     },
     tags: ['bachelor', 'master', 'kazakhstan', 'government', 'tuition'],
-    checkedAt: '2026-10-24T07:13:00.000Z',
+    checkedAt: '2026-11-30T18:05:29.000Z',
   }),
   record({
     id: 'heydar_aliyev_grant_2027_forecast',
@@ -408,7 +407,7 @@ export const VERIFIED_MULTI_LEVEL_RECORDS_V1: VerifiedScholarshipCatalogRecord[]
       cycle: 'https://studyinazerbaijan.edu.az/H.Aliyev_IEG_CALL_18.04.pdf',
     },
     tags: ['bachelor', 'master', 'azerbaijan', 'government', 'nomination', 'fully-funded'],
-    checkedAt: '2026-10-24T07:13:00.000Z',
+    checkedAt: '2026-11-30T18:05:29.000Z',
   }),
   record({
     id: 'taiwan_icdf_2027',
@@ -418,7 +417,7 @@ export const VERIFIED_MULTI_LEVEL_RECORDS_V1: VerifiedScholarshipCatalogRecord[]
     levelLabel: ['Licence (pays diplomatiques seulement) et Master', 'Bachelor (diplomatic allies only) and Master'],
     fundingLabel: ['Financement complet selon le barème du programme', 'Comprehensive funding under the programme terms'],
     fundingType: 'fully_funded',
-    deadlineLabel: ['Prochain cycle confirmé — 1er décembre 2026 au 15 mars 2027', 'Confirmed next cycle — 1 December 2026 to 15 March 2027'],
+    deadlineLabel: ['Ouvert — candidatures du 1er décembre 2026 au 15 mars 2027', 'Open — applications from 1 December 2026 to 15 March 2027'],
     description: [
       'Programme de coopération internationale de TaiwanICDF pour des cursus partenaires en anglais. Pour l’Afrique, la Licence est limitée aux pays alliés diplomatiques indiqués ; le Master couvre une liste africaine plus large.',
       'TaiwanICDF international cooperation programme for partner degrees taught in English. In Africa, Bachelor eligibility is limited to listed diplomatic allies, while Master eligibility covers a broader African list.',
@@ -446,14 +445,18 @@ export const VERIFIED_MULTI_LEVEL_RECORDS_V1: VerifiedScholarshipCatalogRecord[]
       ['Dépôt éventuel auprès de l’ambassade ou mission taïwanaise compétente', 'Possible submission through the responsible Taiwan embassy or mission'],
     ],
     steps: [
-      ['Vérifier le pays et le niveau', 'Check country and level', 'Comparer sa nationalité et le niveau visé à la liste TaiwanICDF publiée (édition 2026 en ligne ; liste 2027 à reconfirmer).', 'Compare nationality and target level with the published TaiwanICDF list (2026 edition online; 2027 list to be reconfirmed).'],
+      ['Vérifier le pays et le niveau', 'Check country and level', 'Comparer sa nationalité et le niveau visé à la liste TaiwanICDF publiée (guide 2027 : 52 pays ; la Licence est soumise à des restrictions de pays supplémentaires).', 'Compare nationality and target level with the published TaiwanICDF list (2027 guidebook: 52 countries; Bachelor programmes have additional country restrictions).'],
       ['Choisir un programme partenaire', 'Choose a partner programme', 'Sélectionner un seul cursus admissible et lire ses conditions universitaires.', 'Select one eligible programme and review its university requirements.'],
       ['Faire les deux candidatures', 'Complete both applications', 'Déposer le dossier TaiwanICDF et la candidature universitaire selon les instructions.', 'Submit both TaiwanICDF and university applications as instructed.'],
       ['Transmettre à la mission', 'Submit to the mission', 'Remettre les pièces à la représentation taïwanaise lorsqu’elle est l’intermédiaire désigné.', 'Provide documents to the Taiwan mission where it is the designated channel.'],
     ],
     cycle: {
       academicYear: '2027-2028',
-      status: 'forecast',
+      // Passé `open` le 01/12/2026 à 08:01 UTC : les pages programme et
+      // « Apply Now » publient « Application Dates: December 1, 2026 - March
+      // 15, 2027 » ; le statut découle de la date publiée. Seules ces deux
+      // pages ont été rouvertes pour ce geste : `checkedAt` ne bouge pas.
+      status: 'open',
       dateConfidence: 'confirmed',
       opensAt: '2026-12-01T00:00:00.000Z',
       closesAt: '2027-03-15T20:59:59.000Z',
@@ -461,13 +464,13 @@ export const VERIFIED_MULTI_LEVEL_RECORDS_V1: VerifiedScholarshipCatalogRecord[]
     },
     sources: {
       overview: 'https://www.icdf.org.tw/wSite/ct?ctNode=31562&mp=2&xItem=12505',
-      eligibility: 'https://www.icdf.org.tw/wSite/DownloadFile?type=attach&file=f1784095315535.pdf&realname=2026+TaiwanICDF+Scholarship+Application+Guidebook.+v3.pdf',
-      benefits: 'https://www.icdf.org.tw/wSite/DownloadFile?file=f1764223019963.pdf&realname=Scope+of+Scholarship+2026.pdf&type=attach',
+      eligibility: 'https://www.icdf.org.tw/wSite/DownloadFile?type=attach&file=f1796030405941.pdf&realname=2027+TaiwanICDF+Scholarship+Application+Guidebook_v1.pdf',
+      benefits: 'https://www.icdf.org.tw/wSite/DownloadFile?type=attach&file=f1796031039112.pdf&realname=Scope+of+Scholarship+2027.pdf',
       application: 'https://www.icdf.org.tw/wSite/ct?ctNode=31566&mp=2&xItem=69338',
       cycle: 'https://www.icdf.org.tw/wSite/ct?ctNode=31562&mp=2&xItem=12505',
     },
-    tags: ['bachelor', 'master', 'taiwan', 'icdf', 'future-cycle', 'fully-funded'],
-    checkedAt: '2026-10-24T07:13:00.000Z',
+    tags: ['bachelor', 'master', 'taiwan', 'icdf', 'open', 'fully-funded'],
+    checkedAt: '2026-11-30T18:05:29.000Z',
   }),
   record({
     id: 'open_doors_russia_2027',
@@ -530,6 +533,6 @@ export const VERIFIED_MULTI_LEVEL_RECORDS_V1: VerifiedScholarshipCatalogRecord[]
       cycle: 'https://od.globaluni.ru/',
     },
     tags: ['bachelor', 'master', 'russia', 'olympiad', 'closed', 'tuition'],
-    checkedAt: '2026-10-24T07:13:00.000Z',
+    checkedAt: '2026-11-30T18:05:29.000Z',
   }),
 ];

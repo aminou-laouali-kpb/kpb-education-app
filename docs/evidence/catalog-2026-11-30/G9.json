@@ -1,0 +1,287 @@
+{
+ "group": "G9",
+ "records": [
+  {
+   "catalogId": "erasmus_mundus_joint_masters_2027",
+   "verdict": "needs_changes",
+   "readAt": "2026-11-30T18:04:37Z",
+   "cycleToday": "Aucun cycle central ni date commune : le catalogue EACEA (189 projets, sélections jusqu'à 2026 incluses) renvoie au site de chaque master, la plupart demandant un dépôt entre octobre et janvier — au 30/11/2026 on est au milieu de cette fenêtre.",
+   "sources": [
+    {
+     "kind": "overview",
+     "url": "https://erasmus-plus.ec.europa.eu/opportunities/individuals/students/erasmus-mundus-joint-masters",
+     "readVia": "snapshot",
+     "textFile": "txt/4d1bb65b30.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "They involve at least 3 institutions from at least 3 different countries, and multiple associated partners from the academic and non-academic world.",
+     "replacementUrl": null,
+     "note": "Page inchangée (dernière mise à jour affichée : 26 June 2025). Durée, diplôme conjoint/multiple, licence ou dernière année : conformes."
+    },
+    {
+     "kind": "eligibility",
+     "url": "https://erasmus-plus.ec.europa.eu/programme-guide/part-b/key-action-2/erasmus-mundus-action",
+     "readVia": "snapshot",
+     "textFile": "txt/9fe483cbae.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "Students who have previously obtained an EMJM scholarship are not eligible to apply for an additional scholarship under the EMJM.",
+     "replacementUrl": null,
+     "note": "Guide du programme désormais en version appel 2027 (Call ID ERASMUS-EDU-2027-PEX-EMJM-MOB). Premier diplôme, règle des 10 %, pas de deuxième bourse : conformes. Les notes 3 et 5 excluent les personnes résidant en Fédération de Russie (voir correction)."
+    },
+    {
+     "kind": "benefits",
+     "url": "https://erasmus-plus.ec.europa.eu/programme-guide/part-b/key-action-2/erasmus-mundus-action",
+     "readVia": "snapshot",
+     "textFile": "txt/9fe483cbae.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "The scholarship will be a contribution to the costs incurred by the beneficiary students and shall cover travel, visa, installation and subsistence costs.",
+     "replacementUrl": null,
+     "note": "1 400 EUR/mois, 12/18/24 mois, réduction pour acquis reconnus (minimum une année académique), jusqu'à 18 bourses NDICI et 3 IPA III : conformes."
+    },
+    {
+     "kind": "application",
+     "url": "https://www.eacea.ec.europa.eu/scholarships/erasmus-mundus-catalogue_en",
+     "readVia": "snapshot",
+     "textFile": "txt/7a779131cf.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "Interested students should visit the program's official website and directly contact the consortium for information on courses, application procedures, and scholarship availability.",
+     "replacementUrl": null,
+     "note": "Catalogue lu (page 1 sur 10, 189 projets) ; filtre « Year of project selection » jusqu'à 2026. Pas de portail central."
+    },
+    {
+     "kind": "cycle",
+     "url": "https://www.eacea.ec.europa.eu/scholarships/erasmus-mundus-catalogue_en",
+     "readVia": "snapshot",
+     "textFile": "txt/7a779131cf.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "Most master’s programmes require applications to be submitted between October and January for courses commencing the following academic year.",
+     "replacementUrl": null,
+     "note": "Aucune date par master sur cette page ; aucune date commune publiée. Le catalogue contient les masters sélectionnés en 2026 (première rentrée 2027)."
+    }
+   ],
+   "corrections": [
+    {
+     "field": "deadlineLabel",
+     "current": "Ouverture estimée — un calendrier par consortium, généralement d’octobre 2026 à janvier 2027 / Estimated opening — one calendar per consortium, generally October 2026 to January 2027",
+     "proposedFr": "Pas de date commune — chaque consortium fixe son calendrier ; la plupart demandent un dépôt entre octobre 2026 et janvier 2027 : vérifier dès maintenant le site de chaque master",
+     "proposedEn": "No common date — each consortium sets its own calendar; most require applications between October 2026 and January 2027: check each Master’s website now",
+     "proposedValue": null,
+     "evidence": "In most cases, you should submit your application between October and January for courses starting the following academic year.",
+     "evidenceFile": "txt/4d1bb65b30.txt",
+     "url": "https://erasmus-plus.ec.europa.eu/opportunities/individuals/students/erasmus-mundus-joint-masters"
+    },
+    {
+     "field": "eligibility[2]",
+     "current": "Les bourses sont ouvertes aux étudiants du monde entier, sans condition de nationalité / Scholarships are open to students from all over the world, with no nationality condition",
+     "proposedFr": "Les bourses sont ouvertes aux étudiants du monde entier, sans condition de nationalité ; seule exclusion publiée : les personnes résidant en Fédération de Russie (et dans les territoires d’Ukraine temporairement occupés, sauf ressortissants ukrainiens)",
+     "proposedEn": "Scholarships are open to students from all over the world, with no nationality condition; the only published exclusion is for individuals residing in the Russian Federation (and in the temporarily occupied territories of Ukraine, except Ukrainian nationals)",
+     "proposedValue": null,
+     "evidence": "EMJM scholarships are open to students from all over the world, except for individuals residing in the Russian Federation, who are not eligible for selection regardless of their nationality",
+     "evidenceFile": "txt/9fe483cbae.txt",
+     "url": "https://erasmus-plus.ec.europa.eu/programme-guide/part-b/key-action-2/erasmus-mundus-action"
+    }
+   ],
+   "notes": "Aucun fait de fond n'a changé ; deux corrections mineures. (1) Le libellé « Ouverture estimée » et le statut `forecast` (estimatedOpenAt 01/10/2026, passé) laissent croire au 30/11 que rien n'est ouvert alors que la source situe les dépôts d'octobre à janvier : reformuler le libellé ; le passage éventuel du statut à `open` (dates estimées) est une décision éditoriale, la source ne publiant ni ouverture ni clôture centrales — ne pas inventer de date. La vague du 24/10 avait laissé `forecast` tel quel. (2) Exclusion de résidence (Russie) en notes de bas de page 3 et 5 du guide, absente de la fiche ; je n'ai pas vérifié si elle figurait déjà dans le guide précédent. Catalogue 2027 : oui, les masters sélectionnés en 2026 y figurent ; dates : aucune date centrale, comme toujours."
+  },
+  {
+   "catalogId": "mastercard_foundation_scholars_2027",
+   "verdict": "confirmed",
+   "readAt": "2026-11-30T18:04:37Z",
+   "cycleToday": "Aucun cycle central : la FAQ dit toujours que chaque partenaire fixe sa propre date limite.",
+   "sources": [
+    {
+     "kind": "overview",
+     "url": "https://mastercardfdn.org/en/what-we-do/our-programs/mastercard-foundation-scholars-program/",
+     "readVia": "snapshot",
+     "textFile": "txt/cd5e9c70f0.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "The Mastercard Foundation Scholars Program is managed through our partner universities and non-governmental organizations. The application process and decision-making are managed by our partners.",
+     "replacementUrl": null,
+     "note": "Conforme (citations de la description)."
+    },
+    {
+     "kind": "eligibility",
+     "url": "https://mastercardfdn.org/en/articles/becoming-a-mastercard-foundation-scholar/",
+     "readVia": "snapshot",
+     "textFile": "txt/333c16fd77.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "For an undergraduate (Bachelor’s) degree, candidates must be 29 years old or under when they apply. For a graduate (Master’s) degree, candidates must be 35 years old or under when they apply.",
+     "replacementUrl": null,
+     "note": "Âges, engagement, publics prioritaires, tests, lettres, dossier tardif non examiné : conformes."
+    },
+    {
+     "kind": "benefits",
+     "url": "https://mastercardfdn.org/en/frequently-asked-questions/",
+     "readVia": "snapshot",
+     "textFile": "txt/db8fcf000e.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "Financial support includes, but is not limited to, tuition fees, accommodation, books and other scholastic materials, mentoring, counselling, leadership development, and a return air ticket to a Mastercard Foundation Scholar’s country of origin if necessary.",
+     "replacementUrl": null,
+     "note": "Avantages, remboursement des frais de dossier, pas de doctorat : conformes."
+    },
+    {
+     "kind": "application",
+     "url": "https://mastercardfdn.org/en/what-we-do/our-programs/mastercard-foundation-scholars-program/where-to-apply/",
+     "readVia": "snapshot",
+     "textFile": "txt/4784ad5f77.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "Partner institutions have their own application processes, deadlines, and admission fees.",
+     "replacementUrl": null,
+     "note": "Texte de la page lu ; la liste filtrable des établissements est chargée en JavaScript et n'apparaît pas dans l'instantané (« Error loading data ») : annuaire non relu ligne à ligne, sans incidence sur la fiche."
+    },
+    {
+     "kind": "cycle",
+     "url": "https://mastercardfdn.org/en/frequently-asked-questions/",
+     "readVia": "snapshot",
+     "textFile": "txt/db8fcf000e.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "Each partner in the Mastercard Foundation Scholars Program sets their own deadline. Please check the Program website of the partner institution(s) of your choice for the specific deadline.",
+     "replacementUrl": null,
+     "note": "Conforme au deadlineLabel."
+    }
+   ],
+   "corrections": [],
+   "notes": "Rien à changer. Statut `forecast` avec fenêtre indicative (10/08/2026 → 30/06/2027) : convention déjà acceptée le 24/10, le libellé dit explicitement que la fenêtre est indicative. La description renvoie à la fiche University of Pretoria, dont le cycle est clos et dont les pages sont illisibles ce mois-ci."
+  },
+  {
+   "catalogId": "uct_international_refugee_2027",
+   "verdict": "confirmed",
+   "readAt": "2026-11-30T18:04:37Z",
+   "cycleToday": "Toujours suspendu : la page porte encore l'avis « The call for applications for 2026 will not open, due to funding constraints » et n'annonce aucun appel 2027.",
+   "sources": [
+    {
+     "kind": "overview",
+     "url": "https://uct.ac.za/students/fees-funding-postgraduate-degree-funding-bursaries-scholarships/international-and-refugee-scholarships",
+     "readVia": "snapshot",
+     "textFile": "txt/42a79d5b84.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "A limited number of scholarships are available annually to international and refugee students for postgraduate study in any discipline at UCT.",
+     "replacementUrl": null,
+     "note": "Page inchangée ; le chapeau parle encore de « the 2026 academic year »."
+    },
+    {
+     "kind": "eligibility",
+     "url": "https://www.uct.ac.za/sites/default/files/media/documents/uct-handbook-14-2027-final.pdf",
+     "readVia": "snapshot",
+     "textFile": "txt/c35fde1138.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "Individuals who are employed full-time (more than 20 hours per week) are not eligible for UCT",
+     "replacementUrl": null,
+     "note": "Handbook 14 édition 2027 lu (section « International and refugee students », emploi, durées). Il ne liste aucune bourse « International and refugee » datée pour 2027."
+    },
+    {
+     "kind": "benefits",
+     "url": "https://uct.ac.za/students/fees-funding-postgraduate-degree-funding-bursaries-scholarships/international-and-refugee-scholarships",
+     "readVia": "snapshot",
+     "textFile": "txt/42a79d5b84.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "All UCT international and refugee students' scholarships are supplementary as a contribution towards the cost of attendance. Students who apply must have the means to fund their studies.",
+     "replacementUrl": null,
+     "note": "Conforme ; durées 1/2/3 ans et renouvellement confirmés par le Handbook et la page application."
+    },
+    {
+     "kind": "application",
+     "url": "https://uct.ac.za/students/fees-funding-postgraduate-degree-funding/applications-and-requirements",
+     "readVia": "snapshot",
+     "textFile": "txt/221d296810.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "Apply for funding from the National Research Foundation (NRF). The application deadline for these awards is normally in June/July for master's degrees and in October for honours degrees.",
+     "replacementUrl": null,
+     "note": "Conforme (7 mois, NRF, mi-novembre). Deux affirmations de la fiche ne se trouvent dans aucune des 5 sources : le formulaire en ligne « réservé aux Sud-Africains et résidents permanents » (requirements[0]) et la clôture des admissions postgrade au 30 septembre 2026 (steps[1]) ; non contredites, simplement non relues ici."
+    },
+    {
+     "kind": "cycle",
+     "url": "https://uct.ac.za/students/fees-funding-postgraduate-degree-funding-bursaries-scholarships/international-and-refugee-scholarships",
+     "readVia": "snapshot",
+     "textFile": "txt/42a79d5b84.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "The call for applications for 2026 will not open, due to funding constraints. We encourage you to source other means of funding!",
+     "replacementUrl": null,
+     "note": "Statut `suspended` confirmé au 30/11/2026."
+    }
+   ],
+   "corrections": [],
+   "notes": "Rien de faux. À savoir pour le rédacteur : (1) le libellé et la description disent « au 29 septembre 2026 » — toujours vrai au 30/11/2026, la date peut être rafraîchie ; (2) la fenêtre projetée (01/09 → 10/11/2026) est désormais entièrement passée et le libellé dit « la fenêtre affichée est une projection » : aucun appel n'a été publié pendant cette fenêtre ; décision éditoriale sur l'affichage, sans inventer de cycle suivant ; (3) steps[3] cite le 10 novembre comme échéance habituelle des financements UCT — le Handbook 2027 donne bien « Closing date: 10 November 2026 », désormais passée."
+  },
+  {
+   "catalogId": "up_mastercard_scholars_2027",
+   "verdict": "unreadable",
+   "readAt": "2026-11-30T18:04:37Z",
+   "cycleToday": "Pages de la fiche non relues (Cloudflare) ; les deux formulaires officiels 2027 (PDF), toujours en ligne, donnent les mêmes dates échues : 31 août 2026 (Licence) et 30 septembre 2026 (postgrade) — donc `closed`, sans nouveau cycle visible.",
+   "sources": [
+    {
+     "kind": "overview",
+     "url": "https://www.up.ac.za/mastercard-foundation-scholars-program",
+     "readVia": "none",
+     "textFile": null,
+     "readable": false,
+     "supportsClaims": false,
+     "evidence": null,
+     "replacementUrl": null,
+     "note": "Non relue : 403 Cloudflare « Attention Required » au téléchargement du jour (fetch.log). Nouvelle tentative curl avec User-Agent de navigateur refusée par le garde-fou de permissions de la session (jugée contournement) : aucune requête supplémentaire envoyée, blocage non contourné."
+    },
+    {
+     "kind": "eligibility",
+     "url": "https://www.up.ac.za/mastercard-foundation-scholars-program/application-instructions",
+     "readVia": "none",
+     "textFile": null,
+     "readable": false,
+     "supportsClaims": false,
+     "evidence": null,
+     "replacementUrl": null,
+     "note": "Non relue : 403 Cloudflare « Attention Required » au téléchargement du jour (fetch.log). Nouvelle tentative curl avec User-Agent de navigateur refusée par le garde-fou de permissions de la session (jugée contournement) : aucune requête supplémentaire envoyée, blocage non contourné. Lecture de substitution : formulaire postgraduate 2027 (https://drupalwebprod-files.up.ac.za/Public/2026-04/Postgraduate%202027%20form.pdf, HTTP 200, texte dans agent_pages/up_mastercard_scholars_2027_form_postgraduate.txt) : « first-year master's students with a grade point average (GPA) of at least 70% », Humanities hors Psychology ; formulaire undergraduate : « Law (Open to only applicants from SADC) »."
+    },
+    {
+     "kind": "benefits",
+     "url": "https://www.up.ac.za/mastercard-foundation-scholars-program/what-program-covers",
+     "readVia": "none",
+     "textFile": null,
+     "readable": false,
+     "supportsClaims": false,
+     "evidence": null,
+     "replacementUrl": null,
+     "note": "Non relue : 403 Cloudflare « Attention Required » au téléchargement du jour (fetch.log). Nouvelle tentative curl avec User-Agent de navigateur refusée par le garde-fou de permissions de la session (jugée contournement) : aucune requête supplémentaire envoyée, blocage non contourné. Aucune source de substitution : les avantages ne sont pas relus du tout."
+    },
+    {
+     "kind": "application",
+     "url": "https://www.up.ac.za/mastercard-foundation-scholars-program/how-apply",
+     "readVia": "none",
+     "textFile": null,
+     "readable": false,
+     "supportsClaims": false,
+     "evidence": null,
+     "replacementUrl": null,
+     "note": "Non relue : 403 Cloudflare « Attention Required » au téléchargement du jour (fetch.log). Nouvelle tentative curl avec User-Agent de navigateur refusée par le garde-fou de permissions de la session (jugée contournement) : aucune requête supplémentaire envoyée, blocage non contourné."
+    },
+    {
+     "kind": "cycle",
+     "url": "https://www.up.ac.za/mastercard-foundation-scholars-program/how-apply",
+     "readVia": "none",
+     "textFile": null,
+     "readable": false,
+     "supportsClaims": false,
+     "evidence": null,
+     "replacementUrl": null,
+     "note": "Non relue : 403 Cloudflare « Attention Required » au téléchargement du jour (fetch.log). Nouvelle tentative curl avec User-Agent de navigateur refusée par le garde-fou de permissions de la session (jugée contournement) : aucune requête supplémentaire envoyée, blocage non contourné. Lecture de substitution : formulaire undergraduate 2027 (https://drupalwebprod-files.up.ac.za/Public/2026-04/Undergraduate%202027%20form.pdf, HTTP 200, texte dans agent_pages/up_mastercard_scholars_2027_form_undergraduate.txt) : « documentation no later than 31st August 2026. Apply by 30 June 2026 for admission into a » ; formulaire postgraduate : « September 30 September 2026. Apply by 30 June 2026 for admission into a faculty. »"
+    }
+   ],
+   "corrections": [],
+   "notes": "Aucune des 4 pages up.ac.za de la fiche n'a été relue : `checkedAt` (31/10/2026) ne doit pas bouger et une personne doit rouvrir les pages dans un navigateur ordinaire (seuil de 30 jours atteint le 30/11). Les deux formulaires 2027 (PDF officiels, curl simple, 200) restent identiques à ce que décrit la fiche : GPA ≥ 70 %, première année de Master sans Master déjà obtenu, première année d'études en 2027, dates 31/08 et 30/09/2026, admission UP avant le 30/06/2026, envoi à mcfsp@up.ac.za, Droit réservé à la SADC en Licence, Humanities hors Psychologie en postgrade. Rien n'y contredit `closed`. Impossible de dire si un appel 2028 est annoncé sur les pages. Le désaccord Honours signalé le 31/10 reste non tranché."
+  }
+ ],
+ "readAt": "2026-11-30"
+}

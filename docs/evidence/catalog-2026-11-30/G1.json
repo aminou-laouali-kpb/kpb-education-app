@@ -1,0 +1,438 @@
+{
+ "group": "G1",
+ "records": [
+  {
+   "catalogId": "uwc_burkina_faso_2027_forecast",
+   "verdict": "needs_changes",
+   "readAt": "2026-11-30T18:03:43Z",
+   "cycleToday": "Candidatures OUVERTES aujourd'hui : la bannière d'accueil annonce la fenêtre ouverte avec clôture le 03/01/2027 ; la page How to Apply publie ouverture le 25 octobre 2026 et clôture le 3 janvier 2027.",
+   "sources": [
+    {
+     "kind": "overview",
+     "url": "https://bf.uwc.org/",
+     "readVia": "snapshot",
+     "textFile": "txt/b807772392.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "The application window is open! Deadline for applications is 03/01/2027",
+     "replacementUrl": null,
+     "note": "Bannière d'accueil : fenêtre ouverte. Revérifié en direct par curl à 18:0x UTC (même texte)."
+    },
+    {
+     "kind": "eligibility",
+     "url": "https://bf.uwc.org/eligibility-criteria/",
+     "readVia": "snapshot",
+     "textFile": "txt/870ebdcc10.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "Applicants eligible for 2027 selection must be born between September 1^(st) 2009 to August 31^(st) 2011.",
+     "replacementUrl": null,
+     "note": "Niveau Seconde–Terminale, citoyen ET résident permanent, anglais de base, une seule candidature : conformes. L'âge est désormais publié en dates de naissance et non « 16 à 18 ans »."
+    },
+    {
+     "kind": "benefits",
+     "url": "https://bf.uwc.org/how-to-apply/",
+     "readVia": "snapshot",
+     "textFile": "txt/bbf893f57b.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "Receive an offer for a UWC placement, which may be fully or partially funded depending on demonstrated need (all applicants will be requested to submit financial information to this effect).",
+     "replacementUrl": null,
+     "note": "Conforme."
+    },
+    {
+     "kind": "application",
+     "url": "https://apply.uwc.org/",
+     "readVia": "snapshot",
+     "textFile": "txt/4df6b228cd.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "Please note that a candidate may only submit one application per academic year.",
+     "replacementUrl": null,
+     "note": "Portail SurveyMonkey Apply (inscription/connexion) ; n'affiche pas l'état de la voie Burkina sans compte."
+    },
+    {
+     "kind": "cycle",
+     "url": "https://bf.uwc.org/how-to-apply/",
+     "readVia": "snapshot",
+     "textFile": "txt/bbf893f57b.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "Application Deadline: January 3^(rd), 2027",
+     "replacementUrl": null,
+     "note": "Dates : ouverture 25 oct. 2026 (la fiche dit 1er nov.), clôture 3 janv. 2027, sélection février 2027, décisions mars 2027."
+    }
+   ],
+   "corrections": [
+    {
+     "field": "cycle.status",
+     "current": "forecast",
+     "proposedFr": null,
+     "proposedEn": null,
+     "proposedValue": "open",
+     "evidence": "The application window is open! Deadline for applications is 03/01/2027",
+     "evidenceFile": "txt/b807772392.txt",
+     "url": "https://bf.uwc.org/"
+    },
+    {
+     "field": "cycle.opensAt",
+     "current": "2026-11-01T00:00:00.000Z",
+     "proposedFr": null,
+     "proposedEn": null,
+     "proposedValue": "2026-10-25T00:00:00.000Z",
+     "evidence": "Application Open: October 25^(th), 2026",
+     "evidenceFile": "txt/bbf893f57b.txt",
+     "url": "https://bf.uwc.org/how-to-apply/"
+    },
+    {
+     "field": "deadlineLabel",
+     "current": "Pas encore ouvert — ouverture le 1er novembre 2026, clôture le 3 janvier 2027",
+     "proposedFr": "Ouvert — clôture le 3 janvier 2027",
+     "proposedEn": "Open — closes 3 January 2027",
+     "proposedValue": null,
+     "evidence": "The application window is open! Deadline for applications is 03/01/2027",
+     "evidenceFile": "txt/b807772392.txt",
+     "url": "https://bf.uwc.org/"
+    },
+    {
+     "field": "description (phrase des dates)",
+     "current": "… dépôt du 1er novembre 2026 au 3 janvier 2027 …",
+     "proposedFr": "Les candidatures pour l’entrée 2027 sont ouvertes : dépôt du 25 octobre 2026 au 3 janvier 2027, activités de sélection en février 2027 et décisions finales en mars 2027.",
+     "proposedEn": "Applications for 2027 entry are open: submissions from 25 October 2026 to 3 January 2027, selection activities in February 2027 and final decisions in March 2027.",
+     "proposedValue": null,
+     "evidence": "Application Open: October 25^(th), 2026",
+     "evidenceFile": "txt/bbf893f57b.txt",
+     "url": "https://bf.uwc.org/how-to-apply/"
+    },
+    {
+     "field": "applicationSteps[2].description",
+     "current": "Créer son dossier sur la plateforme UWC dès l’ouverture le 1er novembre 2026 et le soumettre au plus tard le 3 janvier 2027.",
+     "proposedFr": "Créer son dossier sur la plateforme UWC (candidatures ouvertes depuis le 25 octobre 2026) et le soumettre au plus tard le 3 janvier 2027.",
+     "proposedEn": "Create the application on the UWC platform (applications open since 25 October 2026) and submit it by 3 January 2027 at the latest.",
+     "proposedValue": null,
+     "evidence": "Application Open: October 25^(th), 2026",
+     "evidenceFile": "txt/bbf893f57b.txt",
+     "url": "https://bf.uwc.org/how-to-apply/"
+    },
+    {
+     "field": "eligibility[0]",
+     "current": "Avoir entre 16 et 18 ans au moment de l’inscription",
+     "proposedFr": "Être né(e) entre le 1er septembre 2009 et le 31 août 2011 (sélection 2027)",
+     "proposedEn": "Be born between 1 September 2009 and 31 August 2011 (2027 selection)",
+     "proposedValue": null,
+     "evidence": "Applicants eligible for 2027 selection must be born between September 1^(st) 2009 to August 31^(st) 2011.",
+     "evidenceFile": "txt/870ebdcc10.txt",
+     "url": "https://bf.uwc.org/eligibility-criteria/"
+    },
+    {
+     "field": "tags",
+     "current": "forecast",
+     "proposedFr": null,
+     "proposedEn": null,
+     "proposedValue": "open",
+     "evidence": "The application window is open! Deadline for applications is 03/01/2027",
+     "evidenceFile": "txt/b807772392.txt",
+     "url": "https://bf.uwc.org/"
+    },
+    {
+     "field": "officialSources[cycle].label + commentaire du cycle",
+     "current": "… (1 Nov 2026 – 3 Jan 2027) ; commentaire « Applications are currently closed au 10 août 2026 »",
+     "proposedFr": null,
+     "proposedEn": null,
+     "proposedValue": "UWC Burkina Faso — official 2027-entry application dates (25 Oct 2026 – 3 Jan 2027) ; retirer le commentaire périmé",
+     "evidence": "Application Open: October 25^(th), 2026",
+     "evidenceFile": "txt/bbf893f57b.txt",
+     "url": "https://bf.uwc.org/how-to-apply/"
+    }
+   ],
+   "notes": "La fiche est périmée : ouverte depuis fin octobre, clôture le 3 janvier 2027 (date sans heure -> closesAt 2027-01-03T20:59:59Z, inchangé). La page publie désormais « Application Open: October 25th, 2026 » alors que la fiche portait le 1er novembre ; sans effet pratique aujourd'hui mais opensAt est à aligner. L'identifiant et le nom contiennent « forecast » : à décider côté rédaction (ne pas renommer l'id sans migration). Le menu de la page d'éligibilité affiche encore « Applications_2026 » mais son texte vise bien la sélection 2027."
+  },
+  {
+   "catalogId": "uwc_kenya_entry_2027",
+   "verdict": "confirmed",
+   "readAt": "2026-11-30T18:03:43Z",
+   "cycleToday": "Toujours ouvert : fenêtre entrée 2027 du 1er juillet au 31 décembre 2026, pièces acceptées uniquement du 1er au 31 décembre 2026 (le dépôt des pièces commence demain).",
+   "sources": [
+    {
+     "kind": "overview",
+     "url": "https://ke.uwc.org/",
+     "readVia": "snapshot",
+     "textFile": "txt/e63ff1b8ac.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "Register your interest and get notified once applications open. 01/12/2026",
+     "replacementUrl": null,
+     "note": "La bannière d'accueil présente le 01/12/2026 comme date d'ouverture (début du dépôt des pièces) ; cohérent avec le libellé de la fiche."
+    },
+    {
+     "kind": "eligibility",
+     "url": "https://ke.uwc.org/eligibility-criteria/",
+     "readVia": "snapshot",
+     "textFile": "txt/6b3f419241.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "Applicants turning 19 years in 2027 must do so after 1st September 2027.",
+     "replacementUrl": null,
+     "note": "Âge, citoyenneté/résidence, niveaux par cursus à décembre 2026 : conformes."
+    },
+    {
+     "kind": "benefits",
+     "url": "https://ke.uwc.org/how-to-apply/",
+     "readVia": "snapshot",
+     "textFile": "txt/798d51a0a8.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "UWC Kenya Trust charges a non-refundable fee of KES 3,000.00 for attending the interview day (*fee waivers are considered on a case-by-case basis)",
+     "replacementUrl": null,
+     "note": "Financement complet ou partiel selon le besoin et frais de 3 000 KES : conformes."
+    },
+    {
+     "kind": "application",
+     "url": "https://ke.uwc.org/how-to-apply/",
+     "readVia": "snapshot",
+     "textFile": "txt/798d51a0a8.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "Stage 1: Submission of application documents: 1st December to 31st December 2026",
+     "replacementUrl": null,
+     "note": "PDF unique, 2 lettres, relevés 2025-2026, formulaire Applicant Information : conformes."
+    },
+    {
+     "kind": "cycle",
+     "url": "https://ke.uwc.org/how-to-apply/",
+     "readVia": "snapshot",
+     "textFile": "txt/798d51a0a8.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "Entry 2027 application window is now open from 1st July – 31st December 2026.",
+     "replacementUrl": null,
+     "note": "Entretiens janvier 2027, offres février 2027 : conformes."
+    }
+   ],
+   "corrections": [],
+   "notes": "Rien à changer. À surveiller à la prochaine vague : clôture le 31/12/2026 (closesAt 2026-12-31T20:59:59Z) — la fiche devra passer à `closed` début janvier. La bannière d'accueil dit « get notified once applications open. 01/12/2026 » alors que les pages internes disent « now open from 1st July » : les deux reviennent au même (aucune pièce acceptée avant le 1er décembre), ce que le libellé de la fiche dit déjà."
+  },
+  {
+   "catalogId": "uwc_tanzania_2027_forecast",
+   "verdict": "needs_changes",
+   "readAt": "2026-11-30T18:03:43Z",
+   "cycleToday": "Pas encore ouvert aujourd'hui (30/11) : le comité publie désormais les dates de l'entrée 2027 — ouverture le 1er décembre 2026 (demain), clôture le 8 janvier 2027, sélection les 30-31 janvier 2027, décisions le 22 février 2027.",
+   "sources": [
+    {
+     "kind": "overview",
+     "url": "https://tz.uwc.org/",
+     "readVia": "snapshot",
+     "textFile": "txt/1cf3ebd44c.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "Register to be notified once applications open on 01/12/2026",
+     "replacementUrl": null,
+     "note": "La bannière ne dit plus seulement « currently closed » : elle annonce l'ouverture au 01/12/2026."
+    },
+    {
+     "kind": "eligibility",
+     "url": "https://tz.uwc.org/eligibility-criteria/",
+     "readVia": "snapshot",
+     "textFile": "txt/1b854cf2e1.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "Candidates must be able to physically attend ALL interviews and financial assessments (if selected) in Dar es Salaam. The interviews usually happen around February.",
+     "replacementUrl": null,
+     "note": "Critères conformes. La page garde « around February » alors que How to Apply fixe les entretiens aux 30-31 janvier 2027."
+    },
+    {
+     "kind": "benefits",
+     "url": "https://tz.uwc.org/how-to-apply/",
+     "readVia": "snapshot",
+     "textFile": "txt/9c24145a07.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "Receive an offer for a UWC place, which may be fully or partially funded depending on demonstrated need (all applicants will be requested to submit financial information to this effect). This is called a nomination.",
+     "replacementUrl": null,
+     "note": "Conforme."
+    },
+    {
+     "kind": "application",
+     "url": "https://tz.uwc.org/how-to-apply/",
+     "readVia": "snapshot",
+     "textFile": "txt/9c24145a07.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "The online application form opens on December 1^(st), 2026, and the link will be added to this page on that day.",
+     "replacementUrl": null,
+     "note": "Le lien du formulaire 2026-27 n'est pas encore en ligne ; il sera ajouté à cette page le 1er décembre."
+    },
+    {
+     "kind": "cycle",
+     "url": "https://tz.uwc.org/how-to-apply/",
+     "readVia": "snapshot",
+     "textFile": "txt/9c24145a07.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "Application deadline: January 8^(th), 2027",
+     "replacementUrl": null,
+     "note": "Dates revérifiées en direct par curl. La page comporte aussi un visuel de calendrier (texte alternatif) : dossier en ligne 1 déc. 2026 – 8 janv. 2027, entretiens 30 et 31 janv., finances 8 fév., offre 22 fév., confirmation 24 fév. 2027."
+    }
+   ],
+   "corrections": [
+    {
+     "field": "cycle.dateConfidence",
+     "current": "estimated",
+     "proposedFr": null,
+     "proposedEn": null,
+     "proposedValue": "confirmed",
+     "evidence": "Application open: December 1^(st), 2026",
+     "evidenceFile": "txt/9c24145a07.txt",
+     "url": "https://tz.uwc.org/how-to-apply/"
+    },
+    {
+     "field": "cycle.opensAt (remplace estimatedOpenAt)",
+     "current": "estimatedOpenAt 2026-12-08T00:00:00.000Z",
+     "proposedFr": null,
+     "proposedEn": null,
+     "proposedValue": "opensAt 2026-12-01T00:00:00.000Z",
+     "evidence": "Application open: December 1^(st), 2026",
+     "evidenceFile": "txt/9c24145a07.txt",
+     "url": "https://tz.uwc.org/how-to-apply/"
+    },
+    {
+     "field": "cycle.closesAt (remplace estimatedCloseAt)",
+     "current": "estimatedCloseAt 2027-01-16T20:59:59.000Z",
+     "proposedFr": null,
+     "proposedEn": null,
+     "proposedValue": "closesAt 2027-01-08T20:59:59.000Z",
+     "evidence": "Application deadline: January 8^(th), 2027",
+     "evidenceFile": "txt/9c24145a07.txt",
+     "url": "https://tz.uwc.org/how-to-apply/"
+    },
+    {
+     "field": "cycle.status",
+     "current": "forecast",
+     "proposedFr": null,
+     "proposedEn": null,
+     "proposedValue": "forecast aujourd'hui (30/11) ; open à partir du 1er décembre 2026 — si la correction est publiée le 1er décembre ou après, mettre open",
+     "evidence": "Application open: December 1^(st), 2026",
+     "evidenceFile": "txt/9c24145a07.txt",
+     "url": "https://tz.uwc.org/how-to-apply/"
+    },
+    {
+     "field": "deadlineLabel",
+     "current": "Candidatures closes — réouverture estimée en décembre 2026, clôture estimée en janvier 2027",
+     "proposedFr": "Pas encore ouvert — ouverture le 1er décembre 2026, clôture le 8 janvier 2027",
+     "proposedEn": "Not yet open — opens 1 December 2026, closes 8 January 2027",
+     "proposedValue": null,
+     "evidence": "Application open: December 1^(st), 2026",
+     "evidenceFile": "txt/9c24145a07.txt",
+     "url": "https://tz.uwc.org/how-to-apply/"
+    },
+    {
+     "field": "description (phrases « Au 29 septembre 2026 … estimée au mois près »)",
+     "current": "Au 29 septembre 2026, le site officiel affiche « Applications are currently closed » … aucune date d’entrée 2027 n’est publiée … fenêtre 2027 estimée au mois près.",
+     "proposedFr": "Le comité national publie désormais les dates officielles de l’entrée 2027 : candidature en ligne du 1er décembre 2026 au 8 janvier 2027, activités de sélection les 30 et 31 janvier 2027 à Dar es Salaam et décisions finales le 22 février 2027.",
+     "proposedEn": "The national committee now publishes the official 2027-entry dates: online application from 1 December 2026 to 8 January 2027, selection activities on 30–31 January 2027 in Dar es Salaam and final decisions on 22 February 2027.",
+     "proposedValue": null,
+     "evidence": "Selection activities: January 30^(th)–31^(st), 2027",
+     "evidenceFile": "txt/9c24145a07.txt",
+     "url": "https://tz.uwc.org/how-to-apply/"
+    },
+    {
+     "field": "applicationSteps[2].description",
+     "current": "S’inscrire au formulaire de notification … puis utiliser le lien de candidature publié par le comité national avant la date limite annoncée.",
+     "proposedFr": "Remplir le formulaire de candidature en ligne, dont le lien est ajouté à la page officielle How to Apply le 1er décembre 2026, et le soumettre au plus tard le 8 janvier 2027.",
+     "proposedEn": "Complete the online application form, whose link is added to the official How to Apply page on 1 December 2026, and submit it by 8 January 2027 at the latest.",
+     "proposedValue": null,
+     "evidence": "The online application form opens on December 1^(st), 2026, and the link will be added to this page on that day.",
+     "evidenceFile": "txt/9c24145a07.txt",
+     "url": "https://tz.uwc.org/how-to-apply/"
+    },
+    {
+     "field": "applicationSteps[3].description (ajout des dates)",
+     "current": "En cas de présélection, participer à Dar es Salaam aux tests écrits … et à l’évaluation financière.",
+     "proposedFr": "Ajouter : « Les activités de sélection ont lieu les 30 et 31 janvier 2027 ; les décisions finales sont annoncées le 22 février 2027. »",
+     "proposedEn": "Add: \"Selection activities take place on 30–31 January 2027; final decisions are announced on 22 February 2027.\"",
+     "proposedValue": null,
+     "evidence": "Final decisions announced: February 22^(nd), 2027",
+     "evidenceFile": "txt/9c24145a07.txt",
+     "url": "https://tz.uwc.org/how-to-apply/"
+    },
+    {
+     "field": "officialSources[cycle].label, officialSources[overview].label et commentaire du cycle",
+     "current": "« previous-cycle dates only (8 Dec 2025 – 16 Jan 2026); no 2027-entry dates published » ; « states applications are currently closed »",
+     "proposedFr": null,
+     "proposedEn": null,
+     "proposedValue": "cycle : Tanzania UWC National Committee — official 2027-entry dates (1 Dec 2026 – 8 Jan 2027) ; overview : official home page (announces opening on 1 Dec 2026) ; retirer le commentaire « AUCUNE date publiée »",
+     "evidence": "Register to be notified once applications open on 01/12/2026",
+     "evidenceFile": "txt/1cf3ebd44c.txt",
+     "url": "https://tz.uwc.org/"
+    }
+   ],
+   "notes": "Les dates 2027 sont maintenant publiées et diffèrent de l'estimation (8 déc. – 16 janv.) : 1er déc. 2026 – 8 janv. 2027, sans heure (-> 20:59:59Z). Aujourd'hui 30/11 la fenêtre n'est pas encore ouverte et le lien du formulaire n'est pas en ligne : statut `forecast` + dates `confirmed` (même schéma que la fiche Burkina avant ouverture), à basculer en `open` dès le 1er décembre. L'item d'éligibilité « entretiens généralement autour de février » reste fidèle à la page d'éligibilité, mais How to Apply fixe les 30-31 janvier 2027 : à préciser si la rédaction le souhaite. Le tag `forecast` reste valable jusqu'à l'ouverture."
+  },
+  {
+   "catalogId": "turkiye_scholarships_2027_forecast",
+   "verdict": "confirmed",
+   "readAt": "2026-11-30T18:03:43Z",
+   "cycleToday": "Aucun appel 2027 daté n'est publié sur les pages sources : le calendrier officiel reste générique (candidatures du 10 janvier au 20 février chaque année), donc cycle 2027 toujours en prévision, non ouvert.",
+   "sources": [
+    {
+     "kind": "overview",
+     "url": "https://www.turkiyeburslari.gov.tr/fulltimeprograms",
+     "readVia": "snapshot",
+     "textFile": "txt/e511554a19.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "Monthly Stipend Undergraduate : 6.500 TL, Master’s: 9.500 TL, PhD: 13.000 TL",
+     "replacementUrl": null,
+     "note": "Allocations et période annuelle 10 janv. – 20 fév. : conformes."
+    },
+    {
+     "kind": "eligibility",
+     "url": "https://turkiyeburslari.gov.tr/scholarshipsprograms",
+     "readVia": "snapshot",
+     "textFile": "txt/b30b66d403.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "For candidates of Health Sciences (Medicine, Dentistry and Pharmacy): 90%",
+     "replacementUrl": null,
+     "note": "70 % / 75 % / 90 %, moins de 21 ans (Licence) et moins de 30 ans (Master), tous pays, pas de citoyens turcs, diplôme avant août : conformes."
+    },
+    {
+     "kind": "benefits",
+     "url": "https://www.turkiyeburslari.gov.tr/whyturkiyescholarships",
+     "readVia": "snapshot",
+     "textFile": "txt/085f614e48.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "In the following years, it is possible for our graduate students to rent a house with a housing allowance of 6.000 TL for students studying in Istanbul and Ankara and 5.000 TL for those studying in other cities.",
+     "replacementUrl": null,
+     "note": "Logement, 12 choix, assurance, billet, cours de turc : conformes."
+    },
+    {
+     "kind": "application",
+     "url": "https://tbbs.turkiyeburslari.gov.tr/",
+     "readVia": "snapshot",
+     "textFile": "txt/b40035b64b.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "Signing up is free of charge and will take approximately 2 minutes. Signing up only once will be sufficient.",
+     "replacementUrl": null,
+     "note": "Portail de connexion TBBS ; n'affiche aucune date d'appel."
+    },
+    {
+     "kind": "cycle",
+     "url": "https://www.turkiyeburslari.gov.tr/calendar",
+     "readVia": "snapshot",
+     "textFile": "txt/9237a6891e.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "Application Period January 10 – February 20",
+     "replacementUrl": null,
+     "note": "Calendrier générique sans année ; aucune mention « 2027 ». Citation issue d'une ligne de tableau (espaces normalisés)."
+    }
+   ],
+   "corrections": [],
+   "notes": "Rien à changer : dates 2027 toujours estimées depuis le calendrier annuel (10 janv. – 20 fév.), statut `forecast`/`estimated` correct. J'ai aussi tenté la page /announcements par curl (HTTP 200) : la liste des annonces est chargée en JavaScript et n'apparaît pas dans le HTML, donc pas de confirmation indépendante de l'absence d'un appel 2027 — à revérifier vers le 10 janvier 2027, date à laquelle la fiche devrait passer `open` si l'appel est publié. Les pièces à fournir (requirements) ne figurent sur aucune des 5 pages sources (elles viennent du guide de candidature) : non vérifiées dans cette vague."
+  }
+ ],
+ "readAt": "2026-11-30"
+}

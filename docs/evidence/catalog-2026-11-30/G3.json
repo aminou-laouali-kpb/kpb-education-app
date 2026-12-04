@@ -1,0 +1,307 @@
+{
+ "group": "G3",
+ "records": [
+  {
+   "catalogId": "kazakhstan_foreign_students_2027_forecast",
+   "verdict": "confirmed",
+   "readAt": "2026-11-30T18:05:29Z",
+   "cycleToday": "Aucun appel 2027 publié : la page officielle affiche toujours l'appel 2026 (30 mars – 31 mai 2026, 23 h 59 Astana) ; la fiche reste une prévision estimée.",
+   "sources": [
+    {
+     "kind": "overview",
+     "url": "https://oq.gov.kz/en/b-ship",
+     "readVia": "snapshot",
+     "textFile": "txt/89c18896e8.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "Foreign citizens, including individuals of Kazakh nationality who are not citizens of the Republic of Kazakhstan",
+     "replacementUrl": null,
+     "note": ""
+    },
+    {
+     "kind": "eligibility",
+     "url": "https://oq.gov.kz/en/news/1504",
+     "readVia": "snapshot",
+     "textFile": "txt/40854a6cf6.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "The document should be from an educational institution with a GPA of at least 3.0 (out of 4.0) or its equivalent;",
+     "replacementUrl": null,
+     "note": "Appel 2026 inchangé : 490 Licence / 50 Master, « good », 3.0/4.0, seuils de langue, 1 ou 2 recommandations, VIH — tout concorde avec la fiche."
+    },
+    {
+     "kind": "benefits",
+     "url": "https://oq.gov.kz/en/b-ship",
+     "readVia": "snapshot",
+     "textFile": "txt/89c18896e8.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "– monthly allowance, depending on the academic progress.",
+     "replacementUrl": null,
+     "note": "Scolarité + allocation ; voyage, logement, visa, assurance non couverts : conforme."
+    },
+    {
+     "kind": "application",
+     "url": "https://studyin.kz/admission",
+     "readVia": "browser",
+     "textFile": "agent_pages/kazakhstan_foreign_students_2027_forecast_application.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "КІРУ немесе тіркелу",
+     "replacementUrl": null,
+     "note": "Exception connue (journal du 24/10) : application JavaScript. curl ne rend que « You need to enable JavaScript » ; Playwright rend l'écran de connexion/inscription du portail (178 caractères, en kazakh, contact info@bolashak.gov.kz). Simple portail de connexion : aucun contenu à comparer. Citation courte (3 mots), il n'y a rien d'autre sur la page."
+    },
+    {
+     "kind": "cycle",
+     "url": "https://oq.gov.kz/en/news/1504",
+     "readVia": "snapshot",
+     "textFile": "txt/40854a6cf6.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "Applicants can apply online from 30 March to 31 May 2026 until 23:59 Astana time at the following link: https://studyin.kz/admission.",
+     "replacementUrl": null,
+     "note": "23:59 Astana (UTC+5) = 18:59Z, cohérent avec estimatedCloseAt."
+    }
+   ],
+   "corrections": [],
+   "notes": "4 sources sur 5 lues en entier, la 5e (studyin.kz/admission) est le portail de connexion, lu au navigateur. Rien à changer. À savoir : la page générale b-ship affiche encore un seuil Master de 2,33/4 et une seule recommandation, alors que l'appel 2026 (news/1504) dit 3,0/4,0 et deux lettres ; la fiche suit l'appel et le dit (« selon l'appel 2026 »), c'est correct. La page b-ship renvoie aussi vers enic-kazakhstan.edu.kz pour le dépôt, l'appel vers studyin.kz : la fiche suit l'appel. https://oq.gov.kz/en/news (liste) répond 404 : je n'ai pas pu chercher un éventuel article 2027 ailleurs que sur news/1504."
+  },
+  {
+   "catalogId": "heydar_aliyev_grant_2027_forecast",
+   "verdict": "confirmed",
+   "readAt": "2026-11-30T18:05:29Z",
+   "cycleToday": "Seul l'appel 2026-2027 est publié (nomination du 16 février au 15 avril 2026, 18 h Bakou) ; aucun appel 2027-2028 : la fiche reste une prévision estimée.",
+   "sources": [
+    {
+     "kind": "overview",
+     "url": "https://studyinazerbaijan.edu.az/financial-support",
+     "readVia": "snapshot",
+     "textFile": "txt/764234c994.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "The grant will be offered annually for a period of 5 years, starting from the 2026–2027 academic year.",
+     "replacementUrl": null,
+     "note": "100 bourses par an, quatre groupes de pays : conforme."
+    },
+    {
+     "kind": "eligibility",
+     "url": "https://studyinazerbaijan.edu.az/H.Aliyev_IEG_CALL_18.04.pdf",
+     "readVia": "snapshot",
+     "textFile": "txt/9d0828f8f7.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "must not be less than 70 (on a scale of 0 to 100 or 7 on a scale of 10 or equivalent) of the",
+     "replacementUrl": null,
+     "note": "Âges (35/40 au 15.09), IELTS 5 / 5.5, citoyenneté azerbaïdjanaise exclue, certificat médical < 3 mois, traduction notariée : conformes."
+    },
+    {
+     "kind": "benefits",
+     "url": "https://studyinazerbaijan.edu.az/H.Aliyev_IEG_CALL_18.04.pdf",
+     "readVia": "snapshot",
+     "textFile": "txt/9d0828f8f7.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "Monthly allowance of 800 AZN (470 USD)* for accommodation, daily expenses, educational",
+     "replacementUrl": null,
+     "note": "800 AZN × 10 mois, 200 AZN/an médical, vol annuel, visa simple + permis de séjour : conformes."
+    },
+    {
+     "kind": "application",
+     "url": "https://studyinazerbaijan.edu.az/financial-support",
+     "readVia": "snapshot",
+     "textFile": "txt/764234c994.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "To see the details of the application process, required documents, selection criteria, and key deadlines, please click here.",
+     "replacementUrl": null,
+     "note": "Le lien « click here » mène à /heydar-aliyev-international-education-grant-program, qui n'affiche que le même PDF H.Aliyev_IEG_CALL_18.04.pdf (vérifié au navigateur, agent_pages/heydar_aliyev_grant_2027_forecast_callpage.txt)."
+    },
+    {
+     "kind": "cycle",
+     "url": "https://studyinazerbaijan.edu.az/H.Aliyev_IEG_CALL_18.04.pdf",
+     "readVia": "snapshot",
+     "textFile": "txt/9d0828f8f7.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "April 15, 2026 at 6 PM Baku time.",
+     "replacementUrl": null,
+     "note": "18 h Bakou (UTC+4) = 14:00Z, cohérent avec estimatedCloseAt ; 2e étape SIACAS du 1er au 10 juin, trois spécialités : conformes."
+    }
+   ],
+   "corrections": [],
+   "notes": "5 sources lues, rien à changer. Le PDF d'appel est toujours celui de 2026-2027 ; aucune date 2027 publiée. Détail sans effet sur la fiche : la page financial-support écrit que les 5 ans courent « starting from the 2026–2027 academic year », la fiche dit seulement « pendant cinq ans » (décret du 8 juillet 2023), ce que le PDF confirme."
+  },
+  {
+   "catalogId": "taiwan_icdf_2027",
+   "verdict": "needs_changes",
+   "readAt": "2026-11-30T18:05:29Z",
+   "cycleToday": "La page officielle (mise à jour le 30/11/2026) confirme le cycle 2027 : candidatures du 1er décembre 2026 au 15 mars 2027 ; pas encore ouvert aujourd'hui 30/11, ouvre demain.",
+   "sources": [
+    {
+     "kind": "overview",
+     "url": "https://www.icdf.org.tw/wSite/ct?ctNode=31562&mp=2&xItem=12505",
+     "readVia": "snapshot",
+     "textFile": "txt/5cb4539012.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "from December 1, 2026 to March 15, 2027!",
+     "replacementUrl": null,
+     "note": "Page mise à jour le 2026/11/30 ; les téléchargements sont désormais les documents 2027 (guide 2027 v1, programmes 2027)."
+    },
+    {
+     "kind": "eligibility",
+     "url": "https://www.icdf.org.tw/wSite/DownloadFile?type=attach&file=f1784095315535.pdf&realname=2026+TaiwanICDF+Scholarship+Application+Guidebook.+v3.pdf",
+     "readVia": "curl",
+     "textFile": "agent_pages/taiwan_icdf_2027_eligibility.txt",
+     "readable": true,
+     "supportsClaims": false,
+     "evidence": "• Be a national of an eligible partner country, not a Taiwan national or overseas compatriot; meet host-",
+     "replacementUrl": "https://www.icdf.org.tw/wSite/DownloadFile?type=attach&file=f1796030405941.pdf&realname=2027+TaiwanICDF+Scholarship+Application+Guidebook_v1.pdf",
+     "note": "L'URL de la fiche (guide 2026 v3) ne renvoie plus le PDF : page d'erreur « The page you're visiting does not exit » (HTTP 200, 1655 octets, retentée en curl avec UA navigateur). Le guide a été remplacé par le « 2027 TaiwanICDF Scholarship Application Guidebook_v1.pdf » (32 pages, téléchargé et converti : c'est le fichier cité). Il confirme dates, liste de pays (52, alliés marqués *), double candidature, bureau taïwanais à l'étranger. NON retrouvés dans les documents 2027 (guide, Terms & Advisory 2027, Scope 2027, FAQ) : les lignes eligibility[4] (pas d'autre bourse du gouvernement taïwanais la même année) et eligibility[5] (bourse jamais retirée / jamais expulsé). La restriction Licence est énoncée sans dire « alliés seulement » (« Bachelor’s programs have additional country eligibility requirements. Check the official list »)."
+    },
+    {
+     "kind": "benefits",
+     "url": "https://www.icdf.org.tw/wSite/DownloadFile?file=f1764223019963.pdf&realname=Scope+of+Scholarship+2026.pdf&type=attach",
+     "readVia": "curl",
+     "textFile": "agent_pages/taiwan_icdf_2027_benefits.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "housing, tuition, credit fees, insurance, textbook costs and a",
+     "replacementUrl": "https://www.icdf.org.tw/wSite/DownloadFile?type=attach&file=f1796031039112.pdf&realname=Scope+of+Scholarship+2027.pdf",
+     "note": "L'URL de la fiche (Scope of Scholarship 2026) renvoie la même page d'erreur. Remplacée sur la page « 3. Regulations » par « Scope of Scholarship 2027.pdf » (téléchargé, c'est le fichier cité) : vol aller-retour économique, résidence universitaire obligatoire, scolarité, crédits, assurance, manuels, allocation mensuelle (15 000 NT$ Licence, 18 000 NT$ Master, 20 000 NT$ doctorat). Les avantages de la fiche sont confirmés."
+    },
+    {
+     "kind": "application",
+     "url": "https://www.icdf.org.tw/wSite/ct?ctNode=31566&mp=2&xItem=69338",
+     "readVia": "snapshot",
+     "textFile": "txt/c9bfc66983.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "(Application Dates: December 1, 2026 - March 15, 2027).",
+     "replacementUrl": null,
+     "note": "Candidature en ligne obligatoire sur le TaiwanICDF Scholarship Online Application System."
+    },
+    {
+     "kind": "cycle",
+     "url": "https://www.icdf.org.tw/wSite/ct?ctNode=31562&mp=2&xItem=12505",
+     "readVia": "snapshot",
+     "textFile": "txt/5cb4539012.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "The 2027 TaiwanICDF Scholarship applications open",
+     "replacementUrl": null,
+     "note": "Suite immédiate sur la ligne suivante : « from December 1, 2026 to March 15, 2027! ». Aucune heure ni fuseau publiés : 20:59:59Z pour la clôture est conforme à la règle."
+    }
+   ],
+   "corrections": [
+    {
+     "field": "sources.eligibility",
+     "current": "https://www.icdf.org.tw/wSite/DownloadFile?type=attach&file=f1784095315535.pdf&realname=2026+TaiwanICDF+Scholarship+Application+Guidebook.+v3.pdf",
+     "proposedFr": null,
+     "proposedEn": null,
+     "proposedValue": "https://www.icdf.org.tw/wSite/DownloadFile?type=attach&file=f1796030405941.pdf&realname=2027+TaiwanICDF+Scholarship+Application+Guidebook_v1.pdf",
+     "evidence": "2027 TaiwanICDF Scholarship Application Guidebook_v1.pdf",
+     "evidenceFile": "txt/5cb4539012.txt",
+     "url": "https://www.icdf.org.tw/wSite/ct?ctNode=31562&mp=2&xItem=12505"
+    },
+    {
+     "field": "sources.benefits",
+     "current": "https://www.icdf.org.tw/wSite/DownloadFile?file=f1764223019963.pdf&realname=Scope+of+Scholarship+2026.pdf&type=attach",
+     "proposedFr": null,
+     "proposedEn": null,
+     "proposedValue": "https://www.icdf.org.tw/wSite/DownloadFile?type=attach&file=f1796031039112.pdf&realname=Scope+of+Scholarship+2027.pdf",
+     "evidence": "Scope of Scholarship 2027.pdf",
+     "evidenceFile": "agent_pages/taiwan_icdf_2027_regulations_page.txt",
+     "url": "https://www.icdf.org.tw/wSite/ct?xItem=12508&ctNode=31565&mp=2"
+    },
+    {
+     "field": "steps[0] (détail)",
+     "current": "Comparer sa nationalité et le niveau visé à la liste TaiwanICDF publiée (édition 2026 en ligne ; liste 2027 à reconfirmer). / Compare nationality and target level with the published TaiwanICDF list (2026 edition online; 2027 list to be reconfirmed).",
+     "proposedFr": "Comparer sa nationalité et le niveau visé à la liste du guide TaiwanICDF 2027 (52 pays ; la Licence est soumise à des restrictions de pays supplémentaires).",
+     "proposedEn": "Compare nationality and target level with the list in the 2027 TaiwanICDF guidebook (52 countries; Bachelor programmes have additional country restrictions).",
+     "proposedValue": null,
+     "evidence": "No. Bachelor’s programs have additional country eligibility requirements. Check the official list before",
+     "evidenceFile": "agent_pages/taiwan_icdf_2027_eligibility.txt",
+     "url": "https://www.icdf.org.tw/wSite/DownloadFile?type=attach&file=f1796030405941.pdf&realname=2027+TaiwanICDF+Scholarship+Application+Guidebook_v1.pdf"
+    },
+    {
+     "field": "cycle.status + deadlineLabel + tag future-cycle — À COMPTER DU 01/12/2026 seulement (aujourd'hui 30/11, `forecast` est encore exact)",
+     "current": "status: 'forecast' ; « Prochain cycle confirmé — 1er décembre 2026 au 15 mars 2027 »",
+     "proposedFr": "Ouvert — candidatures du 1er décembre 2026 au 15 mars 2027",
+     "proposedEn": "Open — applications from 1 December 2026 to 15 March 2027",
+     "proposedValue": "status: 'open' (opensAt et closesAt inchangés)",
+     "evidence": "(Application Dates: December 1, 2026 - March 15, 2027).",
+     "evidenceFile": "txt/c9bfc66983.txt",
+     "url": "https://www.icdf.org.tw/wSite/ct?ctNode=31566&mp=2&xItem=69338"
+    }
+   ],
+   "notes": "Dates 2027 confirmées par trois pages et le guide : 1er décembre 2026 – 15 mars 2027, sans heure. Si la correction est déployée le 01/12 ou après, la fiche doit passer `open`. Les deux PDF de la fiche (guide 2026, Scope 2026) ont été retirés du site, ce n'était pas un échec de téléchargement : les remplacer par les éditions 2027. Attention, le site attribue un identifiant de fichier différent au même PDF selon la page qui le liste (f1796030405941 sur la page programme, f1796031001236 sur « 2. Application Procedure », f1796031079444 sur « 4. Apply Now ») ; j'ai téléchargé celui de la page programme. À décider par un rédacteur (pas de citation possible pour une absence) : eligibility[4] et eligibility[5] ne figurent dans aucun document 2027 lu (guide v1, Terms and Program Advisory amendés le 13/04/2026, Scope 2027, FAQ) ; elles venaient du guide 2026 disparu. De même « Licence : alliés diplomatiques seulement » n'est plus écrit tel quel : le guide 2027 dit que la Licence a des conditions de pays supplémentaires et renvoie à la « liste officielle », sans la donner. Liste Afrique du guide 2027 (10) : Côte d’Ivoire, Djibouti, Eswatini*, Éthiopie, Kenya, Sénégal, Afrique du Sud, Somaliland, Tanzanie, Ouganda (* = allié). Utile aussi : 35 programmes dont 5 en Licence ; les dates limites des universités peuvent être plus tôt que le 15 mars (NTU IET : 28 janvier 2027 ; Taiwan Tech IATP : 9 mars 2027) ; le guide couvre aussi le doctorat (la fiche est limitée à Licence/Master). Autres textes enregistrés : agent_pages/taiwan_icdf_2027_terms.txt, agent_pages/taiwan_icdf_2027_programs.txt, agent_pages/taiwan_icdf_2027_faq_page.txt. La page « 1. Eligibility » du site est vide."
+  },
+  {
+   "catalogId": "open_doors_russia_2027",
+   "verdict": "confirmed",
+   "readAt": "2026-11-30T18:05:29Z",
+   "cycleToday": "Inscriptions closes depuis le 1er novembre 2026 ; la seconde étape (13 novembre – 21 décembre 2026) est en cours ; aucun cycle suivant publié.",
+   "sources": [
+    {
+     "kind": "overview",
+     "url": "https://od.globaluni.ru/about",
+     "readVia": "snapshot",
+     "textFile": "txt/2221126a47.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "Free tuition for the chosen study program, taught in English or Russian.",
+     "replacementUrl": null,
+     "note": "Gratuit, en ligne, russe/anglais, année préparatoire de russe : conformes."
+    },
+    {
+     "kind": "eligibility",
+     "url": "https://od.globaluni.ru/index.php/rules",
+     "readVia": "snapshot",
+     "textFile": "txt/4c05f5c1c5.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "Applicants aged between 20 and 33 as of the registration opening date are eligible to participate in the Master’s track of the Open Doors",
+     "replacementUrl": null,
+     "note": "Licence 16–23 ans, Master 20–33 ans à la date d'ouverture, étrangers et apatrides, diplômes exclus : conformes."
+    },
+    {
+     "kind": "benefits",
+     "url": "https://od.globaluni.ru/",
+     "readVia": "snapshot",
+     "textFile": "txt/34790a67d8.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "The scholarship covers tuition fees and provides a monthly stipend.",
+     "replacementUrl": null,
+     "note": "FAQ de l'accueil ; transport, repas, logement, communications, assurance à la charge de l'étudiant : conforme."
+    },
+    {
+     "kind": "application",
+     "url": "https://od.globaluni.ru/",
+     "readVia": "snapshot",
+     "textFile": "txt/34790a67d8.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "compile a portfolio that includes individual achievements relevant to the selected track and Subject area, an entry test, and a motivation letter.",
+     "replacementUrl": null,
+     "note": ""
+    },
+    {
+     "kind": "cycle",
+     "url": "https://od.globaluni.ru/",
+     "readVia": "snapshot",
+     "textFile": "txt/34790a67d8.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "After this deadline, participants can no longer add to or edit their account information or portfolios.",
+     "replacementUrl": null,
+     "note": "Phrase placée sous « 1 November 2026 — Open Doors registration deadline ». Ouverture 20 août 2026, résultats 1re étape 13 novembre, 2e étape 13 novembre – 21 décembre : conformes."
+    }
+   ],
+   "corrections": [],
+   "notes": "5 sources lues, `closed` confirmé, rien à changer. Non mentionné par la fiche, sans la rendre fausse : inscription à la seconde étape close le 16 novembre 2026 ; lauréats Licence et Master annoncés le 21 décembre 2026. Le calendrier du site ne publie rien pour le concours suivant."
+  }
+ ],
+ "readAt": "2026-11-30"
+}
