@@ -7,6 +7,8 @@ import { loadEnvFile } from 'node:process';
 
 import { Prisma, PrismaClient } from '@prisma/client';
 
+import { adaptEnglishManifest } from './english-course-manifest';
+
 /**
  * Catalogue « Cours » — deux commandes.
  *
@@ -592,6 +594,7 @@ function encodeWithFfmpeg(wavPath: string): Buffer {
 const USAGE = [
   'Usage :',
   '  courses:bundle -- <dossier-du-cours> <sortie.json>',
+  '  courses:adapt-english -- <manifest-du-cours-d-anglais.json> <sortie.json>',
   '  courses:import -- <bundle.json | manifest.json> [--apply] [--allow-missing-videos]',
   '      défaut : aperçu ; --allow-missing-videos accepte les leçons sans vidéo',
   '      (comptées « à venir », non montrées aux élèves)',
@@ -609,6 +612,26 @@ async function main(argv = process.argv.slice(2)) {
     const { bundle, missingLessonFiles, audioClips } = buildCourseBundle(courseRoot);
     writeFileSync(out, JSON.stringify(bundle));
     console.log(JSON.stringify({ out, audioClips, missingLessonFiles }, null, 2));
+    return;
+  }
+  if (command === 'adapt-english') {
+    const [source, out] = rest;
+    if (!source || !out) {
+      console.error(USAGE);
+      process.exitCode = 2;
+      return;
+    }
+    const { manifest, errors, summary } = adaptEnglishManifest(
+      JSON.parse(readFileSync(source, 'utf8')),
+    );
+    if (errors.length) {
+      console.error(JSON.stringify({ refused: errors }, null, 2));
+      console.error('Conversion refusée : rien n’a été écrit.');
+      process.exitCode = 2;
+      return;
+    }
+    writeFileSync(out, JSON.stringify(manifest, null, 2));
+    console.log(JSON.stringify({ out, modules: summary }, null, 2));
     return;
   }
   if (command !== 'import') {
