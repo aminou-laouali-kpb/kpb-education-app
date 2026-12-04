@@ -18,9 +18,8 @@ class HskCourseCard extends StatelessWidget {
       key: const ValueKey<String>('scholarship-hsk-course-card'),
       color: KpbColors.goldLight,
       shadow: const [],
-      onTap: () => Get.to<void>(
-        () => const CoursesScreen(source: 'scholarship_detail'),
-      ),
+      onTap: () =>
+          Get.to<void>(() => const CoursesScreen(source: 'scholarship_detail')),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -32,26 +31,31 @@ class HskCourseCard extends StatelessWidget {
               children: [
                 Text(
                   'courses_hsk_card_title'.tr,
-                  style: KpbTextStyles.titleSm
-                      .copyWith(color: KpbColors.brandNavy),
+                  style: KpbTextStyles.titleSm.copyWith(
+                    color: KpbColors.brandNavy,
+                  ),
                 ),
                 const SizedBox(height: 4),
                 Text(
                   'courses_hsk_card_body'.tr,
-                  style:
-                      KpbTextStyles.bodySm.copyWith(color: KpbColors.brandNavy),
+                  style: KpbTextStyles.bodySm.copyWith(
+                    color: KpbColors.brandNavy,
+                  ),
                 ),
                 const SizedBox(height: KpbSpacing.sm),
                 Text(
                   'courses_hsk_card_cta'.tr,
-                  style: KpbTextStyles.label
-                      .copyWith(color: KpbColors.actionPrimary),
+                  style: KpbTextStyles.label.copyWith(
+                    color: KpbColors.actionPrimary,
+                  ),
                 ),
               ],
             ),
           ),
-          const Icon(Icons.chevron_right_rounded,
-              color: KpbColors.actionPrimary),
+          const Icon(
+            Icons.chevron_right_rounded,
+            color: KpbColors.actionPrimary,
+          ),
         ],
       ),
     );

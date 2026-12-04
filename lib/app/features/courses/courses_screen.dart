@@ -29,8 +29,9 @@ String formatCourseDuration(int seconds) {
   return '$h h ${m.toString().padLeft(2, '0')}';
 }
 
-/// Le catalogue « Cours » : une carte par niveau (HSK 1 → 4), avec l'objectif
-/// bourse CSC en tête. Connexion obligatoire (décision du 28/11/2026).
+/// Le catalogue « Cours » : une section par famille (HSK 1 → 4 avec
+/// l'objectif bourse CSC en tête, puis le test CSCA), une carte par cours.
+/// Connexion obligatoire (décision du 28/11/2026).
 class CoursesScreen extends StatefulWidget {
   const CoursesScreen({
     super.key,
@@ -113,11 +114,13 @@ class _CoursesScreenState extends State<CoursesScreen> {
 
   Future<void> _open(CourseSummary course) async {
     final controller = Get.find<AppController>();
-    unawaited(AnalyticsService.instance.logCourseOpened(
-      courseSlug: course.slug,
-      state: course.state.name,
-      source: widget.source,
-    ));
+    unawaited(
+      AnalyticsService.instance.logCourseOpened(
+        courseSlug: course.slug,
+        state: course.state.name,
+        source: widget.source,
+      ),
+    );
     switch (course.state) {
       case CourseState.available:
         await Get.to<void>(
@@ -131,8 +134,9 @@ class _CoursesScreenState extends State<CoursesScreen> {
         if (mounted) setState(() {});
       case CourseState.locked:
         await openWhatsAppOrToast(
-          prefill: 'courses_whatsapp_prefill'
-              .trParams({'course': controller.resolve(course.title)}),
+          prefill: 'courses_whatsapp_prefill'.trParams({
+            'course': controller.resolve(course.title),
+          }),
           source: 'courses_locked',
           contextType: 'course',
         );
@@ -164,34 +168,99 @@ class _CoursesScreenState extends State<CoursesScreen> {
     }
     if (_loading) return const Center(child: CircularProgressIndicator());
     if (_failed) {
-      return KpbErrorState(
-        title: 'courses_load_error'.tr,
-        onRetry: _load,
-      );
+      return KpbErrorState(title: 'courses_load_error'.tr, onRetry: _load);
     }
     final courses = _courses ?? const <CourseSummary>[];
+    final tracks = groupCoursesByTrack(courses);
+    final hasHsk = tracks.any((t) => t.track == 'hsk');
     return RefreshIndicator(
       onRefresh: _load,
       child: ListView(
         padding: const EdgeInsets.all(KpbSpacing.pagePad),
         children: [
-          const _CscGoalBanner(),
-          const SizedBox(height: KpbSpacing.md),
+          if (courses.isEmpty || hasHsk) ...[
+            const _CscGoalBanner(),
+            const SizedBox(height: KpbSpacing.md),
+          ],
           if (courses.isEmpty)
             KpbEmptyState(
               icon: Icons.school_outlined,
               title: 'courses_empty'.tr,
             )
           else
-            for (final course in courses) ...[
-              _CourseCard(
-                course: course,
-                seenCount: _seenCounts[course.slug] ?? 0,
-                passedParts: _passedParts[course.slug] ?? 0,
-                onTap: () => _open(course),
-              ),
-              const SizedBox(height: KpbSpacing.sm),
+            for (final group in tracks) ...[
+              // Un titre de section seulement quand il y a plusieurs familles.
+              if (tracks.length > 1)
+                _TrackHeader(
+                  key: ValueKey<String>('course-track-${group.track}'),
+                  track: group.track,
+                ),
+              for (final course in group.courses) ...[
+                _CourseCard(
+                  course: course,
+                  seenCount: _seenCounts[course.slug] ?? 0,
+                  passedParts: _passedParts[course.slug] ?? 0,
+                  onTap: () => _open(course),
+                ),
+                const SizedBox(height: KpbSpacing.sm),
+              ],
             ],
+        ],
+      ),
+    );
+  }
+}
+
+/// Cours rangés par famille : HSK d'abord, puis CSCA, puis le reste ; l'ordre
+/// du serveur est gardé à l'intérieur de chaque famille.
+List<({String track, List<CourseSummary> courses})> groupCoursesByTrack(
+  List<CourseSummary> courses,
+) {
+  const rank = {'hsk': 0, 'csca': 1};
+  final byTrack = <String, List<CourseSummary>>{};
+  for (final c in courses) {
+    byTrack.putIfAbsent(c.track, () => []).add(c);
+  }
+  final keys = byTrack.keys.toList()
+    ..sort((a, b) {
+      final r = (rank[a] ?? 9).compareTo(rank[b] ?? 9);
+      return r != 0 ? r : a.compareTo(b);
+    });
+  return [for (final k in keys) (track: k, courses: byTrack[k]!)];
+}
+
+class _TrackHeader extends StatelessWidget {
+  const _TrackHeader({super.key, required this.track});
+
+  final String track;
+
+  @override
+  Widget build(BuildContext context) {
+    final title = switch (track) {
+      'hsk' => 'courses_section_hsk'.tr,
+      'csca' => 'courses_section_csca'.tr,
+      _ => 'courses_section_other'.tr,
+    };
+    return Padding(
+      padding: const EdgeInsets.only(top: KpbSpacing.sm, bottom: KpbSpacing.sm),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            title,
+            style: KpbTextStyles.titleSm.copyWith(
+              color: context.kpb.textPrimary,
+            ),
+          ),
+          if (track == 'csca') ...[
+            const SizedBox(height: 4),
+            Text(
+              'courses_csca_intro'.tr,
+              style: KpbTextStyles.bodySm.copyWith(
+                color: context.kpb.textSecondary,
+              ),
+            ),
+          ],
         ],
       ),
     );
@@ -217,14 +286,16 @@ class _CscGoalBanner extends StatelessWidget {
               children: [
                 Text(
                   'courses_goal_title'.tr,
-                  style: KpbTextStyles.titleSm
-                      .copyWith(color: KpbColors.heroIndigo),
+                  style: KpbTextStyles.titleSm.copyWith(
+                    color: KpbColors.heroIndigo,
+                  ),
                 ),
                 const SizedBox(height: 4),
                 Text(
                   'courses_goal_body'.tr,
-                  style: KpbTextStyles.bodySm
-                      .copyWith(color: KpbColors.heroIndigo),
+                  style: KpbTextStyles.bodySm.copyWith(
+                    color: KpbColors.heroIndigo,
+                  ),
                 ),
               ],
             ),
@@ -286,8 +357,9 @@ class _CourseCard extends StatelessWidget {
               Expanded(
                 child: Text(
                   controller.resolve(course.title),
-                  style: KpbTextStyles.title
-                      .copyWith(color: context.kpb.textPrimary),
+                  style: KpbTextStyles.title.copyWith(
+                    color: context.kpb.textPrimary,
+                  ),
                 ),
               ),
               Icon(icon, color: color, size: 20),
@@ -302,8 +374,9 @@ class _CourseCard extends StatelessWidget {
                 'count': '${course.lessonCount}',
                 'duration': formatCourseDuration(course.totalDurationSeconds),
               }),
-              style: KpbTextStyles.bodySm
-                  .copyWith(color: context.kpb.textSecondary),
+              style: KpbTextStyles.bodySm.copyWith(
+                color: context.kpb.textSecondary,
+              ),
             ),
             if (course.lessonCount > 0) ...[
               const SizedBox(height: KpbSpacing.sm),
@@ -330,8 +403,9 @@ class _CourseCard extends StatelessWidget {
                       'total': '${course.partCount}',
                     }),
                 ].join(' · '),
-                style: KpbTextStyles.caption
-                    .copyWith(color: context.kpb.textMuted),
+                style: KpbTextStyles.caption.copyWith(
+                  color: context.kpb.textMuted,
+                ),
               ),
             ],
             if (course.guideMediaId != null) ...[
@@ -339,16 +413,21 @@ class _CourseCard extends StatelessWidget {
               InkWell(
                 key: ValueKey<String>('course-guide-${course.slug}'),
                 onTap: () => kpbOpenExternalUrl(
-                    Uri.parse(courseMediaUrl(course.guideMediaId!))),
+                  Uri.parse(courseMediaUrl(course.guideMediaId!)),
+                ),
                 child: Row(
                   children: [
-                    const Icon(Icons.picture_as_pdf_outlined,
-                        size: 18, color: KpbColors.actionPrimary),
+                    const Icon(
+                      Icons.picture_as_pdf_outlined,
+                      size: 18,
+                      color: KpbColors.actionPrimary,
+                    ),
                     const SizedBox(width: 6),
                     Text(
                       'courses_guide_pdf'.tr,
-                      style: KpbTextStyles.label
-                          .copyWith(color: KpbColors.actionPrimary),
+                      style: KpbTextStyles.label.copyWith(
+                        color: KpbColors.actionPrimary,
+                      ),
                     ),
                   ],
                 ),
@@ -358,19 +437,24 @@ class _CourseCard extends StatelessWidget {
             const SizedBox(height: KpbSpacing.xs),
             Text(
               'courses_locked_body'.tr,
-              style: KpbTextStyles.bodySm
-                  .copyWith(color: context.kpb.textSecondary),
+              style: KpbTextStyles.bodySm.copyWith(
+                color: context.kpb.textSecondary,
+              ),
             ),
             const SizedBox(height: KpbSpacing.sm),
             Row(
               children: [
-                const Icon(Icons.chat_outlined,
-                    size: 18, color: KpbColors.actionPrimary),
+                const Icon(
+                  Icons.chat_outlined,
+                  size: 18,
+                  color: KpbColors.actionPrimary,
+                ),
                 const SizedBox(width: 6),
                 Text(
                   'courses_contact_advisor'.tr,
-                  style: KpbTextStyles.label
-                      .copyWith(color: KpbColors.actionPrimary),
+                  style: KpbTextStyles.label.copyWith(
+                    color: KpbColors.actionPrimary,
+                  ),
                 ),
               ],
             ),
@@ -378,8 +462,9 @@ class _CourseCard extends StatelessWidget {
             const SizedBox(height: KpbSpacing.xs),
             Text(
               'courses_coming_soon_body'.tr,
-              style: KpbTextStyles.bodySm
-                  .copyWith(color: context.kpb.textSecondary),
+              style: KpbTextStyles.bodySm.copyWith(
+                color: context.kpb.textSecondary,
+              ),
             ),
           ],
         ],

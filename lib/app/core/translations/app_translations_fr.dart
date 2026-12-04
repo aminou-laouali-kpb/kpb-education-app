@@ -221,8 +221,13 @@ const Map<String, String> appTranslationsFr = {
   'scholarship_status_badge_open': 'Ouvert',
   'scholarship_status_badge_closing_soon': 'Bientôt clôturé',
   'scholarship_status_badge_closed': 'Clôturé',
-  'tools_courses': 'Cours HSK',
-  'courses_title': 'Cours de chinois (HSK)',
+  'tools_courses': 'Cours HSK et CSCA',
+  'courses_title': 'Cours',
+  'courses_section_hsk': 'Chinois · HSK',
+  'courses_section_csca': 'Test CSCA',
+  'courses_csca_intro':
+      'Le CSCA est demandé aux candidats à la bourse CSC en Licence. Les maths sont obligatoires pour tous : énoncés en anglais, sans calculatrice.',
+  'courses_section_other': 'Autres cours',
   'courses_goal_title': 'Objectif bourse CSC : HSK 3 à 4',
   'courses_goal_body':
       'Le niveau HSK 3 est demandé pour une Licence (et l\'année préparatoire), le niveau 4 pour un Master ou un Doctorat. Avance niveau par niveau.',
@@ -234,7 +239,7 @@ const Map<String, String> appTranslationsFr = {
   'courses_badge_coming_soon': 'Bientôt',
   'courses_locked_body':
       'Réservé aux candidats à la bourse CSC. L\'équipe KPB ouvre ce niveau après un échange avec toi.',
-  'courses_coming_soon_body': 'Ce niveau arrive bientôt dans l\'app.',
+  'courses_coming_soon_body': 'Ce cours arrive bientôt dans l\'app.',
   'courses_contact_advisor': 'En parler à un conseiller',
   'courses_whatsapp_prefill':
       'Bonjour, je prépare une candidature à la bourse CSC et j\'aimerais accéder au cours « @course » dans l\'app KPB.',
@@ -251,6 +256,7 @@ const Map<String, String> appTranslationsFr = {
   'courses_type_grammar': 'Grammaire',
   'courses_type_dialogue': 'Dialogue',
   'courses_type_exam': 'Méthode d\'examen',
+  'courses_type_mock_exam': 'Examen blanc',
   'courses_type_lesson': 'Leçon',
   'courses_hsk_card_title': 'Prépare le test HSK avec KPB',
   'courses_hsk_card_body':

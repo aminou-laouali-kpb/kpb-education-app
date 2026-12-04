@@ -127,9 +127,7 @@ class _CourseQuizScreenState extends State<CourseQuizScreen> {
     return Scaffold(
       backgroundColor: context.kpb.pageBg,
       appBar: AppBar(title: Text(widget.title)),
-      body: SafeArea(
-        child: _finished ? _result(context) : _question(context),
-      ),
+      body: SafeArea(child: _finished ? _result(context) : _question(context)),
     );
   }
 
@@ -164,13 +162,15 @@ class _CourseQuizScreenState extends State<CourseQuizScreen> {
           ),
         ),
         const SizedBox(height: KpbSpacing.md),
-        Text(tag,
-            style:
-                KpbTextStyles.labelSm.copyWith(color: KpbColors.actionPrimary)),
+        Text(
+          tag,
+          style: KpbTextStyles.labelSm.copyWith(color: KpbColors.actionPrimary),
+        ),
         const SizedBox(height: KpbSpacing.xs),
-        Text(q.promptFr,
-            style:
-                KpbTextStyles.titleLg.copyWith(color: context.kpb.textPrimary)),
+        Text(
+          q.promptFr,
+          style: KpbTextStyles.titleLg.copyWith(color: context.kpb.textPrimary),
+        ),
         if (q.hasAudio) ...[
           const SizedBox(height: KpbSpacing.md),
           Wrap(
@@ -204,16 +204,22 @@ class _CourseQuizScreenState extends State<CourseQuizScreen> {
             ),
             child: Column(
               children: [
-                Text(q.hanzi!,
-                    textAlign: TextAlign.center,
-                    style: KpbTextStyles.displaySm
-                        .copyWith(color: context.kpb.textPrimary)),
+                Text(
+                  q.hanzi!,
+                  textAlign: TextAlign.center,
+                  style: KpbTextStyles.displaySm.copyWith(
+                    color: context.kpb.textPrimary,
+                  ),
+                ),
                 if (showPinyin) ...[
                   const SizedBox(height: KpbSpacing.xs),
-                  Text(q.pinyin!,
-                      textAlign: TextAlign.center,
-                      style: KpbTextStyles.body
-                          .copyWith(color: context.kpb.textSecondary)),
+                  Text(
+                    q.pinyin!,
+                    textAlign: TextAlign.center,
+                    style: KpbTextStyles.body.copyWith(
+                      color: context.kpb.textSecondary,
+                    ),
+                  ),
                 ],
               ],
             ),
@@ -231,9 +237,11 @@ class _CourseQuizScreenState extends State<CourseQuizScreen> {
           FilledButton(
             key: const ValueKey<String>('quiz-next'),
             onPressed: _next,
-            child: Text(_index < total - 1
-                ? 'courses_quiz_next'.tr
-                : 'courses_quiz_see_result'.tr),
+            child: Text(
+              _index < total - 1
+                  ? 'courses_quiz_next'.tr
+                  : 'courses_quiz_see_result'.tr,
+            ),
           ),
         ],
       ],
@@ -280,9 +288,12 @@ class _CourseQuizScreenState extends State<CourseQuizScreen> {
           padding: const EdgeInsets.all(KpbSpacing.md),
           child: Row(
             children: [
-              Text('${c.id}.',
-                  style: KpbTextStyles.label
-                      .copyWith(color: context.kpb.textMuted)),
+              Text(
+                '${c.id}.',
+                style: KpbTextStyles.label.copyWith(
+                  color: context.kpb.textMuted,
+                ),
+              ),
               const SizedBox(width: KpbSpacing.sm),
               Expanded(
                 child: Column(
@@ -291,19 +302,25 @@ class _CourseQuizScreenState extends State<CourseQuizScreen> {
                     if (hasHanzi)
                       Text(
                         showPinyin ? '${c.hanzi}  ${c.pinyin}' : c.hanzi!,
-                        style: KpbTextStyles.title
-                            .copyWith(color: context.kpb.textPrimary),
+                        style: KpbTextStyles.title.copyWith(
+                          color: context.kpb.textPrimary,
+                        ),
                       ),
                     if (showLabel)
-                      Text(c.labelFr,
-                          style: KpbTextStyles.body
-                              .copyWith(color: context.kpb.textPrimary)),
+                      Text(
+                        c.labelFr,
+                        style: KpbTextStyles.body.copyWith(
+                          color: context.kpb.textPrimary,
+                        ),
+                      ),
                   ],
                 ),
               ),
               if (_answered && isCorrect)
-                const Icon(Icons.check_circle_rounded,
-                    color: KpbColors.success),
+                const Icon(
+                  Icons.check_circle_rounded,
+                  color: KpbColors.success,
+                ),
               if (_answered && isChosen && !isCorrect)
                 const Icon(Icons.cancel_rounded, color: KpbColors.error),
             ],
@@ -327,14 +344,18 @@ class _CourseQuizScreenState extends State<CourseQuizScreen> {
         children: [
           Text(
             good ? 'courses_quiz_correct'.tr : 'courses_quiz_wrong'.tr,
-            style: KpbTextStyles.titleSm
-                .copyWith(color: good ? KpbColors.success : KpbColors.warning),
+            style: KpbTextStyles.titleSm.copyWith(
+              color: good ? KpbColors.success : KpbColors.warning,
+            ),
           ),
           if (q.explanationFr.isNotEmpty) ...[
             const SizedBox(height: KpbSpacing.xs),
-            Text(q.explanationFr,
-                style: KpbTextStyles.body
-                    .copyWith(color: context.kpb.textPrimary)),
+            Text(
+              q.explanationFr,
+              style: KpbTextStyles.body.copyWith(
+                color: context.kpb.textPrimary,
+              ),
+            ),
           ],
         ],
       ),

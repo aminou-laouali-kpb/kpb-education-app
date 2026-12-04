@@ -39,6 +39,18 @@ import { Prisma, PrismaClient } from '@prisma/client';
 
 export const BUNDLE_SCHEMA = 'kpb-course-bundle/1';
 const YOUTUBE_ID = /^[A-Za-z0-9_-]{11}$/;
+const TRACK = /^[a-z0-9-]{2,30}$/;
+
+/**
+ * Accès d'un cours qui arrive pour la première fois : seul le niveau 1 du
+ * HSK est gratuit ; tout le reste (HSK 2+, CSCA…) est réservé, ouvert par
+ * l'équipe. L'admin peut ensuite changer ce choix ; un import ne le défait pas.
+ */
+export function defaultCourseAccess(
+  course: Pick<ManifestCourse, 'track' | 'level'>,
+): 'free' | 'granted' {
+  return course.track === 'hsk' && (course.level ?? 1) <= 1 ? 'free' : 'granted';
+}
 const MEDIA_ID = /^[a-f0-9]{64}$/;
 
 export interface QuizChoice {
@@ -83,6 +95,8 @@ export interface ManifestLesson {
 
 export interface ManifestCourse {
   slug: string;
+  /** Famille du cours : `hsk` (chinois) par défaut, `csca` (test CSCA)… */
+  track: string;
   level: number | null;
   order: number;
   titleFr: string;
@@ -281,7 +295,9 @@ export function parseCourseManifest(raw: unknown): {
         quiz,
       });
     });
-    const level = Number(m.hskLevel);
+    const level = Number(m.hskLevel ?? m.level);
+    const track = text(m.track) || 'hsk';
+    if (!TRACK.test(track)) errors.push(`${where} : track invalide`);
     lessons.sort((a, b) => a.order - b.order);
     const guide = text(m.guideMediaId);
     if (guide && (!MEDIA_ID.test(guide) || (isBundle && !media.has(guide)))) {
@@ -289,6 +305,7 @@ export function parseCourseManifest(raw: unknown): {
     }
     courses.push({
       slug,
+      track,
       level: Number.isInteger(level) ? level : null,
       order: Number.isInteger(level) ? level : moduleIndex,
       titleFr,
@@ -385,7 +402,7 @@ export async function importCourseManifest(
     if (!apply) continue;
 
     const fields = {
-      track: 'hsk',
+      track: course.track,
       level: course.level,
       order: course.order,
       titleFr: course.titleFr,
@@ -403,7 +420,7 @@ export async function importCourseManifest(
           ...fields,
           status: 'draft',
           announced: false,
-          access: (course.level ?? 1) <= 1 ? 'free' : 'granted',
+          access: defaultCourseAccess(course),
         },
         update: fields,
       });
@@ -499,6 +516,7 @@ export function buildCourseBundle(
     });
     return {
       id: m.id,
+      ...(m.track ? { track: m.track } : {}),
       hskLevel: m.hskLevel,
       titleFr: m.titleFr,
       titleEn: m.titleEn,

@@ -5,6 +5,7 @@ import { join } from 'node:path';
 import {
   assignParts,
   buildCourseBundle,
+  defaultCourseAccess,
   parseCourseManifest,
   quizFromLessonFile,
 } from './course-manifest.cli';
@@ -151,5 +152,45 @@ describe('courses — quiz', () => {
     const guide = parsed.courses[0].guideMediaId;
     expect(guide).toMatch(/^[a-f0-9]{64}$/);
     expect(parsed.media.get(guide!)?.mime).toBe('application/pdf');
+  });
+});
+
+describe('courses — familles de cours (HSK, CSCA)', () => {
+  const lesson = (slug: string, order: number) => ({
+    slug,
+    order,
+    type: 'lesson',
+    titleFr: slug,
+    titleEn: slug,
+    durationSeconds: 300,
+    youtubeVideoId: 'AbCdEfGhIjK',
+    part: { index: 1, titleFr: 'Méthode', titleEn: 'Method' },
+  });
+
+  it('un module sans track reste du HSK ; un module CSCA garde sa famille', () => {
+    const parsed = parseCourseManifest({
+      modules: [
+        { id: 'hsk-1', hskLevel: 1, titleFr: 'HSK 1', titleEn: 'HSK 1', lessons: [lesson('a', 0)] },
+        { id: 'csca-maths', track: 'csca', titleFr: 'Maths', titleEn: 'Maths', lessons: [lesson('b', 0)] },
+      ],
+    });
+    expect(parsed.errors).toEqual([]);
+    expect(parsed.courses.map((c) => [c.slug, c.track, c.level])).toEqual([
+      ['hsk-1', 'hsk', 1],
+      ['csca-maths', 'csca', null],
+    ]);
+  });
+
+  it('refuse une famille mal écrite', () => {
+    const parsed = parseCourseManifest({
+      modules: [{ id: 'x-1', track: 'CSCA Maths', titleFr: 'x', titleEn: 'x', lessons: [lesson('a', 0)] }],
+    });
+    expect(parsed.errors.join('\n')).toMatch(/track invalide/);
+  });
+
+  it('seul le HSK 1 est gratuit à sa création ; le CSCA est réservé', () => {
+    expect(defaultCourseAccess({ track: 'hsk', level: 1 })).toBe('free');
+    expect(defaultCourseAccess({ track: 'hsk', level: 2 })).toBe('granted');
+    expect(defaultCourseAccess({ track: 'csca', level: null })).toBe('granted');
   });
 });
