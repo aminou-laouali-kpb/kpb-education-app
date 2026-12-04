@@ -63,6 +63,7 @@
     "follow:mirror-alerts": "node dist/cli/scholarship-follow-mirror.cli.js",
     "courses:import": "node dist/cli/course-manifest.cli.js import",
     "courses:bundle": "ts-node src/cli/course-manifest.cli.ts bundle",
+    "courses:adapt-english": "ts-node src/cli/course-manifest.cli.ts adapt-english",
     "lint": "eslint \"src/**/*.ts\"",
     "typecheck:scripts": "tsc -p tsconfig.scripts.json",
     "test": "jest",

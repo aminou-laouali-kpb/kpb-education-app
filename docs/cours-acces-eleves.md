@@ -124,3 +124,28 @@ npm run courses:import -- <fichier.json> --apply --allow-missing-videos
 - Une famille de cours nouvelle (au-delà de HSK, CSCA, anglais) s'affiche dans l'app déjà
   publiée si son titre est ajouté dans `backend/src/modules/courses/courses.labels.ts` :
   déploiement du serveur seulement.
+
+### Le cours d'anglais
+
+Le dossier du cours d'anglais tient son manifest dans un autre format. Une commande le
+convertit, sans rien écrire sur le serveur :
+
+```bash
+npm run courses:adapt-english -- "<dossier du cours>/manifest.json" anglais.app.json
+npm run courses:import -- anglais.app.json --allow-missing-videos            # aperçu
+npm run courses:import -- anglais.app.json --allow-missing-videos --apply    # écrit
+```
+
+- Les six modules deviennent six cours de la famille « Anglais » : `anglais-1-fondations`,
+  `anglais-2-intermediaire`, `anglais-3-academique`, `anglais-4-duolingo`, `anglais-5-toefl`,
+  `anglais-6-ielts`.
+- À leur création, les deux premiers sont ouverts à tous et les quatre autres réservés. Les
+  champs `requiresPass` et `isFreePreview` du manifest ne sont pas repris : l'accès se règle par
+  cours, dans l'administration.
+- Le lien YouTube se colle dans `youtubeUrl` du manifest du cours (adresse complète ou
+  identifiant). Champ vide : la leçon est « à venir ». Adresse illisible : la conversion refuse
+  tout le fichier.
+- Chaque fois que des liens sont ajoutés : reconvertir puis réimporter. Les leçons apparaissent
+  dans l'app sans nouvelle version.
+- Essai du 04/12/2026 sur une base jetable : 6 cours, 117 leçons créées, aucune vidéo en ligne
+  (les 117 liens sont encore vides).
