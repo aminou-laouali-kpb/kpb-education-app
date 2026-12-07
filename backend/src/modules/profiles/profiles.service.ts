@@ -887,6 +887,7 @@ export class ProfilesService {
         // Other user-owned rows.
         prisma.savedItem.deleteMany({ where: { userId: id } }),
         prisma.academyPurchase.deleteMany({ where: { userId: id } }),
+        prisma.academyCourseAccess.deleteMany({ where: { userId: id } }),
         prisma.salonRegistration.deleteMany({ where: { userId: id } }),
         // CoachMessage cascades from CoachConversation (onDelete: Cascade).
         prisma.coachConversation.deleteMany({ where: { userId: id } }),
@@ -1348,6 +1349,7 @@ export class ProfilesService {
         savedItems,
         appointments,
         academyPurchases,
+        courseAccesses,
         servicePurchases,
         salonRegistrations,
         coachConversations,
@@ -1380,6 +1382,7 @@ export class ProfilesService {
         prisma.savedItem.findMany({ where: { userId: id } }),
         prisma.appointment.findMany({ where: { userId: id } }),
         prisma.academyPurchase.findMany({ where: { userId: id } }),
+        prisma.academyCourseAccess.findMany({ where: { userId: id } }),
         prisma.servicePurchase.findMany({ where: { userId: id } }),
         prisma.salonRegistration.findMany({ where: { userId: id } }),
         prisma.coachConversation.findMany({
@@ -2064,6 +2067,7 @@ export class ProfilesService {
         savedItems,
         appointments,
         academyPurchases,
+        courseAccesses,
         servicePurchases,
         salonRegistrations,
         coachConversations,

@@ -17,6 +17,8 @@ import '../tools/interview_simulator_screen.dart';
 import '../tools/motivation_letters_screen.dart';
 import '../travel/flight_estimator_screen.dart';
 import '../app_tour/app_tour.dart';
+import '../courses/courses_entry.dart';
+import '../courses/courses_screen.dart';
 
 /// Global hamburger drawer for the KPB student tools.
 ///
@@ -187,6 +189,16 @@ class KpbToolsDrawer extends StatelessWidget {
             icon: Icons.public_outlined,
             color: KpbColors.actionPrimary,
             builder: () => const EefEntry(source: 'tools_drawer'),
+          ),
+        // ── Cours HSK (décision du 28/11/2026 : Outils + page bourse CSC) ──
+        // Derrière l'interrupteur serveur `courses` : l'entrée apparaît le
+        // jour où le contenu est publié, sans binaire neuf.
+        if (CoursesEntry.isVisible)
+          _ToolEntry(
+            labelKey: 'tools_courses',
+            icon: Icons.translate_rounded,
+            color: KpbColors.gold,
+            builder: () => const CoursesScreen(source: 'tools_drawer'),
           ),
         // ── Les quatre outils IA masqués par M1 ────────────────────────────
         // Ils postaient le nom civil de l'étudiant à un fournisseur tiers,

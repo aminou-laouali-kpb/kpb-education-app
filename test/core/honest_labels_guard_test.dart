@@ -37,6 +37,12 @@ import 'package:karatou/app/core/translations/app_translations.dart';
 const _percentAllowed = <String, String>{
   'home_profile_pct_notice': 'progression du remplissage du profil',
   'kpb_offer_partner_discount': 'remise tarifaire (−30 %)',
+  // Cours HSK : part de BONNES RÉPONSES à un quiz que l'élève vient de faire,
+  // et le seuil de validation d'une partie. Ni compatibilité ni probabilité.
+  'courses_quiz_retry_hint': 'seuil de validation d\'un quiz (70 %)',
+  'courses_part_quiz_score': 'score obtenu au quiz de la partie',
+  'courses_part_passed': 'score obtenu au quiz de la partie',
+  'courses_lesson_quiz_score': 'score obtenu au quiz de la leçon',
 };
 
 /// Clés où « chance(s) » / « odds » figure dans une NÉGATION explicite.

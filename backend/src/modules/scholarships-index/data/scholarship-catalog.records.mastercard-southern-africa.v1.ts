@@ -88,7 +88,7 @@ export const VERIFIED_MASTERCARD_SOUTHERN_AFRICA_RECORDS_V1: VerifiedScholarship
     tags: ['secondary', 'bachelor', 'master', 'africa', 'mastercard-foundation', 'partner-managed', 'no-central-deadline', 'fully-funded'],
     relatedFieldIds: ['d01', 'd02', 'd03', 'd04', 'd05', 'd06', 'd07', 'd08', 'd09', 'd10', 'd11', 'd12'],
     baseMatch: 76,
-    checkedAt: '2026-10-24T07:13:00.000Z',
+    checkedAt: '2026-11-30T18:04:37.000Z',
   }),
   record({
     id: 'uct_international_refugee_2027',
@@ -157,7 +157,7 @@ export const VERIFIED_MASTERCARD_SOUTHERN_AFRICA_RECORDS_V1: VerifiedScholarship
     tags: ['master', 'doctorate', 'south-africa', 'uct', 'international-students', 'refugees', 'no-published-call', 'partially-funded'],
     relatedFieldIds: ['d01', 'd02', 'd03', 'd04', 'd05', 'd06', 'd07', 'd08', 'd09', 'd10', 'd11', 'd12'],
     baseMatch: 70,
-    checkedAt: '2026-10-24T07:13:00.000Z',
+    checkedAt: '2026-11-30T18:04:37.000Z',
   }),
   record({
     id: 'up_mastercard_scholars_2027',
@@ -200,7 +200,7 @@ export const VERIFIED_MASTERCARD_SOUTHERN_AFRICA_RECORDS_V1: VerifiedScholarship
       ['Passeport permettant une demande de visa sans délai, et toutes les pièces listées en première page du formulaire', 'A passport enabling a prompt visa application, and every document listed on the first page of the form'],
     ],
     steps: [
-      ['Postuler d’abord à UP', 'Apply to UP first', 'Déposer la candidature d’admission en ligne ou en version papier ; la page officielle indique que les candidats éligibles peuvent postuler jusqu’au 30 juin 2026 pour la rentrée 2027.', 'Lodge the admission application online or on paper; the official page states eligible candidates can apply until 30 June 2026 for the 2027 intake.'],
+      ['Postuler d’abord à UP', 'Apply to UP first', 'Déposer la candidature d’admission en ligne ou en version papier ; le formulaire 2027 demande de candidater avant le 30 juin 2026 pour une admission dans une faculté d’UP.', 'Lodge the admission application online or on paper; the 2027 form asks applicants to apply by 30 June 2026 for admission into a UP faculty.'],
       ['Télécharger le bon formulaire 2027', 'Download the right 2027 form', 'Sur la page officielle de candidature, prendre le formulaire undergraduate 2027 ou postgraduate 2027 selon le niveau visé.', 'On the official application page, take either the 2027 undergraduate or the 2027 postgraduate form, depending on the level.'],
       ['Envoyer le dossier à mcfsp@up.ac.za', 'Email the file to mcfsp@up.ac.za', 'Transmettre le formulaire et toutes les pièces avant le 31 août 2026 en Licence ou le 30 septembre 2026 en postgrade ; renseignements au +27 (0)12 420 4297.', 'Send the form and all supporting documents by 31 August 2026 for undergraduate or 30 September 2026 for postgraduate; enquiries on +27 (0)12 420 4297.'],
       ['Passer l’entretien et suivre la décision', 'Interview and track the decision', 'Tout candidat éligible passe un entretien avant l’admission au programme ; sans réponse d’UP, la candidature doit être considérée comme non retenue.', 'Every eligible candidate is interviewed before admission to the Program; with no reply from UP, the application should be considered unsuccessful.'],
@@ -246,6 +246,12 @@ export const VERIFIED_MASTERCARD_SOUTHERN_AFRICA_RECORDS_V1: VerifiedScholarship
     // navigateur est possible. Les formulaires 2027 ont corrigé l'éligibilité
     // (moyenne de 70 %, première année de Master, liste de facultés, Droit
     // réservé à la SADC) ; voir docs/catalog-verification-2026-10-31.md.
-    checkedAt: '2026-10-31T18:46:00.000Z',
+    //
+    // Relue au navigateur le 04/12/2026 (mêmes quatre pages ; formulaire
+    // undergraduate 2027, même `VersionId` qu'en octobre). Rien n'a changé et
+    // aucun cycle 2028 n'est publié. Seule retouche : le « 30 juin 2026 » de
+    // l'étape 1 vient du formulaire (point 6), pas de la page « How to apply »,
+    // qui parle du 30 septembre ; voir docs/catalog-verification-2026-12-04.md.
+    checkedAt: '2026-12-04T07:46:00.000Z',
   }),
 ];

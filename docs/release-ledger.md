@@ -962,6 +962,28 @@ appliquée (« All migrations have been successfully applied »), et
   déploiement couplé reste dû, maintenant pour deux raisons : `AiConsentGuard`
   et la table `EefInterest`.
 
+### Les cours entrent dans la 59 (04/12/2026) — code prêt, rien de déployé
+
+**Décision du propriétaire du 04/12/2026** : la 59 part avec la partie « Cours » (HSK, CSCA,
+anglais) ; les liens YouTube arrivent ensuite par import côté serveur, sans nouvelle build.
+
+**Ce qui entre** (branche `feat/cours-hsk`) : le catalogue « Cours » et ses quiz (dépendance
+native `just_audio`), les familles de cours servies par le serveur (une nouvelle famille s'affiche
+dans une app déjà publiée), les leçons sans vidéo comptées « à venir » et jamais servies, l'accès
+par élève (recherche dans l'administration par prénom, nom ou e-mail ; accès « en attente » pour
+une adresse sans compte ; entrée n8n `POST /integrations/course-access` à secret partagé, fermée
+tant que `KPB_COURSE_ACCESS_WEBHOOK_SECRET` est vide). Deux migrations additives :
+`20261128120000_course_catalog_access`, `20261204120000_course_pending_access`.
+
+**Règles d'accès posées à l'import** : HSK 1 gratuit ; anglais 1 et 2 gratuits ; tout le reste
+(HSK 2+, CSCA, anglais 3+) réservé, ouvert par l'équipe. L'administration peut ouvrir un cours à
+tous ou le réserver ; un réimport ne défait pas ce choix.
+
+**État** : `KPB_COURSES_ENABLED` fermé par défaut et désormais appliqué par le serveur (404 sur
+les routes élève). Rien n'est fusionné, rien n'est déployé, aucune build lancée. Un déploiement
+est dû avant l'archive (checklist 59, §1). La recette appareil des cours
+(`docs/device-qa-build59.md`, « Cours ») n'a jamais été jouée.
+
 ## Déploiements backend sans build
 
 Un déploiement du backend seul ne consomme aucun numéro de build : il n'a donc

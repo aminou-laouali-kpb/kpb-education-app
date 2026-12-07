@@ -8,7 +8,7 @@ import { buildVerifiedScholarshipRecord as record } from './scholarship-catalog.
  * Calendar caveat shared by the three records: none of the three institutions
  * publishes a dated 2027–2028 campaign yet. All three run rolling or
  * multi-round admissions and only publish the deadline of the cycle currently
- * being processed (Ashesi: 16 November 2026 for the January 2027 intake — ALU:
+ * being processed (Ashesi: 6 December 2026 for the January 2027 intake, as re-read on 30/11/2026 — ALU:
  * 30 November 2026 for the January 2027 intake — AUC: 1 November for Spring
  * 2027). The 2027–2028 windows below are therefore `estimated`, deduced from
  * the round/intake pattern the institutions do publish, and every deadline
@@ -38,8 +38,8 @@ export const VERIFIED_AFRICA_BACHELOR_RECORDS_V1: VerifiedScholarshipCatalogReco
         'Estimated opening — rolling admissions in four rounds; final submission estimated mid-August 2027 for the September 2027 entry',
       ],
       description: [
-        'Aide financière propre à Ashesi University, entièrement fondée sur le besoin : l’université précise qu’elle n’accorde aucune bourse au mérite en Licence. Le portail officiel n’affiche pas encore de date pour 2027–2028 ; il publie une échéance datée du 16 novembre 2026 pour l’entrée de janvier 2027 (année 2026/27), les tours du cycle 2027–2028 restent donc estimés.',
-        'Ashesi University’s own financial aid, entirely need-based: the university states it grants no merit scholarships for undergraduate programmes. The official portal does not yet publish a 2027–2028 date; it publishes a dated 16 November 2026 deadline for the January 2027 entry (2026/27 year), so the 2027–2028 rounds remain estimated.',
+        'Aide financière propre à Ashesi University, entièrement fondée sur le besoin : l’université précise qu’elle n’accorde aucune bourse au mérite en Licence. Le portail officiel n’affiche pas encore de date pour 2027–2028 ; il publie désormais une échéance au 6 décembre 2026 (23 h 59 GMT) pour l’entrée de janvier 2027 (année 2026/27), tout en rappelant « January Intake (Deadline: Mid Nov) » et que les candidatures avec bourse ne sont pas acceptées en période « Late Admissions ». Les tours du cycle 2027–2028 restent donc estimés.',
+        'Ashesi University’s own financial aid, entirely need-based: the university states it grants no merit scholarships for undergraduate programmes. The official portal does not yet publish a 2027–2028 date; it now publishes a 6 December 2026 (23:59 GMT) deadline for the January 2027 entry (2026/27 year), while still stating “January Intake (Deadline: Mid Nov)” and that scholarship applications are not accepted during the Late Admissions period. The 2027–2028 rounds therefore remain estimated.',
       ],
       advantages: [
         [
@@ -172,7 +172,7 @@ export const VERIFIED_AFRICA_BACHELOR_RECORDS_V1: VerifiedScholarshipCatalogReco
       ],
       relatedFieldIds: ['d01', 'd02', 'd03', 'd07'],
       baseMatch: 80,
-      checkedAt: '2026-10-24T07:11:00.000Z',
+      checkedAt: '2026-11-30T18:04:20.000Z',
     }),
     record({
       id: 'alu_scholarship_2027',
@@ -197,8 +197,8 @@ export const VERIFIED_AFRICA_BACHELOR_RECORDS_V1: VerifiedScholarshipCatalogReco
         'September 2027 intake — deadline not yet published, estimated around mid-June 2027; rolling applications',
       ],
       description: [
-        'Aide financière propre à l’African Leadership University : les ALU Grants exonèrent les frais de scolarité, et des bourses complètes financées avec des partenaires couvrent la scolarité et un soutien complémentaire. Les candidatures sont examinées en continu, avec une échéance par rentrée ; la seule échéance publiée à ce jour est le 30 novembre 2026 pour la rentrée de janvier 2027. Les rentrées et échéances publiées concernent le campus de Kigali ; ALC Maurice n’accueille pas de nouvelle cohorte de Licence pour l’instant.',
-        'The African Leadership University’s own financial aid: ALU Grants waive tuition fees, and full-ride scholarships funded with partners cover tuition plus additional support. Applications are reviewed on a rolling basis with one deadline per intake; the only deadline currently published is 30 November 2026 for the January 2027 intake. The published intakes and deadlines concern the Kigali campus; ALC Mauritius is not welcoming a new undergraduate cohort for now.',
+        'Aide financière propre à l’African Leadership University : les ALU Grants exonèrent les frais de scolarité, et des bourses complètes financées avec des partenaires couvrent la scolarité et un soutien complémentaire. Les candidatures sont examinées en continu, avec une échéance par rentrée ; la dernière échéance publiée, le 30 novembre 2026 pour la rentrée de janvier 2027, est passée ; aucune échéance n’est encore publiée pour les rentrées suivantes de 2027. Les rentrées et échéances publiées concernent le campus de Kigali ; ALC Maurice n’accueille pas de nouvelle cohorte de Licence pour l’instant.',
+        'The African Leadership University’s own financial aid: ALU Grants waive tuition fees, and full-ride scholarships funded with partners cover tuition plus additional support. Applications are reviewed on a rolling basis with one deadline per intake; the last published deadline, 30 November 2026 for the January 2027 intake, has passed; no deadline is published yet for the later 2027 intakes. The published intakes and deadlines concern the Kigali campus; ALC Mauritius is not welcoming a new undergraduate cohort for now.',
       ],
       advantages: [
         [
@@ -331,7 +331,7 @@ export const VERIFIED_AFRICA_BACHELOR_RECORDS_V1: VerifiedScholarshipCatalogReco
       ],
       relatedFieldIds: ['d01', 'd02', 'd07'],
       baseMatch: 80,
-      checkedAt: '2026-10-24T07:14:00.000Z',
+      checkedAt: '2026-11-30T18:08:00.000Z',
     }),
     record({
       id: 'auc_excellence_2027',
@@ -355,8 +355,8 @@ export const VERIFIED_AFRICA_BACHELOR_RECORDS_V1: VerifiedScholarshipCatalogReco
         'Open — Fall 2027 intake: priority for the highest scholarship percentages when admission, scholarship and financial need applications are submitted by 1 February 2027 (early admission); regular admission until 1 June 2027',
       ],
       description: [
-        'Programme de bourses d’excellence de l’American University in Cairo, ouvert aux candidats internationaux avec une catégorie « diversité internationale » dédiée. Les bourses reposent à la fois sur l’excellence et sur le besoin financier, et se cumulent jusqu’à 100 % des frais de scolarité. La page du programme, mise à jour le 15 octobre 2026, publie désormais les échéances de bourse Spring 2027 et Fall 2027, et la page des exigences de Licence publie le 1er novembre pour Spring 2027, le 1er février pour l’admission anticipée Fall 2027 et le 1er juin pour l’admission régulière Fall 2027.',
-        'Excellence scholarship programme of the American University in Cairo, open to international applicants through a dedicated international diversity category. The scholarships are based on both excellence and financial need and combine up to 100% of tuition. The programme page, updated on 15 October 2026, now publishes the Spring 2027 and Fall 2027 scholarship deadlines, and the undergraduate requirements page publishes 1 November for Spring 2027, 1 February for Fall 2027 early admission and 1 June for Fall 2027 regular admission.',
+        'Programme de bourses d’excellence de l’American University in Cairo, ouvert aux candidats internationaux avec une catégorie « diversité internationale » dédiée. Les bourses reposent à la fois sur l’excellence et sur le besoin financier, et se cumulent jusqu’à 100 % des frais de scolarité. La page du programme, mise à jour le 27 octobre 2026, publie les échéances de bourse Fall 2027 (l’échéance Spring 2027 du 1er novembre 2026 est passée), et la page des exigences de Licence publie le 1er février pour l’admission anticipée Fall 2027 et le 1er juin pour l’admission régulière Fall 2027.',
+        'Excellence scholarship programme of the American University in Cairo, open to international applicants through a dedicated international diversity category. The scholarships are based on both excellence and financial need and combine up to 100% of tuition. The programme page, updated on 27 October 2026, publishes the Fall 2027 scholarship deadlines (the Spring 2027 deadline of 1 November 2026 has passed), and the undergraduate requirements page publishes 1 February for Fall 2027 early admission and 1 June for Fall 2027 regular admission.',
       ],
       advantages: [
         [
@@ -380,8 +380,8 @@ export const VERIFIED_AFRICA_BACHELOR_RECORDS_V1: VerifiedScholarshipCatalogReco
           'Leadership and Community Service category: up to 30%',
         ],
         [
-          'Catégorie majeures d’arts libéraux sélectionnées : jusqu’à 30 % (anthropologie, études arabes, égyptologie, littérature anglaise et comparée, cinéma, histoire, études du Moyen-Orient, musique, philosophie, sociologie, théâtre, arts visuels)',
-          'Selected liberal arts majors category: up to 30% (Anthropology, Arabic Studies, Egyptology, English and Comparative Literature, Film, History, Middle East Studies, Music, Philosophy, Sociology, Theatre, Visual Arts)',
+          'Catégorie majeures d’arts libéraux sélectionnées : jusqu’à 30 % (anthropologie, études arabes, égyptologie, littérature anglaise et comparée, cinéma, histoire, musique, philosophie, sociologie, théâtre, arts visuels)',
+          'Selected liberal arts majors category: up to 30% (Anthropology, Arabic Studies, Egyptology, English and Comparative Literature, Film, History, Music, Philosophy, Sociology, Theatre, Visual Arts)',
         ],
       ],
       eligibility: [
@@ -501,6 +501,6 @@ export const VERIFIED_AFRICA_BACHELOR_RECORDS_V1: VerifiedScholarshipCatalogReco
         'd11',
       ],
       baseMatch: 79,
-      checkedAt: '2026-10-24T07:14:00.000Z',
+      checkedAt: '2026-11-30T18:08:00.000Z',
     }),
   ];

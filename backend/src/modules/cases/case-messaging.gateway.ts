@@ -5,18 +5,18 @@ import {
   MessageBody,
   OnGatewayConnection,
   OnGatewayDisconnect,
+  OnGatewayInit,
   SubscribeMessage,
   WebSocketGateway,
   WebSocketServer,
 } from '@nestjs/websockets';
 import { plainToInstance } from 'class-transformer';
 import { validate } from 'class-validator';
-import { Server, Socket } from 'socket.io';
+import { Namespace, Server, Socket } from 'socket.io';
 
 import { resolveCorsOrigins } from '../../common/cors-origins';
 import { InternalRole } from '../../common/enums/internal-role.enum';
 import { SupabaseAuthService } from '../auth/supabase-auth.service';
-import { PushSenderService } from '../notifications/push-sender.service';
 import { CasesService } from './cases.service';
 import type { CaseMessagingActor } from './cases.service';
 import {
@@ -56,7 +56,7 @@ interface RateLimitBucket {
   },
 })
 export class CaseMessagingGateway
-  implements OnGatewayConnection, OnGatewayDisconnect
+  implements OnGatewayInit, OnGatewayConnection, OnGatewayDisconnect
 {
   private readonly logger = new Logger(CaseMessagingGateway.name);
   private readonly rateLimitBuckets = new Map<string, RateLimitBucket>();
@@ -72,24 +72,43 @@ export class CaseMessagingGateway
     private readonly supabaseAuthService: SupabaseAuthService,
     @Inject(forwardRef(() => CasesService))
     private readonly casesService: CasesService,
-    private readonly pushService: PushSenderService,
   ) {}
 
-  async handleConnection(client: Socket) {
-    const token = client.handshake.auth?.token;
-    if (typeof token !== 'string' || !token) {
-      client.disconnect();
-      return;
-    }
+  /**
+   * Le jeton est vérifié PENDANT la poignée de main, avant que la connexion
+   * soit acceptée. Avant, il l'était dans `handleConnection`, qui tourne après
+   * coup : le client recevait déjà `connect`, l'app envoyait aussitôt
+   * `joinCase`, le serveur ne connaissait pas encore l'élève, le traitait en
+   * inconnu et coupait la socket (« io server disconnect », sans reconnexion
+   * automatique). Le fil ne se mettait alors plus à jour en direct.
+   */
+  afterInit(server: Server | Namespace) {
+    server.use((socket, next) => {
+      void this.authenticate(socket).then((ok) =>
+        ok ? next() : next(new Error('UNAUTHORIZED')),
+      );
+    });
+  }
 
+  async handleConnection(client: Socket) {
+    // Déjà authentifiée par le middleware ci-dessus ; repli si la socket
+    // arrive sans lui (tests, adaptateur différent).
+    if (client.data.userId) return;
+    if (!(await this.authenticate(client))) client.disconnect();
+  }
+
+  private async authenticate(client: Socket): Promise<boolean> {
+    const token = client.handshake.auth?.token;
+    if (typeof token !== 'string' || !token) return false;
     try {
       const user = await this.supabaseAuthService.verifyAndResolve(token);
       client.data.userId = user.id;
       client.data.role = 'student';
       client.data.fullName = user.fullName;
       this.logger.log('Authenticated student case socket connected.');
+      return true;
     } catch {
-      client.disconnect();
+      return false;
     }
   }
 
@@ -166,15 +185,9 @@ export class CaseMessagingGateway
     }
     client.emit('messageAck', { messageId: message.id, status: 'delivered' });
 
-    const caseRecord = await this.casesService.findOne(data.caseId);
-    if (caseRecord?.userId && caseRecord.userId !== actor.userId) {
-      await this.pushService.sendToUser(
-        caseRecord.userId,
-        'Nouveau message',
-        data.body.trim().substring(0, 100),
-        { type: 'case_message', caseId: data.caseId },
-      );
-    }
+    // Pas de push ici. `CasesService.createMessage` prévient déjà l'élève quand
+    // l'équipe écrit (`notifyStudentOfReply`) ; un second envoi depuis le socket
+    // lui faisait recevoir deux notifications pour le même message.
 
     return { event: 'messageAccepted', data: { messageId: message.id } };
   }

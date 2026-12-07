@@ -13,8 +13,8 @@ export const VERIFIED_MASTER_RECORDS_V1: VerifiedScholarshipCatalogRecord[] = [
     fundingType: 'fully_funded',
     deadlineLabel: ['Clôturé — la campagne 2027–2028 a fermé le 6 octobre 2026 à 11 h UTC ; prochain cycle non annoncé', 'Closed — the 2027–2028 window closed on 6 October 2026 at 11:00 UTC; next cycle not yet announced'],
     description: [
-      'Bourse internationale du gouvernement britannique pour futurs leaders admis à un Master éligible d’un an au Royaume-Uni. La campagne 2027-2028 est ouverte depuis le 4 août 2026 et la source officielle publie la clôture au 6 octobre 2026 à 11 h UTC.',
-      'UK government international scholarship for future leaders admitted to an eligible one-year Master programme in the United Kingdom. The 2027-2028 campaign opened on 4 August 2026 and the official source publishes the 6 October 2026, 11:00 UTC closing time.',
+      'Bourse internationale du gouvernement britannique pour futurs leaders admis à un Master éligible d’un an au Royaume-Uni. La campagne 2027-2028, ouverte le 4 août 2026, a fermé le 6 octobre 2026 à 11 h UTC ; la sélection se poursuit jusqu’aux résultats de mi-juin 2027 et le prochain cycle n’est pas encore annoncé.',
+      'UK government international scholarship for future leaders admitted to an eligible one-year Master programme in the United Kingdom. The 2027-2028 campaign, which opened on 4 August 2026, closed on 6 October 2026 at 11:00 UTC; selection continues until results from mid-June 2027, and the next cycle has not yet been announced.',
     ],
     advantages: [
       ['Paiement des frais de scolarité', 'Payment of tuition fees'],
@@ -64,7 +64,7 @@ export const VERIFIED_MASTER_RECORDS_V1: VerifiedScholarshipCatalogRecord[] = [
       cycle: 'https://www.chevening.org/scholarships/application-timeline/',
     },
     tags: ['master', 'uk', 'government', 'closed', 'fully-funded'],
-    checkedAt: '2026-10-24T07:17:00.000Z',
+    checkedAt: '2026-11-30T18:04:06.000Z',
   }),
   record({
     id: 'mccall_macbain_2027',
@@ -137,7 +137,7 @@ export const VERIFIED_MASTER_RECORDS_V1: VerifiedScholarshipCatalogRecord[] = [
       cycle: 'https://mccallmacbainscholars.org/apply/',
     },
     tags: ['master', 'canada', 'mcgill', 'closed', 'fully-funded'],
-    checkedAt: '2026-10-24T07:13:00.000Z',
+    checkedAt: '2026-11-30T18:04:42.000Z',
   }),
   record({
     id: 'schwarzman_scholars_2027',
@@ -197,7 +197,7 @@ export const VERIFIED_MASTER_RECORDS_V1: VerifiedScholarshipCatalogRecord[] = [
       cycle: 'https://www.schwarzmanscholars.org/admissions/application-instructions/',
     },
     tags: ['master', 'china', 'tsinghua', 'closed', 'leadership', 'fully-funded'],
-    checkedAt: '2026-10-24T07:13:00.000Z',
+    checkedAt: '2026-11-30T18:04:42.000Z',
   }),
   record({
     id: 'si_global_professionals_2027_forecast',
@@ -263,7 +263,7 @@ export const VERIFIED_MASTER_RECORDS_V1: VerifiedScholarshipCatalogRecord[] = [
       cycle: 'https://si.se/en/apply/scholarships/swedish-institute-scholarships-for-global-professionals/',
     },
     tags: ['master', 'sweden', 'government', 'leadership', 'forecast', 'fully-funded'],
-    checkedAt: '2026-10-24T07:13:00.000Z',
+    checkedAt: '2026-11-30T18:04:42.000Z',
   }),
   record({
     id: 'daad_helmut_schmidt_2027',
@@ -337,7 +337,7 @@ export const VERIFIED_MASTER_RECORDS_V1: VerifiedScholarshipCatalogRecord[] = [
     // Relue le 31/10/2026 : page de présentation et appel officiel ST42
     // (édition 05/2026), lus sans blocage (daad.de répond 200 depuis ce jour) ;
     // voir docs/catalog-verification-2026-10-31.md.
-    checkedAt: '2026-10-31T18:44:50.000Z',
+    checkedAt: '2026-11-30T18:04:42.000Z',
   }),
   record({
     id: 'australia_awards_africa_2028_forecast',
@@ -352,8 +352,8 @@ export const VERIFIED_MASTER_RECORDS_V1: VerifiedScholarshipCatalogRecord[] = [
       'Next cycle (2028 intake) — opening officially announced for 1 February 2027; closing estimated around 30 April 2027, to be reconfirmed',
     ],
     description: [
-      'Bourses du gouvernement australien pour professionnels africains de niveau intermédiaire à senior. Le portail OASIS confirme que la rentrée 2027 est close et aucune suspension ni coupe budgétaire n’est annoncée sur les pages officielles. Les dates et critères affichés comme prévision sont dérivés du document officiel pour les études débutant en 2027, dont l’appel courait du 1er février au 30 avril 2026, et doivent être reconfirmés pour l’appel suivant.',
-      'Australian Government scholarships for mid- to senior-level African professionals. The OASIS portal confirms the 2027 intake has closed and no suspension or budget cut is announced on the official pages. Forecast dates and criteria are derived from the official 2027-intake document, whose call ran from 1 February to 30 April 2026, and must be reconfirmed for the next call.',
+      'Bourses du gouvernement australien pour professionnels africains de niveau intermédiaire à senior. Le site officiel confirme que la rentrée 2027 est close et aucune suspension ni coupe budgétaire n’est annoncée sur les pages officielles. Les dates et critères affichés comme prévision sont dérivés du document officiel pour les études débutant en 2027, dont l’appel courait du 1er février au 30 avril 2026, et doivent être reconfirmés pour l’appel suivant.',
+      'Australian Government scholarships for mid- to senior-level African professionals. The official site confirms the 2027 intake has closed and no suspension or budget cut is announced on the official pages. Forecast dates and criteria are derived from the official 2027-intake document, whose call ran from 1 February to 30 April 2026, and must be reconfirmed for the next call.',
     ],
     advantages: [
       ['Frais de scolarité complets', 'Full tuition fees'],
@@ -403,11 +403,15 @@ export const VERIFIED_MASTER_RECORDS_V1: VerifiedScholarshipCatalogRecord[] = [
       // profil Afrique 2027, inchangé.
       eligibility: 'https://australiaawardsafrica.org/resources/Africa-Profile-2027-Intake.pdf',
       benefits: 'https://australiaawardsafrica.org/resources/Africa-Profile-2027-Intake.pdf',
-      application: 'https://oasis.dfat.gov.au/',
+      // Le 30/11/2026, le portail de dépôt https://oasis.dfat.gov.au/ répond 503
+      // (« currently unavailable ») : il n'a pas été relu. La source
+      // « application » est donc la page officielle « apply », lue ce jour, qui
+      // mène au portail. Remettre OASIS quand il se lira de nouveau.
+      application: 'https://australiaawardsafrica.org/awards/apply/',
       cycle: 'https://australiaawardsafrica.org/awards/apply/',
     },
     tags: ['master', 'australia', 'africa', 'government', 'forecast', 'fully-funded'],
-    checkedAt: '2026-10-24T07:15:00.000Z',
+    checkedAt: '2026-11-30T18:04:52.000Z',
   }),
   record({
     id: 'gates_cambridge_2027',
@@ -485,7 +489,7 @@ export const VERIFIED_MASTER_RECORDS_V1: VerifiedScholarshipCatalogRecord[] = [
       cycle: 'https://www.gatescambridge.org/apply/timeline/',
     },
     tags: ['master', 'doctorate', 'uk', 'cambridge', 'university', 'open', 'fully-funded'],
-    checkedAt: '2026-10-24T07:15:00.000Z',
+    checkedAt: '2026-11-30T18:04:52.000Z',
   }),
   record({
     id: 'cmu_africa_mastercard_2027',
@@ -530,7 +534,7 @@ export const VERIFIED_MASTER_RECORDS_V1: VerifiedScholarshipCatalogRecord[] = [
     ],
     requirements: [
       ['Formulaire en ligne sur le portail d’admission de Carnegie Mellon, pour un seul programme', 'Online application on the Carnegie Mellon admissions portal, for one programme only'],
-      ['Essais écrits (lettre de motivation pour MS ECE ; trois essais de 300 mots au plus pour MSIT et MS EAI) et un essai vidéo', 'Written essays (statement of purpose for MS ECE; three essays of up to 300 words for MSIT and MS EAI) and a video essay'],
+      ['Trois essais courts de 300 mots au plus chacun, quel que soit le programme (une quatrième question est facultative), et un essai vidéo', 'Three short essays of up to 300 words each, whatever the programme (a fourth question is optional), and a video essay'],
       ['CV de deux pages au plus, relevés de notes non officiels avec le barème, pièce d’identité ou passeport', 'CV of up to two pages, unofficial transcripts with the grading scale, national ID or passport'],
       ['Coordonnées de trois référents', 'Contact details of three recommenders'],
       ['Score DET, IELTS ou TOEFL, puis test technique en ligne d’une heure envoyé sur invitation', 'DET, IELTS or TOEFL score, then a one-hour online technical test sent by invitation'],
@@ -566,6 +570,6 @@ export const VERIFIED_MASTER_RECORDS_V1: VerifiedScholarshipCatalogRecord[] = [
     // Relue le 06/11/2026 (trois pages, lues sans erreur TLS ce jour ; le
     // navigateur intégré n'ouvrait pas le site) : voir
     // docs/catalog-verification-2026-11-06.md.
-    checkedAt: '2026-11-06T17:29:00.000Z',
+    checkedAt: '2026-11-30T18:04:52.000Z',
   }),
 ];

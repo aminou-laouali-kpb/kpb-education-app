@@ -50,6 +50,9 @@ import { AssistBridgeService } from './modules/assist-bridge/assist-bridge.servi
 import { CommunityEnabledGuard } from './modules/community/community.feature';
 import { ContentController } from './modules/content/content.controller';
 import { ContentService } from './modules/content/content.service';
+import { CourseAccessWebhookController } from './modules/courses/course-access-webhook.controller';
+import { CoursesController } from './modules/courses/courses.controller';
+import { CoursesService } from './modules/courses/courses.service';
 import { ParcoursController } from './modules/parcours/parcours.controller';
 import { ParcoursService } from './modules/parcours/parcours.service';
 import { ParcoursWeeklyService } from './modules/parcours/parcours-weekly.service';
@@ -170,6 +173,8 @@ import { ReferralCampaignService } from './modules/referrals/campaigns/referral-
 import { AdminScholarshipsController, ScholarshipsController } from './modules/scholarships-index/admin-scholarships.controller';
 import { ScholarshipsIndexService } from './modules/scholarships-index/scholarships-index.service';
 import { DailyScholarshipService } from './modules/scholarships-index/daily-scholarship.service';
+import { DailyContentService } from './modules/notifications/daily-content.service';
+import { NewScholarshipAnnouncerService } from './modules/scholarships-index/new-scholarship-announcer.service';
 import { ScholarshipAlertsController } from './modules/scholarships-index/scholarship-alerts.controller';
 import { ScholarshipAlertsService } from './modules/scholarships-index/scholarship-alerts.service';
 import { ScholarshipLifecycleService } from './modules/scholarships-index/scholarship-lifecycle.service';
@@ -257,6 +262,8 @@ import { SalonService } from './modules/salon/salon.service';
     AssistBridgeStudentController,
     ContentController,
     ParcoursController,
+    CoursesController,
+    CourseAccessWebhookController,
     DeviceTokensController,
     PushOpensController,
     PromotionsUnsubscribeController,
@@ -365,6 +372,7 @@ import { SalonService } from './modules/salon/salon.service';
     CommunityEnabledGuard,
     ContentService,
     ParcoursService,
+    CoursesService,
     ParcoursWeeklyService,
     OneSignalSenderService,
     FcmSenderService,
@@ -430,6 +438,8 @@ import { SalonService } from './modules/salon/salon.service';
     ReferralCreditsReconcileCronService,
     ScholarshipsIndexService,
     DailyScholarshipService,
+    NewScholarshipAnnouncerService,
+    DailyContentService,
     ScholarshipAlertsService,
     ScholarshipLifecycleService,
     ScholarshipContentQualityService,

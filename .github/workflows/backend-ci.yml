@@ -152,6 +152,15 @@ jobs:
           KPB_RUN_POSTGRES_INTEGRATION: 'true'
         run: npm run test:integration:eef-provenance
 
+      # Catalogue « Cours » : brouillon jamais servi, cours gratuit ou réservé,
+      # accès donné, expiré, révoqué, accès « en attente » appliqué à la
+      # première connexion, entrée n8n, leçon sans vidéo jamais servie, réimport
+      # qui ne défait pas les décisions de l'admin — sur une base réelle.
+      - name: PostgreSQL courses catalog and access integration
+        env:
+          KPB_RUN_POSTGRES_INTEGRATION: 'true'
+        run: npm run test:integration:courses
+
       # Annonce d'ouverture d'une bourse : la boîte d'envoi vit dans des
       # verrous PostgreSQL (FOR UPDATE SKIP LOCKED, bail fencé) — seule une base
       # réelle dit si deux workers, une annulation et un crash se comportent.

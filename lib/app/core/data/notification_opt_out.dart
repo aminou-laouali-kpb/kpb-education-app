@@ -53,6 +53,19 @@ abstract final class NotificationOptOutType {
   /// (`UserProfile.promotionsEmailOptIn`, non par défaut).
   static const kpbPromotions = 'kpb_promotions';
 
+  /// Automatisation des notifications (04/12/2026) — « une nouvelle bourse est
+  /// dans l'app » (`new_scholarship`), envoyée à tous les comptes. La clé
+  /// coupe TOUT (ni push, ni ligne du fil). La ligne des préférences ne
+  /// s'affiche que drapeau `newScholarshipAlerts` ouvert : un backend plus
+  /// ancien ne connaît pas la clé et la retirerait à l'écriture.
+  static const newScholarship = 'new_scholarship';
+
+  /// Même chantier — le rendez-vous du jour (`daily_content`) : une
+  /// notification par jour au thème tournant (bourse, destination, parcours).
+  /// La clé coupe TOUT. Ligne des préférences visible drapeau `dailyContent`
+  /// ouvert seulement.
+  static const dailyContent = 'daily_content';
+
   /// Every key this build understands. An unknown key coming back from a newer
   /// server is preserved as-is (see [applyOptOut]) rather than dropped, so an
   /// older app never silently re-enables a family it cannot render a row for.
@@ -64,6 +77,8 @@ abstract final class NotificationOptOutType {
     community,
     assistBridge,
     kpbPromotions,
+    newScholarship,
+    dailyContent,
   ];
 }
 

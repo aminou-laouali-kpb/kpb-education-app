@@ -207,20 +207,82 @@ const Map<String, String> appTranslationsEn = {
   'scholarship_status_badge_open': 'Open',
   'scholarship_status_badge_closing_soon': 'Closing soon',
   'scholarship_status_badge_closed': 'Closed',
-  'academy_course_expert_badge': 'EXPERT COURSE',
-  'academy_sessions_count_single': '@count session',
-  'academy_sessions_count_plural': '@count sessions',
-  'academy_course_program_title': 'Course program',
-  'academy_benefit_senior_advisor_tips': 'Tips from senior KPB advisors',
-  'academy_continue_course_cta': 'Continue course',
-  'academy_buy_pack_cta': 'Buy the pack',
-  'academy_finalize_purchase_title': 'Complete purchase',
-  'academy_confirm_pay_cta': 'Confirm and pay',
-  'academy_purchase_success_title': 'Congratulations!',
-  'academy_purchase_success_body':
-      'Course unlocked successfully. You can now start the lessons.',
-  'academy_player_no_session': 'No session available',
-  'academy_player_session_progress': 'Session @current of @total',
+  'tools_courses': 'HSK and CSCA courses',
+  'courses_title': 'Courses',
+  'courses_section_hsk': 'Chinese · HSK',
+  'courses_section_csca': 'CSCA test',
+  'courses_csca_intro':
+      'CSC scholarship applicants for a bachelor\'s degree take the CSCA. Maths is required for everyone: questions in English, no calculator.',
+  'courses_section_english': 'English',
+  'courses_section_other': 'Other courses',
+  'courses_pending_lessons': '@count more lessons coming',
+  'courses_goal_title': 'CSC scholarship goal: HSK 3 to 4',
+  'courses_goal_body':
+      'HSK 3 is required for a Bachelor (and the preparatory year), HSK 4 for a Master or a PhD. Move up one level at a time.',
+  'courses_lessons_duration': '@count lessons · @duration',
+  'courses_progress': '@seen / @total lessons watched',
+  'courses_badge_free': 'Free',
+  'courses_badge_unlocked': 'Access granted',
+  'courses_badge_locked': 'Reserved',
+  'courses_badge_coming_soon': 'Coming soon',
+  'courses_locked_body':
+      'Reserved for CSC scholarship applicants. The KPB team opens this level after talking with you.',
+  'courses_coming_soon_body': 'This course is coming soon to the app.',
+  'courses_contact_advisor': 'Talk to an advisor',
+  'courses_whatsapp_prefill':
+      'Hello, I am preparing a CSC scholarship application and would like access to the “@course” course in the KPB app.',
+  'courses_load_error':
+      'Could not load the courses. Check your connection and try again.',
+  'courses_empty': 'Courses are coming soon.',
+  'courses_guest_title': 'Sign in to follow the courses',
+  'courses_guest_body':
+      'The HSK 1 course is free with a KPB account, and your progress is saved.',
+  'courses_guest_cta': 'Create my account',
+  'courses_lesson_position': 'Lesson @number · @current of @total',
+  'courses_next_lesson': 'Next lesson',
+  'courses_type_vocab': 'Vocabulary',
+  'courses_type_grammar': 'Grammar',
+  'courses_type_dialogue': 'Dialogue',
+  'courses_type_exam': 'Exam method',
+  'courses_type_mock_exam': 'Mock exam',
+  'courses_type_lesson': 'Lesson',
+  'courses_hsk_card_title': 'Prepare the HSK test with KPB',
+  'courses_hsk_card_body':
+      'Level required for the CSC scholarship: HSK 3 (Bachelor) or HSK 4 (Master, PhD). The HSK 1 course is free.',
+  'courses_hsk_card_cta': 'See the HSK courses',
+  'courses_quiz_lesson_button': 'Quiz (@count)',
+  'courses_quiz_lesson_title': 'Lesson quiz',
+  'courses_quiz_part_title': 'Part @part quiz',
+  'courses_quiz_offer_title': 'Quick quiz?',
+  'courses_quiz_offer_body':
+      '@count questions to check what you remember from “@lesson”.',
+  'courses_quiz_offer_start': 'Take the quiz',
+  'courses_quiz_offer_later': 'Later',
+  'courses_quiz_progress': 'Question @current of @total',
+  'courses_quiz_tag_listening': 'Listening',
+  'courses_quiz_tag_reading': 'Reading',
+  'courses_quiz_tag_understanding': 'Understanding',
+  'courses_quiz_listen': 'Listen',
+  'courses_quiz_listen_slow': 'Slowly',
+  'courses_quiz_audio_error': 'Audio unavailable. Check your connection.',
+  'courses_quiz_correct': 'Correct!',
+  'courses_quiz_wrong': 'Not quite.',
+  'courses_quiz_next': 'Next question',
+  'courses_quiz_see_result': 'See my result',
+  'courses_quiz_score': '@correct correct answers out of @total',
+  'courses_quiz_passed': 'Well done, passed! Move on.',
+  'courses_quiz_retry_hint':
+      'Review the lesson, then try again: you need 70% to pass.',
+  'courses_quiz_done': 'Done',
+  'courses_quiz_restart': 'Try again',
+  'courses_part_title': 'Part @part · @title',
+  'courses_part_progress': '@seen / @total lessons watched',
+  'courses_part_quiz': 'Quiz',
+  'courses_part_quiz_score': 'Quiz · @score%',
+  'courses_part_passed': 'Passed · @score%',
+  'courses_lesson_quiz_score': 'quiz @score%',
+  'courses_parts_passed': '@passed / @total parts passed',
+  'courses_guide_pdf': 'Printable PDF guide',
   'budget_calculator_title': 'Cost simulator',
   'budget_lifestyle_econome': 'Thrifty',
   'budget_lifestyle_standard': 'Standard',
@@ -450,8 +512,6 @@ const Map<String, String> appTranslationsEn = {
   'sync_data_stale_offline': 'Data may be out of date — offline',
   'coach_requires_connection':
       'KPB Intelligence needs a connection to the KPB server. ',
-  'academy_hd_videos': 'Step-by-step HD videos',
-  'academy_letter_templates': 'Motivation letter templates',
   'housing_view_offers_in': 'View offers in @city',
   'parent_no_children_linked': 'No children linked yet.',
   'lang_name_french': '🇫🇷 Français',
@@ -1305,6 +1365,13 @@ const Map<String, String> appTranslationsEn = {
       'Hello, I\'m getting back to you about case @reference.',
   'case_whatsapp_continue_prefill_provisional':
       'Hello KPB, I\'d like to continue with my request « @title » (reference being registered).',
+  'case_whatsapp_continue_with_prefill_provisional':
+      'Hello, I\'m continuing here my in-app conversation with @name about my request "@title" (reference being registered).',
+  'case_whatsapp_continue_with_prefill':
+      'Hello, I\'m continuing here my in-app conversation with @name about case @reference.',
+  'case_continue_with_whatsapp': 'Continue with @name on WhatsApp',
+  'case_whatsapp_same_person_hint':
+      'On WhatsApp, your message names @name and your case, so the same person replies.',
   'case_whatsapp_continue_prefill':
       'Hello KPB, I\'d like to continue with case @reference.',
   'case_section_messages': 'Messages',
@@ -2447,8 +2514,6 @@ const Map<String, String> appTranslationsEn = {
   'profile_complete_optimized':
       'Complete profile — optimized recommendations ✨',
   'remaining_to_pay': 'Remaining to pay',
-  'academy_unlock_msg':
-      'You\'re about to unlock the "@title" course permanently on your account.',
   'coach_quota_exhausted':
       'Quota reached — the Pass is coming soon. In the meantime, contact a KPB advisor.',
   'application_sent_admin':
@@ -2513,6 +2578,12 @@ const Map<String, String> appTranslationsEn = {
   'daily_scholarship_pref_title': 'Scholarship of the day',
   'daily_scholarship_pref_subtitle':
       'One featured scholarship each day. Does not affect other notifications.',
+  'new_scholarship_pref_title': 'New scholarships',
+  'new_scholarship_pref_subtitle':
+      'A message when a new scholarship is added to the app. Does not affect other notifications.',
+  'daily_content_pref_title': 'Daily pick',
+  'daily_content_pref_subtitle':
+      'One idea a day: a scholarship, a destination or a story. Does not affect other notifications.',
   'weekly_digest_pref_title': 'Weekly digest',
   'weekly_digest_pref_subtitle':
       'Every Monday morning: scholarships, deadlines and your next dossier step. Nothing is sent when there is nothing new.',

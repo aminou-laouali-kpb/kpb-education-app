@@ -649,6 +649,7 @@ export class CommunityPostsService {
     if (decision.status === 'visible') {
       await this.verifBotQueue?.enqueue(postId);
       await this.assistBridgeQueue?.enqueueCommunity('post', postId);
+      this.notifications.announceNewPost(postId, now);
     }
     const row = await runDb(this.prisma, (db) =>
       db.communityPost.findUniqueOrThrow({ where: { id: postId }, include: POST_INCLUDE }),
@@ -801,7 +802,7 @@ export class CommunityPostsService {
     if (decision.status === 'visible') {
       await this.notifications.replyPosted({
         post: { id: post.id, title: post.title, type: post.type, authorMemberId: post.authorMemberId },
-        reply: { id: replyId, authorMemberId: viewer.memberId },
+        reply: { id: replyId, authorMemberId: viewer.memberId, body: prepared.body },
         now,
       });
       await this.assistBridgeQueue?.enqueueCommunity('reply', replyId);

@@ -1,0 +1,318 @@
+{
+ "group": "G4",
+ "records": [
+  {
+   "catalogId": "qatar_university_international_2027_forecast",
+   "verdict": "unreadable",
+   "readAt": "2026-11-30T18:04:06Z",
+   "cycleToday": "Inconnu : aucune des trois pages www.qu.edu.qa n'a pu être lue aujourd'hui ; la fiche reste une prévision estimée (1er–25 mars 2027) non reconfirmée.",
+   "sources": [
+    {
+     "kind": "overview",
+     "url": "https://www.qu.edu.qa/en-us/students/admission/scholarships/Pages/types.aspx",
+     "readVia": "none",
+     "textFile": null,
+     "readable": false,
+     "supportsClaims": false,
+     "evidence": "",
+     "replacementUrl": null,
+     "note": "Illisible le 30/11/2026 : curl (UA navigateur, CA du proxy) -> erreur TLS 'unable to get local issuer certificate' (chaîne incomplète côté site) ; Playwright -> 502 'upstream request failed' ; WebFetch -> HTTP 503. Vérification TLS jamais désactivée."
+    },
+    {
+     "kind": "eligibility",
+     "url": "https://www.qu.edu.qa/en-us/students/admission/scholarships/Pages/types.aspx",
+     "readVia": "none",
+     "textFile": null,
+     "readable": false,
+     "supportsClaims": false,
+     "evidence": "",
+     "replacementUrl": null,
+     "note": "Illisible le 30/11/2026 : curl (UA navigateur, CA du proxy) -> erreur TLS 'unable to get local issuer certificate' (chaîne incomplète côté site) ; Playwright -> 502 'upstream request failed' ; WebFetch -> HTTP 503. Vérification TLS jamais désactivée."
+    },
+    {
+     "kind": "benefits",
+     "url": "https://www.qu.edu.qa/en-us/students/admission/scholarships/Pages/types.aspx",
+     "readVia": "none",
+     "textFile": null,
+     "readable": false,
+     "supportsClaims": false,
+     "evidence": "",
+     "replacementUrl": null,
+     "note": "Illisible le 30/11/2026 : curl (UA navigateur, CA du proxy) -> erreur TLS 'unable to get local issuer certificate' (chaîne incomplète côté site) ; Playwright -> 502 'upstream request failed' ; WebFetch -> HTTP 503. Vérification TLS jamais désactivée."
+    },
+    {
+     "kind": "application",
+     "url": "https://www.qu.edu.qa/en-us/students/admission/undergraduate/apply",
+     "readVia": "none",
+     "textFile": null,
+     "readable": false,
+     "supportsClaims": false,
+     "evidence": "",
+     "replacementUrl": null,
+     "note": "Illisible le 30/11/2026 : curl (UA navigateur, CA du proxy) -> erreur TLS 'unable to get local issuer certificate' (chaîne incomplète côté site) ; Playwright -> 502 'upstream request failed' ; WebFetch -> HTTP 503. Vérification TLS jamais désactivée."
+    },
+    {
+     "kind": "cycle",
+     "url": "https://www.qu.edu.qa/en-us/students/admission/scholarships/Pages/scholarships-timeline.aspx",
+     "readVia": "none",
+     "textFile": null,
+     "readable": false,
+     "supportsClaims": false,
+     "evidence": "",
+     "replacementUrl": null,
+     "note": "Illisible le 30/11/2026 : curl (UA navigateur, CA du proxy) -> erreur TLS 'unable to get local issuer certificate' (chaîne incomplète côté site) ; Playwright -> 502 'upstream request failed' ; WebFetch -> HTTP 503. Vérification TLS jamais désactivée."
+    }
+   ],
+   "corrections": [],
+   "notes": "Les 5 sources (3 URL distinctes, même hôte) sont illisibles par trois moyens (curl, Playwright, WebFetch) ; qu.edu.qa sans www échoue aussi (même erreur TLS / 502). Ce n'est pas un anti-robot mais une panne/chaîne de certificats incomplète vue depuis ce réseau. Aucun champ relu : ne pas faire avancer checkedAt (reste 2026-10-24). La fiche est une prévision 'estimated' dont l'ouverture estimée (01/03/2027) est encore future : rien n'est périmé par le simple passage du temps. À relire depuis un autre réseau, notamment pour voir si le calendrier Fall 2027 est publié."
+  },
+  {
+   "catalogId": "york_pise_2027_forecast",
+   "verdict": "needs_changes",
+   "readAt": "2026-11-30T18:04:06Z",
+   "cycleToday": "Le formulaire PISE Fall 2027 est ouvert (« now open », bouton APPLY NOW) ; clôture étudiante le 27 janvier 2027 à 23 h 59 EST, nomination et lettre de référence le 4 février 2027 à 23 h 59 EST.",
+   "sources": [
+    {
+     "kind": "overview",
+     "url": "https://futurestudents.yorku.ca/presidents-international-scholarship-excellence",
+     "readVia": "snapshot",
+     "textFile": "txt/18b61f9548.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "The President's International Scholarship of Excellence is awarded to international high-school applicants who demonstrate academic excellence, commitment to volunteer work and extracurricular activities, and leadership skills.",
+     "replacementUrl": null,
+     "note": "Montant (« $180,000 CAD », « valued over four years ($45,000/year) »), Career Ready Conference, mentorat et réseautage confirmés sur la même page ; cycle Fall 2027."
+    },
+    {
+     "kind": "eligibility",
+     "url": "https://futurestudents.yorku.ca/presidents-international-scholarship-excellence-application-guides",
+     "readVia": "snapshot",
+     "textFile": "txt/3e57c8ba56.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "Be officially nominated by a guidance counsellor, principal or senior school official. Maximum of two nominations per school in each year are accepted.",
+     "replacementUrl": null,
+     "note": "80 % (A), statut international, lycéen entrant en 1re année : conformes. La page précise aussi la définition de « high school applicant » (moins de 21 ans, moins de deux ans depuis le diplôme, aucune étude universitaire) — absente de la fiche, ajout facultatif."
+    },
+    {
+     "kind": "benefits",
+     "url": "https://futurestudents.yorku.ca/financing-your-degree/international-scholarships",
+     "readVia": "snapshot",
+     "textFile": "txt/6466b66a23.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "The President’s International Scholarship of Excellence is a high-value award that cannot be combined with entrance scholarships.",
+     "replacementUrl": null,
+     "note": "Non-cumul confirmé ; montant confirmé sur la page overview."
+    },
+    {
+     "kind": "application",
+     "url": "https://futurestudents.yorku.ca/presidents-international-scholarship-excellence-application-guides",
+     "readVia": "snapshot",
+     "textFile": "txt/3e57c8ba56.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "The President's International Scholarship of Excellence Application is now open!",
+     "replacementUrl": null,
+     "note": "Pièces (déclaration 500 mots, 3 activités, 3 distinctions, nominateur, lettre facultative, profil financier) conformes."
+    },
+    {
+     "kind": "cycle",
+     "url": "https://futurestudents.yorku.ca/presidents-international-scholarship-excellence-application-guides",
+     "readVia": "snapshot",
+     "textFile": "txt/3e57c8ba56.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "Student Application Deadline: January 27, 2027 at 11:59 p.m. EST Nomination & Reference Submission Deadline: February 4, 2027 at 11:59 p.m. EST",
+     "replacementUrl": null,
+     "note": "closesAt 2027-01-28T04:59:00Z = 27/01/2027 23:59 EST (UTC-5) : correct. Citation sur 4 lignes consécutives du fichier (espaces normalisés)."
+    }
+   ],
+   "corrections": [
+    {
+     "field": "cycle.status",
+     "current": "forecast",
+     "proposedValue": "open",
+     "proposedFr": null,
+     "proposedEn": null,
+     "evidence": "The President's International Scholarship of Excellence Application is now open!",
+     "evidenceFile": "txt/3e57c8ba56.txt",
+     "url": "https://futurestudents.yorku.ca/presidents-international-scholarship-excellence-application-guides"
+    },
+    {
+     "field": "deadlineLabel",
+     "current": "À venir — formulaire ouvert à partir du 1er novembre 2026 ; clôture étudiante le 27 janvier 2027 à 23 h 59, heure de l’Est ; nomination le 4 février 2027 / Upcoming — form opens 1 November 2026; student deadline 27 January 2027, 11:59 p.m. ET; nomination 4 February 2027",
+     "proposedFr": "Ouvert — clôture étudiante le 27 janvier 2027 à 23 h 59, heure de l’Est ; nomination et lettre de référence le 4 février 2027 à 23 h 59, heure de l’Est",
+     "proposedEn": "Open — student deadline 27 January 2027, 11:59 p.m. ET; nomination and reference letter 4 February 2027, 11:59 p.m. ET",
+     "proposedValue": null,
+     "evidence": "January 27, 2027 at 11:59 p.m. EST",
+     "evidenceFile": "txt/3e57c8ba56.txt",
+     "url": "https://futurestudents.yorku.ca/presidents-international-scholarship-excellence-application-guides"
+    },
+    {
+     "field": "description (dernières phrases)",
+     "current": "… Le formulaire, encore fermé, ouvre le 1er novembre 2026 (relevé le 24/10/2026). / … The form, still closed, opens on 1 November 2026 (checked 24/10/2026).",
+     "proposedFr": "Grande bourse d’entrée de York University pour lycéens internationaux démontrant excellence scolaire, leadership et engagement bénévole ou parascolaire. Le formulaire du cycle d’entrée d’automne 2027 est ouvert (relevé le 30/11/2026) : clôture étudiante le 27 janvier 2027 à 23 h 59, heure de l’Est, puis nomination et lettre de référence de l’école le 4 février 2027 à 23 h 59, heure de l’Est.",
+     "proposedEn": "Major York University entrance award for international high-school students demonstrating academic excellence, leadership and volunteer or extracurricular engagement. The form for the Fall 2027 entry cycle is open (checked 30/11/2026): student deadline 27 January 2027 at 11:59 p.m. Eastern Time, then school nomination and reference letter by 4 February 2027 at 11:59 p.m. Eastern Time.",
+     "proposedValue": null,
+     "evidence": "The President's International Scholarship of Excellence Application is now open!",
+     "evidenceFile": "txt/3e57c8ba56.txt",
+     "url": "https://futurestudents.yorku.ca/presidents-international-scholarship-excellence-application-guides"
+    },
+    {
+     "field": "tags",
+     "current": "[..., 'forecast', ...]",
+     "proposedValue": "remplacer 'forecast' par 'open' (si la convention de tags suit le statut) ; mettre à jour le commentaire du bloc cycle (« `forecast` jusqu'à cette date, puis `open` »)",
+     "proposedFr": null,
+     "proposedEn": null,
+     "evidence": "The President's International Scholarship of Excellence Application is now open!",
+     "evidenceFile": "txt/3e57c8ba56.txt",
+     "url": "https://futurestudents.yorku.ca/presidents-international-scholarship-excellence-application-guides"
+    }
+   ],
+   "notes": "Seul changement de fond : le formulaire est ouvert. opensAt (01/11/2026) n'est plus affiché sur la page (remplacé par « now open ») : le garder, il venait du relevé du 24/10. Dates de clôture, montants, critères, pièces et étapes inchangés. L'id contient « _forecast » : ne pas le renommer (identifiant stable)."
+  },
+  {
+   "catalogId": "uoft_lester_b_pearson_2027",
+   "verdict": "confirmed",
+   "readAt": "2026-11-30T18:04:06Z",
+   "cycleToday": "Les trois échéances publiées du cycle 2027 (9 octobre, 16 octobre, 6 novembre 2026) sont passées ; la page n'annonce aucune date pour le cycle suivant ; résultats à partir de fin janvier 2027.",
+   "sources": [
+    {
+     "kind": "overview",
+     "url": "https://future.utoronto.ca/pearson-scholarships",
+     "readVia": "snapshot",
+     "textFile": "txt/2cfea26c47.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "Each year approximately 37 students will be named Pearson Scholars.",
+     "replacementUrl": null,
+     "note": ""
+    },
+    {
+     "kind": "eligibility",
+     "url": "https://future.utoronto.ca/pearson-scholarships",
+     "readVia": "snapshot",
+     "textFile": "txt/2cfea26c47.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "enrolled in your final year of senior secondary school in 2026/2027 or have graduated no earlier than June 2026; and",
+     "replacementUrl": null,
+     "note": ""
+    },
+    {
+     "kind": "benefits",
+     "url": "https://future.utoronto.ca/pearson-scholarships",
+     "readVia": "snapshot",
+     "textFile": "txt/2cfea26c47.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "The Pearson International Student Scholarships cover tuition, books, incidental fees and full residence support for four years.",
+     "replacementUrl": null,
+     "note": ""
+    },
+    {
+     "kind": "application",
+     "url": "https://future.utoronto.ca/pearson-scholarships",
+     "readVia": "snapshot",
+     "textFile": "txt/2cfea26c47.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "Schools that have previously participated will receive access to the nomination form beginning July 6, 2026. The deadline to nominate a student is October 9, 2026.",
+     "replacementUrl": null,
+     "note": ""
+    },
+    {
+     "kind": "cycle",
+     "url": "https://future.utoronto.ca/pearson-scholarships",
+     "readVia": "snapshot",
+     "textFile": "txt/2cfea26c47.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "Student scholarship application deadline and documentation submission deadline: November 6, 2026",
+     "replacementUrl": null,
+     "note": "Dernière échéance passée depuis 24 jours : `closed` confirmé. La page ne porte pas de mention « closed » explicite ni de dates 2027/2028."
+    }
+   ],
+   "corrections": [],
+   "notes": "Rien à changer. Information publiée non reprise par la fiche (ajout facultatif) : « Pearson Scholarship recipients will be notified starting at the end of January 2027. All nominees will be notified of our decisions by April 2027. » checkedAt peut passer au 30/11/2026."
+  },
+  {
+   "catalogId": "chevening_2027",
+   "verdict": "needs_changes",
+   "readAt": "2026-11-30T18:04:06Z",
+   "cycleToday": "Clos : la page /apply/ affiche « Closed for applications » pour chaque pays ; le calendrier publié reste celui du cycle 2027-28 (août 2026 – juillet 2027) et aucune date du cycle suivant (2028-29) n'est annoncée.",
+   "sources": [
+    {
+     "kind": "overview",
+     "url": "https://www.chevening.org/scholarships/",
+     "readVia": "browser",
+     "textFile": "txt/e853bac92c.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "Chevening Scholarships enable outstanding emerging leaders from all over the world to pursue one-year master’s degrees in the UK.",
+     "replacementUrl": null,
+     "note": "Lu via Playwright (innerText) lors de la collecte."
+    },
+    {
+     "kind": "eligibility",
+     "url": "https://www.chevening.org/resource-hub/guidance/eligibility/",
+     "readVia": "browser",
+     "textFile": "txt/9a60a66614.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "Have at least two years’ work experience, acquired after completing your undergraduate degree, equivalent to 2,800 hours.",
+     "replacementUrl": null,
+     "note": "Tous les critères et exclusions de la fiche retrouvés mot pour mot."
+    },
+    {
+     "kind": "benefits",
+     "url": "https://www.chevening.org/faqs/what-does-a-chevening-scholarship-cover/",
+     "readVia": "browser",
+     "textFile": "txt/40a646121f.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "A contribution of up to £75 for TB testing, where this is required",
+     "replacementUrl": null,
+     "note": "Les 8 prestations listées correspondent à la fiche."
+    },
+    {
+     "kind": "application",
+     "url": "https://www.chevening.org/apply/",
+     "readVia": "browser",
+     "textFile": "txt/e725a55af0.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "Albania (Chevening Scholarship) Closed for applications Algeria (Chevening Scholarship) Closed for applications",
+     "replacementUrl": null,
+     "note": "Citation sur 4 lignes consécutives (espaces normalisés). Les 20 pays de la 1re page de résultats sont tous « Closed for applications »."
+    },
+    {
+     "kind": "cycle",
+     "url": "https://www.chevening.org/scholarships/application-timeline/",
+     "readVia": "browser",
+     "textFile": "txt/87548e0809.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "The deadline to receive and submit at least one unconditional UK university offer is 17:00 BST (UK time) on 8 July 2027.",
+     "replacementUrl": null,
+     "note": "La page ne donne plus que les mois (« AUGUST 2026 APPLICATIONS OPEN », « OCTOBER 2026 APPLICATIONS CLOSE », « check what time 11:00 UTC is ») et renvoie à la page pays pour le jour exact : le 4 août et le 6 octobre 2026 de la fiche ne sont pas contredits mais ne sont plus re-prouvables ici. Entretiens mars-avril 2027 et 7 jours ouvrés confirmés."
+    }
+   ],
+   "corrections": [
+    {
+     "field": "description",
+     "current": "… La campagne 2027-2028 est ouverte depuis le 4 août 2026 et la source officielle publie la clôture au 6 octobre 2026 à 11 h UTC. / … The 2027-2028 campaign opened on 4 August 2026 and the official source publishes the 6 October 2026, 11:00 UTC closing time.",
+     "proposedFr": "Bourse internationale du gouvernement britannique pour futurs leaders admis à un Master éligible d’un an au Royaume-Uni. La campagne 2027-2028, ouverte le 4 août 2026, a fermé le 6 octobre 2026 à 11 h UTC ; la sélection se poursuit jusqu’aux résultats de mi-juin 2027 et le prochain cycle n’est pas encore annoncé.",
+     "proposedEn": "UK government international scholarship for future leaders admitted to an eligible one-year Master programme in the United Kingdom. The 2027-2028 campaign, which opened on 4 August 2026, closed on 6 October 2026 at 11:00 UTC; selection continues until results from mid-June 2027, and the next cycle has not yet been announced.",
+     "proposedValue": null,
+     "evidence": "Closed for applications",
+     "evidenceFile": "txt/e725a55af0.txt",
+     "url": "https://www.chevening.org/apply/"
+    }
+   ],
+   "notes": "`closed` confirmé ; cycle.*, deadlineLabel, prestations, critères, pièces et étapes sans changement. Seule correction : la description FR dit encore au présent « est ouverte depuis le 4 août 2026 » (texte périmé, contredit le statut) ; version EN alignée par cohérence. Aucune date du cycle 2028-29 publiée : ne rien inventer. Je n'ai pas ouvert de page pays (jour exact 6 octobre non revérifié aujourd'hui, seulement « OCTOBER 2026 » + « 11:00 UTC »)."
+  }
+ ],
+ "readAt": "2026-11-30"
+}

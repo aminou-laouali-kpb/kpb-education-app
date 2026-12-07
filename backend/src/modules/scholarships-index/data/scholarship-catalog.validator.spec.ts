@@ -36,7 +36,15 @@ const NOW = new Date('2026-08-10T12:00:00.000Z');
 // à la vague la plus récente — sous [NOW], elle serait « dans le futur » et le
 // validateur la signalerait. [NOW] reste l'horloge des fixtures synthétiques,
 // qui datent du 10/08.
-const CATALOG_NOW = new Date('2026-11-06T18:00:00.000Z');
+// Vague du 30/11/2026 : 35 fiches relues entre 18:03 et 18:14 UTC. L'horloge
+// est posée juste après la dernière lecture. `up_mastercard_scholars_2027`
+// n'a PAS été relue (blocage Cloudflare ; lue le 31/10 à 18:46) : elle dépasse
+// le plafond le 01/12/2026 à 18:46 UTC, et le test à horloge réelle rougit
+// alors pour elle seule, à raison (docs/catalog-verification-2026-11-30.md).
+// Elle a été relue au navigateur le 04/12/2026 à 07:46 UTC
+// (docs/catalog-verification-2026-12-04.md) : l'horloge est avancée juste
+// après cette lecture, une date de lecture postérieure à `now` étant refusée.
+const CATALOG_NOW = new Date('2026-12-04T08:00:00.000Z');
 
 function validRecord(): VerifiedScholarshipCatalogRecord {
   const checkedAt = '2026-07-15T12:00:00.000Z';
@@ -452,7 +460,7 @@ describe('versioned scholarship catalog', () => {
     // futur ».
     const report = validateScholarshipCatalog(SCHOLARSHIP_CATALOG_V1, {
       includeVolumeTargets: false,
-      now: new Date('2026-12-10T00:00:00.000Z'),
+      now: new Date('2027-01-05T00:00:00.000Z'),
     });
 
     expect(report.valid).toBe(false);

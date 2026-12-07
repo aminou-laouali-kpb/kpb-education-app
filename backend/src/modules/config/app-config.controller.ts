@@ -417,6 +417,10 @@ export class AppConfigController {
         // même variable coupe les routes `/scholarships/match/*` (404
         // `{ disabled: true }`) : la carte et l'API s'allument ensemble.
         scholarshipMatch: enabled(process.env.KPB_SCHOLARSHIP_MATCH_ENABLED),
+        // Catalogue « Cours » (HSK 1 → 4) : l'entrée Outils, la carte de la
+        // page bourse CSC et l'espace Cours. FERMÉ par défaut — le code part
+        // éteint dans une build et s'ouvre ici, sans soumission store.
+        courses: enabled(process.env.KPB_COURSES_ENABLED),
         // Messagerie DANS le dossier (build 59) : la saisie élève et le fil.
         // FERMÉE par défaut : on l'ouvre quand l'équipe répond depuis
         // l'administration (`/admin/cases/:id/messages`). Fermée, l'app
@@ -440,6 +444,14 @@ export class AppConfigController {
         // `assist_bridge` et l'interrupteur reviendrait seul. En `shadow`, rien
         // n'est envoyé : rien à couper, rien à afficher.
         assistBridge: assistBridgeMode() === 'on',
+        // Automatisation des notifications (04/12/2026). Ces deux clés ne
+        // servent qu'à AFFICHER l'interrupteur correspondant dans les
+        // préférences de l'app (« Nouvelles bourses », « Rendez-vous du jour ») :
+        // rien n'est envoyé tant que la variable est fermée, donc rien à couper.
+        // Un backend plus ancien ne connaît pas les clés `new_scholarship` et
+        // `daily_content` et les retirerait à l'écriture.
+        newScholarshipAlerts: enabled(process.env.KPB_NEW_SCHOLARSHIP_PUSH_ENABLED),
+        dailyContent: enabled(process.env.KPB_DAILY_CONTENT_ENABLED),
         // Parrainage côté app (build 57, compétition ambassadeurs) : trois
         // interrupteurs FERMÉS par défaut et INDÉPENDANTS — seule `true` ouvre
         // chacun, et aucun ne dérive d'un autre. Les routes serveur

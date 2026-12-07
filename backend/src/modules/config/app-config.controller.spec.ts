@@ -107,9 +107,12 @@ describe('AppConfigController', () => {
       homeParcours: true,
       homeCounselor: true,
       scholarshipMatch: false,
+      courses: false,
       onboardingV2: false,
       community: false,
       assistBridge: false,
+      newScholarshipAlerts: false,
+      dailyContent: false,
       caseMessaging: false,
       referralInstallReferrer: false,
       referralOnboardingCode: false,
@@ -831,6 +834,26 @@ describe('AppConfigController', () => {
     });
   });
 
+  describe('courses — fermé par défaut', () => {
+    it('est fermé quand la variable est absente, vide ou mal tapée', () => {
+      for (const value of [undefined, '', 'false', '1', 'yes']) {
+        if (value === undefined) delete process.env.KPB_COURSES_ENABLED;
+        else process.env.KPB_COURSES_ENABLED = value;
+        expect(new AppConfigController().getAppConfig().features.courses).toBe(false);
+      }
+    });
+
+    it('s’ouvre sur « true » sans rien ouvrir d’autre', () => {
+      delete process.env.KPB_COURSES_ENABLED;
+      const closed = new AppConfigController().getAppConfig().features;
+      process.env.KPB_COURSES_ENABLED = 'true';
+      const opened = new AppConfigController().getAppConfig().features;
+      delete process.env.KPB_COURSES_ENABLED;
+      expect(opened.courses).toBe(true);
+      expect({ ...opened, courses: false }).toEqual(closed);
+    });
+  });
+
   // Onboarding « la valeur d'abord » (chantier I3) : FERMÉ par défaut, seule
   // `true` l'ouvre, et il ne touche à aucun autre interrupteur.
   describe('onboardingV2 — fermé par défaut', () => {
@@ -877,6 +900,30 @@ describe('AppConfigController', () => {
       expect(new AppConfigController().getAppConfig().features.community).toBe(false);
       if (previous === undefined) delete process.env.KPB_MVP_ONLY;
       else process.env.KPB_MVP_ONLY = previous;
+    });
+  });
+
+  describe('interrupteurs des notifications automatiques', () => {
+    const keys = ['KPB_NEW_SCHOLARSHIP_PUSH_ENABLED', 'KPB_DAILY_CONTENT_ENABLED'] as const;
+    const before = keys.map((k) => process.env[k]);
+    afterEach(() => {
+      keys.forEach((k, i) => {
+        if (before[i] === undefined) delete process.env[k];
+        else process.env[k] = before[i];
+      });
+    });
+
+    it('fermés par défaut ; chacun s’ouvre seul, sans rien ouvrir d’autre', () => {
+      keys.forEach((k) => delete process.env[k]);
+      const closed = new AppConfigController().getAppConfig().features;
+      expect(closed.newScholarshipAlerts).toBe(false);
+      expect(closed.dailyContent).toBe(false);
+      process.env.KPB_NEW_SCHOLARSHIP_PUSH_ENABLED = 'true';
+      const one = new AppConfigController().getAppConfig().features;
+      expect(one).toEqual({ ...closed, newScholarshipAlerts: true });
+      process.env.KPB_DAILY_CONTENT_ENABLED = 'true';
+      const two = new AppConfigController().getAppConfig().features;
+      expect(two).toEqual({ ...closed, newScholarshipAlerts: true, dailyContent: true });
     });
   });
 

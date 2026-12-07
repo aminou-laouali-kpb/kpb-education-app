@@ -10,7 +10,6 @@ import 'mock_catalog/institutions_data.dart';
 import 'mock_catalog/programs_data.dart';
 import 'mock_catalog/services_data.dart';
 import 'mock_catalog/community_data.dart';
-import 'mock_catalog/academy_data.dart';
 
 class MockCatalog {
   static const orientationQuestions = kOrientationQuestions;
@@ -24,6 +23,4 @@ class MockCatalog {
   static final articles = kArticles;
   static const forumCategories = kForumCategories;
   static const forumTopicTags = kForumTopicTags;
-  static const academyCourses = kAcademyCourses;
-  static const academyLessons = kAcademyLessons;
 }
