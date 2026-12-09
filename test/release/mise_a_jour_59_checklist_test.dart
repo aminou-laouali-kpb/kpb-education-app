@@ -189,6 +189,21 @@ void main() {
       );
     });
 
+    test(
+        '§0.3 : la liste des PR attendues nomme celles fusionnées après les cours',
+        () {
+      // Relevé du 08/12/2026 : #438 à #440 et #427 sont arrivées sur main après
+      // la PR des cours (#437). Une PR non nommée fait arbitrer avant l'archive.
+      final list = RegExp(
+        r"git log --oneline --first-parent 5332a128\.\.\x22\$RELEASE\x22"
+        r"([\s\S]*?)Une PR de plus",
+      ).firstMatch(doc)!.group(1)!;
+      for (final pr in ['#437', '#438', '#439', '#440', '#427']) {
+        expect(list, contains(pr), reason: '$pr absente de la liste du §0.3');
+      }
+      expect(list, contains("et rien d'autre"));
+    });
+
     test('aucun secret n\'est écrit dans le document', () {
       final secrets = <String, RegExp>{
         'clé PostHog': RegExp(r'phc_[A-Za-z0-9]{20,}'),
