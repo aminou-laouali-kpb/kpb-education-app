@@ -50,6 +50,19 @@
 > L'accès aux cours réservés se donne dans l'admin (recherche d'élèves) ou par l'entrée n8n
 > (`KPB_COURSE_ACCESS_WEBHOOK_SECRET`, vide = fermée) : jamais contre un paiement dans l'app.
 >
+> **Relevé du 08/12/2026 — quatre PR de plus, la production sert `8912c535`.** Depuis la PR des
+> cours (#437), `main` a reçu #438 (envois automatiques : nouvelle bourse, rendez-vous du jour,
+> communauté, message de l'équipe — tous **fermés** par défaut, aucune migration), #439
+> (convertisseur du manifest du cours d'anglais, outil serveur), #440 (actions VPS pour ouvrir
+> et fermer « Cours » et les annonces, CI seulement) et #427 (inscription : 241 pays et
+> indicatifs, avec une recherche ; Sahara occidental et Kosovo exclus par décision du
+> propriétaire ; app seulement). `8912c535` (#427) a été déployé le 07/12/2026 (run 47898499869,
+> 19 h 06 UTC ; `/api/health/version` = `8912c535`). Le préflight du 07/12/2026 (run
+> 47918332812) a échoué **sur la fraîcheur de la sauvegarde seulement** (12,6 h pour 8 h au
+> plus) : le relancer. Mesuré le 08/12/2026 : `courses`, `caseMessaging`, `community` =
+> `false`. **La fusion de ce relevé déplace à son tour la tête de `main`** (documents et leur
+> test) : la redéployer (🔒), puis relever `RELEASE` (§0.3).
+>
 > **🔒 = étape de distribution ou de production.** Déploiement du backend, AAB importé, IPA
 > envoyée, soumission, élargissement d'un palier, ouverture d'un drapeau :
 > **aucune ne se fait sans le feu vert explicite du propriétaire, donné pour cette étape.** Le reste (lire, comparer,
@@ -181,8 +194,10 @@ git log --oneline --first-parent 5332a128.."$RELEASE"
 #   #423 (tests serveur hors UTC), #424 (visite guidée : plus d'erreur sur un shell démonté,
 #   trouvée au simulateur le 14/11/2026 ; app seulement) — puis, relevé du 04/12/2026 : #429
 #   (messagerie), #430 à #432 (audit du 22/11/2026), #435 (catalogue des bourses), #436 (bourse UP
-#   Mastercard) si elle est fusionnée, et la PR des cours (branche feat/cours-hsk : catalogue
-#   « Cours », accès par élève, entrée n8n) — et rien d'autre.
+#   Mastercard) si elle est fusionnée, et la PR des cours (#437, branche feat/cours-hsk : catalogue
+#   « Cours », accès par élève, entrée n8n) — puis, relevé du 08/12/2026 : #438 (envois
+#   automatiques), #439 (convertisseur du cours d'anglais), #440 (actions VPS), #427 (pays et
+#   indicatifs à l'inscription) et la PR de ce relevé — et rien d'autre.
 #   Une PR de plus : la nommer ici et arbitrer avant d'archiver.
 git diff --stat 5332a128 "$RELEASE" -- pubspec.lock ios/Runner/Info.plist \
   ios/Runner/PrivacyInfo.xcprivacy android/app/src/main/AndroidManifest.xml android/app/build.gradle \
@@ -233,6 +248,12 @@ git diff --stat 5332a128 "$RELEASE" -- backend admin docker-compose.yml
 #   Puis, relevé du 14/11/2026 : backend/src/common/sql-time.ts et les services qui écrivent du
 #   SQL brut (outbox, budget IA, révisions d'études, envoi des push, suivi et ouverture des
 #   bourses, #421), backend/jest.config.js et jest.postgres-utc.js (tests, #420).
+#   Puis, relevé du 08/12/2026 : backend/src/modules/notifications, community, cases,
+#   scholarships-index et config, backend/src/common (envois automatiques, #438),
+#   docker-compose.yml (relais de KPB_NEW_SCHOLARSHIP_PUSH_ENABLED, KPB_DAILY_CONTENT_ENABLED,
+#   KPB_COMMUNITY_NEW_POST_PUSH_ENABLED et de leurs réglages, tous à false par défaut, #438),
+#   backend/src/cli (convertisseur du cours d'anglais, #439). #440 et #427 ne touchent ni
+#   backend ni admin.
 git diff --stat 5332a128 "$RELEASE" -- backend/prisma/migrations
 #   attendu : trois migrations, 20261109120000_case_message_case_created_idx (déjà appliquée),
 #   20261128120000_course_catalog_access et 20261204120000_course_pending_access (les cours).
