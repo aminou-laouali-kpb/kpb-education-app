@@ -189,9 +189,11 @@ Un numéro ne passe sous **Consommés** que quand le numéro suivant est prépar
 
 ## Courant
 
-- `59` — **`2.3.1 (59)`, EN COURS (archive à faire) : non téléversée, non soumise.**
-  Commit à archiver : `<RELEASE>` — À RENSEIGNER le jour de l'archive (checklist 59, §0.3),
-  jamais un SHA écrit de mémoire.
+- `59` — **`2.3.1 (59)`, téléversée le 09/12/2026, soumise le 11/12/2026 à l'App Review et
+  à l'examen Google Play (production).**
+  Commit archivé : `RELEASE` = `8912c53542da2afc5c0d79bcaef689a87d38a460` (#427, servi par la
+  production depuis le 07/12/2026). Détail de l'envoi : `### Envoi de la build 59 (09 au
+  11/12/2026)` ci-dessous.
   La 59 est la 58 plus ce que le propriétaire a voulu dans la version de lancement (décision
   du 09/11/2026) : espace parent sans aucun prix (onglet « Accompagnement », « Demander le
   tarif »), « Premium » renommé « Pass Karatou », carte invité « Découvre les bourses pour
@@ -983,6 +985,63 @@ tous ou le réserver ; un réimport ne défait pas ce choix.
 les routes élève). Rien n'est fusionné, rien n'est déployé, aucune build lancée. Un déploiement
 est dû avant l'archive (checklist 59, §1). La recette appareil des cours
 (`docs/device-qa-build59.md`, « Cours ») n'a jamais été jouée.
+
+### Envoi de la build 59 (09 au 11/12/2026) — téléversée, soumise aux deux stores
+
+**Commit** : `RELEASE` = `8912c53542da2afc5c0d79bcaef689a87d38a460` (#427). La production le sert
+depuis le 07/12/2026 (run 47898499869). `main` l'a dépassé de #440 et #441 (documents, tests et
+workflows seulement : aucune différence dans `backend/src` ni dans l'app).
+
+**Artefacts** (`~/Downloads/kpb-release-59/`) :
+- AAB `kpbeducation-2.3.1-59.aab`, signé par Flutter CI (run 47913254544), SHA-256
+  `8728e97e20129eaaf0b691ded85f0691af3acace8d6f2578d3fff1b860c71019` ;
+- IPA `kpbeducation-2.3.1-59.ipa`, SHA-256
+  `ad7ab45bcd42f7b9d84cf675e168ffe82a8a7976ff5051d85a7556ba4b1c0970`, envoyée sur App Store
+  Connect par le propriétaire le 09/12/2026 (build `59` traitée, état `VALID`).
+
+**Avant l'envoi** :
+- exercice de restauration de la sauvegarde rejoué (run 48234805319) ;
+- préflight de release vert (run 48298130830, `requires-new`), **avec la dérogation de stabilité
+  24 h** : la porte `require_24h_stability=true` ne peut pas passer avec la cadence actuelle des
+  sondes (voir le correctif à faire après la release) ;
+- écart assumé : `main` ≠ `RELEASE` (ci-dessus, documents et CI seulement).
+
+**Cours ouverts avant la revue** (feu vert du propriétaire du 10/12/2026) : import en production
+de HSK 1 et 2, CSCA maths, physique et chimie, anglais 1 à 6 (CLI `course-manifest`), puis
+`KPB_COURSES_ENABLED=true` par l'action VPS `courses-on` (run 48584027286). Publiés : HSK 1
+(gratuit), HSK 2, CSCA maths, physique, chimie, anglais 1 et 2 (gratuits), anglais 3 à 5 (tous
+complets au 11/12/2026). Annoncés « bientôt » sans contenu servi : HSK 3, HSK 4, anglais 6
+(IELTS, aucune vidéo). Accès réservés donnés : aucun élève à cette date. Fermer la partie :
+`courses-off`.
+
+**App Store (11/12/2026)** : version `2.3.1` créée, build 59 rattachée, sortie automatique après
+validation, **publication progressive sur 7 jours**. État : `WAITING_FOR_REVIEW`. Écarts avec le
+pack 59 :
+- notes de revue : le pack §3 supposait « Cours » fermé. Un paragraphe `COURSES` a été ajouté
+  (cours gratuits, cours réservés ouverts gratuitement par l'équipe aux candidats CSC, accès
+  jamais vendu, le compte de démonstration a tout), d'autres phrases raccourcies : 3 849
+  caractères au total ;
+- le compte de démonstration `appreview@kpbeducation.com` a reçu l'accès à tous les cours
+  réservés (accès « en attente », actif à sa première ouverture de « Cours ») ;
+- notes de version FR : une ligne « Cours » en tête ; « ☰ » remplacé par « menu principal »
+  (caractère refusé par App Store Connect) ;
+- classification par âge : nouvelle question obligatoire « réseaux sociaux » répondue « non »
+  (communauté fermée). **À revoir avant d'ouvrir `community`.**
+
+**Google Play (11/12/2026)** : release de production `59 (2.3.1)`, notes FR avec la ligne
+« Cours » (475 caractères), envoyée à l'examen. Publication gérée **désactivée** : la version
+part chez les utilisateurs dès l'acceptation de Google. Écart avec la checklist 59 §8–9 :
+**déploiement à 100 % d'emblée**, décision du propriétaire du 11/12/2026, au lieu des paliers
+10 % → 50 % → 100 %. La production précédente était `56 (2.3.0)` (1 805 installations
+actives).
+
+**Reste ouvert** :
+- la ligne « Version marketing EN VENTE » passe à `2.3.1` le jour où la 2.3.1 est en vente,
+  pas avant ;
+- les notes de version et de revue disent « anglais 1 et 2 gratuits ». Le propriétaire a parlé
+  d'ouvrir seulement HSK 1 et anglais 1 (question ouverte) : si anglais 2 devient réservé,
+  mettre les textes à jour à la version suivante ;
+- `KPB_RECOMMENDED_APP_VERSION=2.3.1` après la publication (checklist 59 §9).
 
 ## Déploiements backend sans build
 
