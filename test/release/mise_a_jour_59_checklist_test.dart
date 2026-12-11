@@ -731,7 +731,7 @@ void main() {
     final consumed = ledger.split('## Courant').first;
     final courant = ledger.split('## Courant').last;
 
-    test('la 59 est courante, avant l\'archive ; la 58 est consommée', () {
+    test('la 59 est courante, téléversée et soumise ; la 58 est consommée', () {
       final first = RegExp(r'^-\s+`(\d+)`\s+—', multiLine: true)
           .firstMatch(courant)!
           .group(1);
@@ -739,14 +739,19 @@ void main() {
       expect(first, '59');
       final line59 = _flat(courant.substring(0, courant.indexOf('\n### ')));
       expect(line59, contains('`2.3.1 (59)`'));
+      // Après l'envoi (09 au 11/12/2026) : plus aucun marqueur « avant »,
+      // la date d'envoi et le SHA de RELEASE (checklist 59, §8).
       for (final before in [
         'EN COURS (archive à faire)',
         'non téléversée',
         '`<RELEASE>`',
       ]) {
-        expect(line59, contains(before),
-            reason: 'la ligne « 59 » perd un marqueur « avant » : $before');
+        expect(line59, isNot(contains(before)),
+            reason: 'la ligne « 59 » garde un marqueur « avant » : $before');
       }
+      expect(line59, contains('téléversée le 09/12/2026'));
+      expect(line59,
+          contains('`RELEASE` = `8912c53542da2afc5c0d79bcaef689a87d38a460`'));
       expect(line59, contains('**`requires-new`** depuis le 13/11/2026'));
       expect(line59, contains('caseMessaging'));
       for (final paper in [_path, _packPath, _qaPath]) {
@@ -766,11 +771,12 @@ void main() {
       ]) {
         expect(line58, contains(needle));
       }
-      // Avant l'archive de la 59, aucun SHA n'est posé comme RELEASE.
-      expect(
-        RegExp(r'RELEASE`?\s*(=|:)\s*`?[0-9a-f]{40}').hasMatch(ledger),
-        isFalse,
-      );
+      // Un seul SHA est posé comme RELEASE : celui de la 59.
+      final shas = RegExp(r'RELEASE`?\s*(=|:)\s*`?([0-9a-f]{40})')
+          .allMatches(ledger)
+          .map((m) => m.group(2))
+          .toSet();
+      expect(shas, {'8912c53542da2afc5c0d79bcaef689a87d38a460'});
     });
   });
 }
