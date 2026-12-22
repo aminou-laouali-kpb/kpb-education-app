@@ -101,12 +101,20 @@ export function labelOf(entry: {
   return entry.name?.fr ?? entry.nameFr ?? entry.id;
 }
 
+/**
+ * Distingue les lectures de l'administration de celles de l'app. Le catalogue
+ * public peut être gardé par un cache placé devant l'API : sans cette marque,
+ * l'équipe recevrait la copie de l'app — en retard sur sa correction, et sans
+ * les en-têtes CORS dont le navigateur a besoin. L'API ignore ce paramètre.
+ */
+const FRESH = 'admin=1';
+
 // ── Lectures ────────────────────────────────────────────────────────────────
 
 export async function fetchCountries(signal?: AbortSignal) {
   return unwrap(
     await apiFetch<CatalogCountry[] | { items: CatalogCountry[] }>(
-      '/catalog/countries',
+      `/catalog/countries?${FRESH}`,
       { signal },
     ),
   );
@@ -115,7 +123,7 @@ export async function fetchCountries(signal?: AbortSignal) {
 export async function fetchFields(signal?: AbortSignal) {
   return unwrap(
     await apiFetch<CatalogField[] | { items: CatalogField[] }>(
-      '/catalog/fields',
+      `/catalog/fields?${FRESH}`,
       { signal },
     ),
   );
@@ -125,7 +133,7 @@ export async function fetchInstitutions(
   params: { countryId?: string; partnerOnly?: boolean } = {},
   signal?: AbortSignal,
 ) {
-  const query = new URLSearchParams();
+  const query = new URLSearchParams(FRESH);
   if (params.countryId) query.set('countryId', params.countryId);
   if (params.partnerOnly) query.set('partnerOnly', 'true');
   const suffix = query.size ? `?${query}` : '';
@@ -148,7 +156,7 @@ export async function fetchPrograms(
   } = {},
   signal?: AbortSignal,
 ) {
-  const query = new URLSearchParams();
+  const query = new URLSearchParams(FRESH);
   for (const [key, value] of Object.entries(params)) {
     if (value !== undefined && value !== '') query.set(key, String(value));
   }

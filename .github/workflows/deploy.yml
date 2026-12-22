@@ -508,6 +508,17 @@ jobs:
           fi
           echo "db-backup running, mounting /uploads, recent dump and uploads archive present"
 
+          # Copie hors du serveur : seulement si elle est configurée. Recréée à
+          # chaque déploiement, son script étant monté depuis le dépôt. Un échec
+          # n'est qu'un avertissement ici ; « Backup readiness » le fait échouer.
+          if grep -Eq '^KPB_OFFSITE_BUCKET=.+' .env; then
+            echo "── off-site backup copy ──"
+            docker compose up -d --no-deps --force-recreate backup-offsite < /dev/null \
+              || echo "::warning::backup-offsite did not start — backups stay on the server only"
+          else
+            echo "::warning::off-site backup copy is not configured — losing the VPS loses the backups"
+          fi
+
           # Written proof of the schema state, in every run's log. Without this,
           # "did the migration apply?" is answered by presumption.
           echo "── schema state ──"
