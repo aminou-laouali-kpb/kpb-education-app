@@ -19,7 +19,12 @@ const HOUR_MS = 60 * MINUTE_MS;
 export const ALERT_RETRY_AFTER_MS = 5 * MINUTE_MS;
 /** Au-delà d'un jour, le rappel quotidien prend le relais. */
 export const ALERT_RETRY_WINDOW_MS = 24 * HOUR_MS;
-export const ALERT_MAX_ATTEMPTS = 10;
+/**
+ * Un essai toutes les 10 min pendant un jour (144), plus l'envoi initial : la
+ * vraie limite est la fenêtre ci-dessus. Plus bas, une panne de deux heures
+ * suffisait à abandonner l'alerte.
+ */
+export const ALERT_MAX_ATTEMPTS = 150;
 const ALERT_BATCH = 20;
 
 export const REMINDER_ITEMS = 20;

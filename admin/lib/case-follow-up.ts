@@ -63,29 +63,51 @@ export interface CaseFollowUpFields {
 }
 
 /**
- * Indicatif et longueurs d'un numéro national, pour les pays d'où viennent les
- * élèves. Sert seulement aux numéros saisis SANS indicatif ; ailleurs, le
- * numéro est affiché sans lien plutôt que d'ouvrir la discussion d'un inconnu.
+ * Indicatif et longueurs d'un numéro national, pour les pays où vivent les
+ * élèves. Un numéro saisi SANS indicatif depuis un autre pays est affiché sans
+ * lien plutôt que d'ouvrir la discussion d'un inconnu.
  */
 const NATIONAL_NUMBERS: Record<string, { dial: string; lengths: number[] }> = {
+  BE: { dial: '32', lengths: [8, 9] },
   BF: { dial: '226', lengths: [8] },
   BJ: { dial: '229', lengths: [8, 10] },
   CD: { dial: '243', lengths: [9] },
   CG: { dial: '242', lengths: [9] },
+  CH: { dial: '41', lengths: [9] },
   CI: { dial: '225', lengths: [10] },
   CM: { dial: '237', lengths: [9] },
   DZ: { dial: '213', lengths: [9] },
   FR: { dial: '33', lengths: [9] },
   GA: { dial: '241', lengths: [8] },
+  GH: { dial: '233', lengths: [9] },
   GN: { dial: '224', lengths: [9] },
   MA: { dial: '212', lengths: [9] },
   ML: { dial: '223', lengths: [8] },
   NE: { dial: '227', lengths: [8] },
+  NG: { dial: '234', lengths: [10] },
   SN: { dial: '221', lengths: [9] },
   TD: { dial: '235', lengths: [8] },
   TG: { dial: '228', lengths: [8] },
   TN: { dial: '216', lengths: [8] },
 };
+
+/**
+ * « +33 06 12 … » : l'app colle l'indicatif devant la saisie, zéro compris. Il
+ * ne tombe que si le numéro est trop long d'un chiffre : en Côte d'Ivoire, au
+ * Congo ou au Bénin, il fait partie du numéro.
+ */
+function withoutTrunkZero(digits: string): string {
+  const country = Object.values(NATIONAL_NUMBERS).find(({ dial }) =>
+    digits.startsWith(dial),
+  );
+  if (!country) return digits;
+  const national = digits.slice(country.dial.length);
+  return national.startsWith('0') &&
+    !country.lengths.includes(national.length) &&
+    country.lengths.includes(national.length - 1)
+    ? country.dial + national.slice(1)
+    : digits;
+}
 
 /** Le numéro au format de `wa.me` (chiffres, indicatif compris), ou `null`. */
 export function internationalDigits(
@@ -97,8 +119,10 @@ export function internationalDigits(
   if (!digits) return null;
   const plausible = (value: string) =>
     /^[1-9]\d{7,14}$/.test(value) ? value : null;
-  if (text.startsWith('+')) return plausible(digits);
-  if (digits.startsWith('00')) return plausible(digits.slice(2));
+  if (text.startsWith('+')) return plausible(withoutTrunkZero(digits));
+  if (digits.startsWith('00')) {
+    return plausible(withoutTrunkZero(digits.slice(2)));
+  }
 
   const country = NATIONAL_NUMBERS[countryCode?.trim().toUpperCase() ?? ''];
   if (!country) return null;

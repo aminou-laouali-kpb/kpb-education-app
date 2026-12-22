@@ -52,6 +52,14 @@ describe('catalogue public : ce qu’un CDN a le droit de garder', () => {
     );
   });
 
+  it('le secours en cas de coupure n’est pas annulé par une autre directive', () => {
+    // Cloudflare ignore `stale-if-error` dès que l'une d'elles est présente.
+    expect(PUBLIC_CATALOG_CACHE_CONTROL).toContain('stale-if-error=86400');
+    expect(PUBLIC_CATALOG_CACHE_CONTROL).not.toMatch(
+      /s-maxage|must-revalidate|proxy-revalidate|no-cache|no-store/,
+    );
+  });
+
   it('une panne n’est jamais gardée', async () => {
     answer = () => {
       throw catalogUnavailable('programs');

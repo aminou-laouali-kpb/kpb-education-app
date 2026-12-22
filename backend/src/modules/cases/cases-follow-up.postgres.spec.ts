@@ -105,7 +105,8 @@ describePostgres('suivi des demandes — intégration PostgreSQL', () => {
         email: `${userId}@example.test`,
         phone: '+22790000099',
         whatsApp: '+22790000098',
-        countryOfResidence: 'NE',
+        // L'app enregistre le nom français du pays, pas son code.
+        countryOfResidence: 'Niger',
         preferredLanguage: 'fr',
       },
     });
@@ -149,6 +150,7 @@ describePostgres('suivi des demandes — intégration PostgreSQL', () => {
   afterAll(async () => {
     const where = { case: { userId } };
     await prisma.caseTimelineEvent.deleteMany({ where });
+    await prisma.caseDocument.deleteMany({ where });
     await prisma.caseInternalNote.deleteMany({ where });
     await prisma.caseMessage.deleteMany({ where });
     await prisma.userNotification.deleteMany({ where: { userId } });
@@ -254,6 +256,9 @@ describePostgres('suivi des demandes — intégration PostgreSQL', () => {
     expect(back.status).toBe('counselor_assigned');
     expect(back.firstContactAt).toBeNull();
     expect(await names('todo')).toEqual(['autre', 'retard']);
+    // Sinon la réattribution automatique croirait le dossier déjà traité.
+    const row = await prisma.case.findUniqueOrThrow({ where: { id: id('retard') } });
+    expect(row.lastCommercialInteractionAt).toBeNull();
     await expect(
       service.recordFollowUp(id('avance'), { outcome: 'reopened' }, admin),
     ).rejects.toThrow(BadRequestException);
@@ -267,6 +272,19 @@ describePostgres('suivi des demandes — intégration PostgreSQL', () => {
     );
     expect(result.status).toBe('documents_needed');
     expect(result.nextStepDescription).toBe('te contactera bientôt');
+  });
+
+  it('une pièce envoyée par l’élève ne le sort pas de la file', async () => {
+    await service.uploadDocument(id('autre'), { title: 'Relevé' }, userId);
+    expect(await names('todo')).toContain('autre');
+    const [event] = await prisma.caseTimelineEvent.findMany({
+      where: { caseId: id('autre'), title: 'Document ajouté' },
+    });
+    expect(event.status).toBe('counselor_assigned');
+
+    await service.uploadDocument(id('avance'), { title: 'Relevé' }, userId);
+    const moved = await prisma.case.findUniqueOrThrow({ where: { id: id('avance') } });
+    expect(moved.status).toBe('under_review');
   });
 
   it('un conseiller n’agit pas sur le dossier d’un autre', async () => {
@@ -305,6 +323,11 @@ describePostgres('suivi des demandes — intégration PostgreSQL', () => {
       process.env.KPB_LEAD_ALERT_EMAILS = 'equipe@example.test';
       await seedCase('muet', 20 * 60 * 1000, { teamAlertedAt: null });
       await seedCase('tout-neuf', 60 * 1000, { teamAlertedAt: null });
+      // Fournisseur en panne depuis 23 h : un essai toutes les 10 minutes.
+      await seedCase('longue-panne', 23 * HOUR, {
+        teamAlertedAt: null,
+        teamAlertAttempts: 138,
+      });
     });
     afterAll(() => {
       if (previous === undefined) delete process.env.KPB_LEAD_ALERT_EMAILS;
@@ -326,6 +349,7 @@ describePostgres('suivi des demandes — intégration PostgreSQL', () => {
       const sheets = () =>
         outbox.filter((m) => m.subject.includes(`${mark}-muet`) && m.to === 'equipe@example.test');
       expect(sheets()).toHaveLength(1);
+      expect(outbox.some((m) => m.subject.includes('longue-panne'))).toBe(true);
       // Créé il y a une minute : l'envoi normal est peut-être encore en cours.
       expect(outbox.some((m) => m.subject.includes('tout-neuf'))).toBe(false);
 
@@ -334,8 +358,12 @@ describePostgres('suivi des demandes — intégration PostgreSQL', () => {
     });
 
     it('le conseiller attribué est prévenu, sans les coordonnées de l’élève', () => {
-      const notice = outbox.find((m) => m.to === `${counsellorId}@example.test`);
-      expect(notice?.subject).toContain(`${mark}-muet`);
+      const notice = outbox.find(
+        (m) =>
+          m.to === `${counsellorId}@example.test` &&
+          m.subject.includes(`${mark}-muet`),
+      );
+      expect(notice).toBeDefined();
       expect(notice?.text).not.toContain('+2279000');
       expect(notice?.text).not.toContain('Awa');
     });

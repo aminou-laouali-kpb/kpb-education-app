@@ -13,6 +13,7 @@ import { randomUUID } from "node:crypto";
 
 import { CaseStatus } from "../../common/enums/case-status.enum";
 import { InternalRole } from "../../common/enums/internal-role.enum";
+import { isoCountry, resolveCountryCode } from "../../common/iso-countries";
 import { PushSenderService } from "../notifications/push-sender.service";
 import { PrismaService } from "../prisma/prisma.service";
 import { ReferralCreditsService } from "../referrals/referral-credits.service";
@@ -433,6 +434,9 @@ export class CasesService {
       { includeInternal: true },
     );
     const last = (await this.lastMessages([id])).get(id);
+    // L'app enregistre un nom de pays (« Niger ») ; l'admin a besoin du code
+    // pour ajouter l'indicatif à un numéro saisi sans lui.
+    const residence = resolveCountryCode(row.user?.countryOfResidence);
     return {
       ...detail,
       // Hors de `mapDbCase`, exprès : cette projection est aussi diffusée à
@@ -440,7 +444,9 @@ export class CasesService {
       studentContact: {
         phone: row.user?.phone?.trim() || null,
         whatsApp: row.user?.whatsApp?.trim() || null,
-        countryOfResidence: row.user?.countryOfResidence?.trim() || null,
+        countryOfResidence: residence
+          ? (isoCountry(residence)?.alpha2 ?? null)
+          : null,
         guardianName: row.user?.guardianName?.trim() || null,
         guardianContact: row.user?.guardianContact?.trim() || null,
       },
@@ -900,6 +906,8 @@ export class CasesService {
             firstContactAt: null,
             lastContactAt: null,
             lastContactByName: null,
+            // Lue par la réattribution comme « l'équipe a répondu ».
+            lastCommercialInteractionAt: null,
             status: current.assignedAdvisorName
               ? CaseStatus.CounselorAssigned
               : CaseStatus.Submitted,
@@ -1457,7 +1465,7 @@ export class CasesService {
     fileUrl?: string,
   ) {
     this.assertDb();
-    await this.requireDbCase(id, ownerUserId);
+    const current = await this.requireDbCase(id, ownerUserId);
 
     const created = await this.prismaService.execute((prisma) =>
       prisma.$transaction(async (tx) => {
@@ -1471,15 +1479,17 @@ export class CasesService {
           },
         });
 
-        await tx.case.update({
-          where: { id },
+        // Une pièce envoyée par l'élève ne vaut pas prise en charge : un
+        // dossier que personne n'a contacté reste dans la file « à traiter ».
+        const moved = await tx.case.updateMany({
+          where: { id, status: { notIn: UNTOUCHED_STATUSES } },
           data: { status: CaseStatus.UnderReview },
         });
 
         await tx.caseTimelineEvent.create({
           data: {
             caseId: id,
-            status: CaseStatus.UnderReview,
+            status: moved.count ? CaseStatus.UnderReview : current.status,
             title: "Document ajouté",
             description: `Le document « ${input.title} » a été ajouté au dossier.`,
           },

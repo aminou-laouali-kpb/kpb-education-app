@@ -17,10 +17,13 @@ import { CATALOG_SOURCE_DATABASE } from './catalog-degraded-mode';
  * servir la dernière copie pendant une journée au lieu d'une erreur. Sans CDN,
  * cet en-tête ne change rien : l'app ne met pas ces réponses en cache HTTP.
  *
- * Fraîcheur : une correction du catalogue est visible au plus 5 min après.
+ * Fraîcheur : une correction du catalogue est visible au plus 10 min après.
+ *
+ * Pas de `s-maxage` : il vaut `proxy-revalidate`, et Cloudflare ignore alors
+ * `stale-if-error`, c'est-à-dire le secours lui-même.
  */
 export const PUBLIC_CATALOG_CACHE_CONTROL =
-  'public, max-age=60, s-maxage=300, stale-while-revalidate=3600, stale-if-error=86400';
+  'public, max-age=300, stale-while-revalidate=300, stale-if-error=86400';
 
 @Injectable()
 export class PublicCatalogCacheInterceptor implements NestInterceptor {

@@ -29,6 +29,15 @@ describe('internationalDigits — jamais la discussion d’un inconnu', () => {
   it('garde un numéro déjà international', () => {
     expect(internationalDigits('+227 90 00 00 99')).toBe('22790000099');
     expect(internationalDigits('00227 90-00-00-99')).toBe('22790000099');
+    // L'app colle l'indicatif devant la saisie : « +33 » puis « 06 12 … ».
+    expect(internationalDigits('+33 06 12 34 56 78')).toBe('33612345678');
+    expect(internationalDigits('0033 06 12 34 56 78')).toBe('33612345678');
+    expect(internationalDigits('+212 06 12 34 56 78')).toBe('212612345678');
+    expect(internationalDigits('+234 08031234567')).toBe('2348031234567');
+    // Ici le zéro fait partie du numéro.
+    expect(internationalDigits('+225 07 01 02 03 04')).toBe('2250701020304');
+    expect(internationalDigits('+242 06 123 45 67')).toBe('242061234567');
+    expect(internationalDigits('+229 01 97 00 00 00')).toBe('2290197000000');
   });
 
   it('complète un numéro local avec l’indicatif du pays', () => {

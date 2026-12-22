@@ -74,4 +74,46 @@ void main() {
     expect(short.stdout, contains('at least 20 characters'));
     expect('${short.stdout}${short.stderr}', isNot(contains('trop-courte')));
   });
+
+  test('copie demandée dans .env mais service absent : la surveillance échoue',
+      () {
+    final root = Directory.systemTemp.createTempSync('kpb-offsite-');
+    addTearDown(() => root.deleteSync(recursive: true));
+    final bin = Directory('${root.path}/bin')..createSync();
+    // Un Docker où seul `db-backup` existe.
+    File('${bin.path}/docker').writeAsStringSync('''
+#!/bin/sh
+case "\$*" in
+  *backup-offsite*) ;;
+  *"ps -q db-backup"*) echo abc ;;
+  *State.Status*) echo running ;;
+esac
+''');
+    Process.runSync('chmod', ['+x', '${bin.path}/docker']);
+    Directory('${root.path}/backups').createSync();
+    final dump = List.generate(4000, (i) => 'ligne $i ${i * 7919 % 9973}');
+    dump.add('-- PostgreSQL database dump complete');
+    File('${root.path}/backups/kpb-kpb-20261222-030000Z.sql.gz')
+        .writeAsBytesSync(gzip.encode(utf8.encode(dump.join('\n'))));
+
+    ProcessResult check() => Process.runSync(
+          'bash',
+          [File('scripts/check-backup-freshness.sh').absolute.path],
+          workingDirectory: root.path,
+          environment: {'PATH': '${bin.path}:${Platform.environment['PATH']}'},
+          stdoutEncoding: utf8,
+          stderrEncoding: utf8,
+        );
+
+    // Pas demandée (la production d'aujourd'hui) : dit, sans échouer.
+    File('${root.path}/.env').writeAsStringSync('KPB_OFFSITE_BUCKET=\n');
+    final absent = check();
+    expect(absent.exitCode, 0, reason: '${absent.stderr}');
+    expect(absent.stdout, contains('offsite_copy=NOT CONFIGURED'));
+
+    File('${root.path}/.env').writeAsStringSync('KPB_OFFSITE_BUCKET=copies\n');
+    final broken = check();
+    expect(broken.exitCode, 1);
+    expect(broken.stderr, contains('backup-offsite'));
+  });
 }
