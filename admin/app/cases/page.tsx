@@ -36,6 +36,23 @@ import {
   type CaseListSummary,
 } from '../../lib/case-list';
 import {
+  CONTACT_CHANNELS,
+  FOLLOW_UP_NOTE_MAX_LENGTH,
+  FOLLOW_UP_QUEUES,
+  canReopen,
+  contactGreeting,
+  followUpBadge,
+  followUpBody,
+  followUpFromSearch,
+  followUpPath,
+  isFollowUpQueue,
+  shortDuration,
+  studentWhatsAppUrl,
+  type ContactChannel,
+  type FollowUpOutcome,
+  type FollowUpQueue,
+} from '../../lib/case-follow-up';
+import {
   applyReplyOverride,
   sortAwaitingReplyFirst,
   type CaseReplyFields,
@@ -66,6 +83,29 @@ const allStatuses = [
   'in_progress', 'application_submitted', 'waiting_decision',
   'awaiting_payment', 'completed', 'rejected', 'cancelled'
 ];
+
+/** Clés de traduction des files et des étiquettes de suivi. */
+const QUEUE_LABEL_KEYS: Record<FollowUpQueue, string> = {
+  todo: 'cases.queueTodo',
+  overdue: 'cases.queueOverdue',
+  backlog: 'cases.queueBacklog',
+  contacted: 'cases.queueContacted',
+  qualified: 'cases.queueQualified',
+  converted: 'cases.queueConverted',
+  lost: 'cases.queueLost',
+};
+
+const CHANNEL_LABEL_KEYS: Record<ContactChannel, string> = {
+  whatsapp: 'cases.followUpChannelWhatsapp',
+  phone: 'cases.followUpChannelPhone',
+  email: 'cases.followUpChannelEmail',
+};
+
+const TAG_LABELS = {
+  qualified: { key: 'cases.followUpQualified', variant: 'brand' },
+  converted: { key: 'cases.followUpConverted', variant: 'success' },
+  lost: { key: 'cases.followUpLost', variant: 'neutral' },
+} as const;
 
 const panelCardStyle: CSSProperties = {
   background: 'var(--surface)',
@@ -139,6 +179,12 @@ export default function CasesPage() {
   const [noteForm, setNoteForm] = useState({
     body: '',
   });
+  const [followUpForm, setFollowUpForm] = useState<{
+    channel: ContactChannel;
+    note: string;
+  }>({ channel: 'whatsapp', note: '' });
+  const [followUpPending, setFollowUpPending] =
+    useState<FollowUpOutcome | null>(null);
   const [statusForm, setStatusForm] = useState({
     status: '',
   });
@@ -287,6 +333,30 @@ export default function CasesPage() {
     );
   }
 
+  function renderFollowUpBadge(item: AdminCaseListItem) {
+    const badge = followUpBadge(item, new Date());
+    if (!badge) return null;
+    if (badge.kind === 'waiting') {
+      return (
+        <Badge variant={badge.overdue ? 'danger' : 'warning'}>
+          {t('cases.badgeWaiting')} · {shortDuration(badge.hours, locale)}
+        </Badge>
+      );
+    }
+    if (badge.kind === 'contacted') {
+      return <Badge variant="info">{t('cases.followUpContacted')}</Badge>;
+    }
+    const tag = TAG_LABELS[badge.tag];
+    return <Badge variant={tag.variant}>{t(tag.key)}</Badge>;
+  }
+
+  // Le rappel quotidien envoyé à l'équipe ouvre directement la bonne file.
+  // Lu avant la première requête : elle attend la session.
+  useEffect(() => {
+    const followUp = followUpFromSearch(window.location.search);
+    if (followUp) setFilters((current) => ({ ...current, followUp }));
+  }, []);
+
   useEffect(() => {
     // Don't fire authenticated admin requests until a session exists,
     // otherwise the page issues token-less calls while unauthenticated.
@@ -378,6 +448,12 @@ export default function CasesPage() {
     });
   }, [detail]);
 
+  // Une précision tapée pour un élève ne doit pas partir dans le dossier d'un
+  // autre.
+  useEffect(() => {
+    setFollowUpForm({ channel: 'whatsapp', note: '' });
+  }, [selectedCaseId]);
+
   async function submitAssignment(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (!selectedCase) {
@@ -404,6 +480,37 @@ export default function CasesPage() {
       setErrorMessage(
         error instanceof Error ? error.message : t('cases.assignError'),
       );
+    }
+  }
+
+  /**
+   * « Contacté », « Qualifié »… Le dossier relu revient dans la réponse. Sa
+   * ligne reste affichée même si elle ne correspond plus au filtre : on ne
+   * retire pas sous les yeux de l'agent le dossier qu'il est en train de
+   * traiter.
+   */
+  async function submitFollowUp(outcome: FollowUpOutcome) {
+    if (!selectedCase || followUpPending) {
+      return;
+    }
+    const caseId = selectedCase.id;
+    setStatusMessage(null);
+    setErrorMessage(null);
+    setFollowUpPending(outcome);
+    try {
+      await apiFetch(followUpPath(caseId), {
+        method: 'POST',
+        body: followUpBody(outcome, followUpForm.channel, followUpForm.note),
+      });
+      setFollowUpForm((current) => ({ ...current, note: '' }));
+      setStatusMessage(t('cases.followUpSuccess'));
+      await refreshSelectedCase();
+    } catch (error) {
+      setErrorMessage(
+        error instanceof Error ? error.message : t('cases.followUpError'),
+      );
+    } finally {
+      setFollowUpPending(null);
     }
   }
 
@@ -495,6 +602,140 @@ export default function CasesPage() {
     }
   }
 
+  function renderFollowUpPanel(item: AdminCaseDetail) {
+    const contact = item.studentContact ?? null;
+    const whatsAppUrl = studentWhatsAppUrl(contact, contactGreeting(item));
+    const hasNumber = Boolean(contact?.phone || contact?.whatsApp);
+    const guardian = [contact?.guardianName, contact?.guardianContact]
+      .filter(Boolean)
+      .join(' · ');
+    const rows: Array<[string, string | null]> = [
+      [t('cases.followUpWhatsApp'), contact?.whatsApp ?? null],
+      [t('cases.followUpPhone'), contact?.phone ?? null],
+      [t('cases.followUpEmail'), item.studentEmail],
+      [t('cases.followUpGuardian'), guardian || null],
+    ];
+    const hint: CSSProperties = {
+      margin: 0,
+      fontSize: 'var(--text-sm)',
+      color: 'var(--text-muted)',
+    };
+    const action = (
+      outcome: FollowUpOutcome,
+      label: string,
+      variant: 'primary' | 'secondary' | 'success' | 'dangerOutline' | 'ghost',
+    ) => (
+      <Button
+        key={outcome}
+        size="sm"
+        variant={variant}
+        loading={followUpPending === outcome}
+        disabled={followUpPending !== null}
+        onClick={() => void submitFollowUp(outcome)}
+      >
+        {label}
+      </Button>
+    );
+    return (
+      <section style={{ ...panelCardStyle, display: 'grid', gap: 12 }}>
+        <h3 style={panelTitleStyle}>{t('cases.followUpTitle')}</h3>
+        <dl
+          style={{
+            margin: 0,
+            display: 'grid',
+            gridTemplateColumns: 'auto 1fr',
+            gap: '6px 12px',
+            fontSize: 'var(--text-sm)',
+          }}
+        >
+          {rows.map(([label, value]) =>
+            value ? (
+              <div key={label} style={{ display: 'contents' }}>
+                <dt style={{ color: 'var(--text-muted)' }}>{label}</dt>
+                <dd style={{ margin: 0, overflowWrap: 'anywhere' }}>{value}</dd>
+              </div>
+            ) : null,
+          )}
+        </dl>
+        {whatsAppUrl ? (
+          <>
+            <a
+              href={whatsAppUrl}
+              target="_blank"
+              rel="noreferrer"
+              style={{ color: 'var(--brand)', fontWeight: 700 }}
+            >
+              {t('cases.followUpOpenWhatsApp')} ↗
+            </a>
+            <p style={hint}>{t('cases.followUpOfficialLine')}</p>
+          </>
+        ) : contact ? (
+          <p style={hint}>
+            {hasNumber
+              ? t('cases.followUpNumberUnsure')
+              : t('cases.followUpNoPhone')}
+          </p>
+        ) : null}
+        <p style={hint}>
+          {item.lastContactAt
+            ? `${t('cases.followUpLast')} ${new Date(
+                item.lastContactAt,
+              ).toLocaleString(locale === 'en' ? 'en-GB' : 'fr-FR', {
+                dateStyle: 'medium',
+                timeStyle: 'short',
+              })}${item.lastContactByName ? ` · ${item.lastContactByName}` : ''}`
+            : t('cases.followUpNever')}
+        </p>
+        <Field label={t('cases.followUpChannelLabel')}>
+          {({ id }) => (
+            <Select
+              id={id}
+              value={followUpForm.channel}
+              onChange={(event) =>
+                setFollowUpForm((current) => ({
+                  ...current,
+                  channel: event.target.value as ContactChannel,
+                }))
+              }
+            >
+              {CONTACT_CHANNELS.map((channel) => (
+                <option key={channel} value={channel}>
+                  {t(CHANNEL_LABEL_KEYS[channel])}
+                </option>
+              ))}
+            </Select>
+          )}
+        </Field>
+        <Field label={t('cases.followUpNoteLabel')}>
+          {({ id }) => (
+            <Textarea
+              id={id}
+              rows={2}
+              maxLength={FOLLOW_UP_NOTE_MAX_LENGTH}
+              value={followUpForm.note}
+              onChange={(event) =>
+                setFollowUpForm((current) => ({
+                  ...current,
+                  note: event.target.value,
+                }))
+              }
+            />
+          )}
+        </Field>
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
+          {action('contacted', t('cases.followUpContacted'), 'primary')}
+          {action('qualified', t('cases.followUpQualified'), 'secondary')}
+          {action('converted', t('cases.followUpConverted'), 'success')}
+          {action('lost', t('cases.followUpLost'), 'dangerOutline')}
+          {canReopen(item)
+            ? action('reopened', t('cases.followUpReopened'), 'ghost')
+            : null}
+        </div>
+        <p style={hint}>{t('cases.followUpStudentSees')}</p>
+      </section>
+    );
+  }
+
   return (
     <DashboardShell title={t('cases.title')} subtitle={t('cases.subtitle')}>
       <div style={{ display: 'grid', gap: 14 }}>
@@ -538,6 +779,31 @@ export default function CasesPage() {
                 {allStatuses.map((s) => (
                   <option key={s} value={s}>
                     {s.replaceAll('_', ' ')}
+                  </option>
+                ))}
+              </Select>
+            )}
+          </Field>
+          <Field label={t('cases.filterFollowUpLabel')}>
+            {({ id }) => (
+              <Select
+                id={id}
+                value={filters.followUp}
+                onChange={(event) => {
+                  const { value } = event.target;
+                  setFilters((current) => ({
+                    ...current,
+                    followUp: isFollowUpQueue(value) ? value : '',
+                  }));
+                }}
+              >
+                <option value="">{t('cases.filterFollowUpAll')}</option>
+                {FOLLOW_UP_QUEUES.map((queue) => (
+                  <option key={queue} value={queue}>
+                    {t(QUEUE_LABEL_KEYS[queue])}
+                    {queue === 'backlog' && summary.followUp
+                      ? ` (${summary.followUp.backlog})`
+                      : ''}
                   </option>
                 ))}
               </Select>
@@ -588,6 +854,24 @@ export default function CasesPage() {
               {t('cases.resetFilters')}
             </Button>
           ) : null}
+          {summary.followUp
+            ? (['todo', 'overdue'] as const).map((queue) => (
+                <Button
+                  key={queue}
+                  variant={filters.followUp === queue ? 'primary' : 'secondary'}
+                  size="sm"
+                  aria-pressed={filters.followUp === queue}
+                  onClick={() =>
+                    setFilters((current) => ({
+                      ...current,
+                      followUp: current.followUp === queue ? '' : queue,
+                    }))
+                  }
+                >
+                  {t(QUEUE_LABEL_KEYS[queue])} ({summary.followUp?.[queue] ?? 0})
+                </Button>
+              ))
+            : null}
           <Button
             variant={filters.awaiting ? 'primary' : 'secondary'}
             size="sm"
@@ -645,6 +929,7 @@ export default function CasesPage() {
                 />
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, alignItems: 'center' }}>
                   <StatusBadge status={item.status} />
+                  {renderFollowUpBadge(item)}
                   {item.awaitingReply ? (
                     <Badge variant="warning">{t('cases.awaitingReplyBadge')}</Badge>
                   ) : null}
@@ -761,6 +1046,8 @@ export default function CasesPage() {
             </section>
 
             <div style={{ display: 'grid', gap: 14, alignContent: 'start' }}>
+              {renderFollowUpPanel(selectedCase)}
+
               <section style={{ ...panelCardStyle, display: 'grid', gap: 12 }}>
                 <h3 style={panelTitleStyle}>{t('cases.updateStatusTitle')}</h3>
                 <form onSubmit={submitStatus} style={{ display: 'grid', gap: 12 }}>

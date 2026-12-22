@@ -103,6 +103,9 @@ services:
       - KPB_MAGIC_LINK_FROM=${KPB_MAGIC_LINK_FROM:-}
       - KPB_MAGIC_LINK_WEB_BASE=${KPB_MAGIC_LINK_WEB_BASE:-}
       - KPB_CAMPAIGN_MAIL_FROM=${KPB_CAMPAIGN_MAIL_FROM:-}
+      # Destinataires de l'alerte « nouveau dossier » et du rappel quotidien.
+      - KPB_LEAD_ALERT_EMAILS=${KPB_LEAD_ALERT_EMAILS:-}
+      - KPB_ADMIN_BASE_URL=${KPB_ADMIN_BASE_URL:-}
       # Correctifs 57 (XC-06) : lien de désinscription signé des e-mails
       # promotionnels (repli : KPB_JWT_SECRET) et adresse publique de l'API.
       - KPB_PROMOTIONS_UNSUBSCRIBE_SECRET=${KPB_PROMOTIONS_UNSUBSCRIBE_SECRET:-}

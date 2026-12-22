@@ -11,6 +11,7 @@ import {
 } from 'class-validator';
 
 import { CaseStatus } from '../../../common/enums/case-status.enum';
+import { FOLLOW_UP_QUEUES, type FollowUpQueue } from '../case-follow-up';
 
 /** Dossiers par page dans la liste de l'administration. */
 export const ADMIN_CASES_PAGE_SIZE = 50;
@@ -61,4 +62,9 @@ export class ListAdminCasesQueryDto {
   @IsOptional()
   @IsIn(['true', 'false'])
   awaiting?: string;
+
+  /** File de suivi : `todo` (à traiter), `overdue` (plus de 24 h), etc. */
+  @IsOptional()
+  @IsIn(FOLLOW_UP_QUEUES)
+  followUp?: FollowUpQueue;
 }

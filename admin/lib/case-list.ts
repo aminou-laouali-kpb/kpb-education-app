@@ -2,12 +2,12 @@
  * Liste des dossiers, côté admin.
  *
  * Contrat backend :
- * - `GET /admin/cases?status=&advisor=&unassigned=true&q=&awaiting=true&cursor=`
+ * - `GET /admin/cases?status=&advisor=&unassigned=true&q=&awaiting=true&followUp=&cursor=`
  *   → `{ items, nextCursor }`, 50 dossiers par page, du plus récent au plus
  *   ancien. Les filtres et la recherche sont appliqués par le serveur ;
  *   `cursor` est le `nextCursor` de la page précédente. Les éléments ne
  *   portent ni tâches, ni historique, ni notes.
- * - `GET /admin/cases/summary` → `{ awaitingCount, advisors }`, sur tous les
+ * - `GET /admin/cases/summary` → `{ awaitingCount, advisors, followUp }`, sur tous les
  *   dossiers visibles par l'agent (pas sur la page chargée).
  * - `GET /admin/cases/:id` → le dossier ouvert, avec ses tâches, ses notes et
  *   son historique.
@@ -17,6 +17,11 @@
  * triait dans le navigateur. Tout ce qui se teste sans navigateur vit ici.
  */
 
+import type {
+  CaseFollowUpFields,
+  FollowUpQueue,
+  StudentContact,
+} from './case-follow-up';
 import type { CaseReplyFields } from './case-messages';
 import type { CaseScholarshipFields } from './case-scholarship';
 
@@ -45,7 +50,10 @@ export interface CaseTimelineItem {
 }
 
 /** Une ligne de la liste : ce que le tableau affiche, rien de plus. */
-export interface AdminCaseListItem extends CaseScholarshipFields, CaseReplyFields {
+export interface AdminCaseListItem
+  extends CaseScholarshipFields,
+    CaseReplyFields,
+    CaseFollowUpFields {
   id: string;
   referenceCode: string;
   studentName: string;
@@ -66,6 +74,10 @@ export interface AdminCaseDetail extends AdminCaseListItem {
   timeline: CaseTimelineItem[];
   /** Vrai si l'historique dépasse ce que le serveur rend (les plus récents). */
   timelineTruncated?: boolean;
+  title?: string;
+  description?: string;
+  /** Coordonnées de l'élève. Absent d'un backend antérieur au suivi. */
+  studentContact?: StudentContact;
 }
 
 export interface CaseListFilters {
@@ -77,6 +89,8 @@ export interface CaseListFilters {
   q: string;
   /** Seulement les dossiers où l'élève attend une réponse. */
   awaiting: boolean;
+  /** File de suivi (« à traiter », « en retard »…), ou '' pour toutes. */
+  followUp: FollowUpQueue | '';
 }
 
 export const EMPTY_CASE_LIST_FILTERS: CaseListFilters = {
@@ -84,6 +98,7 @@ export const EMPTY_CASE_LIST_FILTERS: CaseListFilters = {
   advisor: '',
   q: '',
   awaiting: false,
+  followUp: '',
 };
 
 /**
@@ -130,6 +145,7 @@ export function caseListPath(
   const q = normalizeCaseSearch(filters.q);
   if (q) params.set('q', q);
   if (filters.awaiting) params.set('awaiting', 'true');
+  if (filters.followUp) params.set('followUp', filters.followUp);
   if (cursor) params.set('cursor', cursor);
   const query = params.toString();
   return query ? `/admin/cases?${query}` : '/admin/cases';
@@ -147,7 +163,8 @@ export function hasActiveCaseFilters(filters: CaseListFilters): boolean {
     filters.status !== '' ||
     filters.advisor !== '' ||
     normalizeCaseSearch(filters.q) !== '' ||
-    filters.awaiting
+    filters.awaiting ||
+    filters.followUp !== ''
   );
 }
 
@@ -204,6 +221,7 @@ const DETAIL_ONLY_KEYS = [
   'internalNotes',
   'timeline',
   'timelineTruncated',
+  'studentContact',
 ] as const;
 
 export function patchCaseListItem<T extends AdminCaseListItem>(
@@ -223,29 +241,44 @@ export interface CaseListSummary {
   awaitingCount: number;
   /** Noms des conseillers proposés dans le filtre. */
   advisors: string[];
+  /** Demandes jamais contactées. `null` : backend antérieur au suivi. */
+  followUp: { todo: number; overdue: number; backlog: number } | null;
 }
 
 export const EMPTY_CASE_LIST_SUMMARY: CaseListSummary = {
   awaitingCount: 0,
   advisors: [],
+  followUp: null,
 };
+
+function count(value: unknown): number {
+  return typeof value === 'number' && Number.isFinite(value)
+    ? Math.max(0, Math.trunc(value))
+    : 0;
+}
 
 export function normalizeCaseListSummary(response: unknown): CaseListSummary {
   if (!response || typeof response !== 'object') return EMPTY_CASE_LIST_SUMMARY;
-  const { awaitingCount, advisors } = response as {
+  const { awaitingCount, advisors, followUp } = response as {
     awaitingCount?: unknown;
     advisors?: unknown;
+    followUp?: { todo?: unknown; overdue?: unknown; backlog?: unknown } | null;
   };
   return {
-    awaitingCount:
-      typeof awaitingCount === 'number' && Number.isFinite(awaitingCount)
-        ? Math.max(0, Math.trunc(awaitingCount))
-        : 0,
+    awaitingCount: count(awaitingCount),
     advisors: Array.isArray(advisors)
       ? advisors.filter(
           (name): name is string => typeof name === 'string' && name.trim() !== '',
         )
       : [],
+    followUp:
+      followUp && typeof followUp === 'object'
+        ? {
+            todo: count(followUp.todo),
+            overdue: count(followUp.overdue),
+            backlog: count(followUp.backlog),
+          }
+        : null,
   };
 }
 

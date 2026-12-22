@@ -4,14 +4,21 @@ import { CampaignMailService } from '../notifications/campaign-mail.service';
 import { PrismaService } from '../prisma/prisma.service';
 
 /**
- * Contact sheet emailed to Jojo and Richard when a student submits a
- * dossier. One message per address. The address is the counsellor row's
- * current email when that row is active, otherwise the address stored with
- * the commercial seed. An inactive row is skipped.
+ * Contact sheet emailed to the commercial team when a student submits a
+ * dossier. One message per address.
  *
- * Marketplace counsellors are not included. Trust-and-safety reports reuse
- * case creation and are not sales leads. A mail failure must not reject the
- * student's submission.
+ * Destinataires : `KPB_LEAD_ALERT_EMAILS` (adresses séparées par des virgules)
+ * s'il est renseigné — changer d'équipe ne demande alors aucun déploiement de
+ * code. Sinon, Jojo et Richard : l'adresse de leur fiche conseiller si elle est
+ * active, à défaut celle du seed. Une fiche inactive est ignorée.
+ *
+ * Marketplace counsellors never receive the contact sheet. Quand l'un d'eux est
+ * le conseiller attribué, il reçoit un avis SANS coordonnées
+ * (`notifyAssignedCounsellor`) : avant, personne ne le prévenait.
+ *
+ * Trust-and-safety reports reuse case creation and are not sales leads. A mail
+ * failure must not reject the student's submission : `teamAlertedAt` reste
+ * vide et `CaseAlertCronService` renvoie l'alerte.
  */
 const DESCRIPTION_LIMIT = 1500;
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -67,8 +74,12 @@ export interface CaseLeadUser {
   guardianContact?: string | null;
 }
 
+/** `sent` : au moins un membre de l'équipe a reçu l'alerte. */
+export type LeadAlertResult = 'sent' | 'failed' | 'skipped';
+
 export interface CaseLeadRecord {
   id?: string;
+  counsellorId?: string | null;
   referenceCode?: string | null;
   type?: string | null;
   title?: string | null;
@@ -98,13 +109,17 @@ export class CaseLeadMailService {
     private readonly mail: CampaignMailService,
   ) {}
 
-  async notifyNewCase(record: CaseLeadRecord): Promise<void> {
-    if (isInternalReport(record)) return;
+  async notifyNewCase(record: CaseLeadRecord): Promise<LeadAlertResult> {
+    if (isInternalReport(record)) {
+      // Rien à envoyer, donc rien à reprendre.
+      await this.markAlert(record.id, true);
+      return 'skipped';
+    }
     if (!this.mail.isEnabled) {
       this.logger.warn(
         'Commercial lead email skipped: email provider is not configured.',
       );
-      return;
+      return 'skipped';
     }
 
     const recipients = await this.recipients();
@@ -112,7 +127,7 @@ export class CaseLeadMailService {
       this.logger.warn(
         `Commercial lead email skipped for case ${record.id ?? 'unknown'}: no active commercial address.`,
       );
-      return;
+      return 'skipped';
     }
 
     const studentEmail = validEmail(record.user?.email);
@@ -134,6 +149,136 @@ export class CaseLeadMailService {
       this.logger.warn(
         `Commercial lead email delivered to ${delivered}/${recipients.length} for case ${record.id ?? 'unknown'}.`,
       );
+    }
+    await this.markAlert(record.id, delivered > 0);
+    if (delivered === 0) return 'failed';
+    await this.notifyAssignedCounsellor(record);
+    return 'sent';
+  }
+
+  /**
+   * Prévient le conseiller attribué, sans les coordonnées de l'élève : il les
+   * lit dans l'administration. Rien s'il est inactif, sans adresse, ou déjà
+   * destinataire de la fiche complète.
+   */
+  async notifyAssignedCounsellor(
+    record: Pick<
+      CaseLeadRecord,
+      'id' | 'counsellorId' | 'referenceCode' | 'title'
+    >,
+    options: { reassigned?: boolean } = {},
+  ): Promise<void> {
+    if (!this.mail.isEnabled || !record.counsellorId) return;
+    try {
+      const counsellorId = record.counsellorId;
+      const rows = await this.prisma.tryExecute((prisma) =>
+        prisma.counsellor.findMany({
+          where: { id: counsellorId, isActive: true },
+          select: { id: true, email: true, isActive: true },
+        }),
+      );
+      const row = (rows ?? []).find(
+        (item) => item.id === counsellorId && item.isActive,
+      );
+      const to = validEmail(row?.email);
+      if (!to) return;
+      if (!options.reassigned) {
+        const team = await this.recipients();
+        if (team.some((item) => item.toLowerCase() === to.toLowerCase())) {
+          return;
+        }
+      }
+      const reference = oneLine(record.referenceCode, 40) || 'dossier';
+      const sent = await this.mail.send(
+        to,
+        options.reassigned
+          ? `Dossier ${reference} : il vous revient`
+          : `Nouveau dossier ${reference} : il vous est attribué`,
+        [
+          options.reassigned
+            ? `Le dossier ${reference} attendait une réponse depuis plus de 10 heures. Il vous est maintenant attribué.`
+            : `Le dossier ${reference} vient de vous être attribué.`,
+          `Sujet : ${shown(record.title)}`,
+          '',
+          `Ouvrez-le pour contacter l'étudiant, puis cliquez sur « Contacté » : ${adminCasesUrl()}`,
+        ].join('\n'),
+      );
+      if (!sent) {
+        this.logger.warn(
+          `Assignment email not delivered for case ${record.id ?? 'unknown'}.`,
+        );
+      }
+    } catch {
+      this.logger.warn(
+        `Assignment email failed for case ${record.id ?? 'unknown'}.`,
+      );
+    }
+  }
+
+  /**
+   * Rappel quotidien : les demandes que personne n'a encore déclarées
+   * contactées. Un seul e-mail par destinataire, sans coordonnées d'élève.
+   * Rend le nombre d'envois réussis.
+   */
+  async sendDailyReminder(reminder: CaseReminder): Promise<number> {
+    if (!this.mail.isEnabled || reminder.total === 0) return 0;
+    const recipients = await this.recipients();
+    const plural = reminder.total > 1 ? 's' : '';
+    const subject = `${reminder.total} demande${plural} à traiter depuis plus de 24 h`;
+    const lines = reminder.items.map((item) =>
+      [
+        `- ${shown(item.referenceCode)}`,
+        oneLine(item.studentName, 80) || 'Étudiant',
+        label(CASE_TYPE_LABELS, item.type),
+        `attribué à ${oneLine(item.assignedAdvisorName, 80) || 'personne'}`,
+        `reçu il y a ${waitedFor(item.createdAt, reminder.now)}`,
+      ].join(' · '),
+    );
+    const hidden = reminder.total - reminder.items.length;
+    const text = [
+      `${reminder.total} demande${plural} des 30 derniers jours attend${reminder.total > 1 ? 'ent' : ''} un premier contact depuis plus de 24 heures.`,
+      ...(reminder.overThreeDays > 0
+        ? [`Dont ${reminder.overThreeDays} depuis plus de 3 jours.`]
+        : []),
+      '',
+      'Les plus récentes :',
+      ...lines,
+      ...(hidden > 0 ? [`… et ${hidden} autre${hidden > 1 ? 's' : ''}.`] : []),
+      '',
+      `Ouvrir la liste : ${adminCasesUrl()}`,
+      "Étudiant déjà contacté sur WhatsApp ? Cliquez sur « Contacté » dans son dossier : il sort de cette liste.",
+    ].join('\n');
+    let delivered = 0;
+    for (const to of recipients) {
+      try {
+        if (await this.mail.send(to, subject, text)) delivered += 1;
+      } catch {
+        // Compté comme non envoyé.
+      }
+    }
+    if (delivered !== recipients.length) {
+      this.logger.warn(
+        `Daily case reminder delivered to ${delivered}/${recipients.length}.`,
+      );
+    }
+    return delivered;
+  }
+
+  /** Note l'issue de l'alerte sur le dossier. Jamais bloquant. */
+  private async markAlert(id: string | undefined, delivered: boolean) {
+    if (!id) return;
+    try {
+      await this.prisma.tryExecute((prisma) =>
+        prisma.case.updateMany({
+          where: { id },
+          data: {
+            teamAlertAttempts: { increment: 1 },
+            ...(delivered ? { teamAlertedAt: new Date() } : {}),
+          },
+        }),
+      );
+    } catch {
+      this.logger.warn(`Alert state not saved for case ${id}.`);
     }
   }
 
@@ -177,6 +322,8 @@ export class CaseLeadMailService {
   }
 
   private async recipients(): Promise<string[]> {
+    const configured = configuredRecipients();
+    if (configured.length > 0) return configured;
     const rows = await this.prisma.tryExecute((prisma) =>
       prisma.counsellor.findMany({
         where: {
@@ -211,6 +358,49 @@ export class CaseLeadMailService {
     }
     return addresses;
   }
+}
+
+export interface CaseReminder {
+  now: Date;
+  total: number;
+  overThreeDays: number;
+  items: Array<{
+    referenceCode?: string | null;
+    type?: string | null;
+    assignedAdvisorName?: string | null;
+    createdAt: Date;
+    studentName?: string | null;
+  }>;
+}
+
+/** Adresses de `KPB_LEAD_ALERT_EMAILS`, sans doublon ni entrée invalide. */
+export function configuredRecipients(
+  raw = process.env.KPB_LEAD_ALERT_EMAILS,
+): string[] {
+  const out = new Map<string, string>();
+  for (const part of (raw ?? '').split(/[,;]/)) {
+    const email = validEmail(part);
+    if (email && !out.has(email.toLowerCase())) {
+      out.set(email.toLowerCase(), email);
+    }
+  }
+  return [...out.values()];
+}
+
+function adminCasesUrl(): string {
+  const base =
+    process.env.KPB_ADMIN_BASE_URL?.trim() ||
+    'https://admin.kpbeducation.cloud';
+  return `${base.replace(/\/+$/, '')}/cases?followUp=overdue`;
+}
+
+function waitedFor(from: Date, now: Date): string {
+  const hours = Math.max(
+    0,
+    Math.floor((now.getTime() - from.getTime()) / 3_600_000),
+  );
+  if (hours < 48) return `${hours} h`;
+  return `${Math.floor(hours / 24)} jours`;
 }
 
 export function isInternalReport(record: CaseLeadRecord): boolean {

@@ -25,6 +25,7 @@ import { CreateCaseMessageDto } from './dto/create-case-message.dto';
 import { CreateCaseTaskDto } from './dto/create-case-task.dto';
 import { CreateCaseTimelineEventDto } from './dto/create-case-timeline-event.dto';
 import { ListAdminCasesQueryDto } from './dto/list-admin-cases.query.dto';
+import { RecordFollowUpDto } from './dto/record-follow-up.dto';
 import { UpdateCaseDto } from './dto/update-case.dto';
 
 @Controller('admin/cases')
@@ -43,7 +44,7 @@ export class AdminCasesController {
 
   /**
    * Une page de dossiers (50 par défaut) : `{ items, nextCursor }`. Filtres
-   * `status`, `advisor`, `unassigned`, `awaiting` et recherche `q` appliqués
+   * `status`, `advisor`, `unassigned`, `awaiting`, `followUp` et recherche `q` appliqués
    * par le serveur ; `cursor` = le `nextCursor` de la page précédente. Les
    * éléments ne portent ni tâches, ni historique, ni pièces, ni notes : voir
    * `GET :id`. Un conseiller ne voit que ses dossiers.
@@ -58,6 +59,7 @@ export class AdminCasesController {
       unassigned: query.unassigned === 'true',
       q: query.q,
       awaiting: query.awaiting === 'true',
+      followUp: query.followUp,
     });
   }
 
@@ -151,6 +153,19 @@ export class AdminCasesController {
     await this.casesService.assertStaffCanAccessCase(id, req.adminUser);
     // L'acteur sert à refuser (403) qu'un conseiller réaffecte le dossier.
     return this.casesService.updateAsStaff(id, input, req.adminUser);
+  }
+
+  /**
+   * « Contacté », « Qualifié », « Converti », « Perdu » ou « Remis à
+   * traiter ». Un conseiller n'agit que sur ses dossiers.
+   */
+  @Post(':id/follow-up')
+  recordFollowUp(
+    @Param('id') id: string,
+    @Body() input: RecordFollowUpDto,
+    @Req() req: any,
+  ) {
+    return this.casesService.recordFollowUp(id, input, req.adminUser);
   }
 
   // Affecter un dossier est une décision d'équipe : un conseiller pouvait

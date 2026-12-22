@@ -659,6 +659,17 @@ model Case {
   leadTag                     String?
   discussionMotive            String?
   lastCommercialInteractionAt DateTime?
+  // ── Suivi des demandes ──────────────────────────────────────────────────
+  // Contact réel avec l'élève (WhatsApp, téléphone, e-mail ou fil de l'app),
+  // déclaré par l'équipe. `lastCommercialInteractionAt` ne le dit pas : il est
+  // posé dès l'attribution automatique, à la création du dossier.
+  firstContactAt              DateTime?
+  lastContactAt               DateTime?
+  lastContactByName           String?
+  // Alerte e-mail « nouveau dossier » : NULL tant qu'aucun membre de l'équipe
+  // ne l'a reçue. Le cron de reprise relit ces dossiers.
+  teamAlertedAt               DateTime?
+  teamAlertAttempts           Int                    @default(0)
   // ── « Mes 10 bourses » (chantier D) ─────────────────────────────────────
   // Bourse dont ce dossier accompagne la candidature (« Être accompagné »).
   // Mis à NULL si la fiche disparaît : le dossier, lui, reste.
@@ -686,6 +697,7 @@ model Case {
   @@index([type])
   @@index([counsellorId])
   @@index([scholarshipId])
+  @@index([firstContactAt, createdAt])
 }
 
 model CaseMessage {

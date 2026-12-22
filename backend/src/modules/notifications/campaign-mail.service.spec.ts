@@ -1,4 +1,7 @@
-import { CampaignMailService } from './campaign-mail.service';
+import {
+  CampaignMailService,
+  MAIL_REQUEST_TIMEOUT_MS,
+} from './campaign-mail.service';
 
 describe('CampaignMailService', () => {
   const previousKey = process.env.RESEND_API_KEY;
@@ -60,6 +63,25 @@ describe('CampaignMailService', () => {
 
     const service = new CampaignMailService();
     await expect(service.send('a@b.com', 'Sujet', 'Corps')).resolves.toBe(false);
+  });
+
+  it('abandonne un fournisseur muet au lieu d’attendre sans fin', async () => {
+    process.env.RESEND_API_KEY = 'test-key';
+    const timeout = jest
+      .spyOn(AbortSignal, 'timeout')
+      .mockReturnValue(AbortSignal.abort());
+    global.fetch = jest.fn(
+      (_url: string, init?: { signal?: AbortSignal }) =>
+        new Promise((_resolve, reject) => {
+          if (init?.signal?.aborted) reject(new Error('aborted'));
+        }),
+    ) as unknown as typeof fetch;
+
+    await expect(
+      new CampaignMailService().send('student@example.test', 'S', 'T'),
+    ).resolves.toBe(false);
+    expect(timeout).toHaveBeenCalledWith(MAIL_REQUEST_TIMEOUT_MS);
+    timeout.mockRestore();
   });
 
   it('returns false when the request itself throws', async () => {
