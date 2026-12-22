@@ -501,6 +501,8 @@ export class AdminReviewOperationsService {
               preferredContactMethod: current.preferredContact ?? 'in_app',
               counsellorId: current.assignedCounsellorId,
               assignedAdvisorName: current.assignedCounsellor?.fullName,
+              // Créé par l'équipe elle-même : pas d'alerte « nouveau dossier ».
+              teamAlertedAt: new Date(),
             },
             select: { id: true, seq: true, createdAt: true },
           });

@@ -1,6 +1,7 @@
 import { Injectable, Logger } from '@nestjs/common';
 
 import { CampaignMailService } from '../notifications/campaign-mail.service';
+import { INTERNAL_REPORT_PREFIXES } from './case-follow-up';
 import { PrismaService } from '../prisma/prisma.service';
 
 /**
@@ -408,9 +409,9 @@ export function isInternalReport(record: CaseLeadRecord): boolean {
   const title = record.title ?? '';
   const context = record.contextLabel ?? '';
   return (
-    description.startsWith('TRUST_AND_SAFETY_REPORT') ||
-    title.startsWith('AI content report') ||
-    context.startsWith('Trust & Safety')
+    description.startsWith(INTERNAL_REPORT_PREFIXES.description) ||
+    title.startsWith(INTERNAL_REPORT_PREFIXES.title) ||
+    context.startsWith(INTERNAL_REPORT_PREFIXES.contextLabel)
   );
 }
 

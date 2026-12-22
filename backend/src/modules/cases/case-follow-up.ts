@@ -65,10 +65,27 @@ const UNCLASSIFIED: Prisma.CaseWhereInput = {
   OR: [{ leadTag: null }, { leadTag: "to_follow_up" }],
 };
 
+/**
+ * Les signalements « sécurité » passent par la création de dossier sans être
+ * des demandes d'élèves : personne n'a à les « contacter ».
+ */
+export const INTERNAL_REPORT_PREFIXES = {
+  description: "TRUST_AND_SAFETY_REPORT",
+  title: "AI content report",
+  contextLabel: "Trust & Safety",
+} as const;
+
 const NEVER_CONTACTED: Prisma.CaseWhereInput = {
   firstContactAt: null,
   status: { in: UNTOUCHED_STATUSES },
   ...UNCLASSIFIED,
+  NOT: {
+    OR: [
+      { description: { startsWith: INTERNAL_REPORT_PREFIXES.description } },
+      { title: { startsWith: INTERNAL_REPORT_PREFIXES.title } },
+      { contextLabel: { startsWith: INTERNAL_REPORT_PREFIXES.contextLabel } },
+    ],
+  },
 };
 
 export function followUpQueueWhere(

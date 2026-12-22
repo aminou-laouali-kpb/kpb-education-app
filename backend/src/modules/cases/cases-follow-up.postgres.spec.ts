@@ -140,6 +140,10 @@ describePostgres('suivi des demandes — intégration PostgreSQL', () => {
     });
     await seedCase('avance', 40 * HOUR, { status: CaseStatus.documents_needed });
     await seedCase('clos', 40 * HOUR, { status: CaseStatus.cancelled });
+    // Un signalement interne n'est pas une demande d'élève.
+    await seedCase('signalement', 40 * HOUR, {
+      description: 'TRUST_AND_SAFETY_REPORT contenu signalé',
+    });
   });
 
   afterAll(async () => {
