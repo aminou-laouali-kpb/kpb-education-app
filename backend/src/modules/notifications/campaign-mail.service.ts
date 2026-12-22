@@ -6,6 +6,12 @@ import { Injectable, Logger } from '@nestjs/common';
  * failure is reported as `false` so the executor records an honest delivery
  * status instead of aborting the whole campaign.
  */
+/**
+ * Sans délai maximal, un fournisseur muet retenait l'appelant sans fin : la
+ * création d'un dossier, ou toute une campagne envoyée en série.
+ */
+export const MAIL_REQUEST_TIMEOUT_MS = 10_000;
+
 @Injectable()
 export class CampaignMailService {
   private readonly logger = new Logger(CampaignMailService.name);
@@ -50,6 +56,7 @@ export class CampaignMailService {
           'Content-Type': 'application/json',
         },
         body: JSON.stringify(payload),
+        signal: AbortSignal.timeout(MAIL_REQUEST_TIMEOUT_MS),
       });
       if (!response.ok) {
         this.logger.error(

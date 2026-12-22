@@ -13,11 +13,20 @@ import { randomUUID } from "node:crypto";
 
 import { CaseStatus } from "../../common/enums/case-status.enum";
 import { InternalRole } from "../../common/enums/internal-role.enum";
+import { isoCountry, resolveCountryCode } from "../../common/iso-countries";
 import { PushSenderService } from "../notifications/push-sender.service";
 import { PrismaService } from "../prisma/prisma.service";
 import { ReferralCreditsService } from "../referrals/referral-credits.service";
 import { CaseLeadMailService } from "./case-lead-mail.service";
 import { CaseMessagingGateway } from "./case-messaging.gateway";
+import {
+  PAUSED_STEP,
+  UNTOUCHED_STATUSES,
+  contactStepFor,
+  followUpNoteBody,
+  followUpQueueWhere,
+  type FollowUpQueue,
+} from "./case-follow-up";
 import {
   counsellorIdForAssignment,
   isAdvisorNameChange,
@@ -35,6 +44,7 @@ import {
   ADMIN_CASES_MAX_PAGE_SIZE,
   ADMIN_CASES_PAGE_SIZE,
 } from "./dto/list-admin-cases.query.dto";
+import { RecordFollowUpDto } from "./dto/record-follow-up.dto";
 import { UpdateCaseDto } from "./dto/update-case.dto";
 import { UploadCaseDocumentDto } from "./dto/upload-case-document.dto";
 
@@ -90,6 +100,17 @@ export const ADMIN_DETAIL_TIMELINE_LIMIT = 200;
 /** Le dossier ouvert : ses relations, sans le fil (paginé à part). */
 const ADMIN_DETAIL_INCLUDE = {
   ...ADMIN_LIST_INCLUDE,
+  // Coordonnées de l'élève : pour le SEUL dossier ouvert, jamais dans la liste.
+  user: {
+    select: {
+      ...ADMIN_CASE_USER_SELECT,
+      phone: true,
+      whatsApp: true,
+      countryOfResidence: true,
+      guardianName: true,
+      guardianContact: true,
+    },
+  },
   timelineEvents: {
     orderBy: [{ createdAt: "desc" as const }, { id: "desc" as const }],
     // Un de plus que la limite : c'est lui qui dit s'il en reste.
@@ -109,6 +130,7 @@ export interface AdminCaseListFilters {
   unassigned?: boolean;
   q?: string;
   awaiting?: boolean;
+  followUp?: FollowUpQueue;
 }
 
 /**
@@ -339,6 +361,9 @@ export class CasesService {
     if (filters.awaiting) {
       and.push({ id: { in: await this.awaitingReplyCaseIds() } });
     }
+    if (filters.followUp) {
+      and.push(followUpQueueWhere(filters.followUp, new Date()));
+    }
     if (filters.cursor) {
       const after = decodeCaseCursor(filters.cursor);
       and.push({
@@ -409,8 +434,22 @@ export class CasesService {
       { includeInternal: true },
     );
     const last = (await this.lastMessages([id])).get(id);
+    // L'app enregistre un nom de pays (« Niger ») ; l'admin a besoin du code
+    // pour ajouter l'indicatif à un numéro saisi sans lui.
+    const residence = resolveCountryCode(row.user?.countryOfResidence);
     return {
       ...detail,
+      // Hors de `mapDbCase`, exprès : cette projection est aussi diffusée à
+      // l'élève et à son parent (`caseUpdated`).
+      studentContact: {
+        phone: row.user?.phone?.trim() || null,
+        whatsApp: row.user?.whatsApp?.trim() || null,
+        countryOfResidence: residence
+          ? (isoCountry(residence)?.alpha2 ?? null)
+          : null,
+        guardianName: row.user?.guardianName?.trim() || null,
+        guardianContact: row.user?.guardianContact?.trim() || null,
+      },
       timelineTruncated: events.length > ADMIN_DETAIL_TIMELINE_LIMIT,
       ...this.replyFields(last),
     };
@@ -426,7 +465,15 @@ export class CasesService {
     const scope: Prisma.CaseWhereInput =
       staff?.role === InternalRole.Counselor ? counselorCaseScope(staff) : {};
     const awaitingIds = await this.awaitingReplyCaseIds();
-    const [awaitingCount, advisorRows] = await Promise.all([
+    const now = new Date();
+    const countQueue = (queue: FollowUpQueue) =>
+      this.prismaService.execute((prisma) =>
+        prisma.case.count({
+          where: { AND: [scope, followUpQueueWhere(queue, now)] },
+        }),
+      );
+    const [awaitingCount, advisorRows, todo, overdue, backlog] =
+      await Promise.all([
       awaitingIds.length === 0
         ? 0
         : this.prismaService.execute((prisma) =>
@@ -441,6 +488,9 @@ export class CasesService {
           distinct: ["assignedAdvisorName"],
         }),
       ),
+      countQueue("todo"),
+      countQueue("overdue"),
+      countQueue("backlog"),
     ]);
     // « Awa KPB » et « awa kpb » sont le même conseiller pour le filtre
     // (comparaison sans casse) : une seule entrée.
@@ -453,6 +503,11 @@ export class CasesService {
     }
     return {
       awaitingCount: awaitingCount ?? 0,
+      followUp: {
+        todo: todo ?? 0,
+        overdue: overdue ?? 0,
+        backlog: backlog ?? 0,
+      },
       advisors: [...advisors.values()].sort((a, b) => a.localeCompare(b, "fr")),
     };
   }
@@ -783,16 +838,139 @@ export class CasesService {
         },
       );
     }
-    if (this.leadMail) {
-      try {
-        await this.leadMail.notifyNewCase(created);
-      } catch {
-        this.logger.warn(
-          `Commercial lead email failed for case ${created.id}.`,
-        );
-      }
-    }
+    // Lancée sans être attendue : un fournisseur d'e-mail lent gardait l'élève
+    // devant un bouton « Envoyer » bloqué. Si elle échoue, le cron de reprise
+    // la renvoie (`teamAlertedAt` reste vide).
+    this.pendingAlert = this.alertTeamOfNewCase(created);
     return mapped;
+  }
+
+  private async alertTeamOfNewCase(
+    record: Parameters<CaseLeadMailService["notifyNewCase"]>[0],
+  ) {
+    if (!this.leadMail) return;
+    try {
+      await this.leadMail.notifyNewCase(record);
+    } catch {
+      this.logger.warn(`Commercial lead email failed for case ${record.id}.`);
+    }
+  }
+
+  /**
+   * L'équipe dit où en est la demande : contactée, qualifiée, convertie,
+   * perdue, ou remise à traiter (clic par erreur).
+   *
+   * Le premier contact fait quitter au dossier l'état posé à la création : le
+   * statut passe à « en cours », et l'élève lit que son conseiller l'a joint au
+   * lieu de « te contactera bientôt ». Une étape déjà rédigée par un conseiller
+   * n'est jamais remplacée. Chaque action laisse une note interne : qui, quand,
+   * par où.
+   */
+  async recordFollowUp(id: string, input: RecordFollowUpDto, staff: StaffActor) {
+    this.assertDb();
+    await this.assertStaffCanAccessCase(id, staff);
+    const now = new Date();
+    const updated = await this.prismaService.execute((prisma) =>
+      prisma.$transaction(async (tx) => {
+        const current = await tx.case.findUnique({
+          where: { id },
+          select: {
+            status: true,
+            leadTag: true,
+            assignedAdvisorName: true,
+            firstContactAt: true,
+          },
+        });
+        if (!current) return null;
+
+        const data: Prisma.CaseUpdateInput = {};
+        let step: { title: string; description: string } | null = null;
+        const channel = ["lost", "reopened"].includes(input.outcome)
+          ? null
+          : (input.channel ?? null);
+
+        if (input.outcome === "reopened") {
+          // On annule un clic, pas du travail : un dossier déjà plus loin
+          // (pièces demandées, candidature envoyée…) se corrige par son statut.
+          if (
+            ![...UNTOUCHED_STATUSES, CaseStatus.InProgress].includes(
+              current.status as CaseStatus,
+            )
+          ) {
+            throw new BadRequestException(
+              "Ce dossier a déjà avancé : changez plutôt son statut.",
+            );
+          }
+          Object.assign(data, {
+            leadTag: "to_follow_up",
+            firstContactAt: null,
+            lastContactAt: null,
+            lastContactByName: null,
+            // Lue par la réattribution comme « l'équipe a répondu ».
+            lastCommercialInteractionAt: null,
+            status: current.assignedAdvisorName
+              ? CaseStatus.CounselorAssigned
+              : CaseStatus.Submitted,
+          });
+          step = {
+            title: "Ta demande est en file",
+            description: "L’équipe KPB te contacte sur WhatsApp.",
+          };
+        } else {
+          // « Contacté » ne déclasse pas un dossier déjà qualifié ou converti.
+          if (input.outcome !== "contacted") data.leadTag = input.outcome;
+          else if (!current.leadTag || current.leadTag === "lost") {
+            data.leadTag = "to_follow_up";
+          }
+          data.lastCommercialInteractionAt = now;
+          data.lastContactAt = now;
+          data.lastContactByName = staff.fullName;
+          if (!current.firstContactAt) data.firstContactAt = now;
+
+          const untouched = UNTOUCHED_STATUSES.includes(
+            current.status as CaseStatus,
+          );
+          if (input.outcome === "lost") {
+            step = PAUSED_STEP;
+          } else if (untouched || current.leadTag === "lost") {
+            step = contactStepFor(current.assignedAdvisorName, channel);
+            if (untouched) data.status = CaseStatus.InProgress;
+          }
+        }
+        if (step) {
+          data.nextStepTitle = step.title;
+          data.nextStepDescription = step.description;
+        }
+
+        const saved = await tx.case.update({ where: { id }, data });
+        // Une seule ligne visible par l'élève : celle du premier contact.
+        if (data.status === CaseStatus.InProgress && step) {
+          await tx.caseTimelineEvent.create({
+            data: {
+              caseId: id,
+              status: saved.status,
+              title: "Premier contact",
+              description: step.description,
+            },
+          });
+        }
+        await tx.caseInternalNote.create({
+          data: {
+            caseId: id,
+            authorName: staff.fullName,
+            authorRole: staff.role as InternalRole,
+            body: followUpNoteBody(input.outcome, channel, input.note),
+          },
+        });
+        return tx.case.findUnique({ where: { id }, include: CASE_INCLUDE });
+      }),
+    );
+    if (!updated) throw new NotFoundException(`Case ${id} not found.`);
+    this.broadcastCaseUpdate(
+      id,
+      this.mapDbCase(updated) as Record<string, unknown>,
+    );
+    return this.findOneForAdmin(id, staff);
   }
 
   /**
@@ -979,8 +1157,23 @@ export class CasesService {
           // Le fil des messages se lit dans le fil lui-même.
           await tx.case.update({
             where: { id },
-            data: { updatedAt: new Date() },
+            data: {
+              updatedAt: new Date(),
+              // Répondre dans le fil, c'est contacter l'élève.
+              ...(effectiveRole === "student"
+                ? {}
+                : {
+                    lastContactAt: msg.createdAt,
+                    lastContactByName: effectiveName,
+                  }),
+            },
           });
+          if (effectiveRole !== "student") {
+            await tx.case.updateMany({
+              where: { id, firstContactAt: null },
+              data: { firstContactAt: msg.createdAt },
+            });
+          }
 
           return msg;
         }),
@@ -1272,7 +1465,7 @@ export class CasesService {
     fileUrl?: string,
   ) {
     this.assertDb();
-    await this.requireDbCase(id, ownerUserId);
+    const current = await this.requireDbCase(id, ownerUserId);
 
     const created = await this.prismaService.execute((prisma) =>
       prisma.$transaction(async (tx) => {
@@ -1286,15 +1479,17 @@ export class CasesService {
           },
         });
 
-        await tx.case.update({
-          where: { id },
+        // Une pièce envoyée par l'élève ne vaut pas prise en charge : un
+        // dossier que personne n'a contacté reste dans la file « à traiter ».
+        const moved = await tx.case.updateMany({
+          where: { id, status: { notIn: UNTOUCHED_STATUSES } },
           data: { status: CaseStatus.UnderReview },
         });
 
         await tx.caseTimelineEvent.create({
           data: {
             caseId: id,
-            status: CaseStatus.UnderReview,
+            status: moved.count ? CaseStatus.UnderReview : current.status,
             title: "Document ajouté",
             description: `Le document « ${input.title} » a été ajouté au dossier.`,
           },
@@ -1682,6 +1877,13 @@ export class CasesService {
       lastCommercialInteractionAt: includeInternal
         ? (c.lastCommercialInteractionAt?.toISOString() ?? null)
         : null,
+      firstContactAt: includeInternal
+        ? (c.firstContactAt?.toISOString() ?? null)
+        : null,
+      lastContactAt: includeInternal
+        ? (c.lastContactAt?.toISOString() ?? null)
+        : null,
+      lastContactByName: includeInternal ? (c.lastContactByName ?? null) : null,
       documentRequests: (c.documents ?? []).map((d: any) => ({
         id: d.id,
         title: d.title,

@@ -1,8 +1,10 @@
-import { Controller, Get, Query } from '@nestjs/common';
+import { Controller, Get, Query, UseInterceptors } from '@nestjs/common';
 
 import { CatalogService } from './catalog.service';
+import { PublicCatalogCacheInterceptor } from './public-catalog-cache.interceptor';
 
 @Controller('catalog')
+@UseInterceptors(PublicCatalogCacheInterceptor)
 export class CatalogController {
   constructor(private readonly catalogService: CatalogService) {}
 

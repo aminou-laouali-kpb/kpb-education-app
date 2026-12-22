@@ -256,8 +256,8 @@ dans ce budget.
 sont *best-effort* (retards de plusieurs minutes, exécutions parfois sautées) et
 les workflows planifiés sont **désactivés après 60 jours sans activité** sur le
 repo. Il n'y a ni escalade ni SMS. **Garde un moniteur externe comme alerte
-primaire** — UptimeRobot ou healthchecks.io suffisent en offre gratuite, sur les
-mêmes URLs. Le heartbeat de sauvegarde (KPB-153) doit lui aussi passer par ce
+primaire** : les moniteurs à créer sont dans
+[exploitation-serveur.md](exploitation-serveur.md#1-être-prévenu-dune-panne-sur-son-téléphone). Le heartbeat de sauvegarde (KPB-153) doit lui aussi passer par ce
 moniteur externe.
 
 Pour un rollback applicatif, remettre tous les flags Competition Readiness à
@@ -460,19 +460,10 @@ restore drill** restaure dans un conteneur et un volume jetables, jamais dans
 Voir [`go-live-operations-gates.md`](go-live-operations-gates.md#3-backup-heartbeat-and-safe-restore-evidence).
 
 **Important — copie hors-site :** `./backups` (dumps ET archives des pièces) est
-sur le même disque que la base. Pour protéger contre une perte totale du VPS,
-synchronisez ce dossier vers un stockage externe (les identifiants S3 `KPB_S3_*`
-existent déjà). Exemple de cron hôte (quotidien) :
-
-```bash
-# crontab -e  (sur le VPS)
-30 3 * * * aws s3 sync /chemin/vers/repo/backups s3://VOTRE_BUCKET/db-backups
-```
-
-Pas de `--delete` : un miroir propagerait au prochain cron un effacement local
-de `./backups` (rétention, erreur, rançongiciel) aux copies hors-site. Purgez
-le bucket par une règle de cycle de vie (et activez de préférence le
-versioning / object lock).
+sur le même disque que la base. Le service `backup-offsite` en envoie une copie
+chiffrée et vérifiée vers un stockage externe ; il reste éteint tant que les
+variables `KPB_OFFSITE_*` ne sont pas renseignées. Mise en place, contrôle et
+restauration : [exploitation-serveur.md](exploitation-serveur.md#2-copier-les-sauvegardes-hors-du-serveur).
 
 **Restauration de la base** (remplace la base — arrêter l'API d'abord) :
 

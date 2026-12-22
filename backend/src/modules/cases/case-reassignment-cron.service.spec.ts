@@ -218,6 +218,54 @@ describe("CaseReassignmentCronService", () => {
     expect(c.counsellorId).toBe("richard");
   });
 
+  it("prévient le nouveau conseiller, une fois, et un e-mail en panne ne bloque rien", async () => {
+    const c = newCase();
+    const prisma = fakePrisma([c]);
+    const notifyAssignedCounsellor = jest.fn(async () => undefined);
+    const service = new CaseReassignmentCronService(
+      prisma as any,
+      { notifyAssignedCounsellor } as any,
+    );
+
+    await runEveryQuarterHour(service, 0, 24);
+
+    expect(notifyAssignedCounsellor).toHaveBeenCalledTimes(1);
+    expect(notifyAssignedCounsellor).toHaveBeenCalledWith(
+      expect.objectContaining({ id: "c1", counsellorId: "jojo" }),
+      { reassigned: true },
+    );
+  });
+
+  it("un passage encore en cours n’en croise pas un second", async () => {
+    const prisma = fakePrisma([newCase()]);
+    const service = new CaseReassignmentCronService(prisma as any);
+
+    await Promise.all([
+      service.reassignUnresponsiveCases(at(11)),
+      service.reassignUnresponsiveCases(at(11)),
+    ]);
+    expect(prisma.client.case.findMany).toHaveBeenCalledTimes(1);
+
+    // Le verrou est rendu : le passage suivant travaille.
+    await service.reassignUnresponsiveCases(at(12));
+    expect(prisma.client.case.findMany).toHaveBeenCalledTimes(2);
+  });
+
+  it("ne relit que les attentes ouvertes depuis moins de 7 jours", async () => {
+    const prisma = fakePrisma([]);
+    const service = new CaseReassignmentCronService(prisma as any);
+
+    await service.reassignUnresponsiveCases(at(24 * 30));
+
+    const { where, take } = prisma.client.case.findMany.mock.calls[0][0];
+    expect(take).toBeGreaterThan(0);
+    expect(where.OR[0].createdAt.gte).toEqual(at(24 * 23));
+    expect(where.OR[1].messages.some).toEqual({
+      senderRole: "student",
+      createdAt: { gte: at(24 * 23) },
+    });
+  });
+
   it("demande à la base les messages des étudiants ET de tous les rôles internes", async () => {
     const prisma = fakePrisma([newCase()]);
     const service = new CaseReassignmentCronService(prisma as any);

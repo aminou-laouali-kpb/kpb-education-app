@@ -323,7 +323,9 @@ describe('résumé de la liste (compteur et conseillers)', () => {
   it('aucune réponse attendue : zéro, sans requête de comptage', async () => {
     const { service, counts } = makeService();
     expect((await service.adminCaseListSummary(admin)).awaitingCount).toBe(0);
-    expect(counts).toHaveLength(0);
+    // Seules restent les trois files de suivi (à traiter, en retard, anciens).
+    expect(counts).toHaveLength(3);
+    expect(JSON.stringify(counts)).not.toContain('"in":[]');
   });
 
   it('liste chaque conseiller une fois, triés, sans tenir compte de la casse', async () => {

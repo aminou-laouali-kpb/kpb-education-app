@@ -71,6 +71,7 @@ describe('caseListPath — les filtres partent au serveur', () => {
       advisor: 'Fatou Conseil',
       q: '  awa   diallo ',
       awaiting: true,
+      followUp: 'overdue',
     });
     const params = new URLSearchParams(path.split('?')[1]);
     expect(path.startsWith('/admin/cases?')).toBe(true);
@@ -79,6 +80,7 @@ describe('caseListPath — les filtres partent au serveur', () => {
       advisor: 'Fatou Conseil',
       q: 'awa diallo',
       awaiting: 'true',
+      followUp: 'overdue',
     });
   });
 
@@ -97,9 +99,9 @@ describe('caseListPath — les filtres partent au serveur', () => {
   });
 
   it('n’envoie aucun paramètre que le serveur refuserait', () => {
-    const allowed = new Set(['cursor', 'limit', 'status', 'advisor', 'unassigned', 'q', 'awaiting']);
+    const allowed = new Set(['cursor', 'limit', 'status', 'advisor', 'unassigned', 'q', 'awaiting', 'followUp']);
     const path = caseListPath(
-      { status: 'submitted', advisor: 'A', q: 'x'.repeat(500), awaiting: true },
+      { status: 'submitted', advisor: 'A', q: 'x'.repeat(500), awaiting: true, followUp: 'todo' },
       'c',
     );
     const params = new URLSearchParams(path.split('?')[1]);
@@ -217,16 +219,29 @@ describe('normalizeCaseListSummary', () => {
     expect(normalizeCaseListSummary({ awaitingCount: 4, advisors: ['Awa', 'Jojo'] })).toEqual({
       awaitingCount: 4,
       advisors: ['Awa', 'Jojo'],
+      // Backend antérieur au suivi : la page masque les compteurs.
+      followUp: null,
     });
+  });
+
+  it('lit les files de suivi, sans croire une valeur abîmée', () => {
+    expect(
+      normalizeCaseListSummary({ followUp: { todo: 12, overdue: 'x' } }).followUp,
+    ).toEqual({ todo: 12, overdue: 0, backlog: 0 });
   });
 
   it('une réponse absente ou abîmée vaut zéro et aucun conseiller', () => {
     for (const bad of [undefined, null, [], { awaitingCount: 'x', advisors: 'y' }]) {
-      expect(normalizeCaseListSummary(bad)).toEqual({ awaitingCount: 0, advisors: [] });
+      expect(normalizeCaseListSummary(bad)).toEqual({
+        awaitingCount: 0,
+        advisors: [],
+        followUp: null,
+      });
     }
     expect(normalizeCaseListSummary({ awaitingCount: -2, advisors: ['', 'Awa', 3] })).toEqual({
       awaitingCount: 0,
       advisors: ['Awa'],
+      followUp: null,
     });
   });
 });

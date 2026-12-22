@@ -4,6 +4,7 @@ import {
   CaseLeadMailService,
   CaseLeadRecord,
   COMMERCIAL_LEAD_RECIPIENTS,
+  configuredRecipients,
 } from './case-lead-mail.service';
 
 const lead: CaseLeadRecord = {
@@ -140,7 +141,8 @@ describe('CaseLeadMailService', () => {
       { isEnabled: true, send } as unknown as CampaignMailService,
     );
 
-    await expect(service.notifyNewCase(lead)).resolves.toBeUndefined();
+    // Un envoi sur deux est passé : l'équipe est prévenue.
+    await expect(service.notifyNewCase(lead)).resolves.toBe('sent');
     expect(send).toHaveBeenCalledTimes(2);
   });
 
@@ -159,5 +161,76 @@ describe('CaseLeadMailService', () => {
     const text = send.mock.calls[0][2] as string;
     expect(text).toContain('Mariam Diallo');
     expect(text).toContain('+22791111111');
+  });
+});
+
+describe('destinataires réglables (KPB_LEAD_ALERT_EMAILS)', () => {
+  const previous = process.env.KPB_LEAD_ALERT_EMAILS;
+  afterEach(() => {
+    if (previous === undefined) delete process.env.KPB_LEAD_ALERT_EMAILS;
+    else process.env.KPB_LEAD_ALERT_EMAILS = previous;
+  });
+
+  it('remplace la liste du code, sans doublon ni adresse invalide', async () => {
+    process.env.KPB_LEAD_ALERT_EMAILS =
+      ' un@example.test, UN@example.test ; deux@example.test, pas-une-adresse';
+    const { service, send } = makeService();
+
+    await expect(service.notifyNewCase(lead)).resolves.toBe('sent');
+
+    expect(send.mock.calls.map((call) => call[0])).toEqual([
+      'un@example.test',
+      'deux@example.test',
+    ]);
+  });
+
+  it('vide ou absente : la liste du code reste en place', async () => {
+    process.env.KPB_LEAD_ALERT_EMAILS = '  ';
+    expect(configuredRecipients()).toEqual([]);
+    const { service, send } = makeService();
+    await service.notifyNewCase(lead);
+    expect(send).toHaveBeenCalledTimes(COMMERCIAL_LEAD_RECIPIENTS.length);
+  });
+
+  it('aucun envoi abouti : `failed`, pour que la reprise recommence', async () => {
+    const { service, send } = makeService();
+    send.mockResolvedValue(false);
+    await expect(service.notifyNewCase(lead)).resolves.toBe('failed');
+  });
+});
+
+describe('rappel quotidien', () => {
+  const now = new Date('2026-12-22T07:12:00.000Z');
+
+  it('ne part pas quand il n’y a rien à traiter', async () => {
+    const { service, send } = makeService();
+    await expect(
+      service.sendDailyReminder({ now, total: 0, overThreeDays: 0, items: [] }),
+    ).resolves.toBe(0);
+    expect(send).not.toHaveBeenCalled();
+  });
+
+  it('dit combien, depuis quand, et combien ne sont pas listées', async () => {
+    const { service, send } = makeService();
+    await service.sendDailyReminder({
+      now,
+      total: 27,
+      overThreeDays: 4,
+      items: [
+        {
+          referenceCode: 'KPB-2026-042',
+          type: 'consultation',
+          assignedAdvisorName: 'Jojo',
+          createdAt: new Date('2026-12-21T01:12:00.000Z'),
+          studentName: 'Awa\nDiallo',
+        },
+      ],
+    });
+    const [, subject, text] = send.mock.calls[0];
+    expect(subject).toBe('27 demandes à traiter depuis plus de 24 h');
+    expect(text).toContain('Dont 4 depuis plus de 3 jours.');
+    expect(text).toContain('KPB-2026-042 · Awa Diallo');
+    expect(text).toContain('reçu il y a 30 h');
+    expect(text).toContain('… et 26 autres.');
   });
 });

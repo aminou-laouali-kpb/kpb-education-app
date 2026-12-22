@@ -140,6 +140,10 @@ void main() {
           '.env.example',
           '-f',
           _composePath,
+          // Tous les profils : un service optionnel (`backup-offsite`) remplit
+          // le disque comme les autres.
+          '--profile',
+          '*',
           'config',
           '--format',
           'json',

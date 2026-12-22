@@ -1,9 +1,10 @@
-import { Injectable, Logger } from "@nestjs/common";
+import { Injectable, Logger, Optional } from "@nestjs/common";
 import { Cron } from "@nestjs/schedule";
 
 import { CaseStatus } from "../../common/enums/case-status.enum";
 import { InternalRole } from "../../common/enums/internal-role.enum";
 import { PrismaService } from "../prisma/prisma.service";
+import { CaseLeadMailService } from "./case-lead-mail.service";
 
 // Réattribution d'un dossier dont l'étudiant attend une réponse depuis 10 h.
 //
@@ -30,8 +31,20 @@ import { PrismaService } from "../prisma/prisma.service";
 //     faite pour cette attente ;
 //   - au bout de 10 h sans rien de tout cela, le dossier change de conseiller,
 //     puis ne bouge plus tant que l'étudiant n'a pas réécrit.
+//
+// Un contact déclaré dans l'administration (« Contacté ») met fin à l'attente,
+// et le nouveau conseiller est prévenu par e-mail (22/12/2026) : avant, le
+// dossier changeait de mains sans que personne ne le sache.
+//
+// Seuls les dossiers dont l'attente a commencé dans les 7 derniers jours sont
+// relus : chacun ne bouge qu'une fois, relire les 1 500 anciens toutes les
+// 15 minutes ne changeait plus rien.
 
 export const REASSIGN_AFTER_MS = 10 * 60 * 60 * 1000;
+
+/// Fenêtre relue à chaque passage, et nombre de dossiers au plus.
+export const REASSIGN_LOOKBACK_MS = 7 * 24 * 60 * 60 * 1000;
+const REASSIGN_BATCH = 500;
 
 /// Titre de l'événement écrit à chaque réattribution, et relu pour savoir si
 /// l'attente en cours a déjà été traitée.
@@ -88,12 +101,28 @@ export function needsReassignment(
 export class CaseReassignmentCronService {
   private readonly logger = new Logger(CaseReassignmentCronService.name);
 
-  constructor(private readonly prismaService: PrismaService) {}
+  /// Un passage plus long que 15 minutes ne doit pas en croiser un autre : les
+  /// deux réattribueraient les mêmes dossiers.
+  private running = false;
+
+  constructor(
+    private readonly prismaService: PrismaService,
+    @Optional() private readonly leadMail?: CaseLeadMailService,
+  ) {}
 
   @Cron("*/15 * * * *")
   async reassignUnresponsiveCases(now: Date = new Date()) {
-    if (!this.prismaService.isEnabled) return;
+    if (!this.prismaService.isEnabled || this.running) return;
+    this.running = true;
+    try {
+      await this.reassignDueCases(now);
+    } finally {
+      this.running = false;
+    }
+  }
 
+  private async reassignDueCases(now: Date) {
+    const lookback = new Date(now.getTime() - REASSIGN_LOOKBACK_MS);
     const cutoff = new Date(now.getTime() - REASSIGN_AFTER_MS);
     const candidates = await this.prismaService.execute((prisma) =>
       prisma.case.findMany({
@@ -101,9 +130,21 @@ export class CaseReassignmentCronService {
           counsellorId: { not: null },
           status: { in: OPEN_STATUSES },
           createdAt: { lt: cutoff },
+          OR: [
+            { createdAt: { gte: lookback } },
+            {
+              messages: {
+                some: { senderRole: "student", createdAt: { gte: lookback } },
+              },
+            },
+          ],
         },
+        orderBy: { createdAt: "asc" },
+        take: REASSIGN_BATCH,
         select: {
           id: true,
+          referenceCode: true,
+          title: true,
           counsellorId: true,
           createdAt: true,
           lastCommercialInteractionAt: true,
@@ -160,7 +201,7 @@ export class CaseReassignmentCronService {
             },
           });
 
-          if (activeCounsellors.length === 0) return false;
+          if (activeCounsellors.length === 0) return null;
 
           const next = activeCounsellors.sort(
             (a, b) => a._count.cases - b._count.cases,
@@ -188,10 +229,21 @@ export class CaseReassignmentCronService {
               createdAt: now,
             },
           });
-          return true;
+          return next.id;
         }),
       );
-      if (moved) reassigned += 1;
+      if (!moved) continue;
+      reassigned += 1;
+      // Après la transaction : un e-mail en échec ne défait pas l'attribution.
+      await this.leadMail?.notifyAssignedCounsellor(
+        {
+          id: item.id,
+          counsellorId: moved,
+          referenceCode: item.referenceCode,
+          title: item.title,
+        },
+        { reassigned: true },
+      );
     }
 
     if (reassigned > 0) {

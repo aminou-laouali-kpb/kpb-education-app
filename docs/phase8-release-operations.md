@@ -145,6 +145,14 @@ Procédure, dans l'ordre :
 
 ## 5. IRR-T6 — Custom SMTP on Supabase (prepare, do not execute)
 
+> **Vérifié le 22/12/2026 dans les journaux Auth (lecture seule) : l'envoi passe
+> déjà par un serveur SMTP dédié.** Jusqu'à neuf envois par heure, au-delà de la
+> limite du service intégré, et les refus viennent du serveur distant. Aucun
+> blocage général. Les échecs restants sont des adresses mal tapées (domaine
+> inexistant), des codes périmés et des renvois demandés en moins de 30
+> secondes : ils se corrigent dans l'écran de connexion de l'app. L'étape 4
+> ci-dessous (expéditeur et mise en page du message) reste à contrôler à la main.
+
 Supabase's built-in email hits a 429 under OTP load. Custom SMTP is the
 remedy (KPB-7). **Do not click Save in the dashboard from this lot.**
 

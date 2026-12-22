@@ -136,7 +136,7 @@ function makeWorld(opts: {
             return created;
           },
         },
-        case: { update: async () => ({}) },
+        case: { update: async () => ({}), updateMany: async () => ({}) },
       }),
   };
   const prisma = {

@@ -103,6 +103,9 @@ services:
       - KPB_MAGIC_LINK_FROM=${KPB_MAGIC_LINK_FROM:-}
       - KPB_MAGIC_LINK_WEB_BASE=${KPB_MAGIC_LINK_WEB_BASE:-}
       - KPB_CAMPAIGN_MAIL_FROM=${KPB_CAMPAIGN_MAIL_FROM:-}
+      # Destinataires de l'alerte « nouveau dossier » et du rappel quotidien.
+      - KPB_LEAD_ALERT_EMAILS=${KPB_LEAD_ALERT_EMAILS:-}
+      - KPB_ADMIN_BASE_URL=${KPB_ADMIN_BASE_URL:-}
       # Correctifs 57 (XC-06) : lien de désinscription signé des e-mails
       # promotionnels (repli : KPB_JWT_SECRET) et adresse publique de l'API.
       - KPB_PROMOTIONS_UNSUBSCRIBE_SECRET=${KPB_PROMOTIONS_UNSUBSCRIBE_SECRET:-}
@@ -451,6 +454,46 @@ services:
       retries: 2
       start_period: 5m
 
+  # Copie chiffrée de ./backups HORS du serveur (scripts/offsite-backup.sh).
+  # Inactif tant que les variables KPB_OFFSITE_* ne sont pas dans .env : le
+  # profil l'exclut de `docker compose up`, et deploy.yml ne le démarre que si
+  # KPB_OFFSITE_BUCKET est renseigné. Pas de `:?` ici : une variable absente
+  # bloquerait toutes les commandes compose, y compris celles de l'API.
+  # Mise en place et restauration : docs/exploitation-serveur.md.
+  backup-offsite:
+    image: rclone/rclone:1.71.2
+    container_name: kpb_backup_offsite
+    profiles: ["offsite"]
+    restart: always
+    logging: *default-logging
+    mem_limit: 256m
+    # Réseau à part : ce conteneur sort vers Internet et n'a rien à faire à
+    # côté de la base.
+    networks:
+      - offsite
+    environment:
+      OFFSITE_BUCKET: ${KPB_OFFSITE_BUCKET:-}
+      OFFSITE_PASSPHRASE: ${KPB_OFFSITE_PASSPHRASE:-}
+      RCLONE_CONFIG_OFFSITE_PROVIDER: ${KPB_OFFSITE_PROVIDER:-Other}
+      RCLONE_CONFIG_OFFSITE_ENDPOINT: ${KPB_OFFSITE_ENDPOINT:-}
+      RCLONE_CONFIG_OFFSITE_REGION: ${KPB_OFFSITE_REGION:-}
+      RCLONE_CONFIG_OFFSITE_ACCESS_KEY_ID: ${KPB_OFFSITE_ACCESS_KEY_ID:-}
+      RCLONE_CONFIG_OFFSITE_SECRET_ACCESS_KEY: ${KPB_OFFSITE_SECRET_ACCESS_KEY:-}
+      RCLONE_TRANSFERS: "2"
+    volumes:
+      - ./backend/scripts/offsite-backup.sh:/usr/local/bin/offsite-backup.sh:ro
+      - ./backups:/backups:ro
+    entrypoint: ["sh", "/usr/local/bin/offsite-backup.sh"]
+    command: ["loop"]
+    # « healthy » = une copie VÉRIFIÉE de moins de 30 heures, pas un processus
+    # qui tourne.
+    healthcheck:
+      test: ["CMD-SHELL", "[ $$(( $$(date +%s) - $$(cat /tmp/offsite-ok 2>/dev/null || echo 0) )) -lt 108000 ]"]
+      interval: 5m
+      timeout: 10s
+      retries: 2
+      start_period: 30m
+
   # Admin console (Next.js standalone). Routed by Traefik for
   # admin.kpbeducation.cloud. The API base URL is inlined at BUILD time
   # (NEXT_PUBLIC_*), so rebuild the image if it changes.
@@ -519,6 +562,9 @@ networks:
     external: true
   # Private network for the app's own data plane (api ↔ db ↔ clamav).
   internal:
+    driver: bridge
+  # Sortie Internet du service `backup-offsite`, isolée de la base.
+  offsite:
     driver: bridge
 
 volumes:

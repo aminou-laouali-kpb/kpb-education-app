@@ -304,6 +304,9 @@ void main() {
           .whereType<Directory>()
           .map((d) => d.uri.pathSegments.where((p) => p.isNotEmpty).last)
           .where((n) => n.compareTo(_lastMigration58) > 0)
+          // La 59 est figée (soumise le 11/12/2026) : les migrations venues
+          // après elle relèvent de leur propre version.
+          .where((n) => n.compareTo(_courseMigrations59.last) <= 0)
           .toList();
       expect(migrations..sort(), [_migration59, ..._courseMigrations59]);
       // Les migrations des cours sont additives : ni table, ni colonne, ni

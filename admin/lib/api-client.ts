@@ -99,6 +99,85 @@ export function readableErrorText(text: string, status: number): string {
 /** Routes où un 401 est une réponse normale, pas une session expirée. */
 const AUTH_PATHS = ['/auth/admin/login', '/auth/admin/session', '/auth/admin/logout'];
 
+const REFRESH_PATH = '/auth/admin/refresh';
+
+/**
+ * - `renewed` : nouveaux cookies posés, la requête peut être rejouée ;
+ * - `expired` : plus de session, il faut se reconnecter ;
+ * - `unavailable` : le serveur n'a pas pu répondre. La session est peut-être
+ *   encore bonne : on ne renvoie surtout pas à la connexion.
+ */
+type RefreshOutcome = 'renewed' | 'expired' | 'unavailable';
+
+let refreshInFlight: Promise<RefreshOutcome> | null = null;
+
+async function requestRefresh(): Promise<RefreshOutcome> {
+  try {
+    const response = await fetch(`${API_BASE_URL}${REFRESH_PATH}`, {
+      method: 'POST',
+      cache: 'no-store',
+      credentials: 'include',
+    });
+    if (response.ok) return 'renewed';
+    return response.status === 401 || response.status === 403
+      ? 'expired'
+      : 'unavailable';
+  } catch {
+    return 'unavailable';
+  }
+}
+
+/**
+ * Renouvelle la session. Le jeton d'accès vit 1 h, celui de renouvellement 7
+ * jours, et le serveur savait déjà l'échanger : l'admin ne le demandait jamais.
+ * Au bout d'une heure, tout clic renvoyait à la connexion et la saisie en
+ * cours était perdue.
+ *
+ * Un seul renouvellement à la fois : une page lance plusieurs requêtes
+ * ensemble, et deux onglets partagent les mêmes cookies.
+ */
+function refreshSession(): Promise<RefreshOutcome> {
+  if (refreshInFlight) return refreshInFlight;
+  const run = async (): Promise<RefreshOutcome> =>
+    typeof navigator !== 'undefined' && navigator.locks
+      ? await navigator.locks.request('kpb-admin-refresh', requestRefresh)
+      : await requestRefresh();
+  const current = run().finally(() => {
+    refreshInFlight = null;
+  });
+  refreshInFlight = current;
+  return current;
+}
+
+/**
+ * Envoie la requête ; sur un 401, renouvelle la session et la rejoue UNE fois.
+ * Rejouer une écriture est sans danger : un 401 est rendu avant tout traitement.
+ */
+async function fetchWithSession(
+  path: string,
+  init: RequestInit,
+): Promise<Response> {
+  const url = `${API_BASE_URL}${path}`;
+  const response = await fetch(url, init);
+  if (
+    response.status !== 401 ||
+    path.startsWith('/auth/admin/login') ||
+    path.startsWith('/auth/admin/logout')
+  ) {
+    return response;
+  }
+  const outcome = await refreshSession();
+  if (outcome === 'renewed') return fetch(url, init);
+  if (outcome === 'unavailable') {
+    const error = new Error(
+      'Le serveur ne répond pas. Votre saisie est conservée : réessayez dans un instant.',
+    ) as ApiError;
+    error.status = 503;
+    throw error;
+  }
+  return response;
+}
+
 async function toApiError(response: Response, path: string): Promise<ApiError> {
   const text = await response.text().catch(() => '');
   const error = new Error(readableErrorText(text, response.status)) as ApiError;
@@ -121,7 +200,7 @@ export async function apiFetchText(
   path: string,
   options: ApiOptions = {},
 ): Promise<string> {
-  const response = await fetch(`${API_BASE_URL}${path}`, {
+  const response = await fetchWithSession(path, {
     method: options.method ?? 'GET',
     cache: 'no-store',
     credentials: 'include',
@@ -140,7 +219,7 @@ export async function apiFetch<T>(
   path: string,
   options: ApiOptions = {},
 ): Promise<T> {
-  const response = await fetch(`${API_BASE_URL}${path}`, {
+  const response = await fetchWithSession(path, {
     method: options.method ?? 'GET',
     cache: 'no-store',
     // Send/receive the httpOnly session cookie on every request.

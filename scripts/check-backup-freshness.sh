@@ -103,7 +103,32 @@ if [ -z "$BACKUP_FILE" ] && [ -n "$uploads_newest" ]; then
   echo "uploads_archive_age_seconds=$uploads_age"
 fi
 
+# Copie hors du serveur : dès que le service existe, une copie non vérifiée
+# depuis 30 h est une panne. Demandée dans .env mais sans conteneur (démarrage
+# raté) : une panne aussi. Pas demandée : dit, sans échouer.
+offsite_state="not-checked"
+if [ "$CHECK_SERVICE" = "true" ]; then
+  offsite_id="$(docker compose -f "$COMPOSE_FILE" --profile offsite ps -aq backup-offsite 2>/dev/null || true)"
+  if [ -z "$offsite_id" ]; then
+    if grep -Eqs '^KPB_OFFSITE_BUCKET=.+' .env; then
+      echo "error: off-site copy is configured in .env but backup-offsite has no container (docker compose up -d --no-deps backup-offsite)" >&2
+      exit 1
+    fi
+    offsite_state="NOT CONFIGURED (backups exist only on this server)"
+  else
+    offsite_state="$(docker inspect --format '{{.State.Status}}/{{if .State.Health}}{{.State.Health.Status}}{{else}}none{{end}}' "$offsite_id")"
+    case "$offsite_state" in
+      running/healthy|running/starting) ;;
+      *)
+        echo "error: off-site copy is '$offsite_state', expected running/healthy (docker compose logs backup-offsite)" >&2
+        exit 1
+        ;;
+    esac
+  fi
+fi
+
 echo "backup_service=${service_state:-not-checked}"
+echo "offsite_copy=$offsite_state"
 echo "backup_file=$(basename "$newest")"
 echo "backup_bytes=$bytes"
 echo "backup_age_seconds=$age"

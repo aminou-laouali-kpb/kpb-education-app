@@ -279,7 +279,7 @@ describePostgres(
 
     it('le résumé compte dans la portée et liste les conseillers une fois', async () => {
       const mine = await service.adminCaseListSummary(fatou);
-      expect(mine).toEqual({
+      expect(mine).toMatchObject({
         awaitingCount: 0,
         advisors: [`fatou ${tag.toLowerCase()}`, `Richard ${tag}`],
       });

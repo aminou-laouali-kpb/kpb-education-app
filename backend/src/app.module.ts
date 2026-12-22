@@ -22,6 +22,7 @@ import { RolesGuard } from './common/guards/roles.guard';
 import { buildThrottlerOptions } from './common/throttler-options';
 import { AdminCasesController } from './modules/cases/admin-cases.controller';
 import { CasesController } from './modules/cases/cases.controller';
+import { CaseAlertCronService } from './modules/cases/case-alert-cron.service';
 import { CaseLeadMailService } from './modules/cases/case-lead-mail.service';
 import { CasesService } from './modules/cases/cases.service';
 import { CaseMessagingGateway } from './modules/cases/case-messaging.gateway';
@@ -351,6 +352,7 @@ import { SalonService } from './modules/salon/salon.service';
     CaseLeadMailService,
     CasesService,
     CaseMessagingGateway,
+    CaseAlertCronService,
     CaseReassignmentCronService,
     CatalogService,
     CommunityService,

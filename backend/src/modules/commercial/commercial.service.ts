@@ -81,6 +81,7 @@ export class CommercialService {
         createdAt: item.createdAt,
         updatedAt: item.updatedAt,
         lastCommercialInteractionAt: item.lastCommercialInteractionAt,
+        firstContactAt: item.firstContactAt,
         unreadMessages,
         documents: (item.documents ?? []).map((doc) => ({
           id: doc.id,
@@ -128,6 +129,8 @@ export class CommercialService {
       throw new NotFoundException(`Invalid lead tag ${input.leadTag}`);
     }
 
+    const now = new Date();
+    const handled = !!input.leadTag && input.leadTag !== 'to_follow_up';
     await this.prismaService.execute((prisma) =>
       prisma.case.update({
         where: { id: caseId },
@@ -136,7 +139,15 @@ export class CommercialService {
           ...(input.discussionMotive !== undefined
             ? { discussionMotive: input.discussionMotive.slice(0, 100) }
             : {}),
-          lastCommercialInteractionAt: new Date(),
+          lastCommercialInteractionAt: now,
+          // Classer une demande (qualifiée, convertie, perdue…) suppose d'avoir
+          // parlé à l'élève : elle quitte la file « à traiter ».
+          ...(handled
+            ? {
+                lastContactAt: now,
+                ...(existing.firstContactAt ? {} : { firstContactAt: now }),
+              }
+            : {}),
         },
       }),
     );
@@ -217,15 +228,15 @@ export class CommercialService {
             c.leadTag === 'converted' && c.updatedAt >= thirtyDaysAgo,
         ).length;
 
-        const respondedCases = cases.filter(
-          (c) => c.lastCommercialInteractionAt != null,
-        );
+        // `firstContactAt`, pas `lastCommercialInteractionAt` : ce dernier est
+        // posé à la création, et affichait « réponse en 0 min » pour tous.
+        const respondedCases = cases.filter((c) => c.firstContactAt != null);
         const avgFirstResponseMinutes =
           respondedCases.length > 0
             ? Math.round(
                 respondedCases.reduce((sum, c) => {
                   const diff =
-                    (c.lastCommercialInteractionAt as Date).getTime() -
+                    (c.firstContactAt as Date).getTime() -
                     c.createdAt.getTime();
                   return sum + diff / 60_000;
                 }, 0) / respondedCases.length,
@@ -265,19 +276,18 @@ export class CommercialService {
         item.leadTag === 'converted' && item.updatedAt >= thirtyDaysAgo,
     ).length;
 
-    // Average first-response time: cases where a commercial has interacted
-    // (lastCommercialInteractionAt set). Difference from createdAt ≈ first response.
+    // Délai de première réponse : dossiers réellement contactés seulement.
     const respondedLeads = (leads as Array<{
       createdAt: Date;
-      lastCommercialInteractionAt?: Date | null;
-    }>).filter((item) => item.lastCommercialInteractionAt != null);
+      firstContactAt?: Date | null;
+    }>).filter((item) => item.firstContactAt != null);
 
     const avgFirstResponseMinutes =
       respondedLeads.length > 0
         ? Math.round(
             respondedLeads.reduce((sum, item) => {
               const diffMs =
-                (item.lastCommercialInteractionAt as Date).getTime() -
+                (item.firstContactAt as Date).getTime() -
                 item.createdAt.getTime();
               return sum + diffMs / 60_000;
             }, 0) / respondedLeads.length,
