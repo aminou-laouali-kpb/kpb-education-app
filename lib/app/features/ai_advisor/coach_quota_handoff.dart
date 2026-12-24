@@ -3,6 +3,8 @@
 /// unit-testable.
 library;
 
+import '../../core/data/case_api_codec.dart';
+
 /// Max length of the conversation topic echoed into the WhatsApp prefill. The
 /// student sees the full prefill before sending (verified-advisor sheet AND
 /// WhatsApp's own compose box), but a short excerpt keeps it scannable.
@@ -18,7 +20,7 @@ String? clipCoachHandoffTopic(
   final topic = lastUserMessage?.trim() ?? '';
   if (topic.isEmpty) return null;
   if (topic.length <= maxChars) return topic;
-  return '${topic.substring(0, maxChars).trimRight()}…';
+  return '${CaseApiCodec.clampText(topic, maxChars).trimRight()}…';
 }
 
 /// The backend refuses an over-quota send INSIDE the SSE stream as a generic

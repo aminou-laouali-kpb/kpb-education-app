@@ -99,7 +99,7 @@ class _AdvisorCard extends StatelessWidget {
               shape: BoxShape.circle,
             ),
             child: Text(
-              (name.isNotEmpty ? name[0] : 'K').toUpperCase(),
+              (name.isNotEmpty ? name.characters.first : 'K').toUpperCase(),
               style: const TextStyle(
                 color: KpbColors.actionPrimary,
                 fontWeight: FontWeight.w800,

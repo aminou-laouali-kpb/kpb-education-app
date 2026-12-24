@@ -25,6 +25,14 @@ void main() {
       expect(clipped.length, lessThanOrEqualTo(kCoachHandoffTopicMaxChars + 1));
     });
 
+    test('un émoji à cheval sur la limite n\'est pas coupé en deux', () {
+      final topic = '${'a' * (kCoachHandoffTopicMaxChars - 1)}🎓 et la suite';
+      expect(
+        clipCoachHandoffTopic(topic),
+        '${'a' * (kCoachHandoffTopicMaxChars - 1)}…',
+      );
+    });
+
     test('does not leave a dangling space before the ellipsis', () {
       final long = '${'mot ' * 60}fin'; // spaces likely at the cut point
       final clipped = clipCoachHandoffTopic(long)!;
