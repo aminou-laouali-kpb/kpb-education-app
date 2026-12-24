@@ -9,6 +9,7 @@ import 'package:karatou/app/core/models/app_models.dart';
 import 'package:karatou/app/core/navigation/shell_tabs.dart';
 import 'package:karatou/app/core/repositories/app_snapshot.dart';
 import 'package:karatou/app/core/services/remote_feature_flags.dart';
+import 'package:karatou/app/core/translations/app_translations.dart';
 import 'package:karatou/app/core/ui/kpb_components.dart';
 import 'package:karatou/app/features/home/home_screen.dart';
 
@@ -27,6 +28,7 @@ Future<void> pumpHomeInDrawerShell(
   WidgetTester tester, {
   required AppSnapshot snapshot,
   Size size = const Size(393, 852),
+  Translations? translations,
 }) async {
   await tester.binding.setSurfaceSize(size);
   addTearDown(() => tester.binding.setSurfaceSize(null));
@@ -42,9 +44,11 @@ Future<void> pumpHomeInDrawerShell(
   Get.put<AppController>(controller, permanent: true);
 
   await tester.pumpWidget(
-    const GetMaterialApp(
+    GetMaterialApp(
       debugShowCheckedModeBanner: false,
-      home: Scaffold(
+      translations: translations,
+      locale: translations == null ? null : const Locale('fr'),
+      home: const Scaffold(
         drawer: Drawer(),
         body: HomeScreen(),
       ),
@@ -343,6 +347,23 @@ void main() {
       // first name is the defect we are guarding against. This fails the moment
       // someone puts the salutation back on a bounded ellipsis Text.
       expect(paragraph.didExceedMaxLines, isFalse);
+    });
+
+    // Une lettre décorative (« 𝓐 ») compte pour deux unités UTF-16 : la coupe
+    // tombait au milieu de l'une d'elles, et l'accueil ne s'affichait plus
+    // (« string is not well-formed UTF-16 », Crashlytics iOS).
+    testWidgets('un long prénom en lettres décoratives s\'affiche',
+        (tester) async {
+      // Les vraies traductions : sans elles, la salutation affiche sa clé
+      // brute, sans le prénom.
+      await pumpHomeInDrawerShell(
+        tester,
+        snapshot: snapshotFor('𝓐𝓶𝓲𝓷𝓪𝓽𝓪𝓭𝓲𝓪𝓵𝓵𝓸 Ba'),
+        translations: AppTranslations(),
+      );
+
+      expect(tester.takeException(), isNull);
+      expect(find.textContaining('𝓐𝓶𝓲𝓷𝓪𝓽𝓪𝓭𝓲𝓪𝓵𝓵𝓸'), findsOneWidget);
     });
 
     testWidgets('no phantom DrawerButton is implied inside the app bar',

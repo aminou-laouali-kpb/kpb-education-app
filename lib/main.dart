@@ -201,7 +201,7 @@ Future<void> main() async {
     // Session perdue plus tard (refresh refusé par le serveur d'auth) : même
     // traitement, une seule fois. Une déconnexion volontaire passe aussi ici,
     // mais `logout()` a déjà vidé le profil, donc c'est sans effet.
-    Supabase.instance.client.auth.onAuthStateChange.listen((state) {
+    listenToAuthState(Supabase.instance.client.auth.onAuthStateChange, (state) {
       if (state.event == AuthChangeEvent.signedOut) {
         unawaited(controller.handleSessionLost());
       }

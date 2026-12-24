@@ -1,4 +1,7 @@
-import { MauticService } from './mautic.service';
+import { createServer, type RequestListener } from 'node:http';
+import type { AddressInfo } from 'node:net';
+
+import { MauticService, MauticUnavailableError } from './mautic.service';
 
 describe('MauticService', () => {
   const previousFetch = global.fetch;
@@ -140,6 +143,65 @@ describe('MauticService', () => {
     await expect(
       new MauticService().syncContact({ email: 'a@example.test' }, true),
     ).rejects.toThrow('status 503');
+  });
+
+  // Un vrai serveur, pas un faux `fetch` : c'est le suivi des redirections par
+  // `fetch` lui-même qui cachait la panne.
+  describe('quand Mautic ne répond pas comme une API', () => {
+    async function syncAgainst(listener: RequestListener): Promise<unknown> {
+      const server = createServer(listener);
+      await new Promise<void>((done) => server.listen(0, '127.0.0.1', done));
+      configure();
+      const { port } = server.address() as AddressInfo;
+      process.env.MAUTIC_BASE_URL = `http://127.0.0.1:${port}`;
+      try {
+        return await new MauticService()
+          .syncContact({ email: 'a@example.test' }, true)
+          .then(
+            () => 'aucune erreur',
+            (error: unknown) => error,
+          );
+      } finally {
+        server.closeAllConnections();
+        await new Promise((done) => server.close(done));
+      }
+    }
+
+    // La panne du 21/08/2026 : configuration perdue, tout part vers
+    // l'installeur. Le journal disait « Unexpected token '<' ».
+    it('renvoi vers l’installeur : l’erreur nomme la redirection', async () => {
+      const error = await syncAgainst((request, response) => {
+        if (request.url?.startsWith('/api/')) {
+          response.writeHead(302, { location: '/index.php/installer' }).end();
+          return;
+        }
+        response
+          .writeHead(200, { 'content-type': 'text/html' })
+          .end('<!DOCTYPE html><title>Mautic</title>');
+      });
+      expect(error).toBeInstanceOf(MauticUnavailableError);
+      expect(String(error)).toMatch(/302.*\/index\.php\/installer/);
+    });
+
+    it('page HTML en 200 : dit que ce n’est pas du JSON', async () => {
+      const error = await syncAgainst((_request, response) => {
+        response
+          .writeHead(200, { 'content-type': 'text/html' })
+          .end('<!DOCTYPE html><title>Maintenance</title>');
+      });
+      expect(error).toBeInstanceOf(MauticUnavailableError);
+      expect(String(error)).toContain('JSON');
+    });
+
+    it('un contact refusé n’est pas une panne de Mautic', async () => {
+      const error = await syncAgainst((_request, response) => {
+        response
+          .writeHead(400, { 'content-type': 'application/json' })
+          .end('{"errors":[{"message":"email: invalid"}]}');
+      });
+      expect(error).toBeInstanceOf(Error);
+      expect(error).not.toBeInstanceOf(MauticUnavailableError);
+    });
   });
 
   it('skips (without throwing) a profile that has no email', async () => {

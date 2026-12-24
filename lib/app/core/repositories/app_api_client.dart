@@ -97,7 +97,8 @@ class AppApiClient extends _ApiClientBase
         _CommunityApi,
         _CoursesApi
     implements PushBackend, NotificationRouterBackend {
-  AppApiClient({Dio? dio, Duration? aiReceiveTimeout})
+  /// [auth] remplace la session Supabase dans les tests.
+  AppApiClient({Dio? dio, Duration? aiReceiveTimeout, GoTrueClient? auth})
       : _aiReceiveTimeout = aiReceiveTimeout ??
             const Duration(seconds: AppConfig.aiRequestTimeoutInSeconds),
         _dio = dio ??
@@ -120,7 +121,7 @@ class AppApiClient extends _ApiClientBase
               ),
             ) {
     _dio.interceptors.add(AppVersionHeadersInterceptor());
-    _dio.interceptors.add(_AuthInterceptor(_dio));
+    _dio.interceptors.add(_AuthInterceptor(_dio, auth));
   }
 
   @override
@@ -342,13 +343,20 @@ bool isPermanentRefreshFailure(Object error) {
 // Auth interceptor — injects the Supabase Bearer token, refreshes on 401
 // ─────────────────────────────────────────────────────────────────────────────
 class _AuthInterceptor extends Interceptor {
-  _AuthInterceptor(this._dio);
+  _AuthInterceptor(this._dio, this._testAuth);
 
   final Dio _dio;
-  bool _isRefreshing = false;
-  Completer<bool>? _refreshCompleter;
+  final GoTrueClient? _testAuth;
 
-  GoTrueClient get _auth => Supabase.instance.client.auth;
+  /// Rafraîchissement en cours, partagé par les 401 simultanés ; sinon null.
+  ///
+  /// La requête qui le pose est la seule à l'effacer, dès l'issue connue et
+  /// AVANT son rejeu. Effacé après, il emportait celui qu'une autre requête
+  /// refusée entre-temps venait de poser : elle plantait, et plus aucun jeton
+  /// n'était rafraîchi avant de relancer l'app (Crashlytics, 24/12/2026).
+  Completer<bool>? _refreshInFlight;
+
+  GoTrueClient get _auth => _testAuth ?? Supabase.instance.client.auth;
 
   @override
   void onRequest(
@@ -388,9 +396,9 @@ class _AuthInterceptor extends Interceptor {
 
     // Concurrent 401 while a refresh is in flight — wait for its outcome,
     // then retry exactly once (guarded by the authRetried flag above).
-    if (_isRefreshing) {
-      final success = await _refreshCompleter?.future ?? false;
-      if (!success) return handler.next(err);
+    final inFlight = _refreshInFlight;
+    if (inFlight != null) {
+      if (!await inFlight.future) return handler.next(err);
       try {
         return handler.resolve(await _retryRequest(err.requestOptions));
       } catch (_) {
@@ -403,8 +411,7 @@ class _AuthInterceptor extends Interceptor {
       return handler.next(err);
     }
 
-    _isRefreshing = true;
-    _refreshCompleter = Completer<bool>();
+    final completer = _refreshInFlight = Completer<bool>();
 
     // Bug B: separate the refresh from the retry so the catch only handles
     // refresh failures — a retry that throws AFTER a successful refresh must
@@ -422,23 +429,17 @@ class _AuthInterceptor extends Interceptor {
       refreshed = false;
       permanent = isPermanentRefreshFailure(error);
     }
-    if (!_refreshCompleter!.isCompleted) {
-      _refreshCompleter!.complete(refreshed);
-    }
-    _isRefreshing = false;
+    _refreshInFlight = null;
+    completer.complete(refreshed);
 
     if (!refreshed) {
       if (permanent) await _handlePermanentFailure();
-      _refreshCompleter = null;
       return handler.next(err);
     }
 
     try {
-      final response = await _retryRequest(err.requestOptions);
-      _refreshCompleter = null;
-      return handler.resolve(response);
+      return handler.resolve(await _retryRequest(err.requestOptions));
     } catch (_) {
-      _refreshCompleter = null;
       return handler.next(err);
     }
   }

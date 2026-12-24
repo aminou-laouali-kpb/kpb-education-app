@@ -10,7 +10,7 @@
 import { Injectable, Logger } from '@nestjs/common';
 
 import { PrismaService } from '../prisma/prisma.service';
-import { MauticService } from './mautic.service';
+import { MauticService, MauticUnavailableError } from './mautic.service';
 
 const PENDING_BATCH = 100;
 
@@ -59,10 +59,29 @@ export class NewsletterSyncService {
     private readonly mautic: MauticService,
   ) {}
 
-  /// Syncs one profile when, and only when, resolveNewsletterAction says
-  /// Mautic has something to learn about it.
-  /// Never throws — failures stay pending and the cron retries them.
+  /// Syncs one profile. Never throws — failures stay pending and the cron
+  /// retries them.
   async syncProfile(profileId: string): Promise<boolean> {
+    try {
+      return await this.pushProfile(profileId);
+    } catch (error) {
+      this.logProfileFailure(profileId, error);
+      return false;
+    }
+  }
+
+  private logProfileFailure(profileId: string, error: unknown): void {
+    this.logger.warn(
+      `Newsletter sync failed for profile ${profileId} (will retry via cron): ${
+        error instanceof Error ? error.message : error
+      }`,
+    );
+  }
+
+  /// Pushes one profile when, and only when, resolveNewsletterAction says
+  /// Mautic has something to learn about it. Throws on failure: the sweep has
+  /// to tell a refused contact from a Mautic that is down.
+  private async pushProfile(profileId: string): Promise<boolean> {
     if (!this.mautic.isConfigured || !this.prisma.isEnabled) return false;
 
     const profile = await this.prisma.execute((p) =>
@@ -88,27 +107,18 @@ export class NewsletterSyncService {
       profile.newsletterSyncedOptIn,
     );
     // `none` covers both "already in sync" and "never consented"; in the
-    // latter case returning before the try block is the whole guard, so keep
-    // every network call and every write below this line.
+    // latter case returning here is the whole guard, so keep every network
+    // call and every write below this line.
     if (action === 'none') return true;
 
-    try {
-      await this.mautic.syncContact(profile, action === 'subscribe');
-      await this.prisma.execute((p) =>
-        p.userProfile.update({
-          where: { id: profile.id },
-          data: { newsletterSyncedOptIn: profile.newsletterOptIn },
-        }),
-      );
-      return true;
-    } catch (error) {
-      this.logger.warn(
-        `Newsletter sync failed for profile ${profile.id} (will retry via cron): ${
-          error instanceof Error ? error.message : error
-        }`,
-      );
-      return false;
-    }
+    await this.mautic.syncContact(profile, action === 'subscribe');
+    await this.prisma.execute((p) =>
+      p.userProfile.update({
+        where: { id: profile.id },
+        data: { newsletterSyncedOptIn: profile.newsletterOptIn },
+      }),
+    );
+    return true;
   }
 
   /**
@@ -144,7 +154,8 @@ export class NewsletterSyncService {
   }
 
   /// Sweeps profiles whose desired state was never pushed (or a previous push
-  /// failed). Returns counts for logging/tests.
+  /// failed). Stops at the first sign that Mautic itself is down. Returns
+  /// counts for logging/tests.
   async syncPending(): Promise<{ pending: number; synced: number }> {
     if (!this.mautic.isConfigured || !this.prisma.isEnabled) {
       return { pending: 0, synced: 0 };
@@ -175,7 +186,15 @@ export class NewsletterSyncService {
 
     let synced = 0;
     for (const { id } of pending) {
-      if (await this.syncProfile(id)) synced += 1;
+      try {
+        if (await this.pushProfile(id)) synced += 1;
+      } catch (error) {
+        if (error instanceof MauticUnavailableError) {
+          this.logger.error(`Newsletter sweep stopped: ${error.message}`);
+          break;
+        }
+        this.logProfileFailure(id, error);
+      }
     }
     return { pending: pending.length, synced };
   }

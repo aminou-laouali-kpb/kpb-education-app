@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/foundation.dart' show visibleForTesting;
 import 'package:supabase_flutter/supabase_flutter.dart';
 // `LaunchMode` comes from supabase_flutter (it re-exports it); only the
@@ -6,6 +8,28 @@ import 'package:url_launcher/url_launcher.dart' show closeInAppWebView;
 
 import '../config/app_config.dart';
 import '../repositories/app_api_client.dart';
+import 'safe_crashlytics.dart';
+
+/// Écoute l'état de connexion en rattrapant les erreurs du flux.
+///
+/// Supabase y publie aussi chaque rafraîchissement de session raté. Sans
+/// `onError`, Dart les laisse remonter comme non rattrapées et Crashlytics
+/// compte un plantage par coupure réseau. Supabase réessaie seul : une erreur
+/// passagère est ignorée, les autres sont signalées sans être fatales.
+StreamSubscription<AuthState> listenToAuthState(
+  Stream<AuthState> states,
+  void Function(AuthState state) onState, {
+  void Function(Object error)? onError,
+}) =>
+    states.listen(
+      onState,
+      onError: (Object error, StackTrace stack) {
+        if (error is! AuthRetryableFetchException) {
+          safeRecordError(error, stack, reason: 'onAuthStateChange');
+        }
+        onError?.call(error);
+      },
+    );
 
 /// Authentication is delegated to Supabase Auth (Google sign-in + email OTP).
 ///

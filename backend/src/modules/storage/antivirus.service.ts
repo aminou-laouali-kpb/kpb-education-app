@@ -6,6 +6,8 @@ import {
 } from '@nestjs/common';
 import { Socket } from 'net';
 
+import { envInt } from '../../common/env-read';
+
 /**
  * The scanner delivered a verdict and it was positive: the FILE is the problem.
  * Subclasses the exception this path has always thrown (422), so existing
@@ -72,13 +74,17 @@ function eicarProbe(): Buffer {
   return Buffer.from(parts.join(''), 'ascii');
 }
 
+const SELF_TEST_LABEL = 'antivirus-selftest';
+
 @Injectable()
 export class AntivirusService {
   private readonly logger = new Logger(AntivirusService.name);
 
   private readonly host = process.env.CLAMAV_HOST?.trim() ?? '';
   private readonly port = Number(process.env.CLAMAV_PORT ?? 3310);
-  private readonly timeoutMs = Number(process.env.CLAMAV_TIMEOUT_MS ?? 30000);
+  // `envInt`, pas `Number(… ?? 30000)` : Compose transmet une variable absente
+  // comme une chaîne vide, `Number('')` vaut 0, et 0 coupe le délai du socket.
+  private readonly timeoutMs = envInt('CLAMAV_TIMEOUT_MS', 30_000, 1_000, 600_000);
 
   constructor() {
     if (this.isEnabled) {
@@ -100,7 +106,7 @@ export class AntivirusService {
    * disabled). Throws 422 for an infected file, 503 when the scanner is
    * configured but cannot deliver a verdict (fail-closed).
    */
-  async assertClean(buffer: Buffer, _label: string): Promise<void> {
+  async assertClean(buffer: Buffer, label: string): Promise<void> {
     if (!this.isEnabled) return;
 
     let response: string;
@@ -116,7 +122,10 @@ export class AntivirusService {
 
     const verdict = parseClamdResponse(response);
     if (verdict.infected) {
-      this.logger.warn('ClamAV rejected an uploaded private object.');
+      // L'autotest envoie un faux virus : son rejet est la bonne réponse.
+      if (label !== SELF_TEST_LABEL) {
+        this.logger.warn('ClamAV rejected an uploaded private object.');
+      }
       throw new InfectedFileError(
         'The file was rejected by the antivirus scan.',
       );
@@ -158,7 +167,7 @@ export class AntivirusService {
   async selfTest(): Promise<boolean> {
     if (!this.isEnabled) return false;
     try {
-      await this.assertClean(eicarProbe(), 'antivirus-selftest');
+      await this.assertClean(eicarProbe(), SELF_TEST_LABEL);
       // EICAR déclaré propre : le daemon répond mais ne détecte rien — base
       // non chargée, ou en cours de rechargement. Un fichier réellement
       // infecté passerait. Ce n'est pas « sain ».

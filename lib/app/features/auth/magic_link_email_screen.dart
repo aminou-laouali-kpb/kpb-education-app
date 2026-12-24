@@ -61,6 +61,7 @@ class _MagicLinkEmailScreenState extends State<MagicLinkEmailScreen> {
               error.message.toLowerCase().contains('rate'));
       unawaited(AnalyticsService.instance.logAuthFailed(
           method: 'email', reason: rate ? 'rate_limited' : 'send_error'));
+      if (!mounted) return;
       setState(() {
         _error =
             rate ? 'auth_magic_resend_cooldown'.tr : 'auth_magic_send_error'.tr;

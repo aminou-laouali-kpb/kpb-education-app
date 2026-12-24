@@ -12,6 +12,26 @@ import { Injectable, Logger } from '@nestjs/common';
  */
 export const MAIL_REQUEST_TIMEOUT_MS = 10_000;
 
+/**
+ * Expéditeur de secours. Resend n'accepte que ses domaines vérifiés :
+ * `kpbeducation.com` l'est, `kpbeducation.cloud` ne l'est pas (relevé le
+ * 24/12/2026).
+ */
+const DEFAULT_MAIL_FROM = 'KPB Education <no-reply@kpbeducation.com>';
+
+/** Raison donnée par le fournisseur : courte, et sans adresse e-mail. */
+async function failureReason(response: Response): Promise<string> {
+  try {
+    return (await response.text())
+      .replace(/[^\s"'<>]+@[^\s"'<>]+/g, '<e-mail>')
+      .replace(/\s+/g, ' ')
+      .trim()
+      .slice(0, 300);
+  } catch {
+    return '(corps illisible)';
+  }
+}
+
 @Injectable()
 export class CampaignMailService {
   private readonly logger = new Logger(CampaignMailService.name);
@@ -30,10 +50,12 @@ export class CampaignMailService {
     const resendKey = process.env.RESEND_API_KEY?.trim();
     if (!resendKey) return false;
 
+    // `||` et non `??` : Compose transmet une variable absente comme une
+    // chaîne vide, et un expéditeur vide est refusé (422).
     const from =
-      process.env.KPB_CAMPAIGN_MAIL_FROM?.trim() ??
-      process.env.KPB_MAGIC_LINK_FROM?.trim() ??
-      'KPB Education <noreply@kpbeducation.cloud>';
+      process.env.KPB_CAMPAIGN_MAIL_FROM?.trim() ||
+      process.env.KPB_MAGIC_LINK_FROM?.trim() ||
+      DEFAULT_MAIL_FROM;
 
     const replyTo = options?.replyTo?.trim();
     const payload: Record<string, unknown> = {
@@ -60,7 +82,8 @@ export class CampaignMailService {
       });
       if (!response.ok) {
         this.logger.error(
-          `Campaign email provider failed with status ${response.status}.`,
+          `Campaign email provider failed with status ${response.status}: ` +
+            (await failureReason(response)),
         );
         return false;
       }

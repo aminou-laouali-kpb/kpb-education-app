@@ -1,7 +1,9 @@
 import {
+  Logger,
   ServiceUnavailableException,
   UnprocessableEntityException,
 } from '@nestjs/common';
+import { createServer, Socket, type AddressInfo } from 'node:net';
 
 import {
   AntivirusService,
@@ -184,5 +186,63 @@ describe('AntivirusService.selfTest', () => {
       throw new TypeError('socket explosé');
     });
     await expect(service.selfTest()).resolves.toBe(false);
+  });
+});
+
+describe('AntivirusService face à un vrai port clamd', () => {
+  const names = ['CLAMAV_HOST', 'CLAMAV_PORT', 'CLAMAV_TIMEOUT_MS'] as const;
+  const saved = names.map((name) => [name, process.env[name]] as const);
+
+  afterEach(() => {
+    for (const [name, value] of saved) {
+      if (value === undefined) delete process.env[name];
+      else process.env[name] = value;
+    }
+    jest.restoreAllMocks();
+  });
+
+  /** Un clamd local qui rend toujours [verdict]. */
+  async function withClamd(
+    verdict: string,
+    run: (service: AntivirusService) => Promise<void>,
+  ) {
+    const server = createServer((socket) => {
+      socket.on('error', () => undefined);
+      socket.once('data', () => socket.write(`${verdict}\0`));
+    });
+    await new Promise<void>((done) => server.listen(0, '127.0.0.1', done));
+    process.env.CLAMAV_HOST = '127.0.0.1';
+    process.env.CLAMAV_PORT = String((server.address() as AddressInfo).port);
+    try {
+      await run(new AntivirusService());
+    } finally {
+      await new Promise((done) => server.close(done));
+    }
+  }
+
+  // Compose transmet `CLAMAV_TIMEOUT_MS` absent comme une chaîne vide, et
+  // `Number('')` vaut 0 : en production, l'analyse n'avait AUCUN délai.
+  it('variable vide : garde les 30 s prévues', async () => {
+    process.env.CLAMAV_TIMEOUT_MS = '';
+    const setTimeoutSpy = jest.spyOn(Socket.prototype, 'setTimeout');
+    await withClamd('stream: OK', (service) =>
+      service.assertClean(Buffer.from('x'), 'doc.pdf'),
+    );
+    expect(setTimeoutSpy.mock.calls.map(([ms]) => ms)).toContain(30_000);
+  });
+
+  // L'autotest envoie un faux virus : son rejet se lisait au journal comme un
+  // fichier d'élève infecté.
+  it('l’autotest réussi ne signale aucun fichier rejeté', async () => {
+    const warn = jest.spyOn(Logger.prototype, 'warn').mockImplementation();
+    await withClamd('stream: Eicar-Test-Signature FOUND', async (service) => {
+      expect(await service.selfTest()).toBe(true);
+      expect(warn).not.toHaveBeenCalled();
+
+      await expect(
+        service.assertClean(Buffer.from('x'), 'doc.pdf'),
+      ).rejects.toBeInstanceOf(InfectedFileError);
+      expect(warn).toHaveBeenCalledTimes(1);
+    });
   });
 });

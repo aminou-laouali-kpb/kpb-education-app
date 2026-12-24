@@ -1,5 +1,7 @@
+import { Logger } from '@nestjs/common';
+
 import { PrismaService } from '../prisma/prisma.service';
-import { MauticService } from './mautic.service';
+import { MauticService, MauticUnavailableError } from './mautic.service';
 import { NewsletterSyncService } from './newsletter-sync.service';
 
 const PROFILE = {
@@ -128,6 +130,62 @@ describe('NewsletterSyncService', () => {
 
     expect(result).toEqual({ pending: 1, synced: 1 });
     expect(syncCalls).toHaveLength(1);
+  });
+
+  describe('balayage de plusieurs profils', () => {
+    const lines: string[] = [];
+
+    beforeEach(() => {
+      lines.length = 0;
+      const record = (message: unknown) => void lines.push(String(message));
+      jest.spyOn(Logger.prototype, 'warn').mockImplementation(record);
+      jest.spyOn(Logger.prototype, 'error').mockImplementation(record);
+    });
+    afterEach(() => jest.restoreAllMocks());
+
+    function sweep(syncContact: jest.Mock) {
+      const client = {
+        userProfile: {
+          findMany: async () => [{ id: 'p1' }, { id: 'p2' }, { id: 'p3' }],
+          findUnique: async ({ where }: { where: { id: string } }) => ({
+            ...PROFILE,
+            id: where.id,
+          }),
+          update: async () => null,
+        },
+      };
+      return new NewsletterSyncService(
+        {
+          isEnabled: true,
+          execute: async (fn: (c: unknown) => unknown) => fn(client),
+        } as unknown as PrismaService,
+        { isConfigured: true, syncContact } as unknown as MauticService,
+      ).syncPending();
+    }
+
+    // Du 12 au 24/12/2026 : 108 978 lignes, une par profil tous les quarts
+    // d'heure, pour une seule et même panne.
+    it('Mautic hors service : s’arrête et n’écrit qu’une ligne', async () => {
+      const syncContact = jest
+        .fn()
+        .mockRejectedValue(new MauticUnavailableError('302 → /installer'));
+
+      expect(await sweep(syncContact)).toEqual({ pending: 3, synced: 0 });
+      expect(syncContact).toHaveBeenCalledTimes(1);
+      expect(lines).toHaveLength(1);
+      expect(lines[0]).toContain('302 → /installer');
+    });
+
+    it('un seul contact refusé ne bloque pas les suivants', async () => {
+      const syncContact = jest
+        .fn()
+        .mockRejectedValueOnce(new Error('status 400'))
+        .mockResolvedValue(undefined);
+
+      expect(await sweep(syncContact)).toEqual({ pending: 3, synced: 2 });
+      expect(lines).toHaveLength(1);
+      expect(lines[0]).toContain('p1');
+    });
   });
 
   it('forgetContact deletes a synced contact on account deletion (opt-in)', async () => {

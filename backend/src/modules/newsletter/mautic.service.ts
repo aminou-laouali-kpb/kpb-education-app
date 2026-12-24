@@ -25,6 +25,12 @@ export interface MauticContactInput {
   preferredLanguage?: string | null;
 }
 
+/**
+ * Mautic ne répond pas comme une API : le contact envoyé n'y est pour rien, et
+ * le suivant échouerait pareil. Le balayage s'arrête au lieu d'insister.
+ */
+export class MauticUnavailableError extends Error {}
+
 @Injectable()
 export class MauticService {
   private readonly logger = new Logger(MauticService.name);
@@ -209,7 +215,7 @@ export class MauticService {
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 10_000);
     try {
-      const response = await fetch(`${this.baseUrl}${path}`, {
+      const response = await this.fetchApi(path, operation, {
         method: options?.method ?? 'POST',
         headers: {
           'content-type': 'application/json; charset=utf-8',
@@ -219,13 +225,55 @@ export class MauticService {
         signal: controller.signal,
       });
       if (!response.ok) {
-        throw new Error(
-          `Mautic ${operation} failed with status ${response.status}.`,
+        const message = `Mautic ${operation} failed with status ${response.status}.`;
+        // 401 et 403 : identifiants refusés ou API coupée. 502 à 504 : le
+        // conteneur ne répond pas. Un 500 peut tenir au seul contact envoyé.
+        throw [401, 403, 502, 503, 504].includes(response.status)
+          ? new MauticUnavailableError(message)
+          : new Error(message);
+      }
+      try {
+        return (await response.json()) as unknown;
+      } catch {
+        throw new MauticUnavailableError(
+          `Mautic ${operation} did not answer with JSON.`,
         );
       }
-      return (await response.json()) as unknown;
     } finally {
       clearTimeout(timeout);
     }
+  }
+
+  /**
+   * `fetch`, sans suivre les redirections. Un Mautic qui a perdu sa
+   * configuration renvoie tout vers son installeur : la page HTML arrivait en
+   * 200 et l'échec se lisait « Unexpected token '<' », sans rien dire de la
+   * panne (du 21/08 au 24/12/2026).
+   */
+  private async fetchApi(
+    path: string,
+    operation: string,
+    init: RequestInit,
+  ): Promise<Response> {
+    let response: Response;
+    try {
+      response = await fetch(`${this.baseUrl}${path}`, {
+        ...init,
+        redirect: 'manual',
+      });
+    } catch (error) {
+      throw new MauticUnavailableError(
+        `Mautic ${operation} got no answer (${
+          error instanceof Error ? error.message : 'unknown error'
+        }).`,
+      );
+    }
+    if (response.status >= 300 && response.status < 400) {
+      throw new MauticUnavailableError(
+        `Mautic ${operation} was redirected (${response.status}) to ` +
+          `${response.headers.get('location') ?? 'an unknown address'}.`,
+      );
+    }
+    return response;
   }
 }

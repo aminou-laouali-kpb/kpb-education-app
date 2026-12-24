@@ -82,7 +82,16 @@ export class OneSignalSenderService {
             `${attempt.body}`,
         );
         return false;
-      case 'provider_errors':
+      case 'provider_errors': {
+        // « Personne à joindre » arrive aussi par cette charge : c'est le même
+        // cas que `zero_recipients` plus bas, pas une panne.
+        const { status, reason } = providerErrorsResult(attempt.errors);
+        if (status === 'no_device') {
+          this.logger.warn(
+            `OneSignal has no reachable device for user ${userId} (${reason}).`,
+          );
+          return false;
+        }
         // La charge `errors` est le SEUL endroit où OneSignal dit pourquoi il
         // refuse. Elle était désérialisée puis jetée : le 04/09/2026, la
         // campagne « Rentree Decalee » a trouvé 2 destinataires et n'en a
@@ -97,6 +106,7 @@ export class OneSignalSenderService {
           `OneSignal send returned provider errors: ${truncate(JSON.stringify(attempt.errors))}`,
         );
         return false;
+      }
       case 'zero_recipients':
         // « Personne à notifier » n'est PAS un succès. Le commentaire précédent
         // annonçait vouloir distinguer ce cas, puis rendait `true` quand même —
