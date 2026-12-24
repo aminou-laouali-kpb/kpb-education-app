@@ -38,6 +38,25 @@ void main() {
     expect(find.byType(NotificationsScreen), findsOneWidget);
   });
 
+  // Une lettre décorative ou un émoji occupe deux unités UTF-16 : l'initiale
+  // n'en prenait que la moitié, et l'écran ne s'affichait plus.
+  testWidgets('un nom en lettres décoratives s\'affiche', (tester) async {
+    await tester.binding.setSurfaceSize(const Size(1440, 4000));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+    await pumpTestApp(
+      tester,
+      child: const ProfileScreen(),
+      initialSnapshot: AppSnapshot(
+        localeCode: 'fr',
+        hasCompletedOnboarding: true,
+        profile: createTestProfile(fullName: '𝓐𝓶𝓲𝓷𝓪 𝓑𝓪'),
+      ),
+    );
+
+    expect(tester.takeException(), isNull);
+    expect(find.text('𝓐𝓑'), findsOneWidget);
+  });
+
   // Audit build 57, n° 4 : la tuile proposait le programme rémunéré, coupé
   // exprès, à tout élève (mineurs compris).
   testWidgets('pas de tuile « Espace ambassadeur » programme rémunéré fermé',

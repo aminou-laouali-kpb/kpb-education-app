@@ -38,13 +38,17 @@ class _AuthWelcomeScreenState extends State<AuthWelcomeScreen> {
   // the success event carries the accurate method (KPB-158).
   String _pendingMethod = 'email';
 
+  /// Vrai entre l'ouverture de la page Google et le retour dans l'app.
+  bool _awaitingGoogle = false;
+
   @override
   void initState() {
     super.initState();
     // Google OAuth (and a clicked magic link) return via deep link; complete
     // navigation when the session is established.
-    _authSub = _authService.onAuthStateChange.listen((state) async {
+    _authSub = listenToAuthState(_authService.onAuthStateChange, (state) async {
       if (state.event != AuthChangeEvent.signedIn || !mounted) return;
+      _awaitingGoogle = false;
       setState(() => _finishingAuth = true);
       try {
         // The redirect lands in the app while the browser that showed the
@@ -59,7 +63,20 @@ class _AuthWelcomeScreenState extends State<AuthWelcomeScreen> {
       } finally {
         if (mounted) setState(() => _finishingAuth = false);
       }
-    });
+    }, onError: (_) => unawaited(_onGoogleReturnFailed()));
+  }
+
+  /// Au retour de Google, l'app échange le code reçu contre une session. Sans
+  /// réseau à cet instant, l'écran restait muet : l'élève ne savait pas que sa
+  /// connexion avait échoué.
+  Future<void> _onGoogleReturnFailed() async {
+    if (!_awaitingGoogle) return;
+    _awaitingGoogle = false;
+    unawaited(AnalyticsService.instance
+        .logAuthFailed(method: 'google', reason: 'oauth_error'));
+    await _authService.dismissAuthWebView();
+    if (!mounted) return;
+    KpbToast.error('auth_google_error'.tr, context: context);
   }
 
   @override
@@ -70,10 +87,12 @@ class _AuthWelcomeScreenState extends State<AuthWelcomeScreen> {
 
   Future<void> _signInWithGoogle() async {
     _pendingMethod = 'google';
+    _awaitingGoogle = true;
     setState(() => _googleLoading = true);
     try {
       await _authService.signInWithGoogle();
     } catch (_) {
+      _awaitingGoogle = false;
       unawaited(AnalyticsService.instance
           .logAuthFailed(method: 'google', reason: 'oauth_error'));
       if (mounted) {

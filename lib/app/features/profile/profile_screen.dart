@@ -308,10 +308,13 @@ String _initials(String fullName) {
   final parts =
       fullName.trim().split(RegExp(r'\s+')).where((p) => p.isNotEmpty);
   final list = parts.toList();
+  // `characters.first`, pas `[0]` : la moitié d'une lettre décorative ou d'un
+  // émoji fait échouer l'affichage du texte.
   if (list.length >= 2) {
-    return '${list[0][0]}${list[1][0]}'.toUpperCase();
-  } else if (list.isNotEmpty && list[0].isNotEmpty) {
-    return list[0][0].toUpperCase();
+    return '${list[0].characters.first}${list[1].characters.first}'
+        .toUpperCase();
+  } else if (list.isNotEmpty) {
+    return list[0].characters.first.toUpperCase();
   }
   return '?';
 }

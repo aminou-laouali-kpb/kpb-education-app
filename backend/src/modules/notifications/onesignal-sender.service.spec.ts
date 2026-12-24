@@ -98,6 +98,20 @@ describe('OneSignalSenderService', () => {
     expect(warns.join(' ')).toContain('0 device');
   });
 
+  // 349 lignes ERROR en douze jours pour des élèves sans appareil joignable :
+  // rien n'était en panne, et les vraies erreurs s'y perdaient.
+  it.each([
+    [['All included players are not subscribed'], 'not_subscribed'],
+    [{ invalid_aliases: { external_id: ['u1'] } }, 'invalid_aliases'],
+  ])('élève sans appareil joignable : avertit, sans erreur (%j)', async (payload, reason) => {
+    mockFetch(async () => jsonResponse({ errors: payload }));
+    await expect(
+      new OneSignalSenderService().sendToUser('u1', 't', 'b'),
+    ).resolves.toBe(false);
+    expect(errors).toHaveLength(0);
+    expect(warns.join(' ')).toContain(reason);
+  });
+
   it('nomme le motif quand la requête elle-même échoue', async () => {
     mockFetch(async () => {
       const e = new Error('The operation was aborted');

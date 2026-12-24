@@ -26,7 +26,7 @@ class _MessageBubble extends StatelessWidget {
               backgroundColor: KpbColors.actionPrimarySoft,
               child: Text(
                 msg.senderName.isNotEmpty
-                    ? msg.senderName[0].toUpperCase()
+                    ? msg.senderName.characters.first.toUpperCase()
                     : 'K',
                 style: const TextStyle(
                   color: KpbColors.actionPrimary,

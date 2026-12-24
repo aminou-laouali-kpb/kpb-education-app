@@ -76,11 +76,13 @@ const Key homeGreetingSlotKey = ValueKey('home_greeting_slot');
 /// single-token `fullName` scaling the greeting into illegibility.
 const int _kGreetingFirstNameMaxChars = 18;
 
-/// First token of the display name, defensively capped.
+/// First token of the display name, defensively capped. On compte en
+/// caractères affichés : couper une lettre décorative (« 𝓐 ») ou un émoji en
+/// deux fait échouer l'affichage du texte.
 String _greetingFirstName(String? fullName) {
-  final first = (fullName ?? '').trim().split(RegExp(r'\s+')).first;
-  if (first.length <= _kGreetingFirstNameMaxChars) return first;
-  return '${first.substring(0, _kGreetingFirstNameMaxChars - 1)}…';
+  final first = (fullName ?? '').trim().split(RegExp(r'\s+')).first.characters;
+  if (first.length <= _kGreetingFirstNameMaxChars) return first.string;
+  return '${first.take(_kGreetingFirstNameMaxChars - 1)}…';
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
