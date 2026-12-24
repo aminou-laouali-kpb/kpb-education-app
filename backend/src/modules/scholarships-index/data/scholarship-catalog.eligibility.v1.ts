@@ -205,6 +205,36 @@ export const EU_COUNTRY_CODES: readonly string[] = [
   'pol', 'prt', 'rou', 'svk', 'svn', 'esp', 'swe',
 ];
 
+/**
+ * Stipendium Hungaricum : les organismes d'envoi de l'appel licence-master
+ * 2027–2028, § 2.1 « For full time programmes, students can apply from the
+ * following Sending Partners », version du portail mise à jour le 22/12/2026
+ * (elle ajoute le Ghana et la Tunisie). Relevée le 24/12/2026 sur
+ * apply.stipendiumhungaricum.hu/contents/content/18-call-applications---babsc-mamsc
+ *
+ * La liste est COMPLÈTE, et pas seulement africaine : `include` refuse tout ce
+ * qui n'y est pas. Le texte de la fiche ne recopie que l'Afrique. Écarts
+ * voulus : le Mali est absent de l'appel mais présent dans l'annuaire officiel
+ * des organismes d'envoi (à confirmer) ; le Kosovo est cité par l'appel mais
+ * n'est pas un pays de l'application. À relire à chaque nouvel appel.
+ */
+export const STIPENDIUM_HUNGARICUM_PARTNER_CODES_2027: readonly string[] = [
+  // Afrique (30)
+  'dza', 'ago', 'bwa', 'bfa', 'bdi', 'cpv', 'tcd', 'cod', 'egy', 'gnq',
+  'eri', 'eth', 'gmb', 'gha', 'gnb', 'ken', 'lbr', 'lby', 'mdg', 'mar',
+  'mus', 'moz', 'nga', 'rwa', 'syc', 'sle', 'sdn', 'tza', 'tun', 'uga',
+  // Amériques (dont les États éligibles du Secrétariat ibéro-américain)
+  'arg', 'blz', 'bol', 'bra', 'chl', 'col', 'cri', 'cub', 'dom', 'ecu',
+  'slv', 'hnd', 'lca', 'mex', 'pan', 'pry', 'per', 'ury', 'ven',
+  // Asie, Moyen-Orient et Pacifique
+  'are', 'arm', 'aze', 'bgd', 'bhr', 'brn', 'chn', 'geo', 'idn', 'ind',
+  'irn', 'irq', 'isr', 'jor', 'jpn', 'kaz', 'kgz', 'khm', 'kor', 'lao',
+  'lbn', 'lka', 'mdv', 'mhl', 'mng', 'mys', 'omn', 'pak', 'phl', 'pse',
+  'sgp', 'syr', 'tha', 'tjk', 'tkm', 'twn', 'uzb', 'vnm', 'yem',
+  // Europe et Turquie
+  'alb', 'bih', 'blr', 'mda', 'mkd', 'mne', 'rus', 'srb', 'tur', 'ukr',
+];
+
 // ── Brouillons, fiche par fiche ─────────────────────────────────────────────
 
 export const STRUCTURED_ELIGIBILITY_V1: Readonly<Record<string, EligibilityDraft>> = {
@@ -281,14 +311,18 @@ export const STRUCTURED_ELIGIBILITY_V1: Readonly<Record<string, EligibilityDraft
       condition('pas-deja-inscrit-en-turquie', 3),
     ],
   },
+  // L0 : « Applicants with citizenship different from the sending country » sont
+  // refusés, sans exception — dure. L1 : la danse échappe à la règle des 18 ans
+  // — souple. L4 : la nomination dépend du pays, le test ne la connaît pas.
   stipendium_hungaricum_2027_forecast: {
     fieldsScope: 'unknown',
     criteria: [
-      condition('partenaire-d-envoi', 0),
-      note('diplome-requis-par-niveau', 1),
-      condition('exigences-etablissement', 2),
-      note('nomination-partenaire', 3),
-      condition('examen-entree-56-sur-100', 4),
+      nationality('citoyen-pays-partenaire', 0, 'include', [...STIPENDIUM_HUNGARICUM_PARTNER_CODES_2027]),
+      age('age-18-au-31-aout-2027', 1, { min: 18, maxInclusive: true, asOf: on('2027-08-31') }, 'soft'),
+      note('diplome-requis-par-niveau', 2),
+      condition('exigences-etablissement', 3),
+      condition('nomination-organisme-d-envoi', 4),
+      condition('examen-entree-56-sur-100', 5),
     ],
   },
   // L0 « hors Union européenne » : la règle « n'importe laquelle » exclurait

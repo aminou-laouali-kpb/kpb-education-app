@@ -174,18 +174,29 @@ aucune formation OMNES n'est sans rentrée à venir : l'ancienne liste
 `omnes-formations-sans-rentree-2027.md` est remplacée par celle des offres
 reconduites à faire confirmer, `docs/omnes-rentrees-reconduites-2027.md`.
 
-## Libellé « prochaine rentrée » des pays
+## Textes des fiches pays (dont « prochaine rentrée »)
 
-`nextIntakeLabelFr/En` de `backend/src/modules/countries/data/m5-countries.seed.ts`
-(« Septembre 2027 » pour la France, l'Allemagne, le Maroc, la Turquie, les
-Émirats et l'Espagne depuis la reconduction : « Septembre 2026 » est passé) ne passe en base que par
-`npm run seed:countries-m5`, qui RÉÉCRIT chaque pays (`upsert` avec mise à
-jour) — corrections de l'admin comprises. `seed:omnes` ne crée la France que
-si elle manque (`update` vide) et aucune opération `vps-ops` ne lance
-`seed:countries-m5` : modifier le fichier ne touche pas la production, où le
-libellé reste « Septembre 2026 ». L'app masque déjà un libellé passé
-(`upcomingIntakeText`) : la carte pays n'annonce rien plutôt qu'une date
-fausse. Aucun écran de l'admin n'édite ce champ ; l'aligner en production
-(mise à jour ciblée, ou `seed:countries-m5` en connaissance de cause) est une
-décision du propriétaire (À VALIDER). Les États-Unis (« Septembre 2026 ») ne
-sont pas touchés ici : chantier Canada / États-Unis en cours.
+Les textes vivent dans `backend/src/modules/countries/data/m5-countries.seed.ts`
+(10 pays) et `senegal.seed.ts`. Modifier ces fichiers ne touche pas la
+production : `seed:countries-m5`, `seed:catalogue-unique` et `seed:omnes` ne
+créent que les pays manquants (`update` vide) et sont refusés en production sur
+une base déjà remplie. Aucun écran de l'admin n'édite ces champs.
+
+Pour porter une correction en base, sans nouvelle version de l'app :
+
+1. corriger le texte dans le seed, avec `lastVerifiedAt` et `sourceUrl` ;
+2. décrire l'ancien texte servi dans un relevé daté (modèle :
+   `data/country-copy.served-2026-12-24.ts`), qui sert de garde ; les textes du
+   quiz d'éligibilité y ont leur propre table (`QUIZ_SERVIS_…`) ;
+3. déployer, puis lancer `vps-ops` → `fix-country-copy`, d'abord avec
+   `dry_run` coché. La sortie compte, par pays, les champs réécrits, déjà à
+   jour, et gardés parce qu'ils ont été retouchés dans l'admin. Rejouable : 0.
+
+Les faits qui vont bouger, avec leur date, sont à la fin de
+`docs/country-copy-sources-2026-12-24.md` (« Dates à surveiller »). Exemple : la
+rentrée des Émirats, « Mars 2027 », est à remplacer fin mars.
+
+L'app masque un libellé de rentrée passé (`upcomingIntakeText`) : la carte pays
+n'annonce rien plutôt qu'une date fausse. Les étapes (`howItWorks*`) se séparent
+par « · » : une flèche « → » s'affiche en un seul bloc, et un numéro écrit dans
+le texte double celui que l'app dessine.

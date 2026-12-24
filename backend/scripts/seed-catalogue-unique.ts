@@ -33,6 +33,7 @@ import {
   catalogueUniqueInstitutions,
   catalogueUniquePrograms,
 } from '../src/common/data/catalogue-unique.seed';
+import { SENEGAL_COUNTRY } from '../src/modules/countries/data/senegal.seed';
 import { ORIENTATION_FIELDS } from '../src/modules/orientation/orientation-fields.data';
 
 // Le conteneur API n'embarque pas de `.env` (Compose fournit DATABASE_URL) :
@@ -52,65 +53,6 @@ const COUNTRY_ID_REMAP: Record<string, string> = {
   uk: 'gbr',
 };
 const canonicalCountryId = (id: string): string => COUNTRY_ID_REMAP[id] ?? id;
-
-// Senegal — authored locally (FR primary). Refine marketing copy as needed.
-const SENEGAL = {
-  code: 'SN',
-  flagEmoji: '🇸🇳',
-  nameFr: 'Sénégal',
-  nameEn: 'Senegal',
-  taglineFr: 'Étudier près de chez soi, dans un hub francophone en pleine croissance',
-  taglineEn: 'Study close to home, in a fast-growing Francophone hub',
-  nextIntakeLabelFr: 'Rentrée septembre 2026',
-  nextIntakeLabelEn: 'September 2026 intake',
-  mainLanguageFr: 'Français',
-  mainLanguageEn: 'French',
-  whyStudyFr:
-    "Le Sénégal abrite un secteur privé de l'enseignement supérieur dynamique, surtout à Dakar, avec des écoles de management, de technologie et de communication reconnues dans la sous-région.",
-  whyStudyEn:
-    'Senegal has a dynamic private higher-education sector, especially in Dakar, with management, technology and communication schools well known across the region.',
-  marketingDescriptionFr:
-    "Une option d'études de qualité, proche culturellement et financièrement accessible, idéale pour démarrer un parcours avant une éventuelle mobilité internationale.",
-  marketingDescriptionEn:
-    'A quality study option that is culturally close and financially accessible — ideal to start a path before a possible international move.',
-  whyStudyBulletsFr: [
-    'Proximité géographique et culturelle',
-    'Frais de scolarité abordables en zone XOF',
-    'Écoles privées orientées employabilité',
-  ],
-  whyStudyBulletsEn: [
-    'Geographic and cultural proximity',
-    'Affordable tuition in the XOF zone',
-    'Employability-focused private schools',
-  ],
-  costsOverviewFr:
-    'Frais de scolarité et coût de la vie nettement inférieurs aux destinations européennes ou nord-américaines.',
-  costsOverviewEn:
-    'Tuition and living costs are well below European or North American destinations.',
-  languageSectionFr: 'Enseignement majoritairement en français ; quelques programmes en anglais.',
-  languageSectionEn: 'Teaching is mostly in French; a few programs are in English.',
-  partnerSchoolsFr: '',
-  partnerSchoolsEn: '',
-  scholarshipsSectionFr: 'Bourses et facilités de paiement selon les établissements (à confirmer).',
-  scholarshipsSectionEn: 'Scholarships and payment plans vary by institution (to be confirmed).',
-  whatsAppPrefillFr:
-    'Bonjour KPB Education, je souhaite être accompagné(e) pour étudier au Sénégal.',
-  whatsAppPrefillEn:
-    'Hello KPB Education, I would like guidance to study in Senegal.',
-  tuitionRangeFr: '800 000 – 2 500 000 XOF/an (indicatif)',
-  tuitionRangeEn: 'XOF 800,000 – 2,500,000/yr (indicative)',
-  livingCostRangeFr: '100 000 – 250 000 XOF/mois (indicatif)',
-  livingCostRangeEn: 'XOF 100,000 – 250,000/month (indicative)',
-  visaOverviewFr:
-    "Pas de visa étudiant requis pour les ressortissants de la CEDEAO ; titre de séjour selon la nationalité.",
-  visaOverviewEn:
-    'No student visa required for ECOWAS nationals; residence permit depending on nationality.',
-  admissionDifficultyFr: 'Accessible (dossier + niveau requis selon le programme)',
-  admissionDifficultyEn: 'Accessible (application + program-specific requirements)',
-  popularFieldIds: ['d02', 'd01', 'd06'],
-  displayOrder: 50,
-  isActive: true,
-};
 
 type SeedClient = Pick<
   PrismaClient,
@@ -170,7 +112,7 @@ export async function seedCatalogueUnique(prisma: SeedClient): Promise<boolean> 
   await prisma.country.upsert({
     where: { id: 'senegal' },
     update: {},
-    create: { id: 'senegal', ...SENEGAL },
+    create: { id: 'senegal', ...SENEGAL_COUNTRY },
   });
 
   // 3) Institutions (countryId remapped to the canonical M5 ISO id), créées

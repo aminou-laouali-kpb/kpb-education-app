@@ -144,7 +144,8 @@ describe('scholarships-catalog CLI', () => {
     // 30/11 à 18:30 UTC depuis la relecture mensuelle du même jour (dernière
     // lecture à 18:14 ; UP Mastercard, non relue, périme le 01/12 mais est déjà
     // `closed`). ETH ESOP a clos le 30/11 à 10:59 UTC.
-    const now = new Date('2026-12-04T08:00:00.000Z');
+    // 24/12 depuis la relecture de Stipendium Hungaricum, passée `open`.
+    const now = new Date('2026-12-24T23:00:00.000Z');
 
     // POURQUOI CES CHIFFRES ONT CHANGÉ LE 20/08/2026 — 31 → 30 et 11 → 10.
     //
@@ -206,14 +207,16 @@ describe('scholarships-catalog CLI', () => {
     // 12 depuis le 06/11 : Open Doors Russie, confirmée, est close ;
     // 11 depuis le 07/11 : UofT Pearson, confirmée, est close ;
     // 11 encore le 30/11 : ETH ESOP, confirmée, est close, et UWC Tanzanie
-    // publie ses dates 2027 (confirmée).
-    it('publishes only the 11 confirmed-date records under --confirmed-only', () => {
+    // publie ses dates 2027 (confirmée) ;
+    // 12 depuis le 24/12 : Stipendium Hungaricum est ouvert, dates fermes.
+    it('publishes only the 12 confirmed-date records under --confirmed-only', () => {
       const published = SCHOLARSHIP_CATALOG_V1.records
         .map((_, index) => decidePublication(rowFromRecord(index), now, true))
         .filter((item) => item.publish);
 
-      expect(published).toHaveLength(11);
+      expect(published).toHaveLength(12);
       expect(published.every((item) => item.confidence === 'confirmed')).toBe(true);
+      expect(published.map((item) => item.id)).toContain('stipendium_hungaricum_2027_forecast');
       expect(published.map((item) => item.id)).not.toContain('mccall_macbain_2027');
     });
 

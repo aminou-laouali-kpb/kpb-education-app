@@ -234,9 +234,11 @@ describe('personas — catalogue 1.5.0 au 13/10/2026 (critères tamponnés pour 
       // Heydar Aliyev : 70/100 demandés, tranche 12-14 sur 20 en dessous —
       // tient à l'élève aussi (6e → 9e).
       'heydar_aliyev_grant_2027_forecast to_verify',
-      // Six fiches partielles ex æquo : la clôture la plus proche (15/01/2027)
-      // passe devant ; ALU (18/06/2027) sort des 10.
-      'stipendium_hungaricum_2027_forecast to_verify',
+      // Cinq fiches partielles ex æquo : la clôture la plus proche (York,
+      // 27/01/2027) passe devant ; ALU (18/06/2027) sort des 10. C'était
+      // Stipendium Hungaricum jusqu'au 24/12/2026 : l'appel publié ne cite pas
+      // le Niger parmi les pays partenaires (exclusion vérifiée plus bas).
+      'york_pise_2027_forecast to_verify',
     ]);
     expect(result.beyondTen).toEqual([
       'alu_scholarship_2027',
@@ -244,7 +246,9 @@ describe('personas — catalogue 1.5.0 au 13/10/2026 (critères tamponnés pour 
       'kazakhstan_foreign_students_2027_forecast',
       'romania_mfa_scholarship_2027_forecast',
       'turkiye_isdb_joint_2027_forecast',
-      'york_pise_2027_forecast',
+    ]);
+    expect(result.excluded.stipendium_hungaricum_2027_forecast).toEqual([
+      'nationality_not_listed:citoyen-pays-partenaire',
     ]);
     expect(result.excluded.uwc_kenya_entry_2027).toEqual([
       'level_other',
@@ -261,6 +265,7 @@ describe('personas — catalogue 1.5.0 au 13/10/2026 (critères tamponnés pour 
       'gates_cambridge_2027',
       'jj_wbgsp_2027_forecast',
       'si_global_professionals_2027_forecast',
+      'stipendium_hungaricum_2027_forecast',
       'uct_international_refugee_2027',
       'uwc_burkina_faso_2027_forecast',
       'uwc_kenya_entry_2027',
@@ -314,8 +319,11 @@ describe('personas — catalogue 1.5.0 au 13/10/2026 (critères tamponnés pour 
       'kazakhstan_foreign_students_2027_forecast',
       'open_doors_russia_2027',
       'romania_mfa_scholarship_2027_forecast',
-      'stipendium_hungaricum_2027_forecast',
       'turkiye_isdb_joint_2027_forecast',
+    ]);
+    // Stipendium Hungaricum : le Sénégal n'est pas dans l'appel 2027–2028.
+    expect(result.excluded.stipendium_hungaricum_2027_forecast).toEqual([
+      'nationality_not_listed:citoyen-pays-partenaire',
     ]);
     // Australia Awards : cinq ans d'expérience exigés, 36 mois au plus ici.
     expect(result.excluded.australia_awards_africa_2028_forecast).toEqual([
@@ -323,7 +331,8 @@ describe('personas — catalogue 1.5.0 au 13/10/2026 (critères tamponnés pour 
     ]);
     // Chevening ABSENTE (clôture du 06/10/2026), pas « exclue ».
     expect(result.excluded).not.toHaveProperty('chevening_2027');
-    expect(Object.keys(result.excluded)).toHaveLength(11);
+    // 12 et non plus 11 depuis le 24/12/2026 : Stipendium Hungaricum.
+    expect(Object.keys(result.excluded)).toHaveLength(12);
   });
 
   it('Camerounais, 31 ans, vise un Master', () => {
@@ -371,7 +380,41 @@ describe('personas — catalogue 1.5.0 au 13/10/2026 (critères tamponnés pour 
     expect(result.excluded).not.toHaveProperty('schwarzman_scholars_2027');
     // Australia Awards n'est PAS exclue : 36-60 mois chevauche les 60 exigés.
     expect(result.beyondTen).toContain('australia_awards_africa_2028_forecast');
-    expect(Object.keys(result.excluded)).toHaveLength(12);
+    // 13 et non plus 12 depuis le 24/12/2026 : Stipendium Hungaricum, dont
+    // l'appel 2027–2028 ne cite pas le Cameroun.
+    expect(result.excluded.stipendium_hungaricum_2027_forecast).toEqual([
+      'nationality_not_listed:citoyen-pays-partenaire',
+    ]);
+    expect(Object.keys(result.excluded)).toHaveLength(13);
+  });
+
+  // La liste de l'appel tranche dans les DEUX sens. Sans ce contrôle, une
+  // liste vide ou mal codée écarterait tout le monde et les profils ci-dessus
+  // resteraient verts.
+  it('Stipendium Hungaricum : ouverte aux pays cités par l’appel, fermée aux autres', () => {
+    const verdict = (nationality: string) => {
+      const result = snapshot(
+        persona({
+          nationalities: [nationality],
+          residenceCode: 'sen',
+          birthDate: date('2004-05-10'),
+          highestDiploma: 'licence',
+          targetLevel: 'master',
+          englishLevel: 'b2',
+        }),
+      );
+      return result.excluded.stipendium_hungaricum_2027_forecast ?? 'proposée';
+    };
+    // Résider au Sénégal ne change rien : seule la citoyenneté compte.
+    for (const code of ['bfa', 'cpv', 'gmb', 'gha', 'gnb', 'lbr', 'nga', 'sle', 'tcd', 'cod', 'mar', 'tun', 'dza', 'rwa']) {
+      expect([code, verdict(code)]).toEqual([code, 'proposée']);
+    }
+    for (const code of ['ben', 'civ', 'gin', 'mli', 'mrt', 'ner', 'sen', 'tgo', 'cmr', 'gab', 'cog', 'caf']) {
+      expect([code, verdict(code)]).toEqual([
+        code,
+        ['nationality_not_listed:citoyen-pays-partenaire'],
+      ]);
+    }
   });
 
   it('Cible doctorat : Gates Cambridge seule', () => {

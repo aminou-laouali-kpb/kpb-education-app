@@ -1388,6 +1388,22 @@ case "$ACTION" in
     fi
     ;;
 
+  fix-country-copy)
+    # Textes des 11 fiches pays (relevé du 24/12/2026) : visa Graduate de
+    # 18 mois, visa national espagnol, ressources à prouver pour la France,
+    # rentrées passées, étapes affichées d'un seul bloc, et textes du quiz
+    # d'éligibilité. Ne réécrit QUE les
+    # champs encore à l'ancien texte servi (une retouche admin est gardée et
+    # listée). Script : backend/scripts/fix-country-copy.ts. Rejouable : « 0 ».
+    if [ "$DRY_RUN" != "false" ]; then
+      echo "── SIMULATION (rien n'est écrit) ──"
+      docker compose exec -T api npm run fix:country-copy
+    else
+      echo "── APPLICATION ──"
+      docker compose exec -T api npm run fix:country-copy -- --apply
+    fi
+    ;;
+
   fix-mundiapolis-levels)
     # Corrige les 4 niveaux hors référentiel écrits par l'import du 16/09.
     #

@@ -1,0 +1,91 @@
+{
+ "group": "G1",
+ "readAt": "2026-12-24T22:17:00Z",
+ "records": [
+  {
+   "catalogId": "stipendium_hungaricum_2027_forecast",
+   "verdict": "needs_changes",
+   "readAt": "2026-12-24T22:17:00Z",
+   "cycleToday": "Candidatures 2027-2028 OUVERTES depuis le 15/12/2026. L'avis du 22/12/2026 repousse la clôture du 15 janvier au 1er février 2027, 14 h (heure d'Europe centrale). L'organisme d'envoi de chaque pays peut fixer une autre date.",
+   "sources": [
+    {
+     "kind": "overview",
+     "url": "https://apply.stipendiumhungaricum.hu/",
+     "readVia": "direct",
+     "textFile": null,
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "« Stipendium Hungaricum application system is open! » (avis du 15/12/2026 sur la page d'accueil du portail).",
+     "replacementUrl": null,
+     "note": "Remplace stipendiumhungaricum.hu/about/, qui répond 404 : coupure annoncée du 23/12/2026 au 04/01/2027."
+    },
+    {
+     "kind": "cycle",
+     "url": "https://apply.stipendiumhungaricum.hu/news/new/142-application-deadline-extended-1-february-2027-important-updates-applicants",
+     "readVia": "direct",
+     "textFile": null,
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "« The application deadline for the 2027/2028 academic year has been extended to 1 February 2027, 2 p.m. (CET) »",
+     "replacementUrl": null,
+     "note": "Avis daté du 22/12/2026."
+    },
+    {
+     "kind": "eligibility",
+     "url": "https://apply.stipendiumhungaricum.hu/contents/content/18-call-applications---babsc-mamsc",
+     "readVia": "direct",
+     "textFile": null,
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "« Applicants can only apply through sending countries/territories of their nationality. » ; « Applicants born after 31 August 2009 (= applicants under 18 years old as of 31 August 2027 » ; liste des partenaires en section 2.1.",
+     "replacementUrl": null,
+     "note": "Absents de la liste : Bénin, Cameroun, Centrafrique, Congo, Côte d'Ivoire, Gabon, Guinée, Mauritanie, Niger, Sénégal, Togo. Mali : absent de l'appel mais présent dans l'annuaire des partenaires, non tranché."
+    },
+    {
+     "kind": "benefits",
+     "url": "https://apply.stipendiumhungaricum.hu/contents/content/18-call-applications---babsc-mamsc",
+     "readVia": "direct",
+     "textFile": null,
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "« free dormitory place (depending on institutional capacity) or a contribution of HUF 40,000/month (cca EUR 110) to accommodation costs for the whole duration of the scholarship period »",
+     "replacementUrl": null,
+     "note": "Allocation de 43 700 HUF par mois en licence et en master : montant inchangé."
+    },
+    {
+     "kind": "documents",
+     "url": "https://apply.stipendiumhungaricum.hu/contents/content/18-call-applications---babsc-mamsc",
+     "readVia": "direct",
+     "textFile": null,
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "« No missing document will be accepted if the declaration is not uploaded by 1 February 2027 » ; « upload the missing document(s) by 1 August 2027 at the latest » ; « students who take the course but fail to pass the exam will be reduced to 30,000 HUF/month » ; « we highly suggest not to apply through any agencies ».",
+     "replacementUrl": null,
+     "note": "Pièces à fournir après la clôture, cours de hongrois et candidature sans agence : relus le 25/12/2026."
+    },
+    {
+     "kind": "partners",
+     "url": "https://apply.stipendiumhungaricum.hu/contents/content/33-sending-partners",
+     "readVia": "direct",
+     "textFile": null,
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "Annuaire des organismes d'envoi, version du 22/12/2026.",
+     "replacementUrl": null,
+     "note": "Certaines fiches nationales portent encore le 15 janvier 2027 (exemple : Burundi)."
+    },
+    {
+     "kind": "rejected",
+     "url": "https://www.elte.hu/en/dstore/document/364793/BA_MA_OTM_Call_for_Applications_2027_28.pdf",
+     "readVia": "direct",
+     "textFile": null,
+     "readable": true,
+     "supportsClaims": false,
+     "evidence": "« by all applicants by 15 January 2027, 2 p.m. »",
+     "replacementUrl": "https://apply.stipendiumhungaricum.hu/contents/content/18-call-applications---babsc-mamsc",
+     "note": "Copie périmée de l'appel, hébergée par l'université ELTE (ancienne date, sans le Ghana ni la Tunisie) : ne pas la citer."
+    }
+   ]
+  }
+ ]
+}
