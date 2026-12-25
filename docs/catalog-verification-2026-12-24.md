@@ -109,7 +109,8 @@ propriétaire ne les a pas encore vus. Citations dans `G3.json`.
 - AUC, pièces et étape 3 : le dossier d'évaluation du besoin financier est
   obligatoire et n'y figure pas.
 
-**Ouvertures estimées déjà passées.** L'app affiche encore « Ouverture
-estimée » avec un mois écoulé pour Ashesi (septembre 2026), Brunei (décembre
-2026), DAAD EPOS (mai 2026), Erasmus Mundus (octobre 2026) et la Fondation
-Mastercard (août 2026). Non corrigé ici.
+**Ouvertures estimées déjà passées.** La liste et la fiche citent alors la
+clôture estimée. « Mes suivis » affiche encore « Ouverture estimée » avec un
+mois écoulé : Ashesi (septembre 2026), Brunei (décembre 2026), DAAD EPOS (mai
+2026), Erasmus Mundus (octobre 2026) et la Fondation Mastercard (août 2026).
+C'est un défaut de l'app, non corrigé ici.

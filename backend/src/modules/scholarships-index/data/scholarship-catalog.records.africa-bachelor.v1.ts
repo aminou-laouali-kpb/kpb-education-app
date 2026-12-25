@@ -309,8 +309,9 @@ export const VERIFIED_AFRICA_BACHELOR_RECORDS_V1: VerifiedScholarshipCatalogReco
         academicYear: '2027-2028',
         status: 'forecast',
         dateConfidence: 'estimated',
-        // Prochaine ouverture publiée (rentrée de mai 2027). Celle de septembre
-        // n'a pas de date : l'app affiche donc « Ouverture estimée : janv. 2027 ».
+        // Prochaine ouverture publiée (rentrée de mai 2027) ; celle de septembre
+        // n'a pas de date. Jusqu'au 5 janvier, l'app affiche « Ouverture estimée :
+        // janv. 2027 » ; ensuite, la liste et la fiche citent la clôture estimée.
         estimatedOpenAt: '2027-01-05T00:00:00.000Z',
         estimatedCloseAt: '2027-06-18T20:59:59.000Z',
         sourceUrl: 'https://www.alueducation.com/apply-now/',
