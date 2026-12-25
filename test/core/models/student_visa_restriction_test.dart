@@ -183,6 +183,15 @@ void main() {
         'Gambie',
         'Gambia',
         'The Gambia',
+        'Angola',
+        'Haïti',
+        'haiti',
+        'Birmanie',
+        'Myanmar',
+        'Dominica',
+        'Érythrée',
+        'Tanzania',
+        'Soudan du Sud',
       ]) {
         expect(_fallback('usa').concerns(typed), isTrue, reason: typed);
       }
@@ -200,11 +209,29 @@ void main() {
         'Guinée',
         'Guinea',
         'Guinée-Bissau',
+        // La Dominique y est, pas la République dominicaine.
+        'République dominicaine',
+        'Dominican Republic',
+        // Visas étudiants rétablis par la proclamation 10998.
+        'Turkménistan',
         // Brazzaville ou Kinshasa : on ne sait pas.
         'Congo',
         'RD Congo',
       ]) {
         expect(_fallback('usa').concerns(typed), isFalse, reason: '$typed');
+      }
+    });
+
+    test('chaque pays servi se reconnaît à ses deux noms et à son code', () {
+      for (final id in const ['usa', 'gbr', 'can', 'are']) {
+        for (final country in _fallback(id).countries) {
+          for (final typed in [country.nameFr, country.nameEn, country.code]) {
+            // « Congo » seul reste ambigu, voir plus bas.
+            if (typed == 'Congo') continue;
+            expect(StudentVisaRestriction.countryCodeOf(typed), country.code,
+                reason: '$id, $typed');
+          }
+        }
       }
     });
 
@@ -233,8 +260,9 @@ void main() {
   });
 
   test('la liste et la source affichées suivent la langue', () {
+    // Dans l'ordre alphabétique : à 38 noms, l'élève cherche le sien.
     expect(_fallback('usa').namesFor('fr'),
-        startsWith('Burkina Faso, Mali, Niger, Tchad, Congo, Bénin'));
+        startsWith('Afghanistan, Angola, Antigua-et-Barbuda, Bénin, Birmanie'));
     expect(_fallback('usa').namesFor('en'), contains('Chad'));
     expect(_fallback('can').sourceUrlFor('fr'), contains('canada.ca/fr/'));
     expect(_fallback('can').sourceUrlFor('en'), contains('canada.ca/en/'));

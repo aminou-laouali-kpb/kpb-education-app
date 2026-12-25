@@ -4122,6 +4122,9 @@ const Map<String, String> appTranslationsFr = {
   'quiz_visa_unknown_title_residence': 'Vérifie d\'abord ton pays de résidence',
   'quiz_visa_unknown_body_nationality':
       'Ce quiz ne connaît pas ta nationalité, et elle peut tout changer. En ce moment, cette destination ne délivre pas de visa étudiant aux personnes de ces nationalités : @countries.',
+  // Longue liste (38 pays aux États-Unis) : le nombre, pas les noms.
+  'quiz_visa_unknown_body_nationality_many':
+      'Ce quiz ne connaît pas ta nationalité, et elle peut tout changer. En ce moment, cette destination a une liste de @count nationalités à qui elle ne délivre pas de visa étudiant.',
   'quiz_visa_unknown_body_residence':
       'Ce quiz ne sait pas dans quel pays tu vis, et cela peut tout changer. En ce moment, cette destination n\'approuve aucune demande de visa ou de permis d\'études venant de ces pays : @countries.',
   'quiz_visa_residence_listed':

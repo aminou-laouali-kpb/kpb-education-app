@@ -1191,7 +1191,7 @@ pour les ressortissants de : … ».
 
 ```json
 "usVisaSuspension": {
-  "countries": [{ "code": "BF", "nameFr": "Burkina Faso", "nameEn": "Burkina Faso" }, …],
+  "countries": [{ "code": "AF", "nameFr": "Afghanistan", "nameEn": "Afghanistan" }, …],
   "visaTypes": ["F", "M", "J"],
   "lastVerifiedAt": "2026-12-25",
   "sourceUrl": "https://travel.state.gov/content/travel/en/News/visas-news/suspension-of-visa-issuance-to-foreign-nationals-to-protect-the-security-of-the-united-states.html"
@@ -1200,7 +1200,7 @@ pour les ressortissants de : … ».
 
 | Variable d'environnement | Effet |
 |---|---|
-| `KPB_US_VISA_SUSPENDED_COUNTRIES` | Codes ISO alpha-2 séparés par des virgules. **Vide : la liste vérifiée le 25/12/2026** (proclamation 10998 : BF, ML, NE, TD, CG, BJ, CI, SN, GA, MR, BI, TG, NG, GQ, SL, GM). `none` : liste vide, l'app ne montre plus l'avis. Une valeur sans aucun code lisible garde le défaut (une faute de frappe ne retire pas l'avis). |
+| `KPB_US_VISA_SUSPENDED_COUNTRIES` | Codes ISO alpha-2 séparés par des virgules. **Vide : la liste vérifiée le 25/12/2026** (proclamation 10998, 38 pays : `AF,AO,AG,BJ,MM,BF,BI,CG,CI,CU,DM,ER,GA,GM,GQ,HT,IR,LA,LY,MW,ML,MR,NE,NG,SN,SL,SO,SD,SS,SY,TZ,TD,TG,TO,VE,YE,ZM,ZW`). La valeur posée REMPLACE toute la liste : pour ajouter ou retirer un pays, partir de celle-ci. `none` : liste vide, l'app ne montre plus l'avis. Une valeur sans aucun code lisible garde le défaut (une faute de frappe ne retire pas l'avis). |
 | `KPB_US_VISA_SUSPENSION_VERIFIED_AT` | Jour `AAAA-MM-JJ` de la vérification. Une liste personnalisée sans date est servie avec `lastVerifiedAt: null`. |
 | `KPB_US_VISA_SUSPENSION_SOURCE_URL` | La page officielle ouverte par le bouton (https seulement). Défaut : la page du Département d'État ci-dessus. |
 

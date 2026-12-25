@@ -123,6 +123,12 @@ class QuizVisaCheckView extends StatelessWidget {
   static const analyticsSource = 'country_quiz_visa';
   static const analyticsContext = 'student_visa';
 
+  /// Au-delà, l'écran donne le NOMBRE de nationalités et non leurs noms : les 38
+  /// des États-Unis poussaient « Choisir ma nationalité » hors d'un écran de
+  /// 360 pt. Rien n'est perdu : ce bouton répond pour la nationalité de l'élève,
+  /// et l'avis des fiches (comme la page officielle) les nomme toutes.
+  static const _maxNamesShown = 10;
+
   @override
   Widget build(BuildContext context) {
     final restriction = visa.restriction!;
@@ -255,13 +261,19 @@ class QuizVisaCheckView extends StatelessWidget {
     StudentVisaRestriction restriction,
   ) {
     final listedResidence = visa.listedResidenceCode;
+    final count = restriction.countries.length;
     return [
       Text(
         _byBasis(
           restriction,
-          nationality: 'quiz_visa_unknown_body_nationality',
+          nationality: count > _maxNamesShown
+              ? 'quiz_visa_unknown_body_nationality_many'
+              : 'quiz_visa_unknown_body_nationality',
           residence: 'quiz_visa_unknown_body_residence',
-        ).trParams({'countries': restriction.namesFor(localeCode)}),
+        ).trParams({
+          'countries': restriction.namesFor(localeCode),
+          'count': '$count',
+        }),
         style: context.kpb.tsBody,
       ),
       if (listedResidence != null) ...[

@@ -12,7 +12,8 @@
 //  * son pays est refusé : une alerte claire, jamais « éligible », un bouton vers
 //    un conseiller ;
 //  * sa nationalité (ou son pays de résidence) est inconnue : l'écran le dit,
-//    cite les pays concernés et invite à choisir — aucun verdict avant ;
+//    cite les pays concernés (ou leur nombre, si la liste est longue) et invite
+//    à choisir — aucun verdict avant ;
 //  * son pays n'est pas dans la liste : son verdict, et le pays comparé ;
 //  * la liste vient du serveur, avec un repli embarqué ;
 //  * sa nationalité ne quitte pas le téléphone.
@@ -334,6 +335,9 @@ void main() {
       ('usa', 'GQ'),
       ('usa', 'SL'),
       ('usa', 'GM'),
+      ('usa', 'AO'),
+      ('usa', 'HT'),
+      ('usa', 'ZW'),
       ('are', 'CD'),
       ('are', 'SS'),
     ]) {
@@ -453,6 +457,26 @@ void main() {
           findsOneWidget);
     });
 
+    for (final (locale, sentence) in const [
+      (Locale('fr'), 'une liste de 38 nationalités'),
+      (Locale('en'), 'a list of 38 nationalities'),
+    ]) {
+      testWidgets(
+          'États-Unis, 38 pays : le bouton se voit sans défiler sur 360 pt '
+          '(${locale.languageCode})', (tester) async {
+        await _seed(localeCode: locale.languageCode);
+        await _takeQuiz(tester, 'usa',
+            viewport: compactAndroid, locale: locale);
+        // Un mur de 38 noms poussait « Choisir ma nationalité » sous le pli.
+        expect(find.textContaining(sentence), findsOneWidget);
+        expect(find.textContaining('Zimbabwe'), findsNothing);
+        expect(
+          tester.getBottomLeft(find.byKey(const ValueKey('quiz_visa_pick'))).dy,
+          lessThan(compactAndroid.size.height - 24),
+        );
+      });
+    }
+
     testWidgets('refermer la liste sans choisir ne donne pas de verdict',
         (tester) async {
       await _seed();
@@ -480,14 +504,15 @@ void main() {
       expect(_eligibleTitle, findsOneWidget);
     });
 
-    testWidgets('États-Unis : la Guinée n\'est pas la Guinée équatoriale',
+    testWidgets('États-Unis : un nom voisin n\'est pas pris pour l\'autre',
         (tester) async {
       await _seed();
       await _takeQuiz(tester, 'usa');
       await _choose(tester, 'GQ');
       expect(_anyEligible, findsNothing);
       expect(_refused, findsOneWidget);
-      for (final other in const ['GN', 'GW']) {
+      // Guinée, Guinée-Bissau, République dominicaine, RD Congo.
+      for (final other in const ['GN', 'GW', 'DO', 'CD']) {
         await _choose(tester, other, button: 'quiz_visa_change');
         expect(_refused, findsNothing, reason: other);
         expect(_eligibleTitle, findsOneWidget, reason: other);

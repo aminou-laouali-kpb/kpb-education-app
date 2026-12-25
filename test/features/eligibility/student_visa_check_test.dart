@@ -55,7 +55,7 @@ void main() {
         compared++;
       }
     }
-    expect(compared, 25, reason: '16 + 4 + 3 + 2');
+    expect(compared, 47, reason: '38 + 4 + 3 + 2');
   });
 
   test('pays inconnu : aucun verdict', () {

@@ -20,22 +20,19 @@
 // le 1/1/2026 à 0 h 01 (heure de l'Est), texte officiel :
 // www.govinfo.gov/content/pkg/DCPD-202501199/html/DCPD-202501199.htm (sans
 // schéma ici : ce lien documente, l'app ne l'ouvre pas)
-//   - sec. 2, suspension totale maintenue : Tchad, République du Congo, Guinée
-//     équatoriale (…) ;
-//   - sec. 3, suspension partielle maintenue (dont visas F, M, J, héritée de la
-//     proclamation 10949) : Burundi, Togo (…) ;
-//   - sec. 4, suspension totale nouvelle : Burkina Faso, Mali, Niger, Sierra
-//     Leone (…) ;
+//   - sec. 2, suspension totale maintenue : 12 pays ;
+//   - sec. 3, suspension partielle maintenue, dont les visas F, M et J hérités de
+//     la proclamation 10949 : 4 pays ;
+//   - sec. 4, suspension totale nouvelle : 7 pays ;
 //   - sec. 5, suspension partielle nouvelle « B-1, B-2, B-1/B-2, F, M, and J » :
-//     Bénin, Côte d'Ivoire, Gabon, Gambie, Mauritanie, Nigeria, Sénégal (…).
-// La page du Département d'État que l'app ouvre résume la même proclamation, et
-// cite les 16 pays ci-dessous.
-// La liste est celle du propriétaire : 10 pays, plus le Burundi, le Togo et le
-// Nigeria (17/10/2026), puis la Guinée équatoriale, la Sierra Leone et la Gambie
-// (25/12/2026). La proclamation suspend les visas F, M et J de 22 AUTRES
-// nationalités (dont l'Angola, que la fiche États-Unis cite, et Haïti) : À VALIDER
-// par le propriétaire, et ajoutables sans nouvelle build. Tant qu'elles manquent,
-// le quiz États-Unis peut encore dire « éligible » à ces élèves.
+//     15 pays. Le Turkménistan n'en est PAS : ses visas F, M et J sont rétablis.
+// La page du Département d'État que l'app ouvre résume la même proclamation et
+// cite les mêmes 38 pays.
+// Par décision du propriétaire, la liste est COMPLÈTE depuis le 25/12/2026 (13
+// pays le 17/10/2026). Elle suit l'ordre alphabétique français : l'app affiche
+// l'ordre servi, et à 38 noms l'élève doit pouvoir chercher le sien.
+// Hors de la liste : les titulaires d'un document de voyage de l'Autorité
+// palestinienne, suspendus eux aussi. C'est un document, pas une nationalité.
 //
 // **Royaume-Uni** (nationalité), relu le 25/12/2026. « Visa brake: changes to
 // the UK visa system » : depuis le 26/03/2026, les demandes de visa Student
@@ -116,22 +113,44 @@ const DEFAULTS: Readonly<Record<RestrictedDestinationId, VisaRestrictionDefault>
   usa: {
     basis: 'nationality',
     countries: [
-      'BF', // Burkina Faso — sec. 4 (totale)
-      'ML', // Mali — sec. 4 (totale)
-      'NE', // Niger — sec. 4 (totale)
-      'TD', // Tchad — sec. 2 (totale)
-      'CG', // Congo (République du Congo) — sec. 2 (totale)
+      'AF', // Afghanistan — sec. 2 (totale)
+      'AO', // Angola — sec. 5 (F, M, J)
+      'AG', // Antigua-et-Barbuda — sec. 5 (F, M, J)
       'BJ', // Bénin — sec. 5 (F, M, J)
-      'CI', // Côte d'Ivoire — sec. 5 (F, M, J)
-      'SN', // Sénégal — sec. 5 (F, M, J)
-      'GA', // Gabon — sec. 5 (F, M, J)
-      'MR', // Mauritanie — sec. 5 (F, M, J)
+      'MM', // Birmanie — sec. 2 (totale)
+      'BF', // Burkina Faso — sec. 4 (totale)
       'BI', // Burundi — sec. 3 (partielle maintenue, F, M, J)
+      'CG', // Congo — sec. 2 (totale)
+      'CI', // Côte d'Ivoire — sec. 5 (F, M, J)
+      'CU', // Cuba — sec. 3 (partielle maintenue, F, M, J)
+      'DM', // Dominique — sec. 5 (F, M, J)
+      'ER', // Érythrée — sec. 2 (totale)
+      'GA', // Gabon — sec. 5 (F, M, J)
+      'GM', // Gambie — sec. 5 (F, M, J)
+      'GQ', // Guinée équatoriale — sec. 2 (totale)
+      'HT', // Haïti — sec. 2 (totale)
+      'IR', // Iran — sec. 2 (totale)
+      'LA', // Laos — sec. 4 (totale)
+      'LY', // Libye — sec. 2 (totale)
+      'MW', // Malawi — sec. 5 (F, M, J)
+      'ML', // Mali — sec. 4 (totale)
+      'MR', // Mauritanie — sec. 5 (F, M, J)
+      'NE', // Niger — sec. 4 (totale)
+      'NG', // Nigeria — sec. 5 (F, M, J)
+      'SN', // Sénégal — sec. 5 (F, M, J)
+      'SL', // Sierra Leone — sec. 4 (totale)
+      'SO', // Somalie — sec. 2 (totale)
+      'SD', // Soudan — sec. 2 (totale)
+      'SS', // Soudan du Sud — sec. 4 (totale)
+      'SY', // Syrie — sec. 4 (totale)
+      'TZ', // Tanzanie — sec. 5 (F, M, J)
+      'TD', // Tchad — sec. 2 (totale)
       'TG', // Togo — sec. 3 (partielle maintenue, F, M, J)
-      'NG', // Nigeria — sec. 5 (F, M, J) ; ajout du propriétaire le 17/10/2026
-      'GQ', // Guinée équatoriale — sec. 2 (totale) ; ajout du propriétaire le 25/12/2026
-      'SL', // Sierra Leone — sec. 4 (totale) ; ajout du propriétaire le 25/12/2026
-      'GM', // Gambie — sec. 5 (F, M, J) ; ajout du propriétaire le 25/12/2026
+      'TO', // Tonga — sec. 5 (F, M, J)
+      'VE', // Venezuela — sec. 3 (partielle maintenue, F, M, J)
+      'YE', // Yémen — sec. 2 (totale)
+      'ZM', // Zambie — sec. 5 (F, M, J)
+      'ZW', // Zimbabwe — sec. 5 (F, M, J)
     ],
     lastVerifiedAt: '2026-12-25',
     endsAt: null,
@@ -179,6 +198,7 @@ const DEFAULTS: Readonly<Record<RestrictedDestinationId, VisaRestrictionDefault>
  */
 const COUNTRY_NAMES: Readonly<Record<string, { fr: string; en: string }>> = {
   AF: { fr: 'Afghanistan', en: 'Afghanistan' },
+  AG: { fr: 'Antigua-et-Barbuda', en: 'Antigua and Barbuda' },
   AO: { fr: 'Angola', en: 'Angola' },
   BF: { fr: 'Burkina Faso', en: 'Burkina Faso' },
   BI: { fr: 'Burundi', en: 'Burundi' },
@@ -188,8 +208,11 @@ const COUNTRY_NAMES: Readonly<Record<string, { fr: string; en: string }>> = {
   CG: { fr: 'Congo', en: 'Republic of the Congo' },
   CI: { fr: 'Côte d\'Ivoire', en: 'Côte d\'Ivoire' },
   CM: { fr: 'Cameroun', en: 'Cameroon' },
+  CU: { fr: 'Cuba', en: 'Cuba' },
   CV: { fr: 'Cap-Vert', en: 'Cabo Verde' },
   DJ: { fr: 'Djibouti', en: 'Djibouti' },
+  DM: { fr: 'Dominique', en: 'Dominica' },
+  ER: { fr: 'Érythrée', en: 'Eritrea' },
   GA: { fr: 'Gabon', en: 'Gabon' },
   GH: { fr: 'Ghana', en: 'Ghana' },
   GM: { fr: 'Gambie', en: 'The Gambia' },
@@ -197,8 +220,11 @@ const COUNTRY_NAMES: Readonly<Record<string, { fr: string; en: string }>> = {
   GQ: { fr: 'Guinée équatoriale', en: 'Equatorial Guinea' },
   GW: { fr: 'Guinée-Bissau', en: 'Guinea-Bissau' },
   HT: { fr: 'Haïti', en: 'Haiti' },
+  IR: { fr: 'Iran', en: 'Iran' },
   KM: { fr: 'Comores', en: 'Comoros' },
+  LA: { fr: 'Laos', en: 'Laos' },
   LR: { fr: 'Liberia', en: 'Liberia' },
+  LY: { fr: 'Libye', en: 'Libya' },
   MA: { fr: 'Maroc', en: 'Morocco' },
   MG: { fr: 'Madagascar', en: 'Madagascar' },
   ML: { fr: 'Mali', en: 'Mali' },
@@ -211,12 +237,17 @@ const COUNTRY_NAMES: Readonly<Record<string, { fr: string; en: string }>> = {
   SD: { fr: 'Soudan', en: 'Sudan' },
   SL: { fr: 'Sierra Leone', en: 'Sierra Leone' },
   SN: { fr: 'Sénégal', en: 'Senegal' },
+  SO: { fr: 'Somalie', en: 'Somalia' },
   SS: { fr: 'Soudan du Sud', en: 'South Sudan' },
+  SY: { fr: 'Syrie', en: 'Syria' },
   TD: { fr: 'Tchad', en: 'Chad' },
   TG: { fr: 'Togo', en: 'Togo' },
   TN: { fr: 'Tunisie', en: 'Tunisia' },
+  TO: { fr: 'Tonga', en: 'Tonga' },
   TZ: { fr: 'Tanzanie', en: 'Tanzania' },
   UG: { fr: 'Ouganda', en: 'Uganda' },
+  VE: { fr: 'Venezuela', en: 'Venezuela' },
+  YE: { fr: 'Yémen', en: 'Yemen' },
   ZM: { fr: 'Zambie', en: 'Zambia' },
   ZW: { fr: 'Zimbabwe', en: 'Zimbabwe' },
 };

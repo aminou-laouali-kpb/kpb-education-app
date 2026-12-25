@@ -4,29 +4,19 @@
     "basis": "nationality",
     "countries": [
       {
-        "code": "BF",
-        "nameFr": "Burkina Faso",
-        "nameEn": "Burkina Faso"
+        "code": "AF",
+        "nameFr": "Afghanistan",
+        "nameEn": "Afghanistan"
       },
       {
-        "code": "ML",
-        "nameFr": "Mali",
-        "nameEn": "Mali"
+        "code": "AO",
+        "nameFr": "Angola",
+        "nameEn": "Angola"
       },
       {
-        "code": "NE",
-        "nameFr": "Niger",
-        "nameEn": "Niger"
-      },
-      {
-        "code": "TD",
-        "nameFr": "Tchad",
-        "nameEn": "Chad"
-      },
-      {
-        "code": "CG",
-        "nameFr": "Congo",
-        "nameEn": "Republic of the Congo"
+        "code": "AG",
+        "nameFr": "Antigua-et-Barbuda",
+        "nameEn": "Antigua and Barbuda"
       },
       {
         "code": "BJ",
@@ -34,24 +24,14 @@
         "nameEn": "Benin"
       },
       {
-        "code": "CI",
-        "nameFr": "Côte d'Ivoire",
-        "nameEn": "Côte d'Ivoire"
+        "code": "MM",
+        "nameFr": "Birmanie",
+        "nameEn": "Myanmar"
       },
       {
-        "code": "SN",
-        "nameFr": "Sénégal",
-        "nameEn": "Senegal"
-      },
-      {
-        "code": "GA",
-        "nameFr": "Gabon",
-        "nameEn": "Gabon"
-      },
-      {
-        "code": "MR",
-        "nameFr": "Mauritanie",
-        "nameEn": "Mauritania"
+        "code": "BF",
+        "nameFr": "Burkina Faso",
+        "nameEn": "Burkina Faso"
       },
       {
         "code": "BI",
@@ -59,14 +39,39 @@
         "nameEn": "Burundi"
       },
       {
-        "code": "TG",
-        "nameFr": "Togo",
-        "nameEn": "Togo"
+        "code": "CG",
+        "nameFr": "Congo",
+        "nameEn": "Republic of the Congo"
       },
       {
-        "code": "NG",
-        "nameFr": "Nigeria",
-        "nameEn": "Nigeria"
+        "code": "CI",
+        "nameFr": "Côte d'Ivoire",
+        "nameEn": "Côte d'Ivoire"
+      },
+      {
+        "code": "CU",
+        "nameFr": "Cuba",
+        "nameEn": "Cuba"
+      },
+      {
+        "code": "DM",
+        "nameFr": "Dominique",
+        "nameEn": "Dominica"
+      },
+      {
+        "code": "ER",
+        "nameFr": "Érythrée",
+        "nameEn": "Eritrea"
+      },
+      {
+        "code": "GA",
+        "nameFr": "Gabon",
+        "nameEn": "Gabon"
+      },
+      {
+        "code": "GM",
+        "nameFr": "Gambie",
+        "nameEn": "The Gambia"
       },
       {
         "code": "GQ",
@@ -74,14 +79,119 @@
         "nameEn": "Equatorial Guinea"
       },
       {
+        "code": "HT",
+        "nameFr": "Haïti",
+        "nameEn": "Haiti"
+      },
+      {
+        "code": "IR",
+        "nameFr": "Iran",
+        "nameEn": "Iran"
+      },
+      {
+        "code": "LA",
+        "nameFr": "Laos",
+        "nameEn": "Laos"
+      },
+      {
+        "code": "LY",
+        "nameFr": "Libye",
+        "nameEn": "Libya"
+      },
+      {
+        "code": "MW",
+        "nameFr": "Malawi",
+        "nameEn": "Malawi"
+      },
+      {
+        "code": "ML",
+        "nameFr": "Mali",
+        "nameEn": "Mali"
+      },
+      {
+        "code": "MR",
+        "nameFr": "Mauritanie",
+        "nameEn": "Mauritania"
+      },
+      {
+        "code": "NE",
+        "nameFr": "Niger",
+        "nameEn": "Niger"
+      },
+      {
+        "code": "NG",
+        "nameFr": "Nigeria",
+        "nameEn": "Nigeria"
+      },
+      {
+        "code": "SN",
+        "nameFr": "Sénégal",
+        "nameEn": "Senegal"
+      },
+      {
         "code": "SL",
         "nameFr": "Sierra Leone",
         "nameEn": "Sierra Leone"
       },
       {
-        "code": "GM",
-        "nameFr": "Gambie",
-        "nameEn": "The Gambia"
+        "code": "SO",
+        "nameFr": "Somalie",
+        "nameEn": "Somalia"
+      },
+      {
+        "code": "SD",
+        "nameFr": "Soudan",
+        "nameEn": "Sudan"
+      },
+      {
+        "code": "SS",
+        "nameFr": "Soudan du Sud",
+        "nameEn": "South Sudan"
+      },
+      {
+        "code": "SY",
+        "nameFr": "Syrie",
+        "nameEn": "Syria"
+      },
+      {
+        "code": "TZ",
+        "nameFr": "Tanzanie",
+        "nameEn": "Tanzania"
+      },
+      {
+        "code": "TD",
+        "nameFr": "Tchad",
+        "nameEn": "Chad"
+      },
+      {
+        "code": "TG",
+        "nameFr": "Togo",
+        "nameEn": "Togo"
+      },
+      {
+        "code": "TO",
+        "nameFr": "Tonga",
+        "nameEn": "Tonga"
+      },
+      {
+        "code": "VE",
+        "nameFr": "Venezuela",
+        "nameEn": "Venezuela"
+      },
+      {
+        "code": "YE",
+        "nameFr": "Yémen",
+        "nameEn": "Yemen"
+      },
+      {
+        "code": "ZM",
+        "nameFr": "Zambie",
+        "nameEn": "Zambia"
+      },
+      {
+        "code": "ZW",
+        "nameFr": "Zimbabwe",
+        "nameEn": "Zimbabwe"
       }
     ],
     "lastVerifiedAt": "2026-12-25",

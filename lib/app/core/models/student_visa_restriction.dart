@@ -279,30 +279,63 @@ class StudentVisaRestrictions {
       basis: VisaRestrictionBasis.nationality,
       countries: const [
         VisaRestrictedCountry(
-            code: 'BF', nameFr: 'Burkina Faso', nameEn: 'Burkina Faso'),
-        VisaRestrictedCountry(code: 'ML', nameFr: 'Mali', nameEn: 'Mali'),
-        VisaRestrictedCountry(code: 'NE', nameFr: 'Niger', nameEn: 'Niger'),
-        VisaRestrictedCountry(code: 'TD', nameFr: 'Tchad', nameEn: 'Chad'),
+            code: 'AF', nameFr: 'Afghanistan', nameEn: 'Afghanistan'),
+        VisaRestrictedCountry(code: 'AO', nameFr: 'Angola', nameEn: 'Angola'),
         VisaRestrictedCountry(
-            code: 'CG', nameFr: 'Congo', nameEn: 'Republic of the Congo'),
+            code: 'AG',
+            nameFr: 'Antigua-et-Barbuda',
+            nameEn: 'Antigua and Barbuda'),
         VisaRestrictedCountry(code: 'BJ', nameFr: 'Bénin', nameEn: 'Benin'),
         VisaRestrictedCountry(
+            code: 'MM', nameFr: 'Birmanie', nameEn: 'Myanmar'),
+        VisaRestrictedCountry(
+            code: 'BF', nameFr: 'Burkina Faso', nameEn: 'Burkina Faso'),
+        VisaRestrictedCountry(code: 'BI', nameFr: 'Burundi', nameEn: 'Burundi'),
+        VisaRestrictedCountry(
+            code: 'CG', nameFr: 'Congo', nameEn: 'Republic of the Congo'),
+        VisaRestrictedCountry(
             code: 'CI', nameFr: 'Côte d\'Ivoire', nameEn: 'Côte d\'Ivoire'),
-        VisaRestrictedCountry(code: 'SN', nameFr: 'Sénégal', nameEn: 'Senegal'),
+        VisaRestrictedCountry(code: 'CU', nameFr: 'Cuba', nameEn: 'Cuba'),
+        VisaRestrictedCountry(
+            code: 'DM', nameFr: 'Dominique', nameEn: 'Dominica'),
+        VisaRestrictedCountry(
+            code: 'ER', nameFr: 'Érythrée', nameEn: 'Eritrea'),
         VisaRestrictedCountry(code: 'GA', nameFr: 'Gabon', nameEn: 'Gabon'),
         VisaRestrictedCountry(
-            code: 'MR', nameFr: 'Mauritanie', nameEn: 'Mauritania'),
-        VisaRestrictedCountry(code: 'BI', nameFr: 'Burundi', nameEn: 'Burundi'),
-        VisaRestrictedCountry(code: 'TG', nameFr: 'Togo', nameEn: 'Togo'),
-        VisaRestrictedCountry(code: 'NG', nameFr: 'Nigeria', nameEn: 'Nigeria'),
+            code: 'GM', nameFr: 'Gambie', nameEn: 'The Gambia'),
         VisaRestrictedCountry(
             code: 'GQ',
             nameFr: 'Guinée équatoriale',
             nameEn: 'Equatorial Guinea'),
+        VisaRestrictedCountry(code: 'HT', nameFr: 'Haïti', nameEn: 'Haiti'),
+        VisaRestrictedCountry(code: 'IR', nameFr: 'Iran', nameEn: 'Iran'),
+        VisaRestrictedCountry(code: 'LA', nameFr: 'Laos', nameEn: 'Laos'),
+        VisaRestrictedCountry(code: 'LY', nameFr: 'Libye', nameEn: 'Libya'),
+        VisaRestrictedCountry(code: 'MW', nameFr: 'Malawi', nameEn: 'Malawi'),
+        VisaRestrictedCountry(code: 'ML', nameFr: 'Mali', nameEn: 'Mali'),
+        VisaRestrictedCountry(
+            code: 'MR', nameFr: 'Mauritanie', nameEn: 'Mauritania'),
+        VisaRestrictedCountry(code: 'NE', nameFr: 'Niger', nameEn: 'Niger'),
+        VisaRestrictedCountry(code: 'NG', nameFr: 'Nigeria', nameEn: 'Nigeria'),
+        VisaRestrictedCountry(code: 'SN', nameFr: 'Sénégal', nameEn: 'Senegal'),
         VisaRestrictedCountry(
             code: 'SL', nameFr: 'Sierra Leone', nameEn: 'Sierra Leone'),
+        VisaRestrictedCountry(code: 'SO', nameFr: 'Somalie', nameEn: 'Somalia'),
+        VisaRestrictedCountry(code: 'SD', nameFr: 'Soudan', nameEn: 'Sudan'),
         VisaRestrictedCountry(
-            code: 'GM', nameFr: 'Gambie', nameEn: 'The Gambia'),
+            code: 'SS', nameFr: 'Soudan du Sud', nameEn: 'South Sudan'),
+        VisaRestrictedCountry(code: 'SY', nameFr: 'Syrie', nameEn: 'Syria'),
+        VisaRestrictedCountry(
+            code: 'TZ', nameFr: 'Tanzanie', nameEn: 'Tanzania'),
+        VisaRestrictedCountry(code: 'TD', nameFr: 'Tchad', nameEn: 'Chad'),
+        VisaRestrictedCountry(code: 'TG', nameFr: 'Togo', nameEn: 'Togo'),
+        VisaRestrictedCountry(code: 'TO', nameFr: 'Tonga', nameEn: 'Tonga'),
+        VisaRestrictedCountry(
+            code: 'VE', nameFr: 'Venezuela', nameEn: 'Venezuela'),
+        VisaRestrictedCountry(code: 'YE', nameFr: 'Yémen', nameEn: 'Yemen'),
+        VisaRestrictedCountry(code: 'ZM', nameFr: 'Zambie', nameEn: 'Zambia'),
+        VisaRestrictedCountry(
+            code: 'ZW', nameFr: 'Zimbabwe', nameEn: 'Zimbabwe'),
       ],
       lastVerifiedAt: DateTime(2026, 12, 25),
       sourceUrl: 'https://travel.state.gov/content/travel/en/News/visas-news/'
