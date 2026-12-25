@@ -60,6 +60,18 @@ type Cycle = {
   dateConfidence: 'confirmed' | 'estimated';
 };
 
+/** La fenêtre de dates du `where`, appliquée comme le ferait la base. */
+function inWindow(date: Date, window: Prisma.DateTimeNullableFilter): boolean {
+  const time = date.getTime();
+  const bound = (value: unknown) => (value as Date).getTime();
+  return (
+    (window.gte === undefined || time >= bound(window.gte)) &&
+    (window.gt === undefined || time > bound(window.gt)) &&
+    (window.lte === undefined || time <= bound(window.lte)) &&
+    (window.lt === undefined || time < bound(window.lt))
+  );
+}
+
 /**
  * Guards KPB-64/KPB-155: the unified reminder cron fires only at the fixed
  * thresholds (incl. the new J-3), only for approved+active followed
@@ -89,7 +101,7 @@ describe('MilestoneReminderService', () => {
     opts: {
       saved?: Saved[];
       followerRows?: FollowerRow[];
-      scholarships?: unknown[];
+      scholarships?: Array<{ deadlineAt: Date }>;
       /** Clés présentes en base ET écrites il y a moins de 36 h. */
       recentKeys?: string[];
       /** Partagé entre deux services : la table `UserNotification` qui reste. */
@@ -134,7 +146,14 @@ describe('MilestoneReminderService', () => {
         }) => {
           calls.scholarshipWhere.push(where);
           calls.scholarshipSelect.push(select);
-          return opts.scholarships ?? [];
+          // La base écarte les dates hors fenêtre : la doublure aussi. En
+          // rendant tout, elle a caché un J-30 que la requête ne lisait pas.
+          return (opts.scholarships ?? []).filter((row) =>
+            inWindow(
+              row.deadlineAt,
+              where.deadlineAt as Prisma.DateTimeNullableFilter,
+            ),
+          );
         },
       },
       userNotification: {
@@ -349,6 +368,21 @@ describe('MilestoneReminderService', () => {
     const reminders = await service.collectDueReminders(new Date());
     expect(reminders).toHaveLength(1);
     expect(reminders[0].titleFr).toBe('Bourse à J-3');
+  });
+
+  it('rappelle au premier seuil, J-30, et pas à J-31', async () => {
+    const { service } = makeService({
+      saved: [savedFor('fr'), savedFor('fr', 'u1', 'sch-2')],
+      scholarships: [
+        scholarshipDueInDays(30),
+        scholarshipDueInDays(31, [], 'sch-2'),
+      ],
+    });
+    const reminders = await service.collectDueReminders(new Date());
+    expect(reminders.map((r) => r.dedupeKey)).toEqual([
+      'deadline:scholarship:sch-1:2026-11-19:u1:d30',
+    ]);
+    expect(reminders[0].titleFr).toBe('Bourse à J-30');
   });
 
   it('does not remind off-threshold (J-8)', async () => {

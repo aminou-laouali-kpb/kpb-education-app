@@ -166,14 +166,13 @@ export class MilestoneReminderService {
   private async collectFollowedScholarshipReminders(
     now: Date,
   ): Promise<CollectedReminders> {
-    const horizon = addDays(now, 30);
     const scholarships =
       (await this.prismaService.execute((prisma) =>
         prisma.scholarship.findMany({
           where: {
             isActive: true,
             moderationStatus: 'approved',
-            deadlineAt: { gte: startOfDay(now), lte: horizon },
+            deadlineAt: reminderWindow(now, SCHOLARSHIP_REMINDER_DAYS),
           },
           select: {
             id: true,
@@ -367,18 +366,18 @@ export class MilestoneReminderService {
   private async collectCaseMilestoneReminders(
     now: Date,
   ): Promise<DueReminder[]> {
-    const horizon = addDays(now, 7);
+    const dueWindow = reminderWindow(now, CASE_REMINDER_DAYS);
     const cases =
       (await this.prismaService.execute((prisma) =>
         prisma.case.findMany({
           where: {
             status: { notIn: ['completed', 'rejected', 'cancelled'] },
             OR: [
-              { scheduledAt: { gte: startOfDay(now), lte: horizon } },
+              { scheduledAt: dueWindow },
               {
                 tasks: {
                   some: {
-                    dueAt: { gte: startOfDay(now), lte: horizon },
+                    dueAt: dueWindow,
                     status: { notIn: ['done', 'completed', 'cancelled'] },
                   },
                 },
@@ -396,7 +395,7 @@ export class MilestoneReminderService {
             },
             tasks: {
               where: {
-                dueAt: { gte: startOfDay(now), lte: horizon },
+                dueAt: dueWindow,
                 status: { notIn: ['done', 'completed', 'cancelled'] },
               },
               orderBy: { dueAt: 'asc' },
@@ -517,6 +516,21 @@ function startOfDay(date: Date) {
 
 function addDays(date: Date, days: number) {
   return new Date(startOfDay(date).getTime() + days * DAY_MS);
+}
+
+/**
+ * Les dates à lire pour ces seuils : d'aujourd'hui à la FIN du dernier jour.
+ *
+ * La borne haute, exclue, est le début du jour SUIVANT. Posée au début du
+ * dernier jour, elle écartait toute échéance dans la journée : le J-30 des
+ * bourses et le J-7 des dossiers ne partaient jamais. Elle suit les seuils,
+ * et compte les mêmes jours que `daysUntil`, qui choisit ensuite le seuil exact.
+ */
+function reminderWindow(now: Date, thresholds: ReadonlySet<number>) {
+  return {
+    gte: startOfDay(now),
+    lt: addDays(now, Math.max(...thresholds) + 1),
+  };
 }
 
 function daysUntil(now: Date, target: Date) {
