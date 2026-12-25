@@ -2,8 +2,8 @@
 
 > Complément de la relecture mensuelle du 30/11/2026
 > (`docs/catalog-verification-2026-11-30.md`). Preuves :
-> `docs/evidence/catalog-2026-12-24/G1.json` (Hongrie) et `G2.json` (UWC
-> Burkina Faso).
+> `docs/evidence/catalog-2026-12-24/G1.json` (Hongrie), `G2.json` (UWC
+> Burkina Faso) et `G3.json` (Ashesi, ALU, AUC).
 >
 > Déclencheur : la fiche servie disait encore « prévision », avec une clôture
 > estimée au 15 janvier 2027, alors que l'appel est ouvert depuis le 15 décembre.
@@ -53,7 +53,7 @@
 - La comparaison ligne à ligne avec l'appel 2026-2027 n'a pas été faite
   (ancien PDF introuvable).
 - Les autres fiches n'ont pas été rouvertes (relues le 30/11 ; UP Mastercard
-  le 04/12), sauf les 8 ci-dessous.
+  le 04/12), sauf les 8 ci-dessous et les 7 de la dernière section.
 
 ## Les 8 autres fiches de cette publication, relues le 25/12/2026
 
@@ -75,6 +75,41 @@ Burkina Faso, y compris le processus de recrutement des boursiers au titre de la
 campagne 2027 ». La page « How to apply », modifiée le 03/12, affiche encore les
 anciennes dates : le communiqué, plus récent, prime. Le dépôt passe la fiche en
 `suspended`, fenêtre arrêtée au 12/12 : une fois écrite en base, elle sort des
-listes et ne déclenche plus de rappel, comme UCT. Ce texte n'a pas encore été
-validé par le propriétaire : `publish-catalog` est lancé avec
-`hold=uwc_burkina_faso_2027_forecast`. Après son accord, relancer sans `hold`.
+listes et ne déclenche plus de rappel, comme UCT. Retenue à la première
+publication (`hold`), puis validée par le propriétaire et écrite en production
+le 25/12 à 07:32 UTC.
+
+## Les 7 autres fiches retenues, relues le 25/12/2026
+
+Le propriétaire a demandé leur publication le 25/12. Les quatre premières ont
+été écrites en production avec UWC Burkina Faso, sans nouvelle date de lecture.
+Les trois dernières sont retouchées ici et partent après le déploiement.
+
+| Fiche | Contrôle du 25/12 | Changement |
+|---|---|---|
+| `australia_awards_africa_2028_forecast` | dépôt clos ; rentrée 2028 : ouverture en février 2027 | aucun |
+| `eth_zurich_esop_2027` | dépôt du 1er au 30 novembre 2026, clos | aucun |
+| `chevening_2027` | résultats à partir de la mi-juin 2027 | aucun |
+| `up_mastercard_scholars_2027` | 30 juin 2026 confirmé dans le formulaire officiel | aucun |
+| `ashesi_scholarship_2027` | échéance du 6 décembre passée ; portail fermé | description au passé ; « Late Admissions » fermée aux bourses **et** aux candidats internationaux |
+| `alu_scholarship_2027` | mai 2027 : ouverture annoncée au 5 janvier | description ; ouverture estimée du 01/12/2026 au 05/01/2027 |
+| `auc_excellence_2027` | page du programme mise à jour le 23/12/2026 | date de mise à jour dans la description |
+
+**Cinq points imprécis, laissés tels quels.** Ils étaient déjà en ligne et le
+propriétaire ne les a pas encore vus. Citations dans `G3.json`.
+
+- ALU, étape 4 : les deux semaines courent après l'échéance, et la décision
+  d'aide arrive séparément.
+- ALU, description : ALC Maurice publie son propre calendrier (rentrée de
+  février 2027, échéance internationale au 14 novembre 2026).
+- AUC, description et critère 4 : le besoin financier est pris en compte, ce
+  n'est pas un second critère à remplir.
+- AUC, critère 6 : la page « Language Requirements » publie des exemptions
+  d'anglais, dont quatre ans de secondaire en anglais dans un pays anglophone.
+- AUC, pièces et étape 3 : le dossier d'évaluation du besoin financier est
+  obligatoire et n'y figure pas.
+
+**Ouvertures estimées déjà passées.** L'app affiche encore « Ouverture
+estimée » avec un mois écoulé pour Ashesi (septembre 2026), Brunei (décembre
+2026), DAAD EPOS (mai 2026), Erasmus Mundus (octobre 2026) et la Fondation
+Mastercard (août 2026). Non corrigé ici.

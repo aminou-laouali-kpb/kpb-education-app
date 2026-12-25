@@ -47,8 +47,9 @@ const NOW = new Date('2026-08-10T12:00:00.000Z');
 // Puis au 24/12/2026 : Stipendium Hungaricum, ouvert et prolongé, relu à
 // 22:17 UTC (docs/catalog-verification-2026-12-24.md). Les 34 fiches du 30/11
 // ont alors 24 jours : encore fraîches jusqu'au 30/12/2026 à 18:03 UTC.
-// Puis au 25/12/2026, 00:10 UTC : UWC Burkina Faso, sélection suspendue.
-const CATALOG_NOW = new Date('2026-12-25T01:00:00.000Z');
+// Puis au 25/12/2026, 00:10 UTC : UWC Burkina Faso, sélection suspendue ;
+// et à 07:35 UTC : Ashesi, ALU et AUC, relues avant leur publication.
+const CATALOG_NOW = new Date('2026-12-25T08:00:00.000Z');
 
 function validRecord(): VerifiedScholarshipCatalogRecord {
   const checkedAt = '2026-07-15T12:00:00.000Z';
