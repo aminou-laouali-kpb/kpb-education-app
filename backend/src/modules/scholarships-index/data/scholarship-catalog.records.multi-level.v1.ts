@@ -121,62 +121,73 @@ export const VERIFIED_MULTI_LEVEL_RECORDS_V1: VerifiedScholarshipCatalogRecord[]
   record({
     id: 'stipendium_hungaricum_2027_forecast',
     levels: ['bachelor', 'master'],
-    name: ['Stipendium Hungaricum — prévision 2027–2028', 'Stipendium Hungaricum — 2027–2028 forecast'],
+    name: ['Stipendium Hungaricum 2027–2028', 'Stipendium Hungaricum 2027–2028'],
     country: ['hun', 'Hongrie', 'Hungary'],
     levelLabel: ['Licence et Master', 'Bachelor and Master'],
     fundingLabel: ['Financement important mais contribution personnelle possible', 'Substantial funding; personal contribution may still be needed'],
     fundingType: 'partially_funded',
-    deadlineLabel: ['Prévision 2027–2028 — ouverture annoncée « bientôt » par le site officiel (26 novembre 2026), date non publiée ; clôture estimée vers le 15 janvier 2027 à 14 h CET, à reconfirmer', '2027–2028 forecast — opening announced as “soon” by the official site (26 November 2026), date not published; closing estimated around 15 January 2027 at 2 pm CET, to be reconfirmed'],
+    deadlineLabel: ['Ouvert — clôture repoussée au 1er février 2027 à 14 h (heure de Budapest) ; l’organisme d’envoi de chaque pays peut fixer une autre date', 'Open — deadline extended to 1 February 2027, 2 pm CET; each country’s sending partner may set another date'],
     description: [
-      'Programme du gouvernement hongrois accessible via les partenaires d’envoi, pour des cursus admissibles en Hongrie. Au 30 novembre 2026, l’appel 2027–2028 n’est pas encore publié : le site officiel annonce depuis le 26 novembre 2026 que les candidatures ouvriront « bientôt », sans date. Le dernier cycle publié (2026–2027) a clôturé le 15 janvier 2026 à 14 h CET : la clôture suivante est estimée depuis ce calendrier.',
-      'Hungarian government programme accessed through sending partners for eligible study programmes in Hungary. As of 30 November 2026 the 2027–2028 call is not yet published: since 26 November 2026 the official site says applications “will open soon”, with no date. The last published cycle (2026–2027) closed on 15 January 2026 at 2 pm CET, so the next closing date is estimated from that schedule.',
+      'Bourse du gouvernement hongrois pour étudier en Hongrie, le plus souvent en anglais : une licence, un master, ou un cursus d’un seul bloc comme médecine, pharmacie ou architecture. Les candidatures 2027–2028 sont ouvertes depuis le 15 décembre 2026 ; un avis officiel du 22 décembre repousse la clôture du 15 janvier au 1er février 2027 à 14 h, heure de Budapest. La bourse est réservée aux nationalités des pays partenaires. Ne sont pas dans la liste 2027–2028 : le Bénin, le Cameroun, la Centrafrique, le Congo (Brazzaville), la Côte d’Ivoire, le Gabon, la Guinée, la Mauritanie, le Niger, le Sénégal et le Togo. Le Mali reste à confirmer. La candidature est gratuite et l’appel déconseille de passer par une agence. Le site principal de la bourse est coupé jusqu’au 4 janvier 2027 ; le portail de candidature fonctionne.',
+      'Hungarian government scholarship to study in Hungary, mostly in English: a bachelor’s, a master’s, or a single long degree such as medicine, pharmacy or architecture. Applications for 2027–2028 opened on 15 December 2026; an official notice of 22 December moved the deadline from 15 January to 1 February 2027, 2 pm CET. The scholarship is reserved for nationals of partner countries. Not on the 2027–2028 list: Benin, Cameroon, the Central African Republic, Congo (Brazzaville), Côte d’Ivoire, Gabon, Guinea, Mauritania, Niger, Senegal and Togo. Mali is still to be confirmed. Applying is free, and the call advises against going through an agency. The main scholarship website is down until 4 January 2027; the application portal works.',
     ],
     advantages: [
       ['Exonération des frais de scolarité', 'Tuition-free education'],
-      ['Allocation mensuelle de 43 700 HUF pour Licence et Master selon la page officielle', 'Monthly HUF 43,700 stipend for Bachelor and Master according to the official page'],
-      ['Place en résidence ou contribution logement de 40 000 HUF par mois', 'Dormitory place or HUF 40,000 monthly housing contribution'],
+      ['Allocation mensuelle de 43 700 HUF (environ 120 EUR) en Licence et en Master, douze mois par an. En première année, il faut suivre le cours de hongrois pour la recevoir ; un échec à son examen la ramène à 30 000 HUF par mois', 'Monthly HUF 43,700 stipend (about EUR 120) for Bachelor and Master, twelve months a year. In the first year you must attend the Hungarian language course to receive it; failing its exam brings it down to HUF 30,000 a month'],
+      ['Place en résidence ou contribution logement de 40 000 HUF par mois (environ 110 EUR)', 'Dormitory place or HUF 40,000 monthly housing contribution (about EUR 110)'],
       ['Couverture santé et assurance complémentaire jusqu’à 65 000 HUF par an', 'Health care coverage and supplementary insurance up to HUF 65,000 per year'],
-      ['Les prestations sont des contributions et peuvent ne pas couvrir toutes les dépenses', 'Benefits are contributions and may not cover every living expense'],
+      ['Ces aides ne couvrent pas toutes les dépenses : l’appel demande de prévoir un budget personnel', 'These benefits do not cover every expense: the call asks applicants to plan their own budget too'],
     ],
     eligibility: [
-      ['Être éligible par un partenaire d’envoi et pour le programme choisi', 'Be eligible through a sending partner and for the chosen study programme'],
+      ['Avoir la nationalité d’un pays partenaire ; y résider ne suffit pas. En Afrique, l’appel 2027–2028 cite : Algérie, Angola, Botswana, Burkina Faso, Burundi, Cap-Vert, Égypte, Érythrée, Éthiopie, Gambie, Ghana, Guinée-Bissau, Guinée équatoriale, Kenya, Liberia, Libye, Madagascar, Maroc, Maurice, Mozambique, Nigeria, Ouganda, RD Congo, Rwanda, Seychelles, Sierra Leone, Soudan, Tanzanie, Tchad et Tunisie', 'Be a citizen of a partner country; living there is not enough. In Africa, the 2027–2028 call lists: Algeria, Angola, Botswana, Burkina Faso, Burundi, Cabo Verde, Chad, DR Congo, Egypt, Equatorial Guinea, Eritrea, Ethiopia, Gambia, Ghana, Guinea-Bissau, Kenya, Liberia, Libya, Madagascar, Mauritius, Morocco, Mozambique, Nigeria, Rwanda, Seychelles, Sierra Leone, Sudan, Tanzania, Tunisia and Uganda'],
+      ['Avoir 18 ans au plus tard le 31 août 2027 (date de naissance : 31 août 2009 ou avant), sauf pour les études de danse', 'Be 18 by 31 August 2027 (born on or before 31 August 2009), except for Dance programmes'],
       ['Avoir le diplôme requis : fin du secondaire pour la Licence, Licence pour le Master', 'Hold the required qualification: secondary completion for Bachelor, Bachelor degree for Master'],
       ['Respecter les exigences linguistiques et académiques de l’établissement', 'Meet the host institution’s language and academic requirements'],
-      ['Obtenir la nomination du partenaire d’envoi lorsque cette étape s’applique', 'Receive sending-partner nomination where that step applies'],
+      ['Obtenir la nomination de l’organisme d’envoi de son pays, le ministère ou l’agence qui présélectionne les dossiers : sans elle, la candidature n’est pas étudiée', 'Be nominated by your country’s sending partner, the ministry or agency that pre-selects applications: without it, the application is not considered'],
       ['Atteindre au moins 56 points sur 100 à l’examen d’entrée du programme choisi', 'Score at least 56 out of 100 points in the chosen programme’s entrance exam'],
     ],
     requirements: [
-      ['Formulaire en ligne et lettre de motivation', 'Online form and motivation letter'],
-      ['Preuve linguistique et traductions', 'Language proof and translations'],
-      ['Diplôme et relevés de notes, ou déclaration si le document final arrive plus tard', 'Diploma and transcripts, or declaration when a final document will arrive later'],
-      ['Copie du document d’identité', 'Copy of identity document'],
+      ['Formulaire en ligne avec photo récente et lettre de motivation d’une page au moins', 'Online form with a recent photo and a motivation letter of at least one page'],
+      ['Relevés de notes, obligatoires avant la clôture, et traductions', 'Transcripts, required by the deadline, and translations'],
+      ['Diplôme et preuve de langue. Pour un diplôme préparé cette année ou un résultat de test attendu : déclaration signée avant la clôture, puis le document avant le 1er août 2027, sinon la candidature est rejetée', 'Diploma and language proof. For a diploma due this year or a pending test result: a signed declaration by the deadline, then the document by 1 August 2027, otherwise the application is rejected'],
+      ['Copie du passeport. S’il n’est pas encore délivré : déclaration signée et copie de la carte d’identité, puis le passeport avant le 1er août 2027', 'Copy of the passport. If it has not been issued yet: a signed declaration and a copy of the national ID card, then the passport by 1 August 2027'],
       ['Certificat médical exigé seulement des lauréats de la bourse, à présenter en Hongrie sans le téléverser', 'Medical certificate required only from awarded scholarship holders, presented in Hungary and not uploaded'],
     ],
     steps: [
-      ['Vérifier le partenaire', 'Check the sending partner', 'Confirmer son pays, les filières ouvertes et la procédure parallèle du partenaire.', 'Confirm country, available fields and any parallel sending-partner process.'],
-      ['Choisir deux programmes', 'Choose two programmes', 'Classer jusqu’à deux choix admissibles sur la plateforme.', 'Rank up to two eligible choices in the portal.'],
+      ['Vérifier l’organisme d’envoi', 'Check the sending partner', 'Vérifier que son pays est dans la liste, puis les filières ouvertes et la date de l’organisme d’envoi : elle peut tomber avant ou après celle du portail.', 'Check that your country is on the list, then the available fields and the sending partner’s own date: it may fall before or after the portal deadline.'],
+      ['Choisir deux programmes', 'Choose two programmes', 'Classer jusqu’à deux choix admissibles sur la plateforme ; l’ordre ne change plus après la clôture.', 'Rank up to two eligible choices in the portal; the order cannot change after the deadline.'],
       ['Téléverser le dossier', 'Upload the file', 'Ajouter motivations, diplômes, relevés, langue et identité.', 'Add motivation, qualifications, transcripts, language proof and identity.'],
-      ['Soumettre et obtenir la nomination', 'Submit and obtain nomination', 'Soumettre dans les délais et compléter toute étape nationale de nomination.', 'Submit on time and complete any national nomination step.'],
+      ['Soumettre et obtenir la nomination', 'Submit and obtain nomination', 'Soumettre sur le portail avant le 1er février 2027 à 14 h, heure de Budapest (un dossier seulement enregistré ne compte pas), et remettre aussi sa candidature à l’organisme d’envoi de son pays.', 'Submit in the portal before 1 February 2027, 2 pm CET (a file that is only saved does not count), and also send your application to your country’s sending partner.'],
+      ['Suivre la sélection', 'Follow the selection', 'Nominations avant la fin de février 2027, examens d’entrée de mars à mai, résultats en juin ou juillet, arrivée en Hongrie au plus tard le 30 septembre. Dates indicatives.', 'Nominations by the end of February 2027, entrance exams from March to May, results in June or July, arrival in Hungary by 30 September. Dates are indicative.'],
     ],
     cycle: {
       academicYear: '2027-2028',
-      status: 'forecast',
-      dateConfidence: 'estimated',
-      estimatedOpenAt: '2026-11-01T00:00:00.000Z',
-      estimatedCloseAt: '2027-01-15T13:00:00.000Z',
-      sourceUrl: 'https://stipendiumhungaricum.hu/apply/',
+      status: 'open',
+      dateConfidence: 'confirmed',
+      // Portail, 15/12/2026 : « Stipendium Hungaricum application system is
+      // open! ». Avis du 22/12/2026 : « The application deadline for the
+      // 2027/2028 academic year has been extended to 1 February 2027, 2 p.m.
+      // (CET) » — 14 h à Budapest (UTC+1) = 13:00Z. L'appel mis à jour le même
+      // jour porte la nouvelle date ; la copie de l'ELTE (15 janvier, sans
+      // Ghana ni Tunisie) est périmée : ne plus la citer.
+      opensAt: '2026-12-15T00:00:00.000Z',
+      closesAt: '2027-02-01T13:00:00.000Z',
+      sourceUrl: 'https://apply.stipendiumhungaricum.hu/news/new/142-application-deadline-extended-1-february-2027-important-updates-applicants',
     },
+    // stipendiumhungaricum.hu (/about/, /apply/, /partners/) répond 404 du
+    // 23/12/2026 au 04/01/2027, coupure annoncée par l'avis du 22/12 : les
+    // sources sont celles du portail de candidature, qui porte l'appel à jour.
     sources: {
-      overview: 'https://stipendiumhungaricum.hu/about/',
-      eligibility: 'https://stipendiumhungaricum.hu/apply/',
-      benefits: 'https://stipendiumhungaricum.hu/about/',
+      overview: 'https://apply.stipendiumhungaricum.hu/',
+      eligibility: 'https://apply.stipendiumhungaricum.hu/contents/content/18-call-applications---babsc-mamsc',
+      benefits: 'https://apply.stipendiumhungaricum.hu/contents/content/18-call-applications---babsc-mamsc',
       application: 'https://apply.stipendiumhungaricum.hu/',
-      cycle: 'https://stipendiumhungaricum.hu/apply/',
+      cycle: 'https://apply.stipendiumhungaricum.hu/news/new/142-application-deadline-extended-1-february-2027-important-updates-applicants',
     },
-    tags: ['bachelor', 'master', 'hungary', 'government', 'sending-partner'],
-    // Relue le 30/11/2026 (pages /about/, /apply/, portail, actualité du
-    // 26/11 et appel officiel 2026-27) : docs/catalog-verification-2026-11-30.md.
-    checkedAt: '2026-11-30T18:04:15.000Z',
+    tags: ['bachelor', 'master', 'hungary', 'government', 'sending-partner', 'open'],
+    // Relue le 24/12/2026 (portail, avis du 22/12, appel 2027–2028 mis à jour,
+    // annuaire des organismes d'envoi) : docs/catalog-verification-2026-12-24.md.
+    checkedAt: '2026-12-24T22:17:00.000Z',
   }),
   record({
     id: 'romania_mfa_scholarship_2027_forecast',

@@ -7,8 +7,8 @@
 // du seed : une retouche faite dans l'admin reste intacte. La condition est
 // portée par l'UPDATE lui-même. Rejouable : 0 la seconde fois.
 //
-// Le seed `seed-countries-m5.ts` n'est PAS utilisé : il réécrit tous les
-// champs de tous les pays.
+// Le seed `seed-countries-m5.ts` ne peut pas servir : il ne crée que les pays
+// manquants et ne réécrit jamais une ligne existante.
 
 import { M5_COUNTRY_SEEDS } from './data/m5-countries.seed';
 

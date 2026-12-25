@@ -86,7 +86,8 @@
     "relink:case-counsellors": "ts-node scripts/relink-case-counsellors.ts",
     "test:integration:birthdates": "KPB_RUN_POSTGRES_INTEGRATION=true jest --runInBand src/modules/profiles/birthdate-backfill.postgres.spec.ts",
     "backfill:birthdates": "ts-node scripts/backfill-birthdates.ts",
-    "fix:france-copy": "ts-node scripts/fix-france-country-copy.ts"
+    "fix:france-copy": "ts-node scripts/fix-france-country-copy.ts",
+    "fix:country-copy": "ts-node scripts/fix-country-copy.ts"
   },
   "dependencies": {
     "@aws-sdk/client-s3": "^3.1032.0",

@@ -1062,15 +1062,27 @@ case "$ACTION" in
     #
     # `reconcile` ne publie ni n'approuve rien : sa transaction est annulée si
     # l'état de modération d'une seule fiche a bougé pendant l'opération.
+    #
+    # `CATALOG_HOLD` (entrée `hold`) : des fiches à laisser telles quelles en
+    # ligne, quand le dépôt est en avance sur ce que le propriétaire a validé.
+    # Elles sont annoncées sous `held`, jamais écrites. Vide : tout est réaligné.
+    hold_args=()
+    if [ -n "${CATALOG_HOLD:-}" ]; then
+      if ! [[ "$CATALOG_HOLD" =~ ^[a-z0-9_]+(,[a-z0-9_]+)*$ ]]; then
+        echo "::error::hold n'a pas la forme attendue — refus."
+        exit 1
+      fi
+      hold_args+=("--hold=${CATALOG_HOLD}")
+    fi
     if [ "$DRY_RUN" = "true" ]; then
       echo "── SIMULATION (rien n'est écrit) ──"
       docker compose exec -T api npm run catalog:import -- --dry-run
-      docker compose exec -T api npm run catalog:reconcile -- --dry-run
+      docker compose exec -T api npm run catalog:reconcile -- --dry-run ${hold_args[@]+"${hold_args[@]}"}
       docker compose exec -T api npm run catalog:switch -- --dry-run
     else
       echo "── APPLICATION ──"
       docker compose exec -T api npm run catalog:import -- --apply
-      docker compose exec -T api npm run catalog:reconcile -- --apply
+      docker compose exec -T api npm run catalog:reconcile -- --apply ${hold_args[@]+"${hold_args[@]}"}
       docker compose exec -T api npm run catalog:switch -- --apply
     fi
     echo
@@ -1385,6 +1397,22 @@ case "$ACTION" in
     else
       echo "── APPLICATION ──"
       docker compose exec -T api npm run fix:france-copy -- --apply
+    fi
+    ;;
+
+  fix-country-copy)
+    # Textes des 11 fiches pays (relevé du 24/12/2026) : visa Graduate de
+    # 18 mois, visa national espagnol, ressources à prouver pour la France,
+    # rentrées passées, étapes affichées d'un seul bloc, et textes du quiz
+    # d'éligibilité. Ne réécrit QUE les
+    # champs encore à l'ancien texte servi (une retouche admin est gardée et
+    # listée). Script : backend/scripts/fix-country-copy.ts. Rejouable : « 0 ».
+    if [ "$DRY_RUN" != "false" ]; then
+      echo "── SIMULATION (rien n'est écrit) ──"
+      docker compose exec -T api npm run fix:country-copy
+    else
+      echo "── APPLICATION ──"
+      docker compose exec -T api npm run fix:country-copy -- --apply
     fi
     ;;
 

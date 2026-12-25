@@ -33,8 +33,8 @@ const kCountries = <CountryModel>[
         fr: 'Choix des universités et candidatures avec ton conseiller KPB · Admission, puis émission du formulaire I-20 (SEVIS) par l\'université · Paiement des frais SEVIS (I-901) · Remplissage du formulaire DS-160 (déclare tes comptes de réseaux sociaux des 5 dernières années) · Paiement des frais de visa · Entretien visa étudiant F-1 à l\'ambassade des États-Unis · Preuve de fonds couvrant au moins la première année indiquée sur ton I-20 · KPB t\'accompagne à chaque étape',
         en: 'Choose universities and apply with your KPB advisor · Admission, then issuance of the I-20 form (SEVIS) · Pay the SEVIS fee (I-901) · Complete the DS-160 form (declare your social-media accounts from the past 5 years) · Pay the visa fee · Attend the F-1 student visa interview at the U.S. embassy · Proof of funds covering at least the first year shown on your I-20 · KPB supports you at every step'),
     costsOverview: LocalizedText(
-        fr: 'Frais de scolarité très variables : 15 000 à 25 000 \$/an dans les community colleges et universités publiques, bien plus dans les grandes privées — mais les aides financières peuvent réduire la facture de façon spectaculaire. Vie quotidienne : environ 1 000 à 2 000 \$/mois selon l\'État. Tu dois prouver que tu peux couvrir au moins la première année indiquée sur ton I-20.',
-        en: 'Tuition varies widely: \$15,000 to \$25,000/year at community colleges and public universities, much more at major private universities — but financial aid can dramatically lower the bill. Daily life: roughly \$1,000 to \$2,000/month depending on the state. You must prove you can cover at least the first year shown on your I-20.'),
+        fr: 'Frais de scolarité très variables : 15 000 à 25 000 \$/an dans les community colleges et universités publiques, bien plus dans les grandes privées — mais les aides financières peuvent réduire la facture de façon spectaculaire. Vie quotidienne : environ 2 200 \$/mois en moyenne sur un campus public. Tu dois prouver que tu peux couvrir au moins la première année indiquée sur ton I-20.',
+        en: 'Tuition varies widely: \$15,000 to \$25,000/year at community colleges and public universities, much more at major private universities — but financial aid can dramatically lower the bill. Daily life: about \$2,200/month on average on a public campus. You must prove you can cover at least the first year shown on your I-20.'),
     languageSection: LocalizedText(
         fr: 'Les cours sont en anglais et la plupart des universités demandent un test : TOEFL, IELTS ou Duolingo English Test. Certaines proposent des programmes de mise à niveau (English pathway) si ton niveau a besoin d\'un coup de pouce. KPB t\'oriente vers les universités dont les exigences correspondent à ton profil.',
         en: 'Courses are in English and most universities require a test: TOEFL, IELTS or the Duolingo English Test. Some offer bridging programs (English pathway) if your level needs a boost. KPB guides you toward universities whose requirements match your profile.'),
@@ -84,11 +84,11 @@ const kCountries = <CountryModel>[
       'A multicultural, welcoming society with a strong African community'
     ],
     howItWorks: LocalizedText(
-        fr: 'Choix de l\'établissement (DLI) et du programme avec ton conseiller KPB · Obtention de la lettre d\'acceptation · Pour le Québec : demande du CAQ auprès du MIFI, en premier · Demande du permis d\'études auprès d\'IRCC · Preuve de fonds (relevés ou CPG/GIC d\'environ 22 895 \$ CA + frais de scolarité) · Biométrie au centre de réception des demandes de visa · KPB t\'accompagne à chaque étape',
-        en: 'Choose your institution (DLI) and program with your KPB advisor · Receive the letter of acceptance · For Quebec: apply for the CAQ from MIFI, first · Apply for the study permit with IRCC · Proof of funds (statements or a GIC of around CAD\$22,895 + tuition) · Biometrics at a Visa Application Centre · KPB supports you at every step'),
+        fr: 'Choix de l\'établissement (DLI) et du programme avec ton conseiller KPB · Obtention de la lettre d\'acceptation · Pour le Québec : demande du CAQ auprès du MIFI, en premier ; ailleurs, lettre d\'attestation de la province (LAP), sauf en master ou doctorat dans un établissement public · Demande du permis d\'études auprès d\'IRCC · Preuve de fonds (relevés ou CPG/GIC d\'au moins 23 448 \$ CA hors Québec + frais de scolarité) · Biométrie au centre de réception des demandes de visa · KPB t\'accompagne à chaque étape',
+        en: 'Choose your institution (DLI) and program with your KPB advisor · Receive the letter of acceptance · For Quebec: apply for the CAQ from MIFI, first; elsewhere, get the provincial attestation letter (PAL), except for a master\'s or PhD at a public institution · Apply for the study permit with IRCC · Proof of funds (statements or a GIC of at least CAD\$23,448 outside Quebec + tuition) · Biometrics at a Visa Application Centre · KPB supports you at every step'),
     costsOverview: LocalizedText(
-        fr: 'Frais de scolarité selon la province et le niveau : en général 15 000 à 30 000 \$ CA/an pour un étudiant international (le Québec et certains collèges restent plus abordables). Vie quotidienne : environ 1 200 à 1 800 \$ CA/mois selon la ville. IRCC exige une preuve de fonds d\'environ 22 895 \$ CA en plus des frais de la première année.',
-        en: 'Tuition varies by province and level: generally CAD\$15,000 to \$30,000/year for an international student (Quebec and some colleges are more affordable). Daily life: roughly CAD\$1,200 to \$1,800/month depending on the city. IRCC requires proof of funds of around CAD\$22,895 on top of first-year tuition.'),
+        fr: 'Frais de scolarité selon la province et le niveau : en général 15 000 à 30 000 \$ CA/an pour un étudiant international (le Québec et certains collèges restent plus abordables). Vie quotidienne : compte au moins 1 950 \$ CA/mois. IRCC exige une preuve de fonds de 23 448 \$ CA (24 617 \$ CA au Québec) en plus des frais de la première année.',
+        en: 'Tuition varies by province and level: generally CAD\$15,000 to \$30,000/year for an international student (Quebec and some colleges are more affordable). Daily life: allow at least CAD\$1,950/month. IRCC requires proof of funds of CAD\$23,448 (CAD\$24,617 in Quebec) on top of first-year tuition.'),
     languageSection: LocalizedText(
         fr: 'Tu choisis ta langue : au Québec et dans plusieurs établissements, tu peux étudier entièrement en français — un atout si tu es francophone. Ailleurs, les cours sont en anglais et un test (IELTS, TOEFL ou parfois Duolingo) est demandé. KPB t\'aide à viser les programmes adaptés à ton niveau.',
         en: 'You choose your language: in Quebec and several institutions you can study entirely in French — an advantage if you\'re a French speaker. Elsewhere courses are in English and a test (IELTS, TOEFL or sometimes Duolingo) is required. KPB helps you target programs that match your level.'),
@@ -181,25 +181,25 @@ const kCountries = <CountryModel>[
         fr: 'Avec KPB, tu candidates via Campus France en évitant les erreurs qui font perdre une année entière. On connaît la procédure « Études en France » par cœur et on monte ton dossier avec toi, étape par étape, jusqu\'au visa.',
         en: 'With KPB, you apply through Campus France while avoiding the mistakes that cost students a whole year. We know the \'Études en France\' procedure inside out and build your file with you, step by step, all the way to the visa.'),
     whyStudyBulletsFr: [
-      'Frais d\'inscription publics très bas (environ 2 770 €/an en licence, 3 770 €/an en master)',
+      'Frais d\'inscription publics très bas (2 902 €/an en licence, 3 950 €/an en master)',
       'Diplômes (Licence, Master, Doctorat) reconnus partout dans le monde',
       'Tu étudies en français : pas de barrière de langue, intégration plus rapide',
       'Droit de travailler jusqu\'à 964 h/an pour financer une partie de ta vie',
       'Forte communauté africaine et nombreuses villes étudiantes accessibles'
     ],
     whyStudyBulletsEn: [
-      'Very low public tuition fees (around €2,770/year for a Bachelor\'s, €3,770/year for a Master\'s)',
+      'Very low public tuition fees (€2,902/year for a Bachelor\'s, €3,950/year for a Master\'s)',
       'Degrees (Bachelor\'s, Master\'s, PhD) recognized everywhere in the world',
       'You study in French: no language barrier, faster integration',
       'The right to work up to 964 hours/year to help fund part of your living costs',
       'A large African community and many affordable student cities'
     ],
     howItWorks: LocalizedText(
-        fr: 'Création de ton dossier sur la plateforme « Études en France » de Campus France · Choix des formations et entretien Campus France dans ton pays · Admission de l\'université ou de l\'école (Parcoursup ou DAP selon les cas) · Demande du visa long séjour étudiant (VLS-TS) sur France-Visas · Justificatif de ressources (environ 615 €/mois) · Départ, puis validation du VLS-TS auprès de l\'OFII dans les 3 mois après ton arrivée · KPB t\'accompagne à chaque étape',
-        en: 'Create your file on Campus France\'s \'Études en France\' platform · Select programs and attend your Campus France interview · Admission from the university or school (Parcoursup or DAP) · Apply for the long-stay student visa (VLS-TS) on France-Visas · Provide proof of funds (around €615/month) · Travel, then validate your VLS-TS with the OFII within 3 months of arrival · KPB supports you at every step'),
+        fr: 'Création de ton dossier sur la plateforme « Études en France » de Campus France · Choix des formations et entretien Campus France dans ton pays · Admission de l\'université ou de l\'école (Parcoursup ou DAP selon les cas) · Demande du visa long séjour étudiant (VLS-TS) sur France-Visas · Justificatif de ressources (environ 900 €/mois depuis décembre 2026) · Départ, puis validation du VLS-TS auprès de l\'OFII dans les 3 mois après ton arrivée · KPB t\'accompagne à chaque étape',
+        en: 'Create your file on Campus France\'s \'Études en France\' platform · Select programs and attend your Campus France interview · Admission from the university or school (Parcoursup or DAP) · Apply for the long-stay student visa (VLS-TS) on France-Visas · Provide proof of funds (around €900/month since December 2026) · Travel, then validate your VLS-TS with the OFII within 3 months of arrival · KPB supports you at every step'),
     costsOverview: LocalizedText(
-        fr: 'Les universités publiques sont très abordables : environ 2 770 €/an en licence et 3 770 €/an en master (les écoles privées coûtent davantage). Pour la vie quotidienne, prévois 700 € à 1 000 €/mois selon la ville. Tu dois justifier d\'environ 615 €/mois pour le visa, et l\'aide au logement (APL) peut réduire fortement ton loyer.',
-        en: 'Public universities are very affordable: around €2,770/year for a Bachelor\'s and €3,770/year for a Master\'s (private schools cost more). For daily life, plan on €700 to €1,000/month depending on the city. You must show around €615/month for the visa, and the APL housing benefit can lower your rent.'),
+        fr: 'Les universités publiques sont très abordables : 2 902 €/an en licence et 3 950 €/an en master en 2026-2027 (les écoles privées coûtent davantage). Pour la vie quotidienne, prévois 800 € à 1 200 €/mois selon la ville. Tu dois justifier d\'environ 900 €/mois pour le visa. Aide au logement (APL) : depuis le 1er juillet 2026, hors Union européenne, tu n\'y as droit que si tu travailles, si tu es en alternance ou si tu as une bourse sur critères sociaux.',
+        en: 'Public universities are very affordable: €2,902/year for a Bachelor\'s and €3,950/year for a Master\'s in 2026-2027 (private schools cost more). For daily life, plan on €800 to €1,200/month depending on the city. You must show around €900/month for the visa. APL housing benefit: since 1 July 2026, non-EU students only qualify if they work, are on a work-study contract or hold a means-tested scholarship.'),
     languageSection: LocalizedText(
         fr: 'Les cours se déroulent majoritairement en français, un vrai avantage pour toi. La plupart des universités demandent un niveau B2 (TCF ou DELF/DALF), mais en tant que francophone tu pars avec une longueur d\'avance. Des programmes en anglais existent aussi, surtout en master et en école de commerce.',
         en: 'Courses are mostly in French, a real advantage for you. Most universities ask for a B2 level (TCF or DELF/DALF), but as a French speaker you start ahead. English-taught programs also exist, mainly at Master\'s level and in business schools.'),
@@ -239,22 +239,22 @@ const kCountries = <CountryModel>[
       'Diplômes reconnus partout dans le monde, dans presque tous les domaines',
       'Master en 1 an seulement : tu gagnes du temps et de l\'argent',
       'Droit de travailler jusqu\'à 20h/semaine pendant les cours',
-      'Visa Graduate : 2 ans pour travailler au Royaume-Uni après le diplôme (3 ans en doctorat)',
+      'Visa Graduate : 18 mois pour travailler au Royaume-Uni après le diplôme si tu le demandes à partir du 1er janvier 2027 (3 ans en doctorat)',
       'Forte communauté d\'étudiants africains, surtout à Londres, Birmingham et Manchester'
     ],
     whyStudyBulletsEn: [
       'Degrees recognized worldwide, across almost every field',
       'One-year master\'s only: you save time and money',
       'Right to work up to 20 hrs/week during term',
-      'Graduate visa: 2 years to work in the UK after graduating (3 years for PhD)',
+      'Graduate visa: 18 months to work in the UK after graduating if you apply from 1 January 2027 (3 years for PhD)',
       'Large African student community, especially in London, Birmingham and Manchester'
     ],
     howItWorks: LocalizedText(
-        fr: 'Choix de l\'université et candidature avec ton conseiller KPB · Offre d\'admission, puis émission du CAS (Confirmation of Acceptance for Studies) · Preuve de fonds bloqués 28 jours (frais + ~£1 136/mois hors Londres, ~£1 483/mois à Londres, jusqu\'à 9 mois) · Test d\'anglais SELT (IELTS for UKVI) si exigé · Demande du visa Student en ligne + paiement de l\'IHS (£776/an, accès au NHS) et des frais de visa · Rendez-vous biométrique, réception du visa, puis départ · KPB t\'accompagne à chaque étape',
-        en: 'Pick the university and apply with your KPB advisor · Offer of admission, then the university issues your CAS · Prepare the 28-day held proof of funds (tuition + ~£1,136/month outside London, ~£1,483/month in London, up to 9 months) · SELT English test (IELTS for UKVI) if required · Apply for the Student visa online + pay the IHS (£776/year, NHS access) and the visa fee · Biometrics, receive the visa, then travel · KPB guides you at every step'),
+        fr: 'Choix de l\'université et candidature avec ton conseiller KPB · Offre d\'admission, puis émission du CAS (Confirmation of Acceptance for Studies) · Preuve de fonds bloqués 28 jours (frais + £1 203/mois hors Londres, £1 570/mois à Londres, jusqu\'à 9 mois) · Test d\'anglais SELT (IELTS for UKVI) si exigé · Demande du visa Student en ligne + paiement de l\'IHS (£776/an, accès au NHS) et des frais de visa · Rendez-vous biométrique, réception du visa, puis départ · KPB t\'accompagne à chaque étape',
+        en: 'Pick the university and apply with your KPB advisor · Offer of admission, then the university issues your CAS · Prepare the 28-day held proof of funds (tuition + £1,203/month outside London, £1,570/month in London, up to 9 months) · SELT English test (IELTS for UKVI) if required · Apply for the Student visa online + pay the IHS (£776/year, NHS access) and the visa fee · Biometrics, receive the visa, then travel · KPB guides you at every step'),
     costsOverview: LocalizedText(
-        fr: 'Frais de scolarité international : £11 000–£25 000/an selon le programme (parfois plus en médecine/MBA). Ajoute le coût de la vie (~£1 023–£1 483/mois selon la ville), l\'IHS (£776/an) et les frais de visa (£490). Londres est plus cher que le reste du pays.',
-        en: 'International tuition: £11,000–£25,000/yr depending on the program (more for medicine/MBA). Add living costs (~£1,023–£1,483/month depending on the city), the IHS (£776/yr) and the visa fee (£490). London is pricier than the rest of the country.'),
+        fr: 'Frais de scolarité international : £11 000–£25 000/an selon le programme (parfois plus en médecine/MBA). Ajoute le coût de la vie (~£1 203–£1 570/mois selon la ville), l\'IHS (£776/an) et les frais de visa (£558). Londres est plus cher que le reste du pays.',
+        en: 'International tuition: £11,000–£25,000/yr depending on the program (more for medicine/MBA). Add living costs (~£1,203–£1,570/month depending on the city), the IHS (£776/yr) and the visa fee (£558). London is pricier than the rest of the country.'),
     languageSection: LocalizedText(
         fr: 'Anglais requis : IELTS 6.0–7.0 selon le programme (souvent IELTS for UKVI / SELT pour le visa). Pas encore le niveau ? KPB t\'oriente vers une année de préparation ou un cours d\'anglais avec visa Student.',
         en: 'English required: IELTS 6.0–7.0 depending on the program (often IELTS for UKVI / SELT for the visa). Not at level yet? KPB guides you toward a preparation year or an English course on a Student visa.'),
@@ -272,8 +272,8 @@ const kCountries = <CountryModel>[
     livingCostRange:
         LocalizedText(fr: 'GBP 900–1 800/mois', en: 'GBP 900–1 800/month'),
     visaOverview: LocalizedText(
-        fr: 'Visa Student Tier 4 avec CAS de l\'université.',
-        en: 'Student Tier 4 visa with university CAS.'),
+        fr: 'Student visa avec le CAS de l\'université.',
+        en: 'Student visa with the university\'s CAS.'),
     admissionDifficulty: LocalizedText(fr: 'Élevée', en: 'High'),
     popularFieldIds: ['d01', 'd03', 'd07'],
   ),
@@ -307,8 +307,8 @@ const kCountries = <CountryModel>[
         fr: 'Choix de l\'université et du programme avec ton conseiller KPB · Candidature via uni-assist (vérification de tes diplômes), puis lettre d\'admission (Zulassung) · Ouverture d\'un compte bloqué (Sperrkonto) d\'environ 11 904 €/an (992 €/mois) comme preuve de fonds · Souscription d\'une assurance santé · Demande du visa national étudiant à l\'ambassade d\'Allemagne · Départ, inscription, puis permis de séjour (Aufenthaltstitel) à l\'arrivée · KPB t\'accompagne à chaque étape',
         en: 'Pick the university and program with your KPB advisor · Apply via uni-assist (verification of your diplomas), then the admission letter (Zulassung) · Open a blocked account (Sperrkonto) of about €11,904/yr (€992/month) as proof of funds · Take out health insurance · Apply for the national student visa at the German embassy · Travel, enroll, then get your residence permit (Aufenthaltstitel) on arrival · KPB guides you at every step'),
     costsOverview: LocalizedText(
-        fr: 'Universités publiques : pas de frais de scolarité, seulement ~150–350 €/semestre (sauf le Bade-Wurtemberg, ~1 500 €/semestre pour les non-Européens). Prévois surtout le coût de la vie (~934 €/mois) et le compte bloqué de ~11 904 €/an exigé pour le visa.',
-        en: 'Public universities: no tuition, only ~€150–350/semester (except Baden-Württemberg, ~€1,500/semester for non-EU students). Mainly budget for living costs (~€934/month) and the ~€11,904/yr blocked account required for the visa.'),
+        fr: 'Universités publiques : pas de frais de scolarité, seulement ~70–430 €/semestre (sauf le Bade-Wurtemberg, 1 500 €/semestre pour les non-Européens, et parfois la Bavière, dont la TU de Munich). Prévois surtout le coût de la vie (~992 €/mois) et le compte bloqué de ~11 904 €/an exigé pour le visa.',
+        en: 'Public universities: no tuition, only ~€70–430/semester (except Baden-Württemberg, €1,500/semester for non-EU students, and sometimes Bavaria, including TU Munich). Mainly budget for living costs (~€992/month) and the ~€11,904/yr blocked account required for the visa.'),
     languageSection: LocalizedText(
         fr: 'Programmes en anglais : IELTS 6.0–6.5 ou TOEFL. Programmes en allemand : niveau B2–C1 (TestDaF / DSH). Pas encore prêt·e ? KPB t\'oriente vers un Studienkolleg ou un cours d\'allemand avant l\'admission.',
         en: 'English-taught programs: IELTS 6.0–6.5 or TOEFL. German-taught programs: B2–C1 level (TestDaF / DSH). Not ready yet? KPB guides you toward a Studienkolleg or a German course before admission.'),
@@ -369,8 +369,8 @@ const kCountries = <CountryModel>[
         fr: 'Bonne nouvelle : tu étudies en français, ta langue. Pas de test de langue, pas d\'année de préparation. L\'arabe darija s\'apprend vite et certains programmes proposent aussi des cours en anglais. Tu es opérationnel·le dès la rentrée.',
         en: 'Good news: you study in French, your language. No language test, no preparatory year. Moroccan Arabic (darija) is picked up quickly, and some programs also offer courses in English. You are ready from day one.'),
     scholarshipsSection: LocalizedText(
-        fr: 'Le Maroc offre chaque année des bourses AMCI aux étudiants africains : scolarité en université publique + allocation mensuelle (~1 750 MAD). Candidatures par voie diplomatique, dates limites généralement entre février et mai. De nombreuses écoles privées accordent aussi des réductions de frais et bourses au mérite. KPB t\'aide à viser la bonne bourse et préparer un dossier solide dans les délais.',
-        en: 'Each year Morocco offers AMCI scholarships to African students: tuition at public universities + a monthly allowance (~MAD 1,750). Applications via the diplomatic channel, deadlines usually February–May. Many private schools also grant fee reductions and merit scholarships. KPB helps you target the right scholarship and prepare a strong file on time.'),
+        fr: 'Le Maroc offre chaque année des bourses AMCI aux étudiants africains : scolarité en université publique + allocation mensuelle. Candidatures par voie diplomatique, dates limites généralement entre février et mai. De nombreuses écoles privées accordent aussi des réductions de frais et bourses au mérite. KPB t\'aide à viser la bonne bourse et préparer un dossier solide dans les délais.',
+        en: 'Each year Morocco offers AMCI scholarships to African students: tuition at public universities + a monthly allowance. Applications via the diplomatic channel, deadlines usually February–May. Many private schools also grant fee reductions and merit scholarships. KPB helps you target the right scholarship and prepare a strong file on time.'),
     whatsAppPrefill: LocalizedText(
         fr: 'Bonjour KPB, je veux étudier au Maroc et j\'aimerais être accompagné·e.',
         en: 'Hello KPB, I want to study in Morocco and I\'d like to be supported.'),
@@ -382,8 +382,8 @@ const kCountries = <CountryModel>[
     livingCostRange:
         LocalizedText(fr: 'MAD 3 000–6 000/mois', en: 'MAD 3 000–6 000/month'),
     visaOverview: LocalizedText(
-        fr: 'Pas de visa requis pour ressortissants CEDEAO. Titre de séjour ensuite.',
-        en: 'No visa required for ECOWAS nationals. Residence permit afterward.'),
+        fr: 'La règle dépend de ta nationalité : sans visa pour le Sénégal, la Côte d\'Ivoire, le Burkina Faso, le Niger, le Togo et le Gabon ; autorisation AEVM pour la Guinée et le Congo (Brazzaville). Titre de séjour ensuite.',
+        en: 'The rule depends on your nationality: no visa for Senegal, Côte d\'Ivoire, Burkina Faso, Niger, Togo and Gabon; AEVM authorisation for Guinea and Congo (Brazzaville). Residence permit afterward.'),
     admissionDifficulty:
         LocalizedText(fr: 'Facile à modérée', en: 'Easy to moderate'),
     popularFieldIds: ['d02', 'd04', 'd07'],
@@ -415,8 +415,8 @@ const kCountries = <CountryModel>[
       'A large international and African community, at the crossroads of continents'
     ],
     howItWorks: LocalizedText(
-        fr: 'Tu choisis ta filière et tes universités (programmes en anglais ou en turc) · Pour une bourse, tu candidates en ligne sur Türkiye Bursları (période ouverte de janvier à février) ; sinon admission directe · Tu reçois ton admission ou ta bourse · Tu demandes ton visa étudiant à l\'ambassade de Turquie · À ton arrivée, tu fais ton permis de résidence (ikamet) dans les 10 jours, souvent via le bureau international de ton université · KPB t\'accompagne à chaque étape',
-        en: 'Choose your field and universities (programs in English or Turkish) · For a scholarship, apply online on Türkiye Bursları (window open January to February); otherwise apply directly · Receive your admission or scholarship · Apply for your student visa at the Turkish embassy · On arrival, get your residence permit (ikamet) within 10 days, often through your university\'s international office · KPB guides you at every step'),
+        fr: 'Tu choisis ta filière et tes universités (programmes en anglais ou en turc) · Pour une bourse, tu candidates en ligne sur Türkiye Bursları (période ouverte de janvier à février) ; sinon admission directe · Tu reçois ton admission ou ta bourse · Tu demandes ton visa étudiant à l\'ambassade de Turquie · À ton arrivée, tu demandes sans attendre ton permis de séjour étudiant (ikamet), souvent via le bureau international de ton université · KPB t\'accompagne à chaque étape',
+        en: 'Choose your field and universities (programs in English or Turkish) · For a scholarship, apply online on Türkiye Bursları (window open January to February); otherwise apply directly · Receive your admission or scholarship · Apply for your student visa at the Turkish embassy · On arrival, apply right away for your student residence permit (ikamet), often through your university\'s international office · KPB guides you at every step'),
     costsOverview: LocalizedText(
         fr: 'Dans les universités privées, la scolarité des programmes en anglais (hors médecine) va d\'environ 3 000 à 9 000 USD/an ; la médecine est plus chère. Les universités publiques sont bien moins coûteuses, et les boursiers Türkiye Bursları ne paient rien. Coût de la vie ~400–800 USD/mois selon la ville.',
         en: 'At private universities, tuition for English-taught programs (excluding medicine) runs about USD 3,000–9,000/year; medicine costs more. Public universities are far cheaper, and Türkiye Bursları scholars pay nothing. Living costs ~USD 400–800/month depending on the city.'),
@@ -424,8 +424,8 @@ const kCountries = <CountryModel>[
         fr: 'Tu as le choix : de nombreux programmes sont 100 % en anglais, donc tu peux étudier sans parler turc. Si ton programme est en turc (ou avec Türkiye Bursları), une année de préparation linguistique gratuite est souvent prévue. KPB t\'oriente vers la formule qui te convient.',
         en: 'You have a choice: many programs are fully in English, so you can study without speaking Turkish. If your program is in Turkish (or with Türkiye Bursları), a free preparatory language year is often provided. KPB steers you toward the option that suits you.'),
     scholarshipsSection: LocalizedText(
-        fr: 'Les bourses Türkiye Bursları (État turc) sont parmi les plus complètes : scolarité, logement, assurance santé et allocation mensuelle (~4 500 TL en licence, 6 500 TL en master). Candidature gratuite, en ligne, généralement entre janvier et février. De nombreuses universités privées offrent aussi des réductions de frais et bourses au mérite. KPB t\'aide à bâtir une candidature compétitive dans les délais.',
-        en: 'The Türkiye Bursları scholarships (Turkish state) are among the most complete: tuition, accommodation, health insurance and a monthly stipend (~TL 4,500 bachelor\'s, TL 6,500 master\'s). Free online application, usually January–February. Many private universities also offer fee reductions and merit scholarships. KPB helps you build a competitive application on time.'),
+        fr: 'Les bourses Türkiye Bursları (État turc) sont parmi les plus complètes : scolarité, logement, assurance santé et allocation mensuelle (6 500 TL en licence, 9 500 TL en master). Candidature gratuite, en ligne, généralement entre janvier et février. De nombreuses universités privées offrent aussi des réductions de frais et bourses au mérite. KPB t\'aide à bâtir une candidature compétitive dans les délais.',
+        en: 'The Türkiye Bursları scholarships (Turkish state) are among the most complete: tuition, accommodation, health insurance and a monthly stipend (TL 6,500 bachelor\'s, TL 9,500 master\'s). Free online application, usually January–February. Many private universities also offer fee reductions and merit scholarships. KPB helps you build a competitive application on time.'),
     whatsAppPrefill: LocalizedText(
         fr: 'Bonjour KPB, je veux étudier en Turquie et j\'aimerais être accompagné·e.',
         en: 'Hello KPB, I want to study in Turkey and I\'d like to be supported.'),
@@ -438,8 +438,8 @@ const kCountries = <CountryModel>[
     livingCostRange:
         LocalizedText(fr: 'USD 400–800/mois', en: 'USD 400–800/month'),
     visaOverview: LocalizedText(
-        fr: 'Visa étudiant avec lettre d\'admission et acte de naissance.',
-        en: 'Student visa with admission letter and birth certificate.'),
+        fr: 'Visa étudiant à demander au consulat avec ta lettre d\'admission (l\'e-visa ne permet pas d\'étudier), puis permis de séjour étudiant.',
+        en: 'Student visa to request at the consulate with your admission letter (the e-visa does not allow study), then a student residence permit.'),
     admissionDifficulty: LocalizedText(fr: 'Facile', en: 'Easy'),
     popularFieldIds: ['d04', 'd02', 'd05'],
   ),
@@ -493,8 +493,8 @@ const kCountries = <CountryModel>[
     livingCostRange:
         LocalizedText(fr: 'EUR 700–1 100/mois', en: 'EUR 700–1 100/month'),
     visaOverview: LocalizedText(
-        fr: 'Visa étudiant Schengen avec inscription et ressources suffisantes.',
-        en: 'Schengen student visa with enrollment and sufficient funds.'),
+        fr: 'Visa national d\'études au-delà de 90 jours (pas un visa Schengen), avec inscription et ressources suffisantes.',
+        en: 'National study visa beyond 90 days (not a Schengen visa), with enrollment and sufficient funds.'),
     admissionDifficulty: LocalizedText(fr: 'Modérée', en: 'Moderate'),
     popularFieldIds: ['d06', 'd02', 'd11'],
   ),

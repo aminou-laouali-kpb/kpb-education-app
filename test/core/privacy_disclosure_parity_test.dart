@@ -194,6 +194,17 @@ const _nonProcessorSuffixes = <String>[
   'studyinjapan.go.jp',
   'studyinspain.info',
   'up.ac.za',
+  // Sources officielles des fiches pays (`Country.sourceUrl`, relevé du
+  // 24/12/2026) : ambassades, ministères et agences cités comme preuve. Des
+  // liens à OUVRIR pour vérifier une fiche ; l'app ne les appelle jamais et
+  // aucune donnée d'étudiant ne leur est envoyée.
+  'anaqsup.sn',
+  'canada.ca',
+  'consulat.ma',
+  'diplo.de',
+  'gdrfad.gov.ae',
+  'inclusion.gob.es',
+  'mfa.gov.tr',
 ];
 
 const _permissionToToken = <String, String>{
