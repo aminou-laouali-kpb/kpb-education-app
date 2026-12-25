@@ -67,9 +67,24 @@
         "code": "NG",
         "nameFr": "Nigeria",
         "nameEn": "Nigeria"
+      },
+      {
+        "code": "GQ",
+        "nameFr": "Guinée équatoriale",
+        "nameEn": "Equatorial Guinea"
+      },
+      {
+        "code": "SL",
+        "nameFr": "Sierra Leone",
+        "nameEn": "Sierra Leone"
+      },
+      {
+        "code": "GM",
+        "nameFr": "Gambie",
+        "nameEn": "The Gambia"
       }
     ],
-    "lastVerifiedAt": "2026-10-17",
+    "lastVerifiedAt": "2026-12-25",
     "endsAt": null,
     "sourceUrl": "https://travel.state.gov/content/travel/en/News/visas-news/suspension-of-visa-issuance-to-foreign-nationals-to-protect-the-security-of-the-united-states.html",
     "sourceUrlEn": null

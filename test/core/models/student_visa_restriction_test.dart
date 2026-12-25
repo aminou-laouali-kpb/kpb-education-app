@@ -175,6 +175,14 @@ void main() {
         'Togo',
         'Burundi',
         'Nigeria',
+        'Guinée équatoriale',
+        'Guinee Equatoriale',
+        'Equatorial Guinea',
+        'GQ',
+        'Sierra Leone',
+        'Gambie',
+        'Gambia',
+        'The Gambia',
       ]) {
         expect(_fallback('usa').concerns(typed), isTrue, reason: typed);
       }
@@ -188,6 +196,10 @@ void main() {
         'Cameroun',
         'France',
         'Autre',
+        // Trois Guinées, une seule dans la liste (l'équatoriale).
+        'Guinée',
+        'Guinea',
+        'Guinée-Bissau',
         // Brazzaville ou Kinshasa : on ne sait pas.
         'Congo',
         'RD Congo',

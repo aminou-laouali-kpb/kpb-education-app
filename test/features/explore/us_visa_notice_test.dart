@@ -112,14 +112,14 @@ void main() {
       find.text('Les demandes de visa étudiant sont actuellement suspendues '
           'pour les ressortissants de : Burkina Faso, Mali, Niger, Tchad, '
           'Congo, Bénin, Côte d\'Ivoire, Sénégal, Gabon, Mauritanie, Burundi, '
-          'Togo, Nigeria.'),
+          'Togo, Nigeria, Guinée équatoriale, Sierra Leone, Gambie.'),
       findsOneWidget,
     );
     expect(
         find.text('Vérifie ta situation sur travel.state.gov, ou écris-nous '
             'sur WhatsApp pour en parler.'),
         findsOneWidget);
-    expect(find.text('Liste vérifiée le 17/10/2026.'), findsOneWidget);
+    expect(find.text('Liste vérifiée le 25/12/2026.'), findsOneWidget);
     // « Ton pays est concerné » passe AVANT la liste.
     expect(
       tester.getTopLeft(concerned).dy,

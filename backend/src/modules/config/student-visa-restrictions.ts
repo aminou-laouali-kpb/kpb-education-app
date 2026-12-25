@@ -14,24 +14,28 @@
 //
 // ## Les sources officielles
 //
-// **États-Unis** (nationalité), liste vérifiée le 17/10/2026. Proclamation
+// **États-Unis** (nationalité), relu le 25/12/2026. Proclamation
 // présidentielle 10998 du 16/12/2025 (« Restricting and Limiting the Entry of
 // Foreign Nationals to Protect the Security of the United States »), en vigueur
 // le 1/1/2026 à 0 h 01 (heure de l'Est), texte officiel :
 // www.govinfo.gov/content/pkg/DCPD-202501199/html/DCPD-202501199.htm (sans
 // schéma ici : ce lien documente, l'app ne l'ouvre pas)
-//   - sec. 2, suspension totale maintenue : Tchad, République du Congo (…) ;
+//   - sec. 2, suspension totale maintenue : Tchad, République du Congo, Guinée
+//     équatoriale (…) ;
 //   - sec. 3, suspension partielle maintenue (dont visas F, M, J, héritée de la
 //     proclamation 10949) : Burundi, Togo (…) ;
-//   - sec. 4, suspension totale nouvelle : Burkina Faso, Mali, Niger (…) ;
+//   - sec. 4, suspension totale nouvelle : Burkina Faso, Mali, Niger, Sierra
+//     Leone (…) ;
 //   - sec. 5, suspension partielle nouvelle « B-1, B-2, B-1/B-2, F, M, and J » :
-//     Bénin, Côte d'Ivoire, Gabon, Mauritanie, Sénégal (…).
-// La page du Département d'État que l'app ouvre résume la même proclamation.
-// La liste est celle du propriétaire (10 pays) plus le Burundi et le Togo, qu'il
-// demandait de revérifier, et le Nigeria. La proclamation vise D'AUTRES pays
-// (dont la Guinée équatoriale, la Sierra Leone et la Gambie) que le propriétaire
-// n'a pas retenus : À VALIDER, et ajoutables sans nouvelle build. Tant qu'ils
-// manquent, le quiz États-Unis peut encore dire « éligible » à ces nationalités.
+//     Bénin, Côte d'Ivoire, Gabon, Gambie, Mauritanie, Nigeria, Sénégal (…).
+// La page du Département d'État que l'app ouvre résume la même proclamation, et
+// cite les 16 pays ci-dessous.
+// La liste est celle du propriétaire : 10 pays, plus le Burundi, le Togo et le
+// Nigeria (17/10/2026), puis la Guinée équatoriale, la Sierra Leone et la Gambie
+// (25/12/2026). La proclamation suspend les visas F, M et J de 22 AUTRES
+// nationalités (dont l'Angola, que la fiche États-Unis cite, et Haïti) : À VALIDER
+// par le propriétaire, et ajoutables sans nouvelle build. Tant qu'elles manquent,
+// le quiz États-Unis peut encore dire « éligible » à ces élèves.
 //
 // **Royaume-Uni** (nationalité), relu le 25/12/2026. « Visa brake: changes to
 // the UK visa system » : depuis le 26/03/2026, les demandes de visa Student
@@ -124,9 +128,12 @@ const DEFAULTS: Readonly<Record<RestrictedDestinationId, VisaRestrictionDefault>
       'MR', // Mauritanie — sec. 5 (F, M, J)
       'BI', // Burundi — sec. 3 (partielle maintenue, F, M, J)
       'TG', // Togo — sec. 3 (partielle maintenue, F, M, J)
-      'NG', // Nigeria — visé par la même proclamation ; ajout du propriétaire le 17/10/2026
+      'NG', // Nigeria — sec. 5 (F, M, J) ; ajout du propriétaire le 17/10/2026
+      'GQ', // Guinée équatoriale — sec. 2 (totale) ; ajout du propriétaire le 25/12/2026
+      'SL', // Sierra Leone — sec. 4 (totale) ; ajout du propriétaire le 25/12/2026
+      'GM', // Gambie — sec. 5 (F, M, J) ; ajout du propriétaire le 25/12/2026
     ],
-    lastVerifiedAt: '2026-10-17',
+    lastVerifiedAt: '2026-12-25',
     endsAt: null,
     sourceUrl:
       'https://travel.state.gov/content/travel/en/News/visas-news/' +

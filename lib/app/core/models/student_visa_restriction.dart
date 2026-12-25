@@ -183,6 +183,7 @@ class StudentVisaRestriction {
     'republic of the congo': 'CG',
     'ivory coast': 'CI',
     'cote divoire': 'CI',
+    'the gambia': 'GM',
     'rdc': 'CD',
     'drc': 'CD',
     'congo rdc': 'CD',
@@ -294,8 +295,16 @@ class StudentVisaRestrictions {
         VisaRestrictedCountry(code: 'BI', nameFr: 'Burundi', nameEn: 'Burundi'),
         VisaRestrictedCountry(code: 'TG', nameFr: 'Togo', nameEn: 'Togo'),
         VisaRestrictedCountry(code: 'NG', nameFr: 'Nigeria', nameEn: 'Nigeria'),
+        VisaRestrictedCountry(
+            code: 'GQ',
+            nameFr: 'Guinée équatoriale',
+            nameEn: 'Equatorial Guinea'),
+        VisaRestrictedCountry(
+            code: 'SL', nameFr: 'Sierra Leone', nameEn: 'Sierra Leone'),
+        VisaRestrictedCountry(
+            code: 'GM', nameFr: 'Gambie', nameEn: 'The Gambia'),
       ],
-      lastVerifiedAt: DateTime(2026, 10, 17),
+      lastVerifiedAt: DateTime(2026, 12, 25),
       sourceUrl: 'https://travel.state.gov/content/travel/en/News/visas-news/'
           'suspension-of-visa-issuance-to-foreign-nationals-to-protect-the-security-of-the-united-states.html',
     ),

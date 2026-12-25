@@ -331,6 +331,9 @@ void main() {
       ('gbr', 'MM'),
       ('usa', 'BF'),
       ('usa', 'SN'),
+      ('usa', 'GQ'),
+      ('usa', 'SL'),
+      ('usa', 'GM'),
       ('are', 'CD'),
       ('are', 'SS'),
     ]) {
@@ -475,6 +478,20 @@ void main() {
       // Un Nigérian qui vit au Cameroun n'est pas refusé par le Royaume-Uni.
       await _choose(tester, 'NG');
       expect(_eligibleTitle, findsOneWidget);
+    });
+
+    testWidgets('États-Unis : la Guinée n\'est pas la Guinée équatoriale',
+        (tester) async {
+      await _seed();
+      await _takeQuiz(tester, 'usa');
+      await _choose(tester, 'GQ');
+      expect(_anyEligible, findsNothing);
+      expect(_refused, findsOneWidget);
+      for (final other in const ['GN', 'GW']) {
+        await _choose(tester, other, button: 'quiz_visa_change');
+        expect(_refused, findsNothing, reason: other);
+        expect(_eligibleTitle, findsOneWidget, reason: other);
+      }
     });
 
     testWidgets('le choix se corrige', (tester) async {

@@ -1193,14 +1193,14 @@ pour les ressortissants de : … ».
 "usVisaSuspension": {
   "countries": [{ "code": "BF", "nameFr": "Burkina Faso", "nameEn": "Burkina Faso" }, …],
   "visaTypes": ["F", "M", "J"],
-  "lastVerifiedAt": "2026-10-17",
+  "lastVerifiedAt": "2026-12-25",
   "sourceUrl": "https://travel.state.gov/content/travel/en/News/visas-news/suspension-of-visa-issuance-to-foreign-nationals-to-protect-the-security-of-the-united-states.html"
 }
 ```
 
 | Variable d'environnement | Effet |
 |---|---|
-| `KPB_US_VISA_SUSPENDED_COUNTRIES` | Codes ISO alpha-2 séparés par des virgules. **Vide : la liste vérifiée le 17/10/2026** (proclamation 10998 : BF, ML, NE, TD, CG, BJ, CI, SN, GA, MR, BI, TG, NG). `none` : liste vide, l'app ne montre plus l'avis. Une valeur sans aucun code lisible garde le défaut (une faute de frappe ne retire pas l'avis). |
+| `KPB_US_VISA_SUSPENDED_COUNTRIES` | Codes ISO alpha-2 séparés par des virgules. **Vide : la liste vérifiée le 25/12/2026** (proclamation 10998 : BF, ML, NE, TD, CG, BJ, CI, SN, GA, MR, BI, TG, NG, GQ, SL, GM). `none` : liste vide, l'app ne montre plus l'avis. Une valeur sans aucun code lisible garde le défaut (une faute de frappe ne retire pas l'avis). |
 | `KPB_US_VISA_SUSPENSION_VERIFIED_AT` | Jour `AAAA-MM-JJ` de la vérification. Une liste personnalisée sans date est servie avec `lastVerifiedAt: null`. |
 | `KPB_US_VISA_SUSPENSION_SOURCE_URL` | La page officielle ouverte par le bouton (https seulement). Défaut : la page du Département d'État ci-dessus. |
 
@@ -1253,7 +1253,7 @@ d'avance, quel que soit son dossier.
 
 | Destination | Critère | Variables d'environnement | Vide : la liste vérifiée |
 |---|---|---|---|
-| États-Unis (`usa`) | nationalité | les trois `KPB_US_VISA_…` ci-dessus | 17/10/2026, voir ci-dessus |
+| États-Unis (`usa`) | nationalité | les trois `KPB_US_VISA_…` ci-dessus | 25/12/2026, voir ci-dessus |
 | Royaume-Uni (`gbr`) | nationalité | `KPB_UK_VISA_SUSPENDED_COUNTRIES`, `KPB_UK_VISA_SUSPENSION_VERIFIED_AT`, `KPB_UK_VISA_SUSPENSION_SOURCE_URL` | 25/12/2026 : AF, CM, MM, SD |
 | Canada (`can`) | résidence | `KPB_CANADA_VISA_SUSPENDED_COUNTRIES`, `KPB_CANADA_VISA_SUSPENSION_VERIFIED_AT`, `KPB_CANADA_VISA_SUSPENSION_ENDS_AT`, `KPB_CANADA_VISA_SUSPENSION_SOURCE_URL` | 25/12/2026 : CD, SS, UG, jusqu'au 25/02/2027 |
 | Émirats arabes unis (`are`) | nationalité | `KPB_UAE_VISA_SUSPENDED_COUNTRIES`, `KPB_UAE_VISA_SUSPENSION_VERIFIED_AT`, `KPB_UAE_VISA_SUSPENSION_SOURCE_URL` | 25/12/2026 : CD, SS |

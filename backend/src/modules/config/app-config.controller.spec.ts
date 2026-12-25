@@ -453,14 +453,15 @@ describe('AppConfigController', () => {
 
   // ── XC-09 — la version RECOMMANDÉE, par opposition à la version minimale ──
   describe('usVisaSuspension — avis des fiches États-Unis', () => {
-    it('sert la liste vérifiée le 17/10/2026 quand rien n’est configuré', () => {
+    it('sert la liste vérifiée le 25/12/2026 quand rien n’est configuré', () => {
       const served = new AppConfigController().getAppConfig().usVisaSuspension;
       expect(served.countries.map((c) => c.code)).toEqual([
         'BF', 'ML', 'NE', 'TD', 'CG', 'BJ', 'CI', 'SN', 'GA', 'MR', 'BI', 'TG', 'NG',
+        'GQ', 'SL', 'GM',
       ]);
       expect(served.countries[3]).toEqual({ code: 'TD', nameFr: 'Tchad', nameEn: 'Chad' });
       expect(served.visaTypes).toEqual(['F', 'M', 'J']);
-      expect(served.lastVerifiedAt).toBe('2026-10-17');
+      expect(served.lastVerifiedAt).toBe('2026-12-25');
       expect(served.sourceUrl).toMatch(/^https:\/\/travel\.state\.gov\//);
     });
 
@@ -481,7 +482,7 @@ describe('AppConfigController', () => {
       process.env.KPB_US_VISA_SUSPENDED_COUNTRIES = 'Burkina;Mali';
       expect(
         new AppConfigController().getAppConfig().usVisaSuspension.countries,
-      ).toHaveLength(13);
+      ).toHaveLength(16);
     });
 
     it('une liste personnalisée sans date ne prend pas la date du défaut', () => {
