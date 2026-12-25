@@ -533,9 +533,9 @@ export const M5_COUNTRY_SEEDS: M5CountrySeed[] = [
       'Safety & quality of life',
     ],
     howItWorksFr:
-      "Obtiens ton admission dans un établissement désigné (EED) · Obtiens la lettre d'attestation de la province (LAP) ou, au Québec, le certificat d'acceptation (CAQ) · Demande ton permis d'études, donne tes empreintes et passe l'examen médical · Prépare ton arrivée",
+      "Obtiens ton admission dans un établissement désigné (EED) · Obtiens la lettre d'attestation de la province (LAP) si ta formation l'exige ou, au Québec, le certificat d'acceptation (CAQ) · Demande ton permis d'études, donne tes empreintes et passe l'examen médical · Prépare ton arrivée",
     howItWorksEn:
-      'Get admitted to a designated learning institution (DLI) · Get the provincial attestation letter (PAL) or, for Quebec, the acceptance certificate (CAQ) · Apply for your study permit, give your biometrics and take the medical exam · Prepare your arrival',
+      'Get admitted to a designated learning institution (DLI) · Get the provincial attestation letter (PAL) if your program requires it or, for Quebec, the acceptance certificate (CAQ) · Apply for your study permit, give your biometrics and take the medical exam · Prepare your arrival',
     costsOverviewFr:
       'Établissements du catalogue KPB : 10 000 à 65 168 $ CA par an. Pour vivre, compte au moins 23 448 $ CA par an, en plus des frais de scolarité et du voyage.',
     costsOverviewEn:
@@ -623,7 +623,7 @@ export const M5_COUNTRY_SEEDS: M5CountrySeed[] = [
     visaOverviewFr:
       "La règle d'entrée dépend de ta nationalité.\n\nSans visa : Sénégal, Côte d'Ivoire, Burkina Faso, Niger, Togo, Gabon.\n\nAutorisation électronique (AEVM) à obtenir avant le départ : Guinée et Congo (Brazzaville).\n\nMali : l'AEVM n'est plus demandée depuis le 27 avril 2026, selon le ministère malien des Affaires étrangères. La liste du consulat marocain la cite encore : fais-toi confirmer la règle avant de partir.\n\nAutres pays : si un visa est exigé, demande-le à l'ambassade ou au consulat du Maroc. L'e-visa ne permet pas de demander la résidence.\n\nSur place, demande ta carte d'immatriculation dès ton arrivée.",
     visaOverviewEn:
-      "The entry rule depends on your nationality.\n\nNo visa: Senegal, Côte d'Ivoire, Burkina Faso, Niger, Togo, Gabon.\n\nElectronic authorisation (AEVM) to get before you leave: Guinea and Congo (Brazzaville).\n\nMali: the AEVM is no longer required since 27 April 2026, according to Mali's Foreign Ministry. The Moroccan consular list still mentions it: have the rule confirmed before you leave.\n\nOther countries: if a visa is required, apply at the Moroccan embassy or consulate. The e-visa does not let you apply for residence.\n\nOnce there, apply for your residence card as soon as you arrive.",
+      "The entry rule depends on your nationality.\n\nNo visa: Senegal, Côte d'Ivoire, Burkina Faso, Niger, Togo, Gabon.\n\nElectronic authorisation (AEVM) to get before you leave: Guinea and Congo (Brazzaville).\n\nMali: the AEVM has not been required since 27 April 2026, according to Mali's Foreign Ministry. The Moroccan consular list still mentions it: have the rule confirmed before you leave.\n\nOther countries: if a visa is required, apply at the Moroccan embassy or consulate. The e-visa does not let you apply for residence.\n\nOnce there, apply for your residence card as soon as you arrive.",
     admissionDifficultyFr: 'Faible',
     admissionDifficultyEn: 'Low',
     popularFieldIds: ['business', 'computer_science'],
@@ -736,7 +736,7 @@ export const M5_COUNTRY_SEEDS: M5CountrySeed[] = [
     costsOverviewFr:
       "GBS Dubai : 25 000 AED (dirhams) pour le niveau 2, 40 000 AED par an pour le niveau 3 et le HND, plus 500 AED de dossier et 5 500 AED de visa. Les niveaux 2 et 3 préparent au supérieur, le HND est un diplôme professionnel du supérieur. Vie : environ 6 900 AED par mois, loyer compris (estimation d'une université de Dubaï).",
     costsOverviewEn:
-      'GBS Dubai: AED 25,000 (dirhams) for level 2, AED 40,000 a year for level 3 and the HND, plus AED 500 application fee and AED 5,500 for the visa. Levels 2 and 3 prepare you for higher education, the HND is a vocational higher education diploma. Living: about AED 6,900 a month including rent (estimate by a Dubai university).',
+      'GBS Dubai: AED 25,000 (dirhams) for level 2, AED 40,000 a year for level 3 and the HND, plus AED 500 application fee and AED 5,500 for the visa. Levels 2 and 3 prepare you for higher education; the HND is a vocational higher education diploma. Living: about AED 6,900 a month including rent (estimate by a Dubai university).',
     languageSectionFr:
       "À GBS Dubai : IELTS 5.5 pour le HND, 4.5 pour les niveaux 2 et 3, ou un score équivalent au TOEFL ou au Duolingo. Un entretien ou un autre diplôme peut aussi suffire : demande à l'école avant de payer un test.",
     languageSectionEn:
@@ -895,7 +895,7 @@ export const M5_COUNTRY_SEEDS: M5CountrySeed[] = [
     livingCostRangeFr: '700 – 1 100 € / mois',
     livingCostRangeEn: '€700 – 1,100 / month',
     visaOverviewFr:
-      "Au-delà de 90 jours d'études, il faut un visa national d'études, et non un visa Schengen. Demande-le au moins deux mois avant le début des cours.\n\nTu dois prouver 600 € par mois, en plus des frais de scolarité. C'est le montant de référence espagnol (IPREM) en 2026.\n\nIl faut aussi une assurance santé, un certificat médical et, au-delà de 180 jours, un casier judiciaire.",
+      "Au-delà de 90 jours d'études, il faut un visa national d'études, et non un visa Schengen. Demande-le au moins deux mois avant le début des cours.\n\nTu dois prouver 600 € par mois, en plus des frais de scolarité. C'est le montant de référence espagnol (IPREM) en 2026.\n\nIl faut aussi une assurance santé, un certificat médical et, au-delà de 180 jours, un extrait de casier judiciaire.",
     visaOverviewEn:
       "For studies longer than 90 days you need a national study visa, not a Schengen visa. Apply at least two months before the course starts.\n\nYou must show €600 a month, on top of tuition. This is Spain's reference amount (IPREM) in 2026.\n\nYou also need health insurance, a medical certificate and, beyond 180 days, a criminal record certificate.",
     admissionDifficultyFr: 'Moyenne',

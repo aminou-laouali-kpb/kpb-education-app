@@ -29,7 +29,7 @@
   fiche en base et des favoris des élèves. Le changer créerait une seconde
   fiche.
 - **Pays.** La bourse est réservée aux citoyens des 98 partenaires de l'appel.
-  Bénin, Cameroun, Centrafrique, Congo, Côte d'Ivoire, Gabon, Guinée,
+  Bénin, Cameroun, Centrafrique, Congo (Brazzaville), Côte d'Ivoire, Gabon, Guinée,
   Mauritanie, Niger, Sénégal et Togo n'y sont pas : la fiche le dit, et la
   règle structurée (`eligibility.v1.ts`) l'écarte pour ces nationalités.
 - **Nomination.** Obligatoire, et non « lorsque cette étape s'applique ».
