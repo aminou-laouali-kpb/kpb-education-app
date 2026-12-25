@@ -198,8 +198,8 @@ export const VERIFIED_AFRICA_BACHELOR_RECORDS_V1: VerifiedScholarshipCatalogReco
         'September 2027 intake — deadline not yet published, estimated around mid-June 2027; rolling applications',
       ],
       description: [
-        'Aide financière propre à l’African Leadership University : les ALU Grants exonèrent les frais de scolarité, et des bourses complètes financées avec des partenaires couvrent la scolarité et un soutien complémentaire. Les candidatures sont examinées en continu, avec une échéance par rentrée ; la dernière échéance publiée, le 30 novembre 2026 pour la rentrée de janvier 2027, est passée. L’ouverture des candidatures pour la rentrée de mai 2027 est annoncée pour le 5 janvier 2027 ; aucune échéance n’est encore publiée, ni pour cette rentrée ni pour celle de septembre 2027. Les rentrées et échéances publiées concernent le campus de Kigali ; ALC Maurice n’accueille pas de nouvelle cohorte de Licence pour l’instant.',
-        'The African Leadership University’s own financial aid: ALU Grants waive tuition fees, and full-ride scholarships funded with partners cover tuition plus additional support. Applications are reviewed on a rolling basis with one deadline per intake; the last published deadline, 30 November 2026 for the January 2027 intake, has passed. Applications for the May 2027 intake are announced to open on 5 January 2027; no deadline is published yet, either for that intake or for the September 2027 one. The published intakes and deadlines concern the Kigali campus; ALC Mauritius is not welcoming a new undergraduate cohort for now.',
+        'Aide financière propre à l’African Leadership University : les ALU Grants exonèrent les frais de scolarité, et des bourses complètes financées avec des partenaires couvrent la scolarité et un soutien complémentaire. Les candidatures sont examinées en continu, avec une échéance par rentrée ; la dernière échéance publiée, le 30 novembre 2026 pour la rentrée de janvier 2027, est passée. L’ouverture des candidatures pour la rentrée de mai 2027 est annoncée pour le 5 janvier 2027 ; aucune échéance n’est encore publiée, ni pour cette rentrée ni pour celle de septembre 2027. Ces rentrées et ces échéances sont celles du campus de Kigali. Le campus partenaire de Maurice (ALC) a son propre calendrier : pour sa rentrée de février 2027, la date limite des candidats internationaux était le 14 novembre 2026.',
+        'The African Leadership University’s own financial aid: ALU Grants waive tuition fees, and full-ride scholarships funded with partners cover tuition plus additional support. Applications are reviewed on a rolling basis with one deadline per intake; the last published deadline, 30 November 2026 for the January 2027 intake, has passed. Applications for the May 2027 intake are announced to open on 5 January 2027; no deadline is published yet, either for that intake or for the September 2027 one. These intakes and deadlines are those of the Kigali campus. The sister campus in Mauritius (ALC) has its own calendar: for its February 2027 intake, the deadline for international applicants was 14 November 2026.',
       ],
       advantages: [
         [
@@ -301,8 +301,8 @@ export const VERIFIED_AFRICA_BACHELOR_RECORDS_V1: VerifiedScholarshipCatalogReco
         [
           'Suivre la décision et sécuriser sa place',
           'Track the decision and secure a seat',
-          'Les décisions sont rendues en général sous deux semaines ; le dépôt est continu mais les places et les aides sont limitées par rentrée, un dossier tardif peut être reporté à la rentrée suivante.',
-          'Decisions are usually issued within two weeks; applications are rolling but seats and aid slots are limited per intake, and a late file may be moved to the next intake.',
+          'Un dossier déposé avant l’échéance reçoit sa décision d’admission dans les deux semaines qui suivent cette échéance ; la décision sur l’aide financière arrive séparément. Le dépôt est continu, mais les places et les aides sont limitées par rentrée : un dossier tardif peut être reporté à la rentrée suivante.',
+          'A file submitted by the deadline gets its admission decision within two weeks after that deadline; the financial aid decision comes separately. Applications are rolling, but seats and aid slots are limited per intake: a late file may be moved to the next intake.',
         ],
       ],
       cycle: {
@@ -359,8 +359,8 @@ export const VERIFIED_AFRICA_BACHELOR_RECORDS_V1: VerifiedScholarshipCatalogReco
         'Open — Fall 2027 intake: priority for the highest scholarship percentages when admission, scholarship and financial need applications are submitted by 1 February 2027 (early admission); regular admission until 1 June 2027',
       ],
       description: [
-        'Programme de bourses d’excellence de l’American University in Cairo, ouvert aux candidats internationaux avec une catégorie « diversité internationale » dédiée. Les bourses reposent à la fois sur l’excellence et sur le besoin financier, et se cumulent jusqu’à 100 % des frais de scolarité. La page du programme, mise à jour le 23 décembre 2026, publie les échéances de bourse Fall 2027 (l’échéance Spring 2027 du 1er novembre 2026 est passée), et la page des exigences de Licence publie le 1er février pour l’admission anticipée Fall 2027 et le 1er juin pour l’admission régulière Fall 2027.',
-        'Excellence scholarship programme of the American University in Cairo, open to international applicants through a dedicated international diversity category. The scholarships are based on both excellence and financial need and combine up to 100% of tuition. The programme page, updated on 23 December 2026, publishes the Fall 2027 scholarship deadlines (the Spring 2027 deadline of 1 November 2026 has passed), and the undergraduate requirements page publishes 1 February for Fall 2027 early admission and 1 June for Fall 2027 regular admission.',
+        'Programme de bourses d’excellence de l’American University in Cairo, ouvert aux candidats internationaux avec une catégorie « diversité internationale » dédiée. Les bourses sont fondées sur l’excellence, tiennent compte du besoin financier et se cumulent jusqu’à 100 % des frais de scolarité. La page du programme, mise à jour le 23 décembre 2026, publie les échéances de bourse Fall 2027 (l’échéance Spring 2027 du 1er novembre 2026 est passée), et la page des exigences de Licence publie le 1er février pour l’admission anticipée Fall 2027 et le 1er juin pour l’admission régulière Fall 2027.',
+        'Excellence scholarship programme of the American University in Cairo, open to international applicants through a dedicated international diversity category. The scholarships are based on excellence, take financial need into account and can be combined to cover up to 100% of tuition. The programme page, updated on 23 December 2026, publishes the Fall 2027 scholarship deadlines (the Spring 2027 deadline of 1 November 2026 has passed), and the undergraduate requirements page publishes 1 February for Fall 2027 early admission and 1 June for Fall 2027 regular admission.',
       ],
       advantages: [
         [
@@ -402,16 +402,16 @@ export const VERIFIED_AFRICA_BACHELOR_RECORDS_V1: VerifiedScholarshipCatalogReco
           'For the International Diversity category: apply to AUC as an international student',
         ],
         [
-          'Répondre au double critère du programme : excellence et besoin financier, ces bourses étant décrites comme fondées sur le mérite et le besoin',
-          'Meet the programme’s dual criterion: excellence and financial need, these scholarships being described as based on merit and need',
+          'Viser l’excellence : ces bourses sont fondées sur le mérite et tiennent compte du besoin financier',
+          'Aim for excellence: these scholarships are merit-based and take financial need into account',
         ],
         [
           'Candidats en transfert : avoir validé moins de 60 crédits, soit moins de deux ans dans une université accréditée',
           'Transfer applicants: have completed fewer than 60 credit hours, that is less than two years in an accredited university',
         ],
         [
-          'Satisfaire les exigences d’anglais académique par TOEFL international, IELTS académique ou Duolingo de moins de deux ans, sans exemption liée à la nationalité ou à un lycée anglophone',
-          'Meet the academic English requirement with an International TOEFL, Academic IELTS or Duolingo test taken less than two years earlier, with no exemption based on citizenship or an English-medium high school',
+          'Satisfaire les exigences d’anglais académique par TOEFL international, IELTS académique ou Duolingo de moins de deux ans ; l’université publie des cas d’exemption, par exemple les quatre dernières années du secondaire suivies en anglais dans un pays dont l’anglais est la langue officielle, à confirmer avec elle',
+          'Meet the academic English requirement with an International TOEFL, Academic IELTS or Duolingo test taken less than two years earlier; the university publishes exemption cases, for example the last four years of secondary school taken in English in a country whose official language is English, to be confirmed with AUC',
         ],
       ],
       requirements: [
@@ -420,8 +420,8 @@ export const VERIFIED_AFRICA_BACHELOR_RECORDS_V1: VerifiedScholarshipCatalogReco
           'Online admission form, with the scholarship box checked in the dedicated section',
         ],
         [
-          'Formulaire de bourse distinct, dont le lien est envoyé par courriel après la soumission du dossier d’admission',
-          'Separate scholarship form, whose link is emailed after the admission file is submitted',
+          'Formulaire de bourse distinct, puis dossier de besoin financier avec ses justificatifs : les liens arrivent par courriel après la soumission du dossier d’admission',
+          'Separate scholarship form, then the financial need application with its supporting documents: the links are emailed after the admission file is submitted',
         ],
         [
           'Relevés et résultats officiels du certificat de fin d’études, téléversés dans le portail et non par courriel',
@@ -456,8 +456,8 @@ export const VERIFIED_AFRICA_BACHELOR_RECORDS_V1: VerifiedScholarshipCatalogReco
         [
           'Compléter le formulaire de bourse',
           'Complete the scholarship form',
-          'Ouvrir le lien reçu par courriel, cocher la case de candidature aux bourses AUC et téléverser les documents demandés par catégorie.',
-          'Open the link received by email, check the AUC scholarships application box and upload the documents requested for each category.',
+          'Ouvrir le lien reçu par courriel, cocher la case de candidature aux bourses AUC et téléverser les documents demandés par catégorie. Un second courriel donne ensuite accès au dossier de besoin financier, obligatoire.',
+          'Open the link received by email, check the AUC scholarships application box and upload the documents requested for each category. A second email then gives access to the financial need application, which is mandatory.',
         ],
         [
           'Viser l’échéance anticipée',
