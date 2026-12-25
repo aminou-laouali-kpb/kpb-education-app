@@ -150,8 +150,9 @@ nationalité (ou, à défaut du profil, le pays de résidence). Ce choix ne vit 
 l'écran (`eligibility_quiz_screen.dart`) : **ni enregistré, ni envoyé, ni mesuré**. La
 nationalité du test « Mes 10 bourses » n'est pas reprise, son consentement étant limité à ce
 test. Aucune donnée ne quitte l'appareil : ce choix n'est pas une donnée « collectée » au sens
-des déclarations Apple et Google. Garde exécutable :
-`test/features/explore/eligibility_quiz_visa_test.dart`.
+des déclarations Apple et Google. Ligne de la politique validée par le propriétaire le
+25/12/2026 ; la politique est datée de décembre 2026, les CGU gardent octobre 2026. Garde
+exécutable : `test/features/explore/eligibility_quiz_visa_test.dart`.
 
 **Ce que ce relevé ne tranche toujours pas** :
 

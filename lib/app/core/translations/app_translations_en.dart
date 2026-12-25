@@ -691,7 +691,10 @@ const Map<String, String> appTranslationsEn = {
   'privacy_s9_title': '9. Product analytics & session recording',
   'privacy_s10_title': '10. Changes',
   'privacy_transfers_title': 'Transfers outside your country',
+  // The terms of use.
   'last_updated_october_2026': 'Last updated: October 2026',
+  // The privacy policy (same date on the web page).
+  'last_updated_december_2026': 'Last updated: December 2026',
   'privacy_s1_body':
       'KPB Education (hereafter "we", "our", "KPB") is a service of KPB Global L.L.C-FZ, a free-zone limited liability company registered with the Meydan Free Zone (Meydan City Corporation, Emirate of Dubai) under licence no. 2537631.01. KPB Global L.L.C-FZ is the controller of personal data collected through the KPB Education mobile app.\n\n'
           'Registered office: Meydan Grandstand, 6th floor, Meydan Road, Nad Al Sheba, Dubai, United Arab Emirates\n'
@@ -803,7 +806,7 @@ const Map<String, String> appTranslationsEn = {
       '• Legal basis: your explicit consent. You give your nationality only if you take the test, and it is sent only after you tick "I agree that KPB Education uses my nationality to check scholarship conditions"\n'
           '• Optional: without it, the test does not compute a result, and the rest of the app remains usable\n'
           '• Use: only to check the nationality conditions of scholarships. It is not sent to any school, any scholarship body or our sales team, and goes neither into analytics nor into notifications\n'
-          // Build 60, 25/12/2026 — à relire par le propriétaire avant soumission.
+          // Build 60 — validé par le propriétaire le 25/12/2026.
           '• Eligibility quiz of a country page: the nationality or country of residence you choose there is used only to show your result. That choice stays on your phone: it is neither sent nor saved\n'
           '• Retention: on your profile while your account exists; it is deleted with your account\n'
           // Correctifs 57, 19/10/2026 — à relire par le propriétaire.

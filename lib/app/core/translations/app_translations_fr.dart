@@ -735,7 +735,10 @@ const Map<String, String> appTranslationsFr = {
   'privacy_s9_title': '9. Analytique produit & enregistrement de session',
   'privacy_s10_title': '10. Modifications',
   'privacy_transfers_title': 'Transferts hors de votre pays',
+  // Les conditions d'utilisation.
   'last_updated_october_2026': 'Dernière mise à jour : octobre 2026',
+  // La politique de confidentialité (même date sur la page web).
+  'last_updated_december_2026': 'Dernière mise à jour : décembre 2026',
   // L'éditeur. « KPB Education » est un SERVICE, pas une personne
   // morale : le responsable du traitement est KPB Global L.L.C-FZ, et
   // la politique doit le dire, sinon l'utilisateur consent au profit
@@ -875,7 +878,7 @@ const Map<String, String> appTranslationsFr = {
       '• Base légale : votre consentement explicite. Vous donnez votre nationalité seulement si vous passez le test, et elle n\'est envoyée qu\'après que vous avez coché « J\'accepte que KPB Education utilise ma nationalité pour vérifier les conditions des bourses »\n'
           '• Facultative : sans elle, le test ne calcule pas de résultat, et le reste de l\'app reste utilisable\n'
           '• Usage : uniquement vérifier les conditions de nationalité des bourses. Elle n\'est transmise à aucune école, à aucun organisme de bourse ni à notre équipe commerciale, et ne part ni dans l\'analytique ni dans les notifications\n'
-          // Build 60, 25/12/2026 — à relire par le propriétaire avant soumission.
+          // Build 60 — validé par le propriétaire le 25/12/2026.
           '• Quiz d\'éligibilité d\'une fiche pays : la nationalité ou le pays de résidence que vous y choisissez sert seulement à afficher votre résultat. Ce choix reste sur votre téléphone : il n\'est ni envoyé, ni enregistré\n'
           '• Conservation : sur votre profil tant que votre compte existe ; elle est supprimée avec votre compte\n'
           // Correctifs 57, 19/10/2026 — à relire par le propriétaire.
