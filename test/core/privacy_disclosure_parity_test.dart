@@ -117,6 +117,12 @@ const _nonProcessorSuffixes = <String>[
   // la fiche pays Belgique ajoutée le 12/11/2026. Un lien que l'étudiant OUVRE,
   // jamais un destinataire de ses données.
   'studyinbelgium.be',
+  // Pages officielles des refus de visa étudiant (Canada, Émirats arabes unis),
+  // ouvertes depuis le quiz d'une fiche pays (build 60). Des liens que
+  // l'étudiant OUVRE, jamais des destinataires de ses données : la comparaison
+  // avec son pays est faite sur le téléphone.
+  'canada.ca',
+  'wam.ae',
   'studyin.kz',
   'studyinazerbaijan.edu.az',
   'turkiyeburslari.gov.tr',

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
-import '../../models/us_visa_suspension.dart';
+import '../../models/student_visa_restriction.dart';
 import '../../services/remote_feature_flags.dart';
 import '../../utils/country_utils.dart';
 import '../../utils/external_link.dart';
@@ -23,9 +23,10 @@ bool isUnitedStatesCountryId(String? countryId) {
 /// page officielle et WhatsApp. Si le pays de résidence du profil est dans la
 /// liste, l'avis le dit EN PREMIER ; sinon il reste général.
 ///
-/// La liste est servie par `/config/app` ([RemoteFeatureFlags.usVisaSuspension],
-/// repli embarqué) : l'encadré se reconstruit quand la réponse arrive, et
-/// disparaît si le serveur sert une liste vide.
+/// La liste est servie par `/config/app`
+/// ([RemoteFeatureFlags.studentVisaRestrictions], entrée `usa`, repli embarqué) :
+/// l'encadré se reconstruit quand la réponse arrive, et disparaît si le serveur
+/// sert une liste vide.
 ///
 /// Vie privée : la comparaison au pays de l'élève est locale. Le renvoi
 /// WhatsApp est mesuré avec une source et un contexte CONSTANTS, jamais avec le
@@ -52,8 +53,9 @@ class UsVisaNotice extends StatelessWidget {
     return ValueListenableBuilder<int>(
       valueListenable: RemoteFeatureFlags.instance.flagsVersion,
       builder: (context, _, __) {
-        final suspension = RemoteFeatureFlags.instance.usVisaSuspension;
-        if (!suspension.isActive) return const SizedBox.shrink();
+        final suspension = RemoteFeatureFlags.instance.studentVisaRestrictions
+            .forDestination('usa');
+        if (suspension == null) return const SizedBox.shrink();
         return Padding(
           padding: margin,
           child: _UsVisaNoticeCard(
@@ -74,14 +76,14 @@ class _UsVisaNoticeCard extends StatelessWidget {
     required this.localeCode,
   });
 
-  final UsVisaSuspension suspension;
+  final StudentVisaRestriction suspension;
   final bool concerned;
   final String localeCode;
 
   @override
   Widget build(BuildContext context) {
     final verified = suspension.lastVerifiedAt;
-    final sourceUrl = suspension.sourceUrl;
+    final sourceUrl = suspension.sourceUrlFor(localeCode);
     return Container(
       key: const ValueKey('us_visa_notice'),
       padding: const EdgeInsets.all(KpbSpacing.md),
@@ -142,7 +144,8 @@ class _UsVisaNoticeCard extends StatelessWidget {
           if (verified != null) ...[
             const SizedBox(height: KpbSpacing.xs),
             Text(
-              'us_visa_notice_verified'.trParams({'date': _day(verified)}),
+              'student_visa_verified'.trParams(
+                  {'date': StudentVisaRestriction.formatDay(verified)}),
               style: KpbTextStyles.caption.copyWith(color: KpbColors.textMuted),
             ),
           ],
@@ -158,14 +161,14 @@ class _UsVisaNoticeCard extends StatelessWidget {
                   key: const ValueKey('us_visa_notice_official'),
                   variant: KpbButtonVariant.secondary,
                   icon: Icons.open_in_new_rounded,
-                  label: 'us_visa_notice_official_cta'.tr,
+                  label: 'student_visa_official_cta'.tr,
                   onPressed: () => kpbOpenExternalUrlString(sourceUrl),
                 ),
               KpbButton(
                 key: const ValueKey('us_visa_notice_whatsapp'),
                 variant: KpbButtonVariant.tertiary,
                 icon: Icons.chat_outlined,
-                label: 'us_visa_notice_whatsapp_cta'.tr,
+                label: 'student_visa_whatsapp_cta'.tr,
                 onPressed: () => openWhatsAppOrToast(
                   prefill: 'us_visa_whatsapp_prefill'.tr,
                   source: UsVisaNotice.analyticsSource,
@@ -178,7 +181,4 @@ class _UsVisaNoticeCard extends StatelessWidget {
       ),
     );
   }
-
-  static String _day(DateTime d) =>
-      '${d.day.toString().padLeft(2, '0')}/${d.month.toString().padLeft(2, '0')}/${d.year}';
 }

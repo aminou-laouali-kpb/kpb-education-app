@@ -20,7 +20,7 @@ import 'package:intl/date_symbol_data_local.dart';
 
 import 'package:karatou/app/core/controllers/app_controller.dart';
 import 'package:karatou/app/core/models/app_models.dart';
-import 'package:karatou/app/core/models/us_visa_suspension.dart';
+import 'package:karatou/app/core/models/student_visa_restriction.dart';
 import 'package:karatou/app/core/repositories/app_snapshot.dart';
 import 'package:karatou/app/core/services/remote_feature_flags.dart';
 import 'package:karatou/app/features/explore/country_detail_screen.dart';
@@ -153,8 +153,10 @@ void main() {
   testWidgets('la liste est pilotée par le serveur : vide = plus d\'avis',
       (tester) async {
     await _seed();
-    RemoteFeatureFlags.instance.debugSetUsVisaSuspensionForTest(
-      UsVisaSuspension.fromJson({'countries': <Object>[]}),
+    RemoteFeatureFlags.instance.debugSetStudentVisaRestrictionsForTest(
+      StudentVisaRestrictions.fromConfig({
+        'usVisaSuspension': {'countries': <Object>[]},
+      }),
     );
     await pumpKpbScreen(
       tester,
@@ -163,11 +165,13 @@ void main() {
     );
     expect(notice, findsNothing);
 
-    RemoteFeatureFlags.instance.debugSetUsVisaSuspensionForTest(
-      UsVisaSuspension.fromJson({
-        'countries': [
-          {'code': 'NG', 'nameFr': 'Nigeria', 'nameEn': 'Nigeria'},
-        ],
+    RemoteFeatureFlags.instance.debugSetStudentVisaRestrictionsForTest(
+      StudentVisaRestrictions.fromConfig({
+        'usVisaSuspension': {
+          'countries': [
+            {'code': 'NG', 'nameFr': 'Nigeria', 'nameEn': 'Nigeria'},
+          ],
+        },
       }),
     );
     await tester.pumpAndSettle();

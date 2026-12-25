@@ -1,3 +1,6 @@
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+
 import { AppConfigController } from './app-config.controller';
 
 describe('AppConfigController', () => {
@@ -45,6 +48,25 @@ describe('AppConfigController', () => {
       process.env.KPB_US_VISA_SUSPENSION_VERIFIED_AT,
     KPB_US_VISA_SUSPENSION_SOURCE_URL:
       process.env.KPB_US_VISA_SUSPENSION_SOURCE_URL,
+    KPB_UK_VISA_SUSPENDED_COUNTRIES: process.env.KPB_UK_VISA_SUSPENDED_COUNTRIES,
+    KPB_UK_VISA_SUSPENSION_VERIFIED_AT:
+      process.env.KPB_UK_VISA_SUSPENSION_VERIFIED_AT,
+    KPB_UK_VISA_SUSPENSION_SOURCE_URL:
+      process.env.KPB_UK_VISA_SUSPENSION_SOURCE_URL,
+    KPB_CANADA_VISA_SUSPENDED_COUNTRIES:
+      process.env.KPB_CANADA_VISA_SUSPENDED_COUNTRIES,
+    KPB_CANADA_VISA_SUSPENSION_VERIFIED_AT:
+      process.env.KPB_CANADA_VISA_SUSPENSION_VERIFIED_AT,
+    KPB_CANADA_VISA_SUSPENSION_SOURCE_URL:
+      process.env.KPB_CANADA_VISA_SUSPENSION_SOURCE_URL,
+    KPB_CANADA_VISA_SUSPENSION_ENDS_AT:
+      process.env.KPB_CANADA_VISA_SUSPENSION_ENDS_AT,
+    KPB_UAE_VISA_SUSPENDED_COUNTRIES:
+      process.env.KPB_UAE_VISA_SUSPENDED_COUNTRIES,
+    KPB_UAE_VISA_SUSPENSION_VERIFIED_AT:
+      process.env.KPB_UAE_VISA_SUSPENSION_VERIFIED_AT,
+    KPB_UAE_VISA_SUSPENSION_SOURCE_URL:
+      process.env.KPB_UAE_VISA_SUSPENSION_SOURCE_URL,
     KPB_APP_WHATSAPP_NUMBER: process.env.KPB_APP_WHATSAPP_NUMBER,
     KPB_APP_NOTICE_FR: process.env.KPB_APP_NOTICE_FR,
     KPB_APP_NOTICE_EN: process.env.KPB_APP_NOTICE_EN,
@@ -477,6 +499,133 @@ describe('AppConfigController', () => {
       expect(new AppConfigController().getAppConfig().usVisaSuspension.sourceUrl).toBe(
         'https://travel.state.gov/x.html',
       );
+    });
+  });
+
+  // Build 60 — le quiz d'une fiche pays ne dit plus « éligible » à un élève dont
+  // la demande de visa est refusée d'avance.
+  describe('studentVisaRestrictions — refus de visa étudiant par destination', () => {
+    const served = () => new AppConfigController().getAppConfig().studentVisaRestrictions;
+    const destination = (id: string) => {
+      const entry = served().find((item) => item.destinationId === id);
+      if (!entry) throw new Error(`destination ${id} non servie`);
+      return entry;
+    };
+    const codes = (id: string) => destination(id).countries.map((c) => c.code);
+
+    it('sert exactement le contrat que l’app embarque en repli', () => {
+      const fixture: unknown = JSON.parse(
+        readFileSync(
+          join(
+            process.cwd(),
+            'src/modules/config/contracts/fixtures/student-visa-restrictions-v1.fixture.json',
+          ),
+          'utf8',
+        ),
+      );
+      expect(served()).toEqual(fixture);
+    });
+
+    it('distingue la nationalité du pays de résidence', () => {
+      expect(served().map((r) => [r.destinationId, r.basis])).toEqual([
+        ['usa', 'nationality'],
+        ['gbr', 'nationality'],
+        ['can', 'residence'],
+        ['are', 'nationality'],
+      ]);
+    });
+
+    it('sert les refus relus aux sources officielles le 25/12/2026', () => {
+      expect(codes('gbr')).toEqual(['AF', 'CM', 'MM', 'SD']);
+      expect(codes('can')).toEqual(['CD', 'SS', 'UG']);
+      expect(codes('are')).toEqual(['CD', 'SS']);
+      for (const id of ['gbr', 'can', 'are']) {
+        expect(destination(id).lastVerifiedAt).toBe('2026-12-25');
+      }
+      // Seul le Canada annonce une date de fin.
+      expect(served().map((r) => r.endsAt)).toEqual([null, null, '2027-02-25', null]);
+    });
+
+    it('donne un nom français et anglais à chaque pays, et une source https', () => {
+      for (const restriction of served()) {
+        expect(restriction.sourceUrl).toMatch(/^https:\/\//);
+        for (const country of restriction.countries) {
+          expect(country.nameFr).not.toBe(country.code);
+          expect(country.nameEn).not.toBe(country.code);
+        }
+      }
+      // La page canadienne existe dans les deux langues : on sert les deux.
+      expect(destination('can').sourceUrl).toContain('canada.ca/fr/');
+      expect(destination('can').sourceUrlEn).toContain('canada.ca/en/');
+    });
+
+    it('l’ancienne clé américaine et la nouvelle disent la même chose', () => {
+      process.env.KPB_US_VISA_SUSPENDED_COUNTRIES = 'BF,SL';
+      process.env.KPB_US_VISA_SUSPENSION_VERIFIED_AT = '2027-01-03';
+      process.env.KPB_US_VISA_SUSPENSION_SOURCE_URL = 'https://travel.state.gov/x.html';
+      const legacy = new AppConfigController().getAppConfig().usVisaSuspension;
+      const usa = destination('usa');
+      expect(codes('usa')).toEqual(['BF', 'SL']);
+      expect(legacy).toEqual({
+        countries: usa.countries,
+        visaTypes: ['F', 'M', 'J'],
+        lastVerifiedAt: usa.lastVerifiedAt,
+        sourceUrl: usa.sourceUrl,
+      });
+    });
+
+    it.each([
+      ['gbr', 'KPB_UK'],
+      ['can', 'KPB_CANADA'],
+      ['are', 'KPB_UAE'],
+    ])('%s suit ses variables, sans toucher aux autres', (id, prefix) => {
+      const untouched = served().filter((r) => r.destinationId !== id);
+      process.env[`${prefix}_VISA_SUSPENDED_COUNTRIES`] = ' cm, ml ,CM ';
+      process.env[`${prefix}_VISA_SUSPENSION_VERIFIED_AT`] = '2027-01-15';
+      process.env[`${prefix}_VISA_SUSPENSION_SOURCE_URL`] = 'https://example.org/visa';
+
+      expect(destination(id)).toMatchObject({
+        countries: [
+          { code: 'CM', nameFr: 'Cameroun', nameEn: 'Cameroon' },
+          { code: 'ML', nameFr: 'Mali', nameEn: 'Mali' },
+        ],
+        lastVerifiedAt: '2027-01-15',
+        sourceUrl: 'https://example.org/visa',
+        // L'adresse posée vaut pour les deux langues.
+        sourceUrlEn: null,
+      });
+      expect(served().filter((r) => r.destinationId !== id)).toEqual(untouched);
+    });
+
+    it('`none` lève la mesure : la destination reste servie, liste vide', () => {
+      process.env.KPB_UK_VISA_SUSPENDED_COUNTRIES = 'none';
+      expect(destination('gbr').countries).toEqual([]);
+      expect(served()).toHaveLength(4);
+    });
+
+    it('une valeur illisible garde la liste vérifiée, jamais « aucun refus »', () => {
+      process.env.KPB_UK_VISA_SUSPENDED_COUNTRIES = 'Cameroun;Soudan';
+      process.env.KPB_UK_VISA_SUSPENSION_VERIFIED_AT = '25/12/2026';
+      process.env.KPB_UK_VISA_SUSPENSION_SOURCE_URL = 'javascript:alert(1)';
+      expect(codes('gbr')).toEqual(['AF', 'CM', 'MM', 'SD']);
+      expect(destination('gbr').lastVerifiedAt).toBe('2026-12-25');
+      expect(destination('gbr').sourceUrl).toMatch(/^https:\/\/www\.gov\.uk\//);
+    });
+
+    it('une liste personnalisée n’hérite ni de la date ni de la fin du défaut', () => {
+      process.env.KPB_CANADA_VISA_SUSPENDED_COUNTRIES = 'CD';
+      expect(destination('can').lastVerifiedAt).toBeNull();
+      expect(destination('can').endsAt).toBeNull();
+    });
+
+    it('la fin annoncée se prolonge ou se retire sans reposer la liste', () => {
+      process.env.KPB_CANADA_VISA_SUSPENSION_ENDS_AT = '2027-08-25';
+      expect(destination('can').endsAt).toBe('2027-08-25');
+      expect(codes('can')).toEqual(['CD', 'SS', 'UG']);
+      process.env.KPB_CANADA_VISA_SUSPENSION_ENDS_AT = 'none';
+      expect(destination('can').endsAt).toBeNull();
+      process.env.KPB_CANADA_VISA_SUSPENSION_ENDS_AT = '2027-02-30';
+      expect(destination('can').endsAt).toBe('2027-02-25');
     });
   });
 

@@ -1,0 +1,152 @@
+[
+  {
+    "destinationId": "usa",
+    "basis": "nationality",
+    "countries": [
+      {
+        "code": "BF",
+        "nameFr": "Burkina Faso",
+        "nameEn": "Burkina Faso"
+      },
+      {
+        "code": "ML",
+        "nameFr": "Mali",
+        "nameEn": "Mali"
+      },
+      {
+        "code": "NE",
+        "nameFr": "Niger",
+        "nameEn": "Niger"
+      },
+      {
+        "code": "TD",
+        "nameFr": "Tchad",
+        "nameEn": "Chad"
+      },
+      {
+        "code": "CG",
+        "nameFr": "Congo",
+        "nameEn": "Republic of the Congo"
+      },
+      {
+        "code": "BJ",
+        "nameFr": "Bénin",
+        "nameEn": "Benin"
+      },
+      {
+        "code": "CI",
+        "nameFr": "Côte d'Ivoire",
+        "nameEn": "Côte d'Ivoire"
+      },
+      {
+        "code": "SN",
+        "nameFr": "Sénégal",
+        "nameEn": "Senegal"
+      },
+      {
+        "code": "GA",
+        "nameFr": "Gabon",
+        "nameEn": "Gabon"
+      },
+      {
+        "code": "MR",
+        "nameFr": "Mauritanie",
+        "nameEn": "Mauritania"
+      },
+      {
+        "code": "BI",
+        "nameFr": "Burundi",
+        "nameEn": "Burundi"
+      },
+      {
+        "code": "TG",
+        "nameFr": "Togo",
+        "nameEn": "Togo"
+      },
+      {
+        "code": "NG",
+        "nameFr": "Nigeria",
+        "nameEn": "Nigeria"
+      }
+    ],
+    "lastVerifiedAt": "2026-10-17",
+    "endsAt": null,
+    "sourceUrl": "https://travel.state.gov/content/travel/en/News/visas-news/suspension-of-visa-issuance-to-foreign-nationals-to-protect-the-security-of-the-united-states.html",
+    "sourceUrlEn": null
+  },
+  {
+    "destinationId": "gbr",
+    "basis": "nationality",
+    "countries": [
+      {
+        "code": "AF",
+        "nameFr": "Afghanistan",
+        "nameEn": "Afghanistan"
+      },
+      {
+        "code": "CM",
+        "nameFr": "Cameroun",
+        "nameEn": "Cameroon"
+      },
+      {
+        "code": "MM",
+        "nameFr": "Birmanie",
+        "nameEn": "Myanmar"
+      },
+      {
+        "code": "SD",
+        "nameFr": "Soudan",
+        "nameEn": "Sudan"
+      }
+    ],
+    "lastVerifiedAt": "2026-12-25",
+    "endsAt": null,
+    "sourceUrl": "https://www.gov.uk/guidance/visa-brake-changes-to-the-uk-visa-system",
+    "sourceUrlEn": null
+  },
+  {
+    "destinationId": "can",
+    "basis": "residence",
+    "countries": [
+      {
+        "code": "CD",
+        "nameFr": "République démocratique du Congo",
+        "nameEn": "Democratic Republic of the Congo"
+      },
+      {
+        "code": "SS",
+        "nameFr": "Soudan du Sud",
+        "nameEn": "South Sudan"
+      },
+      {
+        "code": "UG",
+        "nameFr": "Ouganda",
+        "nameEn": "Uganda"
+      }
+    ],
+    "lastVerifiedAt": "2026-12-25",
+    "endsAt": "2027-02-25",
+    "sourceUrl": "https://www.canada.ca/fr/immigration-refugies-citoyennete/services/mesures-speciales/ebola-2026.html",
+    "sourceUrlEn": "https://www.canada.ca/en/immigration-refugees-citizenship/services/special-measures/ebola-2026.html"
+  },
+  {
+    "destinationId": "are",
+    "basis": "nationality",
+    "countries": [
+      {
+        "code": "CD",
+        "nameFr": "République démocratique du Congo",
+        "nameEn": "Democratic Republic of the Congo"
+      },
+      {
+        "code": "SS",
+        "nameFr": "Soudan du Sud",
+        "nameEn": "South Sudan"
+      }
+    ],
+    "lastVerifiedAt": "2026-12-25",
+    "endsAt": null,
+    "sourceUrl": "https://www.wam.ae/en/article/c37a8hx-uae-eases-precautionary-entry-measures-for-ugandan",
+    "sourceUrlEn": null
+  }
+]

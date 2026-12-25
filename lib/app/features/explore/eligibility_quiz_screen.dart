@@ -4,11 +4,16 @@ import 'package:get/get.dart';
 import '../../core/utils/program_intakes.dart';
 import '../../core/controllers/app_controller.dart';
 import '../../core/models/app_models.dart';
+import '../../core/models/student_visa_restriction.dart';
+import '../../core/services/remote_feature_flags.dart';
+import '../../core/ui/components/country_picker_sheet.dart';
 import '../../core/ui/kpb_components.dart';
 import '../../core/utils/country_utils.dart';
 import '../cases/case_composer_sheet.dart';
 import '../eligibility/eligibility_simulator_data.dart';
+import '../eligibility/student_visa_check.dart';
 import 'country_detail_screen.dart';
+import 'quiz_visa_check_view.dart';
 
 class EligibilityQuizScreen extends StatefulWidget {
   const EligibilityQuizScreen({super.key, required this.countryId});
@@ -26,7 +31,14 @@ class _EligibilityQuizScreenState extends State<EligibilityQuizScreen> {
   String? _error;
   var _questionIndex = 0;
   final Map<String, String> _answers = <String, String>{};
-  CountryQuizResultModel? _result;
+  var _submitted = false;
+
+  /// La nationalité et le pays de résidence choisis sur l'écran de résultat
+  /// (codes ISO alpha-2). Ils ne vivent QUE dans cet écran : jamais enregistrés,
+  /// envoyés ni mesurés. La nationalité du test « Mes 10 bourses » n'est pas
+  /// reprise ici : l'élève l'a donnée pour ce seul test.
+  String? _nationalityCode;
+  String? _residenceCode;
 
   @override
   void initState() {
@@ -64,29 +76,43 @@ class _EligibilityQuizScreenState extends State<EligibilityQuizScreen> {
     }
   }
 
-  void _submit() {
-    final country = _country;
-    final quiz = country?.eligibilityQuiz;
-    if (country == null || quiz == null) return;
-
-    // KPB-62: the verdict comes from the single client-side EligibilityEngine
-    // (no backend round-trip, no second scorer); the display copy comes from
-    // the country's verdict templates already loaded with the detail.
-    final normalized = normalizeCountryId(widget.countryId);
-    final verdict = const EligibilityEngine().scoreCountryQuiz(
-      normalized,
-      _answers,
-    );
-    final copy = quiz.verdicts[eligibilityVerdictToKey(verdict)];
-    setState(() {
-      _result = CountryQuizResultModel(
-        verdict: verdict,
-        verdictTitle: copy?.titleFor(_controller.localeCode) ?? '',
-        verdictMessage: copy?.messageFor(_controller.localeCode) ?? '',
-        ctaLabel: copy?.ctaFor(_controller.localeCode) ?? 'continue'.tr,
-        countryId: country.id,
-        alternativeCountryIds: copy?.alternativeCountryIds ?? const [],
+  /// L'élève face au refus de visa de [countryId] : son choix sur cet écran, et
+  /// pour la résidence, à défaut, le pays de son profil.
+  StudentVisaCheck _visaCheckFor(String countryId) => StudentVisaCheck.of(
+        restriction: RemoteFeatureFlags.instance.studentVisaRestrictions
+            .forDestination(countryId),
+        nationalityCode: _nationalityCode,
+        residenceCode: _residenceCode ??
+            StudentVisaRestriction.countryCodeOf(
+              _controller.profile?.countryOfResidence,
+            ),
       );
+
+  /// Les destinations proposées à la place, sans celles qui refuseraient AUSSI
+  /// le visa de cet élève.
+  List<String> _alternatives(QuizVerdictModel? copy) => [
+        for (final id in copy?.alternativeCountryIds ?? const <String>[])
+          if (_visaCheckFor(id).status != StudentVisaStatus.refused) id,
+      ];
+
+  Future<void> _pickCountry(StudentVisaCheck visa) async {
+    final asksResidence =
+        visa.restriction?.basis == VisaRestrictionBasis.residence;
+    final pick = await showCountryPickerSheet(
+      context,
+      title: asksResidence
+          ? 'quiz_visa_pick_residence'.tr
+          : 'quiz_visa_pick_nationality'.tr,
+      selectedIso2: visa.countryCode,
+    );
+    final code = pick?.country?.iso2;
+    if (!mounted || code == null) return;
+    setState(() {
+      if (asksResidence) {
+        _residenceCode = code;
+      } else {
+        _nationalityCode = code;
+      }
     });
   }
 
@@ -101,7 +127,7 @@ class _EligibilityQuizScreenState extends State<EligibilityQuizScreen> {
       setState(() => _questionIndex++);
       return;
     }
-    _submit();
+    setState(() => _submitted = true);
   }
 
   void _back() {
@@ -118,15 +144,76 @@ class _EligibilityQuizScreenState extends State<EligibilityQuizScreen> {
     return Scaffold(
       backgroundColor: context.kpb.pageBg,
       appBar: AppBar(
-        title: Text(country != null
-            ? 'quiz_title_with_country'
-                .trParams({'country': _controller.resolve(country.name)})
-            : 'eligibility_quiz_title'.tr),
+        // Un nom de pays long se réduit au lieu d'être coupé (360 pt, ×1,5).
+        title: FittedBox(
+          fit: BoxFit.scaleDown,
+          alignment: AlignmentDirectional.centerStart,
+          child: Text(country != null
+              ? 'quiz_title_with_country'
+                  .trParams({'country': _controller.resolve(country.name)})
+              : 'eligibility_quiz_title'.tr),
+        ),
         backgroundColor: context.kpb.cardBg,
         foregroundColor: context.kpb.textPrimary,
         surfaceTintColor: Colors.transparent,
       ),
       body: _buildBody(context),
+    );
+  }
+
+  Widget _buildResult() {
+    final country = _country!;
+    final quiz = country.eligibilityQuiz!;
+    final locale = _controller.localeCode;
+    final countryId = normalizeCountryId(widget.countryId);
+    final visa = _visaCheckFor(countryId);
+
+    // KPB-62: the verdict comes from the single client-side EligibilityEngine
+    // (no backend round-trip, no second scorer); the display copy comes from
+    // the country's verdict templates already loaded with the detail.
+    final verdict = const EligibilityEngine()
+        .countryQuizVerdict(countryId, _answers, visa: visa);
+
+    if (verdict == null) {
+      final alternatives = _alternatives(
+        quiz.verdicts[eligibilityVerdictToKey(EligibilityVerdict.notEligible)],
+      );
+      return QuizVisaCheckView(
+        // Un écran neuf par état : l'alerte s'affiche depuis son titre, même si
+        // l'élève avait fait défiler pour choisir sa nationalité.
+        key: ValueKey(visa.status),
+        visa: visa,
+        destinationName: _controller.resolve(country.name),
+        localeCode: locale,
+        onPickCountry: () => _pickCountry(visa),
+        alternatives: alternatives.isEmpty
+            ? null
+            : _AlternativeCountries(
+                countryIds: alternatives,
+                controller: _controller,
+              ),
+      );
+    }
+
+    final copy = quiz.verdicts[eligibilityVerdictToKey(verdict)];
+    return _ResultView(
+      country: country,
+      result: CountryQuizResultModel(
+        verdict: verdict,
+        verdictTitle: copy?.titleFor(locale) ?? '',
+        verdictMessage: copy?.messageFor(locale) ?? '',
+        ctaLabel: copy?.ctaFor(locale) ?? 'continue'.tr,
+        countryId: country.id,
+        alternativeCountryIds: _alternatives(copy),
+      ),
+      controller: _controller,
+      visaNote: visa.status == StudentVisaStatus.clear
+          ? QuizVisaClearNote(
+              visa: visa,
+              localeCode: locale,
+              onPickCountry: () => _pickCountry(visa),
+            )
+          : null,
     );
   }
 
@@ -146,11 +233,12 @@ class _EligibilityQuizScreenState extends State<EligibilityQuizScreen> {
       );
     }
 
-    if (_result != null) {
-      return _ResultView(
-        country: _country!,
-        result: _result!,
-        controller: _controller,
+    if (_submitted) {
+      // La liste des refus peut arriver du serveur pendant que l'élève lit son
+      // résultat : l'écran se reconstruit alors.
+      return ValueListenableBuilder<int>(
+        valueListenable: RemoteFeatureFlags.instance.flagsVersion,
+        builder: (context, _, __) => _buildResult(),
       );
     }
 
@@ -235,6 +323,60 @@ class _EligibilityQuizScreenState extends State<EligibilityQuizScreen> {
   }
 }
 
+/// Les destinations proposées à la place de celle du quiz.
+class _AlternativeCountries extends StatelessWidget {
+  const _AlternativeCountries({
+    required this.countryIds,
+    required this.controller,
+  });
+
+  final List<String> countryIds;
+  final AppController controller;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Text('alternative_destinations'.tr, style: context.kpb.tsTitleMd),
+        const SizedBox(height: 10),
+        ...countryIds.map((id) {
+          final alt = controller.countryByIdOrNull(id);
+          if (alt == null) return const SizedBox.shrink();
+          return Padding(
+            padding: const EdgeInsets.only(bottom: 8),
+            child: KpbCard(
+              // Une `ListTile` peint son effet d'appui sur le `Material` le plus
+              // proche : sans celui-ci, la carte opaque le cachait.
+              child: Material(
+                type: MaterialType.transparency,
+                child: ListTile(
+                  leading: Text(
+                    displayCountryFlag(id: alt.id, flagEmoji: alt.flagEmoji),
+                    style: const TextStyle(fontSize: 28),
+                  ),
+                  title: Text(controller.resolve(alt.name)),
+                  // Un libellé de rentrée PASSÉ n'est pas affiché.
+                  subtitle: upcomingIntakeText(
+                            controller.resolve(alt.nextIntakeLabel),
+                          ) !=
+                          null
+                      ? Text(controller.resolve(alt.nextIntakeLabel))
+                      : null,
+                  trailing: const Icon(Icons.chevron_right_rounded),
+                  onTap: () =>
+                      Get.to(() => CountryDetailScreen(countryId: alt.id)),
+                ),
+              ),
+            ),
+          );
+        }),
+        const SizedBox(height: 8),
+      ],
+    );
+  }
+}
+
 class _OptionTile extends StatelessWidget {
   const _OptionTile({
     required this.label,
@@ -297,20 +439,25 @@ class _ResultView extends StatelessWidget {
     required this.country,
     required this.result,
     required this.controller,
+    this.visaNote,
   });
 
   final CountryModel country;
   final CountryQuizResultModel result;
   final AppController controller;
 
-  Color _accent() {
+  /// Le pays comparé au refus de visa de la destination, ou `null` quand elle
+  /// n'en a pas.
+  final Widget? visaNote;
+
+  QuizResultTone _tone() {
     switch (result.verdict) {
       case EligibilityVerdict.eligible:
-        return KpbColors.success;
+        return QuizResultTone.success;
       case EligibilityVerdict.eligibleWithConditions:
-        return KpbColors.warning;
+        return QuizResultTone.warning;
       case EligibilityVerdict.notEligible:
-        return KpbColors.error;
+        return QuizResultTone.error;
     }
   }
 
@@ -363,82 +510,35 @@ class _ResultView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final accent = _accent();
     return ListView(
       padding: const EdgeInsets.all(KpbSpacing.pagePad),
       children: [
-        Container(
-          padding: const EdgeInsets.all(KpbSpacing.lg),
-          decoration: BoxDecoration(
-            color: accent.withValues(alpha: 0.1),
-            borderRadius: KpbRadius.lgBr,
-            border: Border.all(color: accent.withValues(alpha: 0.35)),
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Row(
-                children: [
-                  Icon(_icon(), color: accent, size: 28),
-                  const SizedBox(width: 10),
-                  Expanded(
-                    child: Text(
-                      result.verdictTitle,
-                      style: TextStyle(
-                        fontSize: 20,
-                        fontWeight: FontWeight.w800,
-                        color: accent,
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-              const SizedBox(height: 12),
-              Text(result.verdictMessage, style: KpbTextStyles.body),
-            ],
-          ),
+        QuizResultCard(
+          tone: _tone(),
+          icon: _icon(),
+          title: result.verdictTitle,
+          children: [
+            Text(result.verdictMessage, style: context.kpb.tsBody),
+          ],
         ),
         const SizedBox(height: 16),
+        if (visaNote != null) ...[visaNote!, const SizedBox(height: 16)],
         if (result.alternativeCountryIds.isNotEmpty &&
-            result.verdict == EligibilityVerdict.notEligible) ...[
-          Text('alternative_destinations'.tr, style: KpbTextStyles.titleMd),
-          const SizedBox(height: 10),
-          ...result.alternativeCountryIds.map((id) {
-            final alt = controller.countryByIdOrNull(id);
-            if (alt == null) return const SizedBox.shrink();
-            return Padding(
-              padding: const EdgeInsets.only(bottom: 8),
-              child: KpbCard(
-                child: ListTile(
-                  leading: Text(
-                    displayCountryFlag(id: alt.id, flagEmoji: alt.flagEmoji),
-                    style: const TextStyle(fontSize: 28),
-                  ),
-                  title: Text(controller.resolve(alt.name)),
-                  // Un libellé de rentrée PASSÉ n'est pas affiché.
-                  subtitle: upcomingIntakeText(
-                            controller.resolve(alt.nextIntakeLabel),
-                          ) !=
-                          null
-                      ? Text(controller.resolve(alt.nextIntakeLabel))
-                      : null,
-                  trailing: const Icon(Icons.chevron_right_rounded),
-                  onTap: () =>
-                      Get.to(() => CountryDetailScreen(countryId: alt.id)),
-                ),
-              ),
-            );
-          }),
-          const SizedBox(height: 8),
-        ],
+            result.verdict == EligibilityVerdict.notEligible)
+          _AlternativeCountries(
+            countryIds: result.alternativeCountryIds,
+            controller: controller,
+          ),
         FilledButton(
+          style: FilledButton.styleFrom(padding: quizResultButtonPadding),
           onPressed: () => _primaryCta(context),
-          child: Text(result.ctaLabel),
+          child: Text(result.ctaLabel, textAlign: TextAlign.center),
         ),
         const SizedBox(height: 10),
         OutlinedButton(
+          style: OutlinedButton.styleFrom(padding: quizResultButtonPadding),
           onPressed: () => Get.back<void>(),
-          child: Text('back_to_country'.tr),
+          child: Text('back_to_country'.tr, textAlign: TextAlign.center),
         ),
       ],
     );

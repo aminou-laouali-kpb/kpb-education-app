@@ -7,6 +7,7 @@
 
 import 'package:get/get.dart';
 import '../../core/models/app_models.dart';
+import 'student_visa_check.dart';
 
 /// Self-rated proficiency for a given language.
 enum LangLevel { faible, moyen, bon }
@@ -405,6 +406,20 @@ class EligibilityEngine {
   }
 
   // ── Per-country quiz scoring (KPB-62) ──────────────────────────────────────
+
+  /// Le verdict à MONTRER, ou `null` quand il faut se taire : la destination
+  /// refuse le visa étudiant au pays de l'élève, ou on ne connaît pas ce pays.
+  ///
+  /// C'est la seule porte de l'écran du quiz. [scoreCountryQuiz] ne pèse que les
+  /// réponses (diplôme, langue, budget) : seul, il dirait « éligible » à un élève
+  /// dont la demande est refusée d'avance.
+  EligibilityVerdict? countryQuizVerdict(
+    String countryId,
+    Map<String, String> answers, {
+    required StudentVisaCheck visa,
+  }) =>
+      visa.allowsVerdict ? scoreCountryQuiz(countryId, answers) : null;
+
   // Single source of truth for the explore per-country eligibility quiz, ported
   // verbatim from the former backend `country-quiz.scorer.ts` so the quiz and
   // the simulator share ONE deterministic engine (no divergent backend scorer).

@@ -44,7 +44,7 @@ const fontSizeBudget = <String, int>{
   'lib/app/features/eligibility/eligibility_simulator_screen.dart': 3,
   'lib/app/features/etudes_en_france/eef_interest_sheet.dart': 1,
   'lib/app/features/explore/country_detail_screen.dart': 17,
-  'lib/app/features/explore/eligibility_quiz_screen.dart': 3,
+  'lib/app/features/explore/eligibility_quiz_screen.dart': 2,
   'lib/app/features/explore/explore_screen.dart': 9,
   'lib/app/features/explore/program_detail_screen.dart': 27,
   'lib/app/features/france/france_private_admission_screen.dart': 7,
