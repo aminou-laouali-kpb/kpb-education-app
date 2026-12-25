@@ -806,8 +806,7 @@ const Map<String, String> appTranslationsEn = {
       '• Legal basis: your explicit consent. You give your nationality only if you take the test, and it is sent only after you tick "I agree that KPB Education uses my nationality to check scholarship conditions"\n'
           '• Optional: without it, the test does not compute a result, and the rest of the app remains usable\n'
           '• Use: only to check the nationality conditions of scholarships. It is not sent to any school, any scholarship body or our sales team, and goes neither into analytics nor into notifications\n'
-          // Build 60 — quiz : validé par le propriétaire le 25/12/2026.
-          // Simulateur et PDF : à relire par le propriétaire.
+          // Build 60 — validé par le propriétaire le 25/12/2026.
           '• Eligibility quiz of a country page and eligibility simulator: the nationality or country of residence you choose there is used only to show your result. That choice stays on your phone: it is neither sent nor saved. The simulator\'s PDF, which you share yourself, writes neither of them, but it shows the destinations that refuse you the student visa\n'
           '• Retention: on your profile while your account exists; it is deleted with your account\n'
           // Correctifs 57, 19/10/2026 — à relire par le propriétaire.

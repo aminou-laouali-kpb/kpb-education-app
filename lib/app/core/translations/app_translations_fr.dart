@@ -878,8 +878,7 @@ const Map<String, String> appTranslationsFr = {
       '• Base légale : votre consentement explicite. Vous donnez votre nationalité seulement si vous passez le test, et elle n\'est envoyée qu\'après que vous avez coché « J\'accepte que KPB Education utilise ma nationalité pour vérifier les conditions des bourses »\n'
           '• Facultative : sans elle, le test ne calcule pas de résultat, et le reste de l\'app reste utilisable\n'
           '• Usage : uniquement vérifier les conditions de nationalité des bourses. Elle n\'est transmise à aucune école, à aucun organisme de bourse ni à notre équipe commerciale, et ne part ni dans l\'analytique ni dans les notifications\n'
-          // Build 60 — quiz : validé par le propriétaire le 25/12/2026.
-          // Simulateur et PDF : à relire par le propriétaire.
+          // Build 60 — validé par le propriétaire le 25/12/2026.
           '• Quiz d\'éligibilité d\'une fiche pays et simulateur d\'éligibilité : la nationalité ou le pays de résidence que vous y choisissez sert seulement à afficher votre résultat. Ce choix reste sur votre téléphone : il n\'est ni envoyé, ni enregistré. Le PDF du simulateur, que vous partagez vous-même, n\'écrit ni l\'un ni l\'autre, mais il indique les destinations qui vous refusent le visa étudiant\n'
           '• Conservation : sur votre profil tant que votre compte existe ; elle est supprimée avec votre compte\n'
           // Correctifs 57, 19/10/2026 — à relire par le propriétaire.

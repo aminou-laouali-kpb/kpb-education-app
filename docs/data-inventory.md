@@ -152,9 +152,9 @@ dans l'état de l'écran (`eligibility_quiz_screen.dart`, `eligibility_simulator
 reprise, son consentement étant limité à ce test. Aucune donnée ne quitte l'appareil : ce choix
 n'est pas une donnée « collectée » au sens des déclarations Apple et Google. Le PDF du
 simulateur, partagé par l'élève lui-même, n'écrit ni l'un ni l'autre ; il montre en revanche les
-destinations qui lui refusent le visa. Ligne de la politique : validée par le propriétaire le
-25/12/2026 pour le quiz ; À RELIRE par lui pour ce qui y a été ajouté ensuite, le simulateur et son
-PDF. La politique est datée de décembre 2026, les CGU gardent octobre 2026. Gardes exécutables :
+destinations qui lui refusent le visa. Ligne de la politique validée par le propriétaire le
+25/12/2026, pour le quiz comme pour le simulateur et son PDF. La politique est datée de décembre
+2026, les CGU gardent octobre 2026. Gardes exécutables :
 `test/features/explore/eligibility_quiz_visa_test.dart` et
 `test/features/eligibility/eligibility_simulator_visa_test.dart`.
 
