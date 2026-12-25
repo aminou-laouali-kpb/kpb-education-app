@@ -100,7 +100,9 @@ export class MilestoneReminderService {
   // 08:00 UTC ≈ 08:00–09:00 across the core francophone market (UTC+0/+1), i.e.
   // safely outside the quiet window. The dispatcher still guards per-user quiet
   // hours and the daily cap, so this stays correct for other residences too.
-  @Cron('0 8 * * *')
+  // `timeZone` est indispensable : le serveur est à l'heure de Niamey. Sans lui,
+  // le passage tombait à 7 h UTC, en heures calmes au Sénégal ou au Mali.
+  @Cron('0 8 * * *', { timeZone: 'UTC' })
   async handleDailyMilestoneReminders(): Promise<{
     due: number;
     outcomes: Partial<Record<DispatchOutcome, number>>;
@@ -508,9 +510,14 @@ function followerRecipientsSql(scholarshipIds: readonly string[]): Prisma.Sql {
   `;
 }
 
+/**
+ * Minuit UTC, quel que soit le fuseau du serveur. L'admin enregistre une clôture
+ * à `T23:59:59.999Z` : à l'heure de Niamey, elle tombait le lendemain et tous
+ * ses rappels partaient un jour trop tard.
+ */
 function startOfDay(date: Date) {
   const copy = new Date(date);
-  copy.setHours(0, 0, 0, 0);
+  copy.setUTCHours(0, 0, 0, 0);
   return copy;
 }
 

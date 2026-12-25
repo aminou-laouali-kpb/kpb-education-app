@@ -15,9 +15,9 @@ import type { NotificationDispatchService } from './notification-dispatch.servic
  * lue, et le lendemain ce n'était plus un seuil. Une doublure de Prisma qui
  * rend les lignes sans regarder leur date ne peut pas le voir.
  *
- * Les jours sont ceux du serveur (`daysUntil`, jours locaux). 07:00, 13:00 et
- * 20:59:59 UTC tombent le même jour civil de UTC−7 à UTC+3 : le test tient en
- * CI (UTC) comme en production et sur un Mac au Niger (UTC+1).
+ * Les jours sont comptés en UTC. Le serveur, lui, est à l'heure de Niamey, où
+ * une clôture à 23:59:59 UTC tombe le lendemain : le script npm lance donc ces
+ * tests avec `TZ=Africa/Niamey`. En UTC, un retour aux jours locaux passerait.
  *
  * Tout se passe dans une transaction annulée : rien à nettoyer.
  */
@@ -28,8 +28,11 @@ const describePostgres =
 
 class Rollback extends Error {}
 
-/** Date publiée sans heure (règle du catalogue), puis 14 h à Budapest. */
-const CLOSING_TIMES = ['20:59:59', '13:00:00'];
+/**
+ * 14 h à Budapest ; une date publiée sans heure (règle du catalogue) ; une date
+ * saisie dans l'admin.
+ */
+const CLOSING_TIMES = ['13:00', '20:59:59', '23:59:59.999'];
 
 describePostgres('Le jour de chaque rappel — intégration PostgreSQL', () => {
   jest.setTimeout(60_000);
@@ -45,10 +48,10 @@ describePostgres('Le jour de chaque rappel — intégration PostgreSQL', () => {
   /** `days` jours après le 10/03/2031, à cette heure UTC. */
   function at(days: number, time: string): Date {
     const day = new Date(Date.UTC(2031, 2, 10 + days));
-    return new Date(`${day.toISOString().slice(0, 10)}T${time}.000Z`);
+    return new Date(`${day.toISOString().slice(0, 10)}T${time}Z`);
   }
   /** Le passage du matin, `days` jours après le premier. */
-  const pass = (days: number) => at(days, '07:00:00');
+  const pass = (days: number) => at(days, '08:00');
 
   /** Annule toujours ; un test raté garde son vrai message d'erreur. */
   async function rolledBack(
@@ -219,20 +222,18 @@ describePostgres('Le jour de chaque rappel — intégration PostgreSQL', () => {
 
   it('J-30 : le 30e jour à toute heure, rien au 31e, jamais sur une date estimée', async () => {
     await rolledBack(async (tx) => {
-      const evening = await followScholarship(tx, 'a-soir', at(30, '20:59:59'));
-      const midday = await followScholarship(
-        tx,
-        'b-midi',
-        at(30, '13:00:00'),
-        'confirmed',
-      );
-      await followScholarship(tx, 'c-31e-jour', at(31, '13:00:00'));
-      await followScholarship(tx, 'd-estimee', at(30, '13:00:00'), 'estimated');
+      const due = [
+        await followScholarship(tx, 'a-debut', at(30, '00:00')),
+        await followScholarship(tx, 'b-midi', at(30, '13:00'), 'confirmed'),
+        await followScholarship(tx, 'c-soir', at(30, '20:59:59')),
+        await followScholarship(tx, 'd-fin', at(30, '23:59:59.999')),
+      ];
+      await followScholarship(tx, 'e-31e-jour', at(31, '00:00'));
+      await followScholarship(tx, 'f-estimee', at(30, '13:00'), 'estimated');
 
-      expect(await keysAt(tx, pass(0))).toEqual([
-        `deadline:scholarship:${evening}:2031-04-09:${userId}:d30`,
-        `deadline:scholarship:${midday}:2031-04-09:${userId}:d30`,
-      ]);
+      expect(await keysAt(tx, pass(0))).toEqual(
+        due.map((id) => `deadline:scholarship:${id}:2031-04-09:${userId}:d30`),
+      );
     });
   });
 
@@ -261,7 +262,7 @@ describePostgres('Le jour de chaque rappel — intégration PostgreSQL', () => {
   it('J-7 : la tâche d’un dossier déjà lu pour son rendez-vous part aussi', async () => {
     await rolledBack(async (tx) => {
       const { caseId, taskId } = await openCase(tx, 'mixte', {
-        scheduledAt: at(3, '13:00:00'),
+        scheduledAt: at(3, '13:00'),
         taskDueAt: at(7, '20:59:59'),
       });
       expect(await keysAt(tx, pass(0))).toEqual([
@@ -279,9 +280,10 @@ describePostgres('Le jour de chaque rappel — intégration PostgreSQL', () => {
     await rolledBack(async (tx) => {
       const expected: string[] = [];
       for (let day = 0; day <= 35; day += 1) {
-        const id = await followScholarship(tx, `j${day}`, at(day, '20:59:59'));
+        const closing = at(day, '23:59:59.999');
+        const id = await followScholarship(tx, `j${day}`, closing);
         if ([0, 1, 3, 7, 14, 30].includes(day)) {
-          const ymd = at(day, '20:59:59').toISOString().slice(0, 10);
+          const ymd = closing.toISOString().slice(0, 10);
           expected.push(`deadline:scholarship:${id}:${ymd}:${userId}:d${day}`);
         }
       }
