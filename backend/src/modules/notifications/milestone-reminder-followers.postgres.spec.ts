@@ -42,8 +42,7 @@ describePostgres('Rappels des bourses suivies — intégration PostgreSQL', () =
 
   const prisma = new PrismaClient();
   const suffix = randomUUID().slice(0, 8);
-  // Midi UTC, loin dans le futur : aucune bourse du catalogue n'y a
-  // d'échéance, et `daysUntil` (jours locaux) vaut 7 dans tout fuseau.
+  // Midi UTC, loin dans le futur : aucune bourse du catalogue n'y a d'échéance.
   const now = new Date('2031-03-10T12:00:00.000Z');
   const deadline = new Date(now.getTime() + 7 * DAY);
   const deadlineYmd = '2031-03-17';

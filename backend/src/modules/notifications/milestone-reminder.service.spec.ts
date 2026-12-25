@@ -1,5 +1,10 @@
 import { Prisma } from '@prisma/client';
 
+import {
+  isWithinQuietHours,
+  utcOffsetHoursForCountry,
+} from '../../common/country-timezone';
+import { MatchRecomputeService } from '../matches/match-recompute.service';
 import { PrismaService } from '../prisma/prisma.service';
 import { MilestoneReminderService } from './milestone-reminder.service';
 import {
@@ -7,12 +12,12 @@ import {
   DispatchOutcome,
   NotificationDispatchService,
 } from './notification-dispatch.service';
+import { ProfileNudgeCronService } from './profile-nudge-cron.service';
 
 const DAY = 24 * 60 * 60 * 1000;
 const HOUR = 60 * 60 * 1000;
-// Midi UTC : `daysUntil` compte en jours LOCAUX, et midi tombe le même jour
-// civil dans tous les fuseaux de −11 h à +11 h. Le test ne dépend donc pas du
-// fuseau de la machine qui le lance.
+// Midi UTC. Les rappels comptent en jours UTC, quel que soit le fuseau de la
+// machine qui lance le test.
 const NOW = new Date('2026-10-20T12:00:00.000Z');
 const MODE_ENV = 'KPB_SCHOLARSHIP_OPENING_MODE';
 
@@ -60,6 +65,18 @@ type Cycle = {
   dateConfidence: 'confirmed' | 'estimated';
 };
 
+/** La fenêtre de dates du `where`, appliquée comme le ferait la base. */
+function inWindow(date: Date, window: Prisma.DateTimeNullableFilter): boolean {
+  const time = date.getTime();
+  const bound = (value: unknown) => (value as Date).getTime();
+  return (
+    (window.gte === undefined || time >= bound(window.gte)) &&
+    (window.gt === undefined || time > bound(window.gt)) &&
+    (window.lte === undefined || time <= bound(window.lte)) &&
+    (window.lt === undefined || time < bound(window.lt))
+  );
+}
+
 /**
  * Guards KPB-64/KPB-155: the unified reminder cron fires only at the fixed
  * thresholds (incl. the new J-3), only for approved+active followed
@@ -89,7 +106,7 @@ describe('MilestoneReminderService', () => {
     opts: {
       saved?: Saved[];
       followerRows?: FollowerRow[];
-      scholarships?: unknown[];
+      scholarships?: Array<{ deadlineAt: Date }>;
       /** Clés présentes en base ET écrites il y a moins de 36 h. */
       recentKeys?: string[];
       /** Partagé entre deux services : la table `UserNotification` qui reste. */
@@ -134,7 +151,14 @@ describe('MilestoneReminderService', () => {
         }) => {
           calls.scholarshipWhere.push(where);
           calls.scholarshipSelect.push(select);
-          return opts.scholarships ?? [];
+          // La base écarte les dates hors fenêtre : la doublure aussi. En
+          // rendant tout, elle a caché un J-30 que la requête ne lisait pas.
+          return (opts.scholarships ?? []).filter((row) =>
+            inWindow(
+              row.deadlineAt,
+              where.deadlineAt as Prisma.DateTimeNullableFilter,
+            ),
+          );
         },
       },
       userNotification: {
@@ -351,6 +375,21 @@ describe('MilestoneReminderService', () => {
     expect(reminders[0].titleFr).toBe('Bourse à J-3');
   });
 
+  it('rappelle au premier seuil, J-30, et pas à J-31', async () => {
+    const { service } = makeService({
+      saved: [savedFor('fr'), savedFor('fr', 'u1', 'sch-2')],
+      scholarships: [
+        scholarshipDueInDays(30),
+        scholarshipDueInDays(31, [], 'sch-2'),
+      ],
+    });
+    const reminders = await service.collectDueReminders(new Date());
+    expect(reminders.map((r) => r.dedupeKey)).toEqual([
+      'deadline:scholarship:sch-1:2026-11-19:u1:d30',
+    ]);
+    expect(reminders[0].titleFr).toBe('Bourse à J-30');
+  });
+
   it('does not remind off-threshold (J-8)', async () => {
     const { service } = makeService({
       saved: [savedFor('fr')],
@@ -416,16 +455,48 @@ describe('MilestoneReminderService', () => {
         },
       ],
     });
-    // « Maintenant » à moins d'une heure de l'échéance dans la journée :
-    // `daysUntil` (jours locaux) vaut 7 dans tout fuseau à l'heure ronde, alors
-    // que la date LOCALE de l'échéance est le 28 à l'est de Greenwich. La clé,
-    // elle, prend la date UTC — la même sur chaque serveur.
+    // À l'heure de Niamey (le serveur), cette échéance tombe le 28. Les jours,
+    // comme la clé, se comptent en UTC : le J-7 part bien le 20.
     const reminders = await service.collectDueReminders(
-      new Date('2026-10-20T23:00:00.000Z'),
+      new Date('2026-10-20T08:00:00.000Z'),
     );
     expect(reminders.map((r) => r.dedupeKey)).toEqual([
       'deadline:scholarship:sch-1:2026-10-27:u1:d7',
     ]);
+  });
+
+  // ── Heure du passage ───────────────────────────────────────────────────
+
+  const cronOf = (service: { prototype: object }, handler: string) =>
+    Reflect.getMetadata(
+      'SCHEDULE_CRON_OPTIONS',
+      (service.prototype as Record<string, object>)[handler],
+    ) as { cronTime: string; timeZone?: string };
+
+  // Le serveur est à l'heure de Niamey : sans `timeZone`, « 8 h » tombait à 7 h
+  // UTC, en heures calmes à UTC+0, et le téléphone ne sonnait pas.
+  it('passe à 8 h UTC, hors des heures calmes de UTC+0 à UTC+1', () => {
+    const cron = cronOf(MilestoneReminderService, 'handleDailyMilestoneReminders');
+    expect(cron).toMatchObject({ cronTime: '0 8 * * *', timeZone: 'UTC' });
+
+    const pass = new Date('2026-12-29T08:00:00.000Z');
+    for (const country of ['Sénégal', 'Côte d’Ivoire', 'Niger', 'Bénin']) {
+      const offset = utcOffsetHoursForCountry(country);
+      expect(isWithinQuietHours(pass, offset, 21, 8)).toBe(false);
+    }
+  });
+
+  // Écart voulu : l'élève ne reçoit pas ces envois à la même minute, et les
+  // rappels passent d'abord dans la limite de notifications par 24 h.
+  it('les deux envois de 9 h restent une heure après les rappels', () => {
+    expect(cronOf(ProfileNudgeCronService, 'scheduledRun')).toMatchObject({
+      cronTime: '0 9 * * *',
+      timeZone: 'UTC',
+    });
+    expect(cronOf(MatchRecomputeService, 'recomputeWeekly')).toMatchObject({
+      cronTime: '0 9 * * 3',
+      timeZone: 'UTC',
+    });
   });
 
   // ── Réarmement (§5.2) ──────────────────────────────────────────────────

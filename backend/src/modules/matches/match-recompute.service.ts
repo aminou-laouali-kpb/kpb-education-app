@@ -58,8 +58,9 @@ export class MatchRecomputeService {
 
   /** Wednesday 09:00 UTC — deliberately away from the Monday digest (KPB-163)
    *  and the 08:00 deadline reminders, so a student never gets three pushes in
-   *  the same morning even before the frequency cap has to intervene. */
-  @Cron('0 9 * * 3')
+   *  the same morning even before the frequency cap has to intervene.
+   *  `timeZone` : le serveur est à l'heure de Niamey, « 9 h » y tombe à 8 h UTC. */
+  @Cron('0 9 * * 3', { timeZone: 'UTC' })
   async recomputeWeekly(now = new Date()): Promise<void> {
     if (!this.enabled || !this.prisma.isEnabled) return;
 

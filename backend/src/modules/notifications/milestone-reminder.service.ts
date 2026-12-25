@@ -100,7 +100,9 @@ export class MilestoneReminderService {
   // 08:00 UTC ≈ 08:00–09:00 across the core francophone market (UTC+0/+1), i.e.
   // safely outside the quiet window. The dispatcher still guards per-user quiet
   // hours and the daily cap, so this stays correct for other residences too.
-  @Cron('0 8 * * *')
+  // `timeZone` est indispensable : le serveur est à l'heure de Niamey. Sans lui,
+  // le passage tombait à 7 h UTC, en heures calmes au Sénégal ou au Mali.
+  @Cron('0 8 * * *', { timeZone: 'UTC' })
   async handleDailyMilestoneReminders(): Promise<{
     due: number;
     outcomes: Partial<Record<DispatchOutcome, number>>;
@@ -166,14 +168,13 @@ export class MilestoneReminderService {
   private async collectFollowedScholarshipReminders(
     now: Date,
   ): Promise<CollectedReminders> {
-    const horizon = addDays(now, 30);
     const scholarships =
       (await this.prismaService.execute((prisma) =>
         prisma.scholarship.findMany({
           where: {
             isActive: true,
             moderationStatus: 'approved',
-            deadlineAt: { gte: startOfDay(now), lte: horizon },
+            deadlineAt: reminderWindow(now, SCHOLARSHIP_REMINDER_DAYS),
           },
           select: {
             id: true,
@@ -367,18 +368,18 @@ export class MilestoneReminderService {
   private async collectCaseMilestoneReminders(
     now: Date,
   ): Promise<DueReminder[]> {
-    const horizon = addDays(now, 7);
+    const dueWindow = reminderWindow(now, CASE_REMINDER_DAYS);
     const cases =
       (await this.prismaService.execute((prisma) =>
         prisma.case.findMany({
           where: {
             status: { notIn: ['completed', 'rejected', 'cancelled'] },
             OR: [
-              { scheduledAt: { gte: startOfDay(now), lte: horizon } },
+              { scheduledAt: dueWindow },
               {
                 tasks: {
                   some: {
-                    dueAt: { gte: startOfDay(now), lte: horizon },
+                    dueAt: dueWindow,
                     status: { notIn: ['done', 'completed', 'cancelled'] },
                   },
                 },
@@ -396,7 +397,7 @@ export class MilestoneReminderService {
             },
             tasks: {
               where: {
-                dueAt: { gte: startOfDay(now), lte: horizon },
+                dueAt: dueWindow,
                 status: { notIn: ['done', 'completed', 'cancelled'] },
               },
               orderBy: { dueAt: 'asc' },
@@ -509,14 +510,34 @@ function followerRecipientsSql(scholarshipIds: readonly string[]): Prisma.Sql {
   `;
 }
 
+/**
+ * Minuit UTC, quel que soit le fuseau du serveur. L'admin enregistre une clôture
+ * à `T23:59:59.999Z` : à l'heure de Niamey, elle tombait le lendemain et tous
+ * ses rappels partaient un jour trop tard.
+ */
 function startOfDay(date: Date) {
   const copy = new Date(date);
-  copy.setHours(0, 0, 0, 0);
+  copy.setUTCHours(0, 0, 0, 0);
   return copy;
 }
 
 function addDays(date: Date, days: number) {
   return new Date(startOfDay(date).getTime() + days * DAY_MS);
+}
+
+/**
+ * Les dates à lire pour ces seuils : d'aujourd'hui à la FIN du dernier jour.
+ *
+ * La borne haute, exclue, est le début du jour SUIVANT. Posée au début du
+ * dernier jour, elle écartait toute échéance dans la journée : le J-30 des
+ * bourses et le J-7 des dossiers ne partaient jamais. Elle suit les seuils,
+ * et compte les mêmes jours que `daysUntil`, qui choisit ensuite le seuil exact.
+ */
+function reminderWindow(now: Date, thresholds: ReadonlySet<number>) {
+  return {
+    gte: startOfDay(now),
+    lt: addDays(now, Math.max(...thresholds) + 1),
+  };
 }
 
 function daysUntil(now: Date, target: Date) {

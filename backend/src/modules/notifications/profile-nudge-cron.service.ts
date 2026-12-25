@@ -30,8 +30,9 @@ export class ProfileNudgeCronService {
     private readonly dispatch: NotificationDispatchService,
   ) {}
 
-  /// Daily at 09:00 UTC (offset from the 08:00 deadline cron).
-  @Cron('0 9 * * *')
+  /// Daily at 09:00 UTC (offset from the 08:00 deadline cron). `timeZone` : le
+  /// serveur est à l'heure de Niamey, « 9 h » y tombe à 8 h UTC.
+  @Cron('0 9 * * *', { timeZone: 'UTC' })
   async scheduledRun(): Promise<void> {
     if (!this.prisma.isEnabled) return;
     await this.run();
