@@ -179,8 +179,9 @@ describe('scholarships-catalog CLI', () => {
     // 30/11 à 18:30 UTC depuis la relecture mensuelle du même jour (dernière
     // lecture à 18:14 ; UP Mastercard, non relue, périme le 01/12 mais est déjà
     // `closed`). ETH ESOP a clos le 30/11 à 10:59 UTC.
-    // 24/12 depuis la relecture de Stipendium Hungaricum, passée `open`.
-    const now = new Date('2026-12-25T01:00:00.000Z');
+    // 24/12 depuis la relecture de Stipendium Hungaricum, passée `open` ;
+    // 25/12 à 08:00 UTC depuis celle d'Ashesi, d'ALU et d'AUC (07:35 UTC).
+    const now = new Date('2026-12-25T08:00:00.000Z');
 
     // POURQUOI CES CHIFFRES ONT CHANGÉ LE 20/08/2026 — 31 → 30 et 11 → 10.
     //

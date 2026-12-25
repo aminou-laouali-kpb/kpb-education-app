@@ -1,0 +1,250 @@
+{
+  "group": "G3",
+  "readAt": "2026-12-25T07:35:46Z",
+  "records": [
+    {
+      "catalogId": "ashesi_scholarship_2027",
+      "verdict": "needs_changes",
+      "readAt": "2026-12-25T07:35:45Z",
+      "cycleToday": "Échéance du 6 décembre 2026 (entrée de janvier 2027) passée ; le portail ne prend pas de candidature et n'affiche aucune date pour 2027-2028.",
+      "sources": [
+        {
+          "kind": "overview",
+          "url": "https://ashesi.edu.gh/scholarships/",
+          "readVia": "direct",
+          "textFile": null,
+          "readable": true,
+          "supportsClaims": true,
+          "evidence": "Based on the proven financial need, applicants are placed into one of four categories: Extreme Need, High Need, Medium Need or Low Need.",
+          "replacementUrl": null,
+          "note": ""
+        },
+        {
+          "kind": "eligibility",
+          "url": "https://admissions.ashesi.edu.gh/courses/course/257-first-year-student",
+          "readVia": "direct",
+          "textFile": null,
+          "readable": true,
+          "supportsClaims": true,
+          "evidence": "We also do not accept scholarship and international applications for the Late Admissions period.",
+          "replacementUrl": null,
+          "note": "« Not available for applying at the moment », vu au navigateur avec la citoyenneté Niger, puis Afghanistan ; non vérifié avec la citoyenneté Ghana."
+        },
+        {
+          "kind": "application",
+          "url": "https://ashesi.edu.gh/how-to-apply/",
+          "readVia": "direct",
+          "textFile": null,
+          "readable": true,
+          "supportsClaims": true,
+          "evidence": "Please note that Ashesi does not grant merit-based scholarships for undergraduate programs.",
+          "replacementUrl": null,
+          "note": ""
+        },
+        {
+          "kind": "cycle",
+          "url": "https://ashesi.edu.gh/our-two-intake-cycle/",
+          "readVia": "direct",
+          "textFile": null,
+          "readable": true,
+          "supportsClaims": true,
+          "evidence": "Round 1 June September or January Round 2 August September or January Round 3 October January Round 4 December January",
+          "replacementUrl": null,
+          "note": "Quatre tours, sans année. La date du 6 décembre 2026, lue sur le portail le 30/11 (catalog-2026-11-30/G7.json), n'y est plus affichée."
+        }
+      ],
+      "corrections": [
+        {
+          "field": "description",
+          "status": "appliquée"
+        }
+      ]
+    },
+    {
+      "catalogId": "alu_scholarship_2027",
+      "verdict": "needs_changes",
+      "readAt": "2026-12-25T07:35:44Z",
+      "cycleToday": "Échéance de janvier 2027 (30 novembre 2026) passée ; candidatures de mai 2027 à partir du 5 janvier 2027 ; aucune échéance trouvée pour mai ni septembre 2027.",
+      "sources": [
+        {
+          "kind": "overview",
+          "url": "https://www.alueducation.com/financial-aid-at-alu/",
+          "readVia": "direct",
+          "textFile": null,
+          "readable": true,
+          "supportsClaims": true,
+          "evidence": "All ALU sponsored aid is based primarily on demonstrated financial need",
+          "replacementUrl": null,
+          "note": ""
+        },
+        {
+          "kind": "eligibility",
+          "url": "https://help.alueducation.com/support/solutions/articles/204000012922-who-is-eligible-for-financial-aid-",
+          "readVia": "direct",
+          "textFile": null,
+          "readable": true,
+          "supportsClaims": true,
+          "evidence": "Aged 23 and below.",
+          "replacementUrl": null,
+          "note": "La page d'aide financière dit « Aged 26 and below » : la fiche cite les deux."
+        },
+        {
+          "kind": "cycle",
+          "url": "https://www.alueducation.com/apply-now/",
+          "readVia": "direct",
+          "textFile": null,
+          "readable": true,
+          "supportsClaims": true,
+          "evidence": "Applications for the May 2027 intake will open on 5 January 2027",
+          "replacementUrl": null,
+          "note": ""
+        },
+        {
+          "kind": "decision",
+          "url": "https://help.alueducation.com/support/solutions/articles/204000012921-when-do-i-receive-an-admissions-decision-",
+          "readVia": "direct",
+          "textFile": null,
+          "readable": true,
+          "supportsClaims": false,
+          "evidence": "you can expect your admission decision within two weeks after the deadline",
+          "replacementUrl": null,
+          "note": "Page hors sources de la fiche."
+        },
+        {
+          "kind": "cycle_maurice",
+          "url": "https://help.alueducation.com/support/solutions/articles/204000013019-alche-application-timelines",
+          "readVia": "direct",
+          "textFile": null,
+          "readable": true,
+          "supportsClaims": false,
+          "evidence": "International applicants November 14th 2026 February 2027",
+          "replacementUrl": null,
+          "note": "Page hors sources de la fiche, modifiée un 29 octobre ; niveau d'études non précisé."
+        }
+      ],
+      "corrections": [
+        {
+          "field": "description",
+          "status": "appliquée"
+        },
+        {
+          "field": "cycle.estimatedOpenAt",
+          "status": "appliquée",
+          "current": "2026-12-01",
+          "proposedValue": "2027-01-05"
+        },
+        {
+          "field": "applicationSteps[3]",
+          "status": "en attente de l'accord du propriétaire, non appliquée",
+          "reason": "les deux semaines courent après l'échéance ; la décision d'aide arrive séparément"
+        },
+        {
+          "field": "description (ALC Maurice)",
+          "status": "en attente de l'accord du propriétaire, non appliquée",
+          "reason": "ALC Maurice publie son propre calendrier, avec une rentrée de février 2027"
+        }
+      ]
+    },
+    {
+      "catalogId": "auc_excellence_2027",
+      "verdict": "needs_changes",
+      "readAt": "2026-12-25T07:35:46Z",
+      "cycleToday": "Ouvert : Fall 2027, 1er février 2027 (anticipée) et 1er juin 2027 (régulière).",
+      "sources": [
+        {
+          "kind": "overview",
+          "url": "https://www.aucegypt.edu/admissions/scholarships",
+          "readVia": "direct",
+          "textFile": null,
+          "readable": true,
+          "supportsClaims": true,
+          "evidence": "The more scholarships you combine, the higher the percentage of your tuition coverage — up to 100%.",
+          "replacementUrl": null,
+          "note": ""
+        },
+        {
+          "kind": "eligibility",
+          "url": "https://www.aucegypt.edu/admissions/undergraduate",
+          "readVia": "direct",
+          "textFile": null,
+          "readable": true,
+          "supportsClaims": true,
+          "evidence": "The University does not exempt applicants from this requirement solely on the basis of citizenship or graduation from an English-medium secondary school.",
+          "replacementUrl": null,
+          "note": "La fiche omet « solely » ; voir la correction en attente."
+        },
+        {
+          "kind": "application",
+          "url": "https://www.aucegypt.edu/admissions/scholarships/excellence-program",
+          "readVia": "direct",
+          "textFile": null,
+          "readable": true,
+          "supportsClaims": true,
+          "evidence": "Last Updated : Dec 23, 2026",
+          "replacementUrl": null,
+          "note": ""
+        },
+        {
+          "kind": "cycle",
+          "url": "https://www.aucegypt.edu/admissions/undergraduate",
+          "readVia": "direct",
+          "textFile": null,
+          "readable": true,
+          "supportsClaims": true,
+          "evidence": "1 Feb Fall 2027 Early Admission 1 Jun Fall 2027 Regular Admission",
+          "replacementUrl": null,
+          "note": ""
+        },
+        {
+          "kind": "language",
+          "url": "https://www.aucegypt.edu/admissions/undergraduate/language-requirements",
+          "readVia": "direct",
+          "textFile": null,
+          "readable": true,
+          "supportsClaims": false,
+          "evidence": "Students who spent the last four consecutive years of their secondary school in a country where the official language is English and the language of instruction in their secondary school is English.",
+          "replacementUrl": null,
+          "note": "Critères d'exemption absents de la fiche."
+        },
+        {
+          "kind": "faq",
+          "url": "https://www.aucegypt.edu/admissions/scholarships/excellence-program/questions",
+          "readVia": "direct",
+          "textFile": null,
+          "readable": true,
+          "supportsClaims": false,
+          "evidence": "All applicants for scholarships are required to submit the scholarship financial need assessment application.",
+          "replacementUrl": null,
+          "note": "Pièce absente de la liste et des étapes de la fiche ; citée dans le libellé de date."
+        }
+      ],
+      "corrections": [
+        {
+          "field": "description",
+          "status": "appliquée",
+          "reason": "date de mise à jour de la page"
+        },
+        {
+          "field": "description (besoin financier) et eligibility[3]",
+          "status": "en attente de l'accord du propriétaire, non appliquée",
+          "reason": "« merit-based and sensitive to financial need » : le besoin est pris en compte, ce n'est pas un second critère à remplir"
+        },
+        {
+          "field": "eligibility[5]",
+          "status": "en attente de l'accord du propriétaire, non appliquée",
+          "reason": "critères d'exemption d'anglais"
+        },
+        {
+          "field": "keyRequirements[1]",
+          "status": "en attente de l'accord du propriétaire, non appliquée",
+          "reason": "dossier d'évaluation du besoin financier"
+        },
+        {
+          "field": "applicationSteps[2]",
+          "status": "en attente de l'accord du propriétaire, non appliquée",
+          "reason": "dossier d'évaluation du besoin financier"
+        }
+      ]
+    }
+  ]
+}
