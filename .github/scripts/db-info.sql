@@ -184,4 +184,84 @@ END;
 \echo '    Index INVALID (CONCURRENTLY rate) : DOIT etre vide.'
 SELECT indexrelid::regclass AS index_invalide FROM pg_index WHERE NOT indisvalid;
 
+\echo ''
+\echo '=== 13. Rappels d’échéance des 7 derniers jours : sont-ils partis ? (jours et heures UTC) ==='
+\echo '    Aucune donnée nominative : des nombres et des noms de bourses.'
+\echo '    manquants : DOIT être 0. Un jour sans ligne n’avait aucun rappel prévu.'
+\echo '    Le jour même n’apparaît qu’à partir de 8 h 15, une fois le passage de 8 h terminé.'
+\echo '    pousses   : acceptés par le fournisseur, ce qui ne prouve pas l’arrivée sur le téléphone.'
+\echo '    Un rappel écrit mais non poussé reste visible dans l’app.'
+-- Mêmes règles que milestone-reminder.service.ts : seuils, statuts, clé anti-doublon, et choix
+-- du cycle pour une date estimée (hasEstimatedDeadline). Les changer là-bas, c'est les changer ici.
+WITH jours AS (
+  -- Pas avant le 26/12/2026, premier passage de la PR #450 : l'ancien code n'envoyait ni le J-30
+  -- des bourses ni le J-7 des dossiers, ces jours-là paraîtraient en panne. Cette borne ne sert
+  -- plus à rien après le 01/01/2027.
+  SELECT j::date AS jour, j + interval '8 hours' AS passage
+  FROM generate_series(
+         GREATEST(date_trunc('day', now() AT TIME ZONE 'UTC') - interval '6 days', timestamp '2026-12-26'),
+         date_trunc('day', now() AT TIME ZONE 'UTC' - interval '8 hours 15 minutes'),
+         interval '1 day') AS j
+),
+bourses AS (
+  SELECT s."id", s."nameFr", s."deadlineAt",
+         s."isActive" AND s."moderationStatus" = 'approved' AS en_ligne,
+         COALESCE((SELECT c."dateConfidence" = 'estimated' FROM "ScholarshipCycle" c
+                   WHERE c."scholarshipId" = s."id"
+                   ORDER BY c."status" = 'open' DESC, c."status" = 'forecast' DESC, c."academicYear" DESC
+                   LIMIT 1), false) AS estimee
+  FROM "Scholarship" s
+),
+lignes AS (
+  -- Attendus, bourses : un par favori posé avant le passage. Sans favori, la bourse reste listée.
+  -- En mode outbox_followers, une alerte seule en reçoit un aussi : ecrits peut dépasser attendus.
+  SELECT j.jour, 'bourse' AS rappel, b."deadlineAt"::date - j.jour AS seuil, b."id" AS bourse,
+         'deadline:scholarship:' || b."id" || ':' || to_char(b."deadlineAt", 'YYYY-MM-DD') || ':'
+           || f."userId" || ':d' || (b."deadlineAt"::date - j.jour) AS attendu,
+         NULL::timestamp AS ecrit, NULL::timestamp AS pousse
+  FROM jours j
+  JOIN bourses b ON b.en_ligne AND b."deadlineAt"::date - j.jour IN (30, 14, 7, 3, 1, 0)
+  LEFT JOIN "SavedItem" f ON f."itemType" = 'scholarship' AND f."itemId" = b."id"
+                         AND f."createdAt" < j.passage AND NOT b.estimee
+  UNION ALL
+  -- Attendus, dossiers : seulement ce qui n'a pas bougé depuis le passage. Un rendez-vous fixé
+  -- à 10 h pour dans 7 jours n'a rien raté à 8 h.
+  SELECT j.jour, 'rendez-vous', c."scheduledAt"::date - j.jour, NULL,
+         'deadline:case-schedule:' || c."id" || ':' || c."userId" || ':d' || (c."scheduledAt"::date - j.jour),
+         NULL, NULL
+  FROM jours j
+  JOIN "Case" c ON c."scheduledAt"::date - j.jour IN (7, 3, 1, 0) AND c."updatedAt" < j.passage
+  WHERE c."status" NOT IN ('completed', 'rejected', 'cancelled')
+  UNION ALL
+  SELECT j.jour, 'tâche', t."dueAt"::date - j.jour, NULL,
+         'deadline:case-task:' || t."id" || ':' || c."userId" || ':d' || (t."dueAt"::date - j.jour),
+         NULL, NULL
+  FROM jours j
+  JOIN "CaseTask" t ON t."dueAt"::date - j.jour IN (7, 3, 1, 0) AND t."updatedAt" < j.passage
+  JOIN "Case" c ON c."id" = t."caseId"
+  WHERE c."status" NOT IN ('completed', 'rejected', 'cancelled')
+    AND t."status" NOT IN ('done', 'completed', 'cancelled')
+  UNION ALL
+  -- Écrits : ce que le service a vraiment enregistré ces jours-là.
+  SELECT n."createdAt"::date,
+         CASE n."data"->>'reminderType' WHEN 'saved_scholarship' THEN 'bourse'
+                                        WHEN 'case_schedule' THEN 'rendez-vous'
+                                        WHEN 'case_task' THEN 'tâche' ELSE 'autre' END,
+         substring(n."dedupeKey" FROM ':d(\d+)$')::int, n."scholarshipId", NULL, n."createdAt", n."pushedAt"
+  FROM "UserNotification" n
+  WHERE n."kind" = 'deadline_reminder' AND n."createdAt" >= (SELECT min(jour) FROM jours)
+)
+SELECT l.jour, l.rappel, 'J-' || l.seuil AS seuil,
+       COUNT(l.attendu) AS attendus,
+       COUNT(l.ecrit)   AS ecrits,
+       COUNT(l.attendu) FILTER (WHERE NOT EXISTS (
+         SELECT 1 FROM "UserNotification" n WHERE n."dedupeKey" = l.attendu)) AS manquants,
+       COUNT(l.pousse)  AS pousses,
+       to_char(MIN(l.ecrit), 'HH24:MI') AS premier_a,
+       b."nameFr" || CASE WHEN b.estimee AND COUNT(l.ecrit) = 0
+                          THEN ' (date estimée : aucun rappel, voulu)' ELSE '' END AS bourse
+FROM lignes l LEFT JOIN bourses b ON b."id" = l.bourse
+GROUP BY l.jour, l.rappel, l.seuil, l.bourse, b."nameFr", b.estimee
+ORDER BY l.jour, l.rappel, l.seuil, b."nameFr";
+
 COMMIT;
