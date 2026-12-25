@@ -943,7 +943,8 @@ class LiveScholarshipModel {
   }
 
   /// La ligne de statut de la fiche (« Ouverte · clôture le … », « Ouvre le … »,
-  /// « Ouverture estimée … », « Clôturée »), ou null quand on ne sait rien.
+  /// « Ouverture estimée … », « Clôture estimée … », « Date à confirmer »,
+  /// « Clôturée »), ou null quand on ne sait rien.
   /// Même règle que « Mes suivis » ([resolveScholarshipStatusLine]) : jamais
   /// « Ouverte » avant la date d'ouverture.
   ScholarshipStatusLine? statusLine({DateTime? now}) {
@@ -964,6 +965,7 @@ class LiveScholarshipModel {
       opensAt: cycle.opensAt,
       closesAt: cycle.closesAt,
       estimatedOpenAt: cycle.estimatedOpenAt,
+      estimatedCloseAt: cycle.estimatedCloseAt,
       deadlineAt: cycle.isEstimated ? null : deadlineAt,
       now: now,
     );

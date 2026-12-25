@@ -169,6 +169,28 @@ void main() {
       );
     });
 
+    test(
+        'ouverture estimée passée → clôture estimée à venir, sinon date à '
+        'confirmer', () {
+      ScholarshipStatusLine line({DateTime? estimatedCloseAt}) =>
+          resolveScholarshipStatusLine(
+            status: 'forecast',
+            dateConfidence: 'estimated',
+            estimatedOpenAt: DateTime.utc(2026, 9, 1),
+            estimatedCloseAt: estimatedCloseAt,
+            now: now,
+          );
+      final closes = DateTime.utc(2027, 1, 31);
+      expect(
+        line(estimatedCloseAt: closes),
+        ScholarshipStatusLine(ScholarshipStatusKind.closingEstimated, closes),
+      );
+      const toConfirm =
+          ScholarshipStatusLine(ScholarshipStatusKind.dateToConfirm);
+      expect(line(), toConfirm);
+      expect(line(estimatedCloseAt: DateTime.utc(2026, 10, 1)), toConfirm);
+    });
+
     test('ouverture confirmée à venir (liste des suivis) → « Ouvre le »', () {
       final opens = now.add(const Duration(days: 10));
       final item = FollowedScholarship(

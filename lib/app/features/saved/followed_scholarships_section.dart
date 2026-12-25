@@ -14,7 +14,8 @@ enum FollowedSort { status, deadline, name }
 
 /// Le statut d'une bourse suivie connue SEULEMENT du catalogue local (suivie
 /// hors ligne, pas encore dans la page du serveur) : on n'affirme que ce que la
-/// date limite permet d'affirmer.
+/// date limite permet d'affirmer. Estimée, elle reste une clôture estimée,
+/// comme sur l'accueil.
 FollowedScholarship followedFromCatalog(
   ScholarshipModel scholarship,
   String title,
@@ -33,6 +34,7 @@ FollowedScholarship followedFromCatalog(
         : estimated || deadline == null
             ? FollowedDisplayStatus.forecast
             : FollowedDisplayStatus.open,
+    estimatedCloseAt: estimated ? deadline : null,
     deadlineAt: deadline,
     dateConfidence: estimated ? 'estimated' : 'confirmed',
     viaFavorite: true,
@@ -42,7 +44,12 @@ FollowedScholarship followedFromCatalog(
 int _statusRank(ScholarshipStatusKind kind) => switch (kind) {
       ScholarshipStatusKind.open => 0,
       ScholarshipStatusKind.opensOn => 1,
-      ScholarshipStatusKind.openingEstimated => 2,
+      // Une seule « prévision », comme le filtre de la liste : la date que dit
+      // la puce départage, et « Date à confirmer » vient en dernier.
+      ScholarshipStatusKind.openingEstimated ||
+      ScholarshipStatusKind.closingEstimated ||
+      ScholarshipStatusKind.dateToConfirm =>
+        2,
       ScholarshipStatusKind.closed => 3,
     };
 
@@ -103,6 +110,7 @@ class FollowedScholarshipsSection extends StatefulWidget {
     required this.page,
     required this.offline,
     required this.onUnfollowed,
+    this.now,
   });
 
   final FollowedScholarshipsPage page;
@@ -113,6 +121,9 @@ class FollowedScholarshipsSection extends StatefulWidget {
   /// Une bourse vient d'être retirée (glisser ou bouton) : l'écran propose
   /// « Annuler ».
   final void Function(FollowedScholarship item) onUnfollowed;
+
+  /// Horloge injectée (tests).
+  final DateTime? now;
 
   @override
   State<FollowedScholarshipsSection> createState() =>
@@ -141,7 +152,7 @@ class _FollowedScholarshipsSectionState
         controller.resolve(scholarship.name),
       ));
     }
-    return sortFollowedScholarships(items, _sort);
+    return sortFollowedScholarships(items, _sort, now: widget.now);
   }
 
   void _unfollow(AppController controller, FollowedScholarship item) {
@@ -264,6 +275,7 @@ class _FollowedScholarshipsSectionState
                           onDismissed: (_) => _unfollow(controller, items[i]),
                           child: _FollowedTile(
                             item: items[i],
+                            now: widget.now,
                             onRemove: () => _unfollow(controller, items[i]),
                           ),
                         ),
@@ -308,14 +320,21 @@ class _FollowedScholarshipsSectionState
 }
 
 class _FollowedTile extends StatelessWidget {
-  const _FollowedTile({required this.item, required this.onRemove});
+  const _FollowedTile({
+    required this.item,
+    required this.onRemove,
+    this.now,
+  });
 
   final FollowedScholarship item;
   final VoidCallback onRemove;
 
+  /// Horloge injectée (tests).
+  final DateTime? now;
+
   @override
   Widget build(BuildContext context) {
-    final line = item.statusLine();
+    final line = item.statusLine(now: now);
     final subtitle = item.countryName.trim();
     return InkWell(
       onTap: item.detailAvailable

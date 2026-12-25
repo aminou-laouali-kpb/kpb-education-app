@@ -140,6 +140,7 @@ class FollowedScholarship {
         opensAt: opensAt,
         closesAt: closesAt,
         estimatedOpenAt: estimatedOpenAt,
+        estimatedCloseAt: estimatedCloseAt,
         deadlineAt: deadlineAt,
         now: now,
       );
@@ -263,9 +264,16 @@ enum ScholarshipStatusKind {
   /// Ouverture confirmée à venir ; [ScholarshipStatusLine.date] = ouverture.
   opensOn,
 
-  /// Ouverture estimée ; [ScholarshipStatusLine.date] = ouverture estimée
-  /// (null : période inconnue).
+  /// Ouverture estimée, à venir ; [ScholarshipStatusLine.date] = ouverture
+  /// estimée.
   openingEstimated,
+
+  /// Ouverture estimée déjà passée (ou inconnue) ; [ScholarshipStatusLine.date]
+  /// = clôture estimée, à venir.
+  closingEstimated,
+
+  /// Aucune date à venir à citer.
+  dateToConfirm,
 
   /// Clôturée.
   closed,
@@ -297,12 +305,18 @@ class ScholarshipStatusLine {
 /// `open` dont la date d'ouverture confirmée est encore à venir se lit
 /// « Ouvre le … » — c'est exactement ce que le push d'ouverture annoncera, et la
 /// fiche ne doit pas le contredire. Une clôture passée l'emporte sur tout.
+///
+/// Une ouverture ESTIMÉE ne se dit que tant qu'elle est à venir : « Ouverture
+/// estimée : sept. 2026 » en décembre ne dit rien d'utile, la période est
+/// peut-être en cours. On cite alors sa clôture estimée si elle est à venir,
+/// sinon la date est à confirmer.
 ScholarshipStatusLine resolveScholarshipStatusLine({
   required String? status,
   String? dateConfidence,
   DateTime? opensAt,
   DateTime? closesAt,
   DateTime? estimatedOpenAt,
+  DateTime? estimatedCloseAt,
   DateTime? deadlineAt,
   DateTime? now,
 }) {
@@ -324,8 +338,19 @@ ScholarshipStatusLine resolveScholarshipStatusLine({
   if (opensInFuture && (status == 'opening_confirmed' || !estimated)) {
     return ScholarshipStatusLine(ScholarshipStatusKind.opensOn, opensAt);
   }
-  return ScholarshipStatusLine(
-    ScholarshipStatusKind.openingEstimated,
-    estimatedOpenAt ?? (opensInFuture ? opensAt : null),
-  );
+  final estimatedOpen = estimatedOpenAt ?? opensAt;
+  if (estimatedOpen != null && estimatedOpen.isAfter(ref)) {
+    return ScholarshipStatusLine(
+      ScholarshipStatusKind.openingEstimated,
+      estimatedOpen,
+    );
+  }
+  final estimatedClose = estimatedCloseAt ?? closesAt;
+  if (estimatedClose != null && estimatedClose.isAfter(ref)) {
+    return ScholarshipStatusLine(
+      ScholarshipStatusKind.closingEstimated,
+      estimatedClose,
+    );
+  }
+  return const ScholarshipStatusLine(ScholarshipStatusKind.dateToConfirm);
 }
