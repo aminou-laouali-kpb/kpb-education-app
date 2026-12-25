@@ -13,6 +13,7 @@ import {
   moderationDifferences,
   parseArgs,
   refuseSwitchReason,
+  withoutHeld,
 } from './scholarships-catalog.cli';
 
 /**
@@ -68,6 +69,40 @@ describe('scholarships-catalog CLI', () => {
       expect(parseArgs(['reconcile', '--apply', '--confirmed-only'])).toContain(
         'not to reconcile',
       );
+    });
+
+    it('accepte des fiches retenues sur reconcile, et nulle part ailleurs', () => {
+      expect(
+        parseArgs([
+          'reconcile',
+          '--dry-run',
+          '--hold=uwc_burkina_faso_2027_forecast,uwc_kenya_entry_2027',
+        ]),
+      ).toEqual({
+        command: 'reconcile',
+        apply: false,
+        confirmedOnly: false,
+        hold: ['uwc_burkina_faso_2027_forecast', 'uwc_kenya_entry_2027'],
+      });
+      expect(
+        parseArgs(['switch', '--apply', '--hold=uwc_kenya_entry_2027']),
+      ).toContain('--hold applies to reconcile');
+    });
+
+    it('refuse de retenir une fiche inconnue : la vraie partirait en ligne', () => {
+      expect(
+        parseArgs(['reconcile', '--apply', '--hold=uwc_burkina_fasso_2027']),
+      ).toContain('uwc_burkina_fasso_2027');
+    });
+
+    it('withoutHeld écarte les seules fiches retenues', () => {
+      const all = SCHOLARSHIP_CATALOG_V1.records;
+      const kept = withoutHeld(all, ['uwc_burkina_faso_2027_forecast']);
+      expect(kept).toHaveLength(all.length - 1);
+      expect(kept.map((record) => record.scholarship.id)).not.toContain(
+        'uwc_burkina_faso_2027_forecast',
+      );
+      expect(withoutHeld(all, [])).toEqual(all);
     });
 
     it('accepts the switch command used for the production cutover', () => {
@@ -145,7 +180,7 @@ describe('scholarships-catalog CLI', () => {
     // lecture à 18:14 ; UP Mastercard, non relue, périme le 01/12 mais est déjà
     // `closed`). ETH ESOP a clos le 30/11 à 10:59 UTC.
     // 24/12 depuis la relecture de Stipendium Hungaricum, passée `open`.
-    const now = new Date('2026-12-24T23:00:00.000Z');
+    const now = new Date('2026-12-25T01:00:00.000Z');
 
     // POURQUOI CES CHIFFRES ONT CHANGÉ LE 20/08/2026 — 31 → 30 et 11 → 10.
     //
@@ -173,13 +208,14 @@ describe('scholarships-catalog CLI', () => {
     // 27 depuis le 06/11 : Open Doors Russie est close (1er novembre) ;
     // 26 depuis le 07/11 : UofT Pearson est close (6 novembre) ;
     // 25 depuis le 30/11 : ETH ESOP est close (30 novembre).
-    it('publishes exactly the 25 eligible records of catalog 1.3.0', () => {
+    // 24 depuis le 25/12 : UWC Burkina Faso, sélection suspendue.
+    it('publishes exactly the 24 eligible records of catalog 1.3.0', () => {
       const decisions = SCHOLARSHIP_CATALOG_V1.records.map((_, index) =>
         decidePublication(rowFromRecord(index), now, false),
       );
       const published = decisions.filter((item) => item.publish).map((i) => i.id);
 
-      expect(published).toHaveLength(25);
+      expect(published).toHaveLength(24);
       expect(published).not.toContain('mccall_macbain_2027');
       expect(decisions.filter((item) => !item.publish).map((i) => i.id).sort()).toEqual([
         'chevening_2027',
@@ -193,6 +229,7 @@ describe('scholarships-catalog CLI', () => {
         'uct_international_refugee_2027',
         'uoft_lester_b_pearson_2027',
         'up_mastercard_scholars_2027',
+        'uwc_burkina_faso_2027_forecast',
       ]);
     });
 
@@ -208,13 +245,14 @@ describe('scholarships-catalog CLI', () => {
     // 11 depuis le 07/11 : UofT Pearson, confirmée, est close ;
     // 11 encore le 30/11 : ETH ESOP, confirmée, est close, et UWC Tanzanie
     // publie ses dates 2027 (confirmée) ;
-    // 12 depuis le 24/12 : Stipendium Hungaricum est ouvert, dates fermes.
-    it('publishes only the 12 confirmed-date records under --confirmed-only', () => {
+    // 12 depuis le 24/12 : Stipendium Hungaricum est ouvert, dates fermes ;
+    // 11 depuis le 25/12 : UWC Burkina Faso, confirmée, est suspendue.
+    it('publishes only the 11 confirmed-date records under --confirmed-only', () => {
       const published = SCHOLARSHIP_CATALOG_V1.records
         .map((_, index) => decidePublication(rowFromRecord(index), now, true))
         .filter((item) => item.publish);
 
-      expect(published).toHaveLength(12);
+      expect(published).toHaveLength(11);
       expect(published.every((item) => item.confidence === 'confirmed')).toBe(true);
       expect(published.map((item) => item.id)).toContain('stipendium_hungaricum_2027_forecast');
       expect(published.map((item) => item.id)).not.toContain('mccall_macbain_2027');

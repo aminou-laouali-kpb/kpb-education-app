@@ -177,14 +177,11 @@ describe('personas — catalogue 1.5.0 au 13/10/2026 (critères tamponnés pour 
       }),
     );
 
-    // UWC Burkina Faso incluse — « à vérifier » : 16 ans au 13/10/2026, la
-    // borne de 16 ans « à l'inscription » n'a pas de date publiée (marge de
-    // 12 mois), et la classe (Seconde à Terminale) reste à confirmer.
     // Mastercard Foundation : « à vérifier » (critères du partenaire).
-    expect(result.items).toEqual([
-      'mastercard_foundation_scholars_2027 to_verify',
-      'uwc_burkina_faso_2027_forecast to_verify',
-    ]);
+    // UWC Burkina Faso n'est plus proposée : le comité national a suspendu la
+    // sélection 2027 (communiqué publié le 12/12/2026).
+    expect(result.items).toEqual(['mastercard_foundation_scholars_2027 to_verify']);
+    expect(result.excluded.uwc_burkina_faso_2027_forecast).toEqual(['suspended']);
     expect(result.beyondTen).toEqual([]);
     // UWC Kenya et UWC Tanzanie : citoyen OU résident du pays — ni l'un ni
     // l'autre pour cet élève.
@@ -196,7 +193,7 @@ describe('personas — catalogue 1.5.0 au 13/10/2026 (critères tamponnés pour 
     ]);
     // Tout le reste vise un autre niveau ; UCT est suspendue.
     expect(result.excluded.uct_international_refugee_2027).toEqual(['suspended']);
-    expect(Object.keys(result.excluded)).toHaveLength(27);
+    expect(Object.keys(result.excluded)).toHaveLength(28);
   });
 
   it('Nigérien, 18 ans, vise une Licence, anglais B1', () => {
@@ -440,7 +437,7 @@ describe('personas — catalogue 1.5.0 au 13/10/2026 (critères tamponnés pour 
 
   it('Les brouillons tels qu’ils sont dans le dépôt n’excluent personne', () => {
     // Même élève camerounais, critères NON tamponnés (`structuredAt: null`) :
-    // ni l'âge ni le niveau n'excluent. Seul le cycle suspendu écarte.
+    // ni l'âge ni le niveau n'excluent. Seuls les cycles suspendus écartent.
     const result = snapshot(
       persona({
         nationalities: ['cmr'],
@@ -453,7 +450,10 @@ describe('personas — catalogue 1.5.0 au 13/10/2026 (critères tamponnés pour 
       candidates(null),
     );
 
-    expect(result.excluded).toEqual({ uct_international_refugee_2027: ['suspended'] });
+    expect(result.excluded).toEqual({
+      uct_international_refugee_2027: ['suspended'],
+      uwc_burkina_faso_2027_forecast: ['suspended'],
+    });
     expect(result.items).toHaveLength(10);
     expect(result.items.every((item) => item.endsWith(' to_verify'))).toBe(true);
   });

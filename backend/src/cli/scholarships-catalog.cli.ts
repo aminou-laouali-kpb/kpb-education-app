@@ -96,6 +96,8 @@ interface Options {
   command: Command;
   apply: boolean;
   confirmedOnly: boolean;
+  /** Fiches que `reconcile` laisse telles quelles en base. */
+  hold?: string[];
 }
 
 /**
@@ -119,7 +121,39 @@ function parseArgs(argv: string[]): Options | string {
   if (confirmedOnly && (command === 'import' || command === 'reconcile')) {
     return `--confirmed-only applies to publish and switch, not to ${command}.`;
   }
-  return { command, apply, confirmedOnly };
+  const hold = argv
+    .filter((arg) => arg.startsWith('--hold='))
+    .flatMap((arg) => arg.slice('--hold='.length).split(','))
+    .map((id) => id.trim())
+    .filter((id) => id.length > 0);
+  if (hold.length > 0) {
+    if (command !== 'reconcile') {
+      return `--hold applies to reconcile, not to ${command}.`;
+    }
+    // Une faute de frappe retiendrait une fiche imaginaire et laisserait partir
+    // la vraie : on refuse au lieu de l'ignorer.
+    const known = new Set(
+      SCHOLARSHIP_CATALOG_V1.records.map((record) => record.scholarship.id),
+    );
+    const unknown = hold.filter((id) => !known.has(id));
+    if (unknown.length > 0) {
+      return `--hold: unknown catalog record (${unknown.join(', ')}).`;
+    }
+  }
+  return {
+    command,
+    apply,
+    confirmedOnly,
+    ...(hold.length > 0 ? { hold } : {}),
+  };
+}
+
+/** Le catalogue sans les fiches retenues (`--hold`). */
+export function withoutHeld<T extends { scholarship: { id: string } }>(
+  records: readonly T[],
+  hold: readonly string[],
+): T[] {
+  return records.filter((record) => !hold.includes(record.scholarship.id));
 }
 
 /**
@@ -540,16 +574,18 @@ export async function applyReconciliation(
 async function runReconcile(
   prisma: PrismaClient,
   apply: boolean,
+  hold: readonly string[] = [],
 ): Promise<void> {
   const now = new Date();
   const { importable, skipped } = gateCatalog(now);
+  const candidates = withoutHeld(importable, hold);
 
   try {
     await prisma.$transaction(async (tx) => {
       const before = await guardSnapshot(tx);
       const plans = await loadReconciliationPlans(
         tx,
-        importable,
+        candidates,
         SCHOLARSHIP_CATALOG_V1.catalogVersion,
       );
       const present = plans.filter((plan) => plan.presentInDatabase);
@@ -567,7 +603,9 @@ async function runReconcile(
             step: 'reconcile',
             mode: apply ? 'apply' : 'dry-run',
             catalogVersion: SCHOLARSHIP_CATALOG_V1.catalogVersion,
-            candidates: importable.length,
+            candidates: candidates.length,
+            // Retenues à la demande de l'opérateur : ni lues ni écrites.
+            held: hold,
             presentInDatabase: present.length,
             notInDatabase: plans
               .filter((plan) => !plan.presentInDatabase)
@@ -845,7 +883,7 @@ async function main(): Promise<void> {
     if (parsed.command === 'import') {
       await runImport(prisma, parsed.apply);
     } else if (parsed.command === 'reconcile') {
-      await runReconcile(prisma, parsed.apply);
+      await runReconcile(prisma, parsed.apply, parsed.hold);
     } else if (parsed.command === 'deactivate-legacy') {
       await runDeactivateLegacy(prisma, parsed.apply);
     } else {

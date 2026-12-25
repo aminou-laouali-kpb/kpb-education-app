@@ -47,7 +47,8 @@ const NOW = new Date('2026-08-10T12:00:00.000Z');
 // Puis au 24/12/2026 : Stipendium Hungaricum, ouvert et prolongé, relu à
 // 22:17 UTC (docs/catalog-verification-2026-12-24.md). Les 34 fiches du 30/11
 // ont alors 24 jours : encore fraîches jusqu'au 30/12/2026 à 18:03 UTC.
-const CATALOG_NOW = new Date('2026-12-24T23:00:00.000Z');
+// Puis au 25/12/2026, 00:10 UTC : UWC Burkina Faso, sélection suspendue.
+const CATALOG_NOW = new Date('2026-12-25T01:00:00.000Z');
 
 function validRecord(): VerifiedScholarshipCatalogRecord {
   const checkedAt = '2026-07-15T12:00:00.000Z';
@@ -460,10 +461,10 @@ describe('versioned scholarship catalog', () => {
     // Depuis le 24/10 (relecture mensuelle), l'horloge est placée plus
     // de 30 jours après la vague la plus récente : toutes les fiches, 36,
     // sont alors périmées par l'âge et non parce qu'elles seraient « dans le
-    // futur ». Depuis le 24/12, la plus récente est Stipendium Hungaricum.
+    // futur ». Depuis le 25/12, la plus récente est UWC Burkina Faso.
     const report = validateScholarshipCatalog(SCHOLARSHIP_CATALOG_V1, {
       includeVolumeTargets: false,
-      now: new Date('2027-01-25T00:00:00.000Z'),
+      now: new Date('2027-01-26T00:00:00.000Z'),
     });
 
     expect(report.valid).toBe(false);

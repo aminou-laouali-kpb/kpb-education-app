@@ -1,8 +1,9 @@
-# Relecture de Stipendium Hungaricum — 24/12/2026
+# Relecture de Stipendium Hungaricum et des fiches à publier — 24 et 25/12/2026
 
 > Complément de la relecture mensuelle du 30/11/2026
 > (`docs/catalog-verification-2026-11-30.md`). Preuves :
-> `docs/evidence/catalog-2026-12-24/G1.json`.
+> `docs/evidence/catalog-2026-12-24/G1.json` (Hongrie) et `G2.json` (UWC
+> Burkina Faso).
 >
 > Déclencheur : la fiche servie disait encore « prévision », avec une clôture
 > estimée au 15 janvier 2027, alors que l'appel est ouvert depuis le 15 décembre.
@@ -51,5 +52,29 @@
   reste hors de la liste de pays de l'app (décision du propriétaire).
 - La comparaison ligne à ligne avec l'appel 2026-2027 n'a pas été faite
   (ancien PDF introuvable).
-- Les 35 autres fiches n'ont pas été rouvertes (relues le 30/11 ; UP Mastercard
-  le 04/12).
+- Les autres fiches n'ont pas été rouvertes (relues le 30/11 ; UP Mastercard
+  le 04/12), sauf les 8 ci-dessous.
+
+## Les 8 autres fiches de cette publication, relues le 25/12/2026
+
+Elles avaient été corrigées le 30/11 sans jamais être publiées.
+
+| Fiche | Verdict | Détail |
+|---|---|---|
+| `uwc_burkina_faso_2027_forecast` | **suspendue** | communiqué du comité, publié le 12/12/2026 ; voir plus bas |
+| `uwc_tanzania_2027_forecast` | conforme | 1er décembre 2026 au 8 janvier 2027 |
+| `taiwan_icdf_2027` | conforme | 1er décembre 2026 au 15 mars 2027 ; guide « v2 » du 08/12 non comparé |
+| `york_pise_2027_forecast` | conforme | 27 janvier, puis 4 février 2027 |
+| `erasmus_mundus_joint_masters_2027` | conforme | aucune date commune |
+| `eiffel_excellence_master_2027` | conforme sur les dates | 6 janvier 2027 ; à ajouter : charte signée par le candidat |
+| `cmu_africa_mastercard_2027` | conforme sur les dates | 15 janvier 2027 ; seuls les frais du Duolingo étaient pris en charge, avant le 15 décembre |
+| `daad_epos_2027` | non relisible | sites du DAAD hors ligne depuis une cyberattaque le 17/12 (`daad-interim.de`) ; à relire en janvier |
+
+**UWC Burkina Faso.** Le comité suspend « l'ensemble de ses activités au
+Burkina Faso, y compris le processus de recrutement des boursiers au titre de la
+campagne 2027 ». La page « How to apply », modifiée le 03/12, affiche encore les
+anciennes dates : le communiqué, plus récent, prime. Le dépôt passe la fiche en
+`suspended`, fenêtre arrêtée au 12/12 : une fois écrite en base, elle sort des
+listes et ne déclenche plus de rappel, comme UCT. Ce texte n'a pas encore été
+validé par le propriétaire : `publish-catalog` est lancé avec
+`hold=uwc_burkina_faso_2027_forecast`. Après son accord, relancer sans `hold`.

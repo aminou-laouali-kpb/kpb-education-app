@@ -1,0 +1,36 @@
+{
+ "group": "G2",
+ "readAt": "2026-12-25T00:10:00Z",
+ "records": [
+  {
+   "catalogId": "uwc_burkina_faso_2027_forecast",
+   "verdict": "needs_changes",
+   "readAt": "2026-12-25T00:10:00Z",
+   "cycleToday": "Sélection 2027 SUSPENDUE par le comité national (communiqué publié le 12/12/2026), jusqu'à la régularisation de sa situation administrative.",
+   "sources": [
+    {
+     "kind": "overview",
+     "url": "https://bf.uwc.org/",
+     "readVia": "direct",
+     "textFile": null,
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "« le Comité suspend l'ensemble de ses activités au Burkina Faso, y compris le processus de recrutement des boursiers au titre de la campagne 2027, jusqu'à la régularisation de sa situation administrative »",
+     "replacementUrl": null,
+     "note": "Communiqué publié en image sur la page d'accueil ; date de publication de la page : 2026-12-12."
+    },
+    {
+     "kind": "cycle",
+     "url": "https://bf.uwc.org/how-to-apply/",
+     "readVia": "direct",
+     "textFile": null,
+     "readable": true,
+     "supportsClaims": false,
+     "evidence": "« Application Open: October 25th, 2026 / Application Deadline: January 3rd, 2027 »",
+     "replacementUrl": null,
+     "note": "Page modifiée le 2026-12-03, donc avant le communiqué : dates périmées, non retenues."
+    }
+   ]
+  }
+ ]
+}

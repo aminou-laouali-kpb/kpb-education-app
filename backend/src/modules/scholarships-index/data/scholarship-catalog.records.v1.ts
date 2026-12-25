@@ -25,6 +25,8 @@ import type {
 // Burkina Faso est ouvert (depuis le 25/10), la Tanzanie publie ses dates 2027
 // (1er décembre – 8 janvier), le Kenya est inchangé.
 const CHECKED_AT_UWC_2026_11_30 = '2026-11-30T18:03:43.000Z';
+// Burkina Faso, relue le 25/12/2026 : sélection 2027 suspendue par le comité.
+const CHECKED_AT_UWC_BF_2026_12_25 = '2026-12-25T00:10:00.000Z';
 const VERIFIED_BY = 'KPB Education official-source review';
 
 function officialSource(
@@ -64,13 +66,13 @@ export const VERIFIED_SCHOLARSHIP_RECORDS_V1: VerifiedScholarshipCatalogRecord[]
       fundingType: 'partially_funded',
       applicationRequirement: 'separate_application',
       deadlineLabelFr:
-        'Ouvert — clôture le 3 janvier 2027',
+        'Suspendue — le comité national a arrêté la sélection 2027 (communiqué du 12 décembre 2026)',
       deadlineLabelEn:
-        'Open — closes 3 January 2027',
+        'Suspended — the national committee has stopped the 2027 selection (notice of 12 December 2026)',
       descriptionFr:
-        'Sélection nationale pour une place dans un établissement UWC et le programme de deux ans du Baccalauréat International. Le financement attribué peut être complet ou partiel après évaluation du besoin financier. Les candidatures pour l’entrée 2027 sont ouvertes : dépôt du 25 octobre 2026 au 3 janvier 2027, activités de sélection en février 2027 et décisions finales en mars 2027.',
+        'Sélection nationale pour une place dans un établissement UWC et le programme de deux ans du Baccalauréat International, avec une aide complète ou partielle selon le besoin financier. Le comité national a suspendu toutes ses activités au Burkina Faso, y compris la sélection 2027, le temps de régulariser sa situation administrative. Attends un nouveau communiqué sur bf.uwc.org avant de préparer un dossier.',
       descriptionEn:
-        'National selection for a place at a UWC school and the two-year International Baccalaureate programme. Awarded funding may be full or partial after a financial-needs assessment. Applications for 2027 entry are open: submissions from 25 October 2026 to 3 January 2027, selection activities in February 2027 and final decisions in March 2027.',
+        'National selection for a place at a UWC school and the two-year International Baccalaureate programme, with full or partial aid depending on financial need. The national committee has suspended all its activities in Burkina Faso, including the 2027 selection, until its administrative situation is in order. Wait for a new notice on bf.uwc.org before preparing an application.',
       advantagesFr: [
         'Placement dans un établissement du réseau international UWC',
         'Cursus résidentiel de deux ans préparant au Baccalauréat International',
@@ -125,18 +127,18 @@ export const VERIFIED_SCHOLARSHIP_RECORDS_V1: VerifiedScholarshipCatalogRecord[]
         'ib',
         'route-burkina-faso',
         'needs-based',
-        'open',
+        'suspended',
       ],
     },
     applicationSteps: [
       {
         stepNumber: 1,
-        titleFr: 'Vérifier la voie nationale',
-        titleEn: 'Check the national route',
+        titleFr: 'Attendre la reprise de la sélection',
+        titleEn: 'Wait for the selection to resume',
         descriptionFr:
-          'Confirmer l’âge, le niveau scolaire, la citoyenneté/résidence et l’unicité de la candidature UWC.',
+          'Surveiller les communiqués du comité sur bf.uwc.org. Une fois la sélection rouverte, confirmer l’âge, le niveau scolaire, la citoyenneté, la résidence et l’unicité de la candidature UWC.',
         descriptionEn:
-          'Confirm age, school stage, citizenship/residency and that this is the only UWC application for the year.',
+          'Watch for notices from the committee on bf.uwc.org. Once the selection reopens, confirm age, school stage, citizenship, residency and that this is the only UWC application for the year.',
         estimatedDurationDays: 1,
       },
       {
@@ -154,9 +156,9 @@ export const VERIFIED_SCHOLARSHIP_RECORDS_V1: VerifiedScholarshipCatalogRecord[]
         titleFr: 'Déposer en ligne',
         titleEn: 'Submit online',
         descriptionFr:
-          'Créer son dossier sur la plateforme UWC (candidatures ouvertes depuis le 25 octobre 2026) et le soumettre au plus tard le 3 janvier 2027.',
+          'Créer son dossier sur la plateforme UWC, aux nouvelles dates que le comité annoncera. Celles du 25 octobre 2026 au 3 janvier 2027 ne tiennent plus.',
         descriptionEn:
-          'Create the application on the UWC platform (applications open since 25 October 2026) and submit it by 3 January 2027 at the latest.',
+          'Create the application on the UWC platform, on the new dates the committee will announce. The 25 October 2026 to 3 January 2027 window no longer applies.',
         estimatedDurationDays: 1,
       },
       {
@@ -164,30 +166,34 @@ export const VERIFIED_SCHOLARSHIP_RECORDS_V1: VerifiedScholarshipCatalogRecord[]
         titleFr: 'Participer à la sélection',
         titleEn: 'Complete selection',
         descriptionFr:
-          'Si présélectionné, participer à l’entretien de panel lors des activités de sélection de février 2027, puis attendre les décisions finales de mars 2027. Les informations financières sont demandées à tous les candidats, pour déterminer l’aide en cas de nomination.',
+          'Si présélectionné, participer à l’entretien de panel, puis attendre la décision finale. Les informations financières sont demandées à tous les candidats, pour déterminer l’aide en cas de nomination.',
         descriptionEn:
-          'If shortlisted, attend the panel interview during the February 2027 selection activities, then await the final decisions in March 2027. Financial information is requested from all applicants, to determine aid if nominated.',
+          'If shortlisted, attend the panel interview, then await the final decision. Financial information is requested from all applicants, to determine aid if nominated.',
         estimatedDurationDays: 45,
       },
     ],
     cycle: {
       academicYear: '2027-2028',
-      // Relu le 30/11/2026 : « The application window is open! Deadline for
-      // applications is 03/01/2027 ». La page publie désormais l'ouverture au
-      // 25 octobre 2026 (« Application Open: October 25th, 2026 ») et non plus
-      // au 1er novembre ; aucune heure n'est publiée.
-      status: 'open',
-      dateConfidence: 'confirmed',
-      opensAt: '2026-10-25T00:00:00.000Z',
-      closesAt: '2027-01-03T20:59:59.000Z',
-      sourceUrl: 'https://bf.uwc.org/how-to-apply/',
+      // Relu le 25/12/2026 : la page d'accueil du comité est un communiqué,
+      // publié le 12/12/2026. « Le Comité suspend l'ensemble de ses activités
+      // au Burkina Faso, y compris le processus de recrutement des boursiers au
+      // titre de la campagne 2027 ». /how-to-apply/ (modifiée le 03/12) affiche
+      // encore 25 octobre – 3 janvier : le communiqué, plus récent, prime.
+      // Bornes ESTIMÉES, arrêtées au jour du communiqué : la fiche sort des
+      // listes, ne déclenche aucun rappel, et se lit « Clôturée » chez qui la
+      // suit. Garder le 3 janvier ferait dire à l'app « Clôture estimée 3 janv. ».
+      status: 'suspended',
+      dateConfidence: 'estimated',
+      estimatedOpenAt: '2026-10-25T00:00:00.000Z',
+      estimatedCloseAt: '2026-12-12T20:59:59.000Z',
+      sourceUrl: 'https://bf.uwc.org/',
     },
     officialSources: [
       officialSource(
         'overview',
         'https://bf.uwc.org/',
-        'UWC Burkina Faso — official home page',
-        CHECKED_AT_UWC_2026_11_30,
+        'UWC Burkina Faso — official home page (suspension notice)',
+        CHECKED_AT_UWC_BF_2026_12_25,
       ),
       officialSource(
         'eligibility',
@@ -209,12 +215,12 @@ export const VERIFIED_SCHOLARSHIP_RECORDS_V1: VerifiedScholarshipCatalogRecord[]
       ),
       officialSource(
         'cycle',
-        'https://bf.uwc.org/how-to-apply/',
-        'UWC Burkina Faso — official 2027-entry application dates (25 Oct 2026 – 3 Jan 2027)',
-        CHECKED_AT_UWC_2026_11_30,
+        'https://bf.uwc.org/',
+        'UWC Burkina Faso — national committee notice suspending the 2027 selection (12 Dec 2026)',
+        CHECKED_AT_UWC_BF_2026_12_25,
       ),
     ],
-    verifiedAt: CHECKED_AT_UWC_2026_11_30,
+    verifiedAt: CHECKED_AT_UWC_BF_2026_12_25,
     verifiedBy: VERIFIED_BY,
   },
   {
