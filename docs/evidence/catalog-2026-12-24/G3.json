@@ -135,12 +135,12 @@
         },
         {
           "field": "applicationSteps[3]",
-          "status": "en attente de l'accord du propriétaire, non appliquée",
+          "status": "appliquée le 25/12/2026, accord du propriétaire",
           "reason": "les deux semaines courent après l'échéance ; la décision d'aide arrive séparément"
         },
         {
           "field": "description (ALC Maurice)",
-          "status": "en attente de l'accord du propriétaire, non appliquée",
+          "status": "appliquée le 25/12/2026, accord du propriétaire",
           "reason": "ALC Maurice publie son propre calendrier, avec une rentrée de février 2027"
         }
       ]
@@ -171,7 +171,7 @@
           "supportsClaims": true,
           "evidence": "The University does not exempt applicants from this requirement solely on the basis of citizenship or graduation from an English-medium secondary school.",
           "replacementUrl": null,
-          "note": "La fiche omet « solely » ; voir la correction en attente."
+          "note": "« solely » : un lycée anglophone ne suffit pas à lui seul ; voir la page « language »."
         },
         {
           "kind": "application",
@@ -204,7 +204,7 @@
           "supportsClaims": false,
           "evidence": "Students who spent the last four consecutive years of their secondary school in a country where the official language is English and the language of instruction in their secondary school is English.",
           "replacementUrl": null,
-          "note": "Critères d'exemption absents de la fiche."
+          "note": "Exemptions ajoutées au critère 6 de la fiche."
         },
         {
           "kind": "faq",
@@ -215,7 +215,18 @@
           "supportsClaims": false,
           "evidence": "All applicants for scholarships are required to submit the scholarship financial need assessment application.",
           "replacementUrl": null,
-          "note": "Pièce absente de la liste et des étapes de la fiche ; citée dans le libellé de date."
+          "note": "Pièce ajoutée à la liste et à l’étape 3 de la fiche."
+        },
+        {
+          "kind": "how_to_apply",
+          "url": "https://www.aucegypt.edu/admissions/scholarships/how-to-apply",
+          "readVia": "direct",
+          "textFile": null,
+          "readable": true,
+          "supportsClaims": true,
+          "evidence": "should you choose not to submit the scholarship financial assessment application and required financial documents, this will limit your competitiveness",
+          "replacementUrl": null,
+          "note": "Plus souple que la foire aux questions du programme, qui dit ce dossier « mandatory » : la fiche suit la foire aux questions."
         }
       ],
       "corrections": [
@@ -226,22 +237,22 @@
         },
         {
           "field": "description (besoin financier) et eligibility[3]",
-          "status": "en attente de l'accord du propriétaire, non appliquée",
+          "status": "appliquée le 25/12/2026, accord du propriétaire",
           "reason": "« merit-based and sensitive to financial need » : le besoin est pris en compte, ce n'est pas un second critère à remplir"
         },
         {
           "field": "eligibility[5]",
-          "status": "en attente de l'accord du propriétaire, non appliquée",
+          "status": "appliquée le 25/12/2026, accord du propriétaire",
           "reason": "critères d'exemption d'anglais"
         },
         {
           "field": "keyRequirements[1]",
-          "status": "en attente de l'accord du propriétaire, non appliquée",
+          "status": "appliquée le 25/12/2026, accord du propriétaire",
           "reason": "dossier d'évaluation du besoin financier"
         },
         {
           "field": "applicationSteps[2]",
-          "status": "en attente de l'accord du propriétaire, non appliquée",
+          "status": "appliquée le 25/12/2026, accord du propriétaire",
           "reason": "dossier d'évaluation du besoin financier"
         }
       ]

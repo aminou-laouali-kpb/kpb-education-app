@@ -95,8 +95,9 @@ Les trois dernières sont retouchées ici et partent après le déploiement.
 | `alu_scholarship_2027` | mai 2027 : ouverture annoncée au 5 janvier | description ; ouverture estimée du 01/12/2026 au 05/01/2027 |
 | `auc_excellence_2027` | page du programme mise à jour le 23/12/2026 | date de mise à jour dans la description |
 
-**Cinq points imprécis, laissés tels quels.** Ils étaient déjà en ligne et le
-propriétaire ne les a pas encore vus. Citations dans `G3.json`.
+**Cinq points corrigés ensuite, le 25/12/2026.** Ils étaient déjà en ligne avant
+cette relecture. Le propriétaire a vu les textes avant et après, puis a demandé
+leur correction. Citations dans `G3.json`.
 
 - ALU, étape 4 : les deux semaines courent après l'échéance, et la décision
   d'aide arrive séparément.
@@ -106,8 +107,14 @@ propriétaire ne les a pas encore vus. Citations dans `G3.json`.
   n'est pas un second critère à remplir.
 - AUC, critère 6 : la page « Language Requirements » publie des exemptions
   d'anglais, dont quatre ans de secondaire en anglais dans un pays anglophone.
-- AUC, pièces et étape 3 : le dossier d'évaluation du besoin financier est
-  obligatoire et n'y figure pas.
+- AUC, pièce 2 et étape 3 : le dossier de besoin financier est ajouté. La foire
+  aux questions du programme le dit obligatoire ; la page « How to Apply? » dit
+  seulement que son absence réduit les chances. La fiche suit la première.
+
+Avant l'écriture, les onze pages citées ont été rechargées à 11 h 49 UTC. Neuf
+donnent le même texte que le matin. Les deux de `www.alueducation.com`
+refusaient alors la lecture automatique (erreur 403) ; aucun des cinq points
+n'en dépend. Les dates de relecture des deux fiches restent celles du matin.
 
 **Ouvertures estimées déjà passées.** La liste et la fiche citent alors la
 clôture estimée. « Mes suivis » affiche encore « Ouverture estimée » avec un
