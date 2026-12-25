@@ -142,7 +142,7 @@ describe('Bot Vérif — rédaction déterministe', () => {
     const r = render(set([school], usVisaFact(usVisaSuspensionConfig({}))), ['partner']);
     expect(r.body).toContain("Example University figure dans le catalogue de KPB, mais ce n'est pas un établissement partenaire.");
     expect(r.body).toContain('Avis visa : les demandes de visa étudiant (F, M, J)');
-    expect(r.body).toContain('Avis vérifié le 17/10/2026');
+    expect(r.body).toContain('Avis vérifié le 25/12/2026');
   });
 
   it('formats', () => {

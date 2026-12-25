@@ -2,6 +2,7 @@ import { Controller, Get } from '@nestjs/common';
 
 import { assistBridgeMode } from '../assist-bridge/assist-bridge.config';
 import { EEF_CATALOG_ATTRIBUTION } from '../etudes-en-france/catalog/eef-catalog-attribution';
+import { studentVisaRestrictionsConfig } from './student-visa-restrictions';
 import { usVisaSuspensionConfig } from './us-visa-suspension';
 
 function enabled(value: string | undefined, defaultValue = false): boolean {
@@ -351,6 +352,14 @@ export class AppConfigController {
       process.env.KPB_EEF_SUSPENDED_COUNTRIES,
     );
 
+    // Lues une fois, servies sous deux clés : voir `studentVisaRestrictions` et
+    // `usVisaSuspension` plus bas.
+    const usVisaEnv = {
+      countries: process.env.KPB_US_VISA_SUSPENDED_COUNTRIES,
+      verifiedAt: process.env.KPB_US_VISA_SUSPENSION_VERIFIED_AT,
+      sourceUrl: process.env.KPB_US_VISA_SUSPENSION_SOURCE_URL,
+    };
+
     return {
       minVersion: process.env.KPB_MIN_APP_VERSION?.trim() || '0.0.0',
       // Le bandeau doux, par opposition à l'écran bloquant ci-dessus : voir
@@ -509,16 +518,34 @@ export class AppConfigController {
           process.env.KPB_EEF_SUSPENDED_SOURCES,
         ),
       },
-      // Suspension des visas étudiants américains (F, M, J) par nationalité —
-      // l'avis des fiches États-Unis (décision du 17/10/2026). Toujours servie :
-      // la liste par défaut, vérifiée, quand rien n'est configuré ; `none` la
-      // vide. Voir `us-visa-suspension.ts`. L'app ne renvoie jamais au serveur
+      // Refus de visa étudiant selon le pays de l'élève, par destination (build
+      // 60) : ce qui empêche le quiz d'une fiche pays de dire « éligible » à un
+      // élève dont la demande est refusée d'avance. Toujours servie : les listes
+      // par défaut, vérifiées, quand rien n'est configuré ; `none` en vide une.
+      // Voir `student-visa-restrictions.ts`. L'app ne renvoie jamais au serveur
       // ni aux mesures d'audience le pays de l'élève qu'elle y compare.
-      usVisaSuspension: usVisaSuspensionConfig({
-        countries: process.env.KPB_US_VISA_SUSPENDED_COUNTRIES,
-        verifiedAt: process.env.KPB_US_VISA_SUSPENSION_VERIFIED_AT,
-        sourceUrl: process.env.KPB_US_VISA_SUSPENSION_SOURCE_URL,
+      studentVisaRestrictions: studentVisaRestrictionsConfig({
+        usa: usVisaEnv,
+        gbr: {
+          countries: process.env.KPB_UK_VISA_SUSPENDED_COUNTRIES,
+          verifiedAt: process.env.KPB_UK_VISA_SUSPENSION_VERIFIED_AT,
+          sourceUrl: process.env.KPB_UK_VISA_SUSPENSION_SOURCE_URL,
+        },
+        can: {
+          countries: process.env.KPB_CANADA_VISA_SUSPENDED_COUNTRIES,
+          verifiedAt: process.env.KPB_CANADA_VISA_SUSPENSION_VERIFIED_AT,
+          sourceUrl: process.env.KPB_CANADA_VISA_SUSPENSION_SOURCE_URL,
+          endsAt: process.env.KPB_CANADA_VISA_SUSPENSION_ENDS_AT,
+        },
+        are: {
+          countries: process.env.KPB_UAE_VISA_SUSPENDED_COUNTRIES,
+          verifiedAt: process.env.KPB_UAE_VISA_SUSPENSION_VERIFIED_AT,
+          sourceUrl: process.env.KPB_UAE_VISA_SUSPENSION_SOURCE_URL,
+        },
       }),
+      // L'ancienne clé, pour l'avis des fiches États-Unis des builds jusqu'à la
+      // 59 (décision du 17/10/2026) : la même entrée `usa`, dans leur format.
+      usVisaSuspension: usVisaSuspensionConfig(usVisaEnv),
       // Le contact servi à l'app (build 59) : voir [whatsappNumber].
       support: {
         whatsappNumber: whatsappNumber(process.env.KPB_APP_WHATSAPP_NUMBER),

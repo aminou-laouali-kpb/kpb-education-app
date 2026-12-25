@@ -691,7 +691,10 @@ const Map<String, String> appTranslationsEn = {
   'privacy_s9_title': '9. Product analytics & session recording',
   'privacy_s10_title': '10. Changes',
   'privacy_transfers_title': 'Transfers outside your country',
+  // The terms of use.
   'last_updated_october_2026': 'Last updated: October 2026',
+  // The privacy policy (same date on the web page).
+  'last_updated_december_2026': 'Last updated: December 2026',
   'privacy_s1_body':
       'KPB Education (hereafter "we", "our", "KPB") is a service of KPB Global L.L.C-FZ, a free-zone limited liability company registered with the Meydan Free Zone (Meydan City Corporation, Emirate of Dubai) under licence no. 2537631.01. KPB Global L.L.C-FZ is the controller of personal data collected through the KPB Education mobile app.\n\n'
           'Registered office: Meydan Grandstand, 6th floor, Meydan Road, Nad Al Sheba, Dubai, United Arab Emirates\n'
@@ -803,6 +806,8 @@ const Map<String, String> appTranslationsEn = {
       '• Legal basis: your explicit consent. You give your nationality only if you take the test, and it is sent only after you tick "I agree that KPB Education uses my nationality to check scholarship conditions"\n'
           '• Optional: without it, the test does not compute a result, and the rest of the app remains usable\n'
           '• Use: only to check the nationality conditions of scholarships. It is not sent to any school, any scholarship body or our sales team, and goes neither into analytics nor into notifications\n'
+          // Build 60 — validé par le propriétaire le 25/12/2026.
+          '• Eligibility quiz of a country page: the nationality or country of residence you choose there is used only to show your result. That choice stays on your phone: it is neither sent nor saved\n'
           '• Retention: on your profile while your account exists; it is deleted with your account\n'
           // Correctifs 57, 19/10/2026 — à relire par le propriétaire.
           '• Withdrawal: you can withdraw your consent at any time with the "Erase my nationality" button in the "My 10 scholarships" space: your nationality is erased from your profile, together with the test results computed with it. You can also write to privacy@kpbeducation.com',
@@ -3818,11 +3823,47 @@ const Map<String, String> appTranslationsEn = {
       'Student visa applications are currently suspended for nationals of: @countries.',
   'us_visa_notice_check':
       'Check your situation on travel.state.gov, or message us on WhatsApp to talk about it.',
-  'us_visa_notice_verified': 'List checked on @date.',
-  'us_visa_notice_official_cta': 'See the official page',
-  'us_visa_notice_whatsapp_cta': 'Talk about it on WhatsApp',
   'us_visa_whatsapp_prefill':
       'Hello KPB Education, I\'m looking at studying in the United States and I\'d like to know if the student visa suspension affects me.',
+  // Shared by the notice above and the eligibility quiz of a country page.
+  'student_visa_verified': 'List checked on @date.',
+  'student_visa_official_cta': 'See the official page',
+  'student_visa_whatsapp_cta': 'Talk about it on WhatsApp',
+  // ── Country page quiz: is the student visa refused from the start? ───────
+  'quiz_visa_refused_title': '@destination: student visa refused',
+  'quiz_visa_refused_body_nationality':
+      'At the moment, this destination does not issue student visas to people of your nationality (@country), even if your application is strong.',
+  'quiz_visa_refused_body_residence':
+      'At the moment, this destination is not approving any visa or study permit application from your country of residence (@country), even if your application is strong.',
+  'quiz_visa_end_announced': 'Announced end of the measure: @date.',
+  'quiz_visa_end_passed':
+      'The measure was announced to end on @date. Check on the official page whether it has really been lifted.',
+  'quiz_visa_unknown_title_nationality': 'Check your nationality first',
+  'quiz_visa_unknown_title_residence': 'Check your country of residence first',
+  'quiz_visa_unknown_body_nationality':
+      'This quiz does not know your nationality, and it can change everything. At the moment, this destination does not issue student visas to people of these nationalities: @countries.',
+  // Long list (38 countries for the United States): the number, not the names.
+  'quiz_visa_unknown_body_nationality_many':
+      'This quiz does not know your nationality, and it can change everything. At the moment, this destination has a list of @count nationalities it does not issue student visas to.',
+  'quiz_visa_unknown_body_residence':
+      'This quiz does not know which country you live in, and it can change everything. At the moment, this destination is not approving any visa or study permit application from these countries: @countries.',
+  'quiz_visa_residence_listed':
+      'Your country of residence (@country) is on this list.',
+  'quiz_visa_unknown_ask_nationality':
+      'Choose the nationality of the passport you will apply with. Your choice stays on your phone.',
+  'quiz_visa_unknown_ask_residence':
+      'Choose the country you live in today. Your choice stays on your phone.',
+  'quiz_visa_pick_nationality': 'Choose my nationality',
+  'quiz_visa_pick_residence': 'Choose my country of residence',
+  'quiz_visa_change_nationality': 'Choose another nationality',
+  'quiz_visa_change_residence': 'Choose another country',
+  'quiz_visa_clear_nationality':
+      'Nationality chosen: @country. It is not on our list of student visa refusals for this destination. That list may be incomplete or change: check the official page before you commit.',
+  'quiz_visa_clear_residence':
+      'Country of residence: @country. It is not on our list of student visa refusals for this destination. That list may be incomplete or change: check the official page before you commit.',
+  'quiz_visa_advisor_cta': 'Talk to an advisor',
+  'quiz_visa_whatsapp_prefill':
+      'Hello KPB Education, I took the eligibility quiz (@destination) and I\'d like to talk about my student visa application.',
   // ── Universities: Partners / All view (owner decision, 17/10/2026) ───────
   'uni_view_switch_label': 'Universities to show',
   'uni_view_partners': 'Partners',

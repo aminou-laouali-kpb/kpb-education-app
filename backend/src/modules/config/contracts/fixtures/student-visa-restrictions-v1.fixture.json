@@ -1,0 +1,277 @@
+[
+  {
+    "destinationId": "usa",
+    "basis": "nationality",
+    "countries": [
+      {
+        "code": "AF",
+        "nameFr": "Afghanistan",
+        "nameEn": "Afghanistan"
+      },
+      {
+        "code": "AO",
+        "nameFr": "Angola",
+        "nameEn": "Angola"
+      },
+      {
+        "code": "AG",
+        "nameFr": "Antigua-et-Barbuda",
+        "nameEn": "Antigua and Barbuda"
+      },
+      {
+        "code": "BJ",
+        "nameFr": "Bénin",
+        "nameEn": "Benin"
+      },
+      {
+        "code": "MM",
+        "nameFr": "Birmanie",
+        "nameEn": "Myanmar"
+      },
+      {
+        "code": "BF",
+        "nameFr": "Burkina Faso",
+        "nameEn": "Burkina Faso"
+      },
+      {
+        "code": "BI",
+        "nameFr": "Burundi",
+        "nameEn": "Burundi"
+      },
+      {
+        "code": "CG",
+        "nameFr": "Congo",
+        "nameEn": "Republic of the Congo"
+      },
+      {
+        "code": "CI",
+        "nameFr": "Côte d'Ivoire",
+        "nameEn": "Côte d'Ivoire"
+      },
+      {
+        "code": "CU",
+        "nameFr": "Cuba",
+        "nameEn": "Cuba"
+      },
+      {
+        "code": "DM",
+        "nameFr": "Dominique",
+        "nameEn": "Dominica"
+      },
+      {
+        "code": "ER",
+        "nameFr": "Érythrée",
+        "nameEn": "Eritrea"
+      },
+      {
+        "code": "GA",
+        "nameFr": "Gabon",
+        "nameEn": "Gabon"
+      },
+      {
+        "code": "GM",
+        "nameFr": "Gambie",
+        "nameEn": "The Gambia"
+      },
+      {
+        "code": "GQ",
+        "nameFr": "Guinée équatoriale",
+        "nameEn": "Equatorial Guinea"
+      },
+      {
+        "code": "HT",
+        "nameFr": "Haïti",
+        "nameEn": "Haiti"
+      },
+      {
+        "code": "IR",
+        "nameFr": "Iran",
+        "nameEn": "Iran"
+      },
+      {
+        "code": "LA",
+        "nameFr": "Laos",
+        "nameEn": "Laos"
+      },
+      {
+        "code": "LY",
+        "nameFr": "Libye",
+        "nameEn": "Libya"
+      },
+      {
+        "code": "MW",
+        "nameFr": "Malawi",
+        "nameEn": "Malawi"
+      },
+      {
+        "code": "ML",
+        "nameFr": "Mali",
+        "nameEn": "Mali"
+      },
+      {
+        "code": "MR",
+        "nameFr": "Mauritanie",
+        "nameEn": "Mauritania"
+      },
+      {
+        "code": "NE",
+        "nameFr": "Niger",
+        "nameEn": "Niger"
+      },
+      {
+        "code": "NG",
+        "nameFr": "Nigeria",
+        "nameEn": "Nigeria"
+      },
+      {
+        "code": "SN",
+        "nameFr": "Sénégal",
+        "nameEn": "Senegal"
+      },
+      {
+        "code": "SL",
+        "nameFr": "Sierra Leone",
+        "nameEn": "Sierra Leone"
+      },
+      {
+        "code": "SO",
+        "nameFr": "Somalie",
+        "nameEn": "Somalia"
+      },
+      {
+        "code": "SD",
+        "nameFr": "Soudan",
+        "nameEn": "Sudan"
+      },
+      {
+        "code": "SS",
+        "nameFr": "Soudan du Sud",
+        "nameEn": "South Sudan"
+      },
+      {
+        "code": "SY",
+        "nameFr": "Syrie",
+        "nameEn": "Syria"
+      },
+      {
+        "code": "TZ",
+        "nameFr": "Tanzanie",
+        "nameEn": "Tanzania"
+      },
+      {
+        "code": "TD",
+        "nameFr": "Tchad",
+        "nameEn": "Chad"
+      },
+      {
+        "code": "TG",
+        "nameFr": "Togo",
+        "nameEn": "Togo"
+      },
+      {
+        "code": "TO",
+        "nameFr": "Tonga",
+        "nameEn": "Tonga"
+      },
+      {
+        "code": "VE",
+        "nameFr": "Venezuela",
+        "nameEn": "Venezuela"
+      },
+      {
+        "code": "YE",
+        "nameFr": "Yémen",
+        "nameEn": "Yemen"
+      },
+      {
+        "code": "ZM",
+        "nameFr": "Zambie",
+        "nameEn": "Zambia"
+      },
+      {
+        "code": "ZW",
+        "nameFr": "Zimbabwe",
+        "nameEn": "Zimbabwe"
+      }
+    ],
+    "lastVerifiedAt": "2026-12-25",
+    "endsAt": null,
+    "sourceUrl": "https://travel.state.gov/content/travel/en/News/visas-news/suspension-of-visa-issuance-to-foreign-nationals-to-protect-the-security-of-the-united-states.html",
+    "sourceUrlEn": null
+  },
+  {
+    "destinationId": "gbr",
+    "basis": "nationality",
+    "countries": [
+      {
+        "code": "AF",
+        "nameFr": "Afghanistan",
+        "nameEn": "Afghanistan"
+      },
+      {
+        "code": "CM",
+        "nameFr": "Cameroun",
+        "nameEn": "Cameroon"
+      },
+      {
+        "code": "MM",
+        "nameFr": "Birmanie",
+        "nameEn": "Myanmar"
+      },
+      {
+        "code": "SD",
+        "nameFr": "Soudan",
+        "nameEn": "Sudan"
+      }
+    ],
+    "lastVerifiedAt": "2026-12-25",
+    "endsAt": null,
+    "sourceUrl": "https://www.gov.uk/guidance/visa-brake-changes-to-the-uk-visa-system",
+    "sourceUrlEn": null
+  },
+  {
+    "destinationId": "can",
+    "basis": "residence",
+    "countries": [
+      {
+        "code": "CD",
+        "nameFr": "République démocratique du Congo",
+        "nameEn": "Democratic Republic of the Congo"
+      },
+      {
+        "code": "SS",
+        "nameFr": "Soudan du Sud",
+        "nameEn": "South Sudan"
+      },
+      {
+        "code": "UG",
+        "nameFr": "Ouganda",
+        "nameEn": "Uganda"
+      }
+    ],
+    "lastVerifiedAt": "2026-12-25",
+    "endsAt": "2027-02-25",
+    "sourceUrl": "https://www.canada.ca/fr/immigration-refugies-citoyennete/services/mesures-speciales/ebola-2026.html",
+    "sourceUrlEn": "https://www.canada.ca/en/immigration-refugees-citizenship/services/special-measures/ebola-2026.html"
+  },
+  {
+    "destinationId": "are",
+    "basis": "nationality",
+    "countries": [
+      {
+        "code": "CD",
+        "nameFr": "République démocratique du Congo",
+        "nameEn": "Democratic Republic of the Congo"
+      },
+      {
+        "code": "SS",
+        "nameFr": "Soudan du Sud",
+        "nameEn": "South Sudan"
+      }
+    ],
+    "lastVerifiedAt": "2026-12-25",
+    "endsAt": null,
+    "sourceUrl": "https://www.wam.ae/en/article/c37a8hx-uae-eases-precautionary-entry-measures-for-ugandan",
+    "sourceUrlEn": null
+  }
+]

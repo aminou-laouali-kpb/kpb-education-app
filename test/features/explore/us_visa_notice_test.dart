@@ -20,7 +20,7 @@ import 'package:intl/date_symbol_data_local.dart';
 
 import 'package:karatou/app/core/controllers/app_controller.dart';
 import 'package:karatou/app/core/models/app_models.dart';
-import 'package:karatou/app/core/models/us_visa_suspension.dart';
+import 'package:karatou/app/core/models/student_visa_restriction.dart';
 import 'package:karatou/app/core/repositories/app_snapshot.dart';
 import 'package:karatou/app/core/services/remote_feature_flags.dart';
 import 'package:karatou/app/features/explore/country_detail_screen.dart';
@@ -110,16 +110,21 @@ void main() {
     expect(find.text('Ton pays est concerné.'), findsOneWidget);
     expect(
       find.text('Les demandes de visa étudiant sont actuellement suspendues '
-          'pour les ressortissants de : Burkina Faso, Mali, Niger, Tchad, '
-          'Congo, Bénin, Côte d\'Ivoire, Sénégal, Gabon, Mauritanie, Burundi, '
-          'Togo, Nigeria.'),
+          'pour les ressortissants de : '
+          'Afghanistan, Angola, Antigua-et-Barbuda, Bénin, Birmanie, '
+          'Burkina Faso, Burundi, Congo, Côte d\'Ivoire, Cuba, '
+          'Dominique, Érythrée, Gabon, Gambie, Guinée équatoriale, '
+          'Haïti, Iran, Laos, Libye, Malawi, Mali, Mauritanie, '
+          'Niger, Nigeria, Sénégal, Sierra Leone, Somalie, Soudan, '
+          'Soudan du Sud, Syrie, Tanzanie, Tchad, Togo, Tonga, '
+          'Venezuela, Yémen, Zambie, Zimbabwe.'),
       findsOneWidget,
     );
     expect(
         find.text('Vérifie ta situation sur travel.state.gov, ou écris-nous '
             'sur WhatsApp pour en parler.'),
         findsOneWidget);
-    expect(find.text('Liste vérifiée le 17/10/2026.'), findsOneWidget);
+    expect(find.text('Liste vérifiée le 25/12/2026.'), findsOneWidget);
     // « Ton pays est concerné » passe AVANT la liste.
     expect(
       tester.getTopLeft(concerned).dy,
@@ -153,8 +158,10 @@ void main() {
   testWidgets('la liste est pilotée par le serveur : vide = plus d\'avis',
       (tester) async {
     await _seed();
-    RemoteFeatureFlags.instance.debugSetUsVisaSuspensionForTest(
-      UsVisaSuspension.fromJson({'countries': <Object>[]}),
+    RemoteFeatureFlags.instance.debugSetStudentVisaRestrictionsForTest(
+      StudentVisaRestrictions.fromConfig({
+        'usVisaSuspension': {'countries': <Object>[]},
+      }),
     );
     await pumpKpbScreen(
       tester,
@@ -163,11 +170,13 @@ void main() {
     );
     expect(notice, findsNothing);
 
-    RemoteFeatureFlags.instance.debugSetUsVisaSuspensionForTest(
-      UsVisaSuspension.fromJson({
-        'countries': [
-          {'code': 'NG', 'nameFr': 'Nigeria', 'nameEn': 'Nigeria'},
-        ],
+    RemoteFeatureFlags.instance.debugSetStudentVisaRestrictionsForTest(
+      StudentVisaRestrictions.fromConfig({
+        'usVisaSuspension': {
+          'countries': [
+            {'code': 'NG', 'nameFr': 'Nigeria', 'nameEn': 'Nigeria'},
+          ],
+        },
       }),
     );
     await tester.pumpAndSettle();

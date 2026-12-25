@@ -1191,31 +1191,92 @@ pour les ressortissants de : … ».
 
 ```json
 "usVisaSuspension": {
-  "countries": [{ "code": "BF", "nameFr": "Burkina Faso", "nameEn": "Burkina Faso" }, …],
+  "countries": [{ "code": "AF", "nameFr": "Afghanistan", "nameEn": "Afghanistan" }, …],
   "visaTypes": ["F", "M", "J"],
-  "lastVerifiedAt": "2026-10-17",
+  "lastVerifiedAt": "2026-12-25",
   "sourceUrl": "https://travel.state.gov/content/travel/en/News/visas-news/suspension-of-visa-issuance-to-foreign-nationals-to-protect-the-security-of-the-united-states.html"
 }
 ```
 
 | Variable d'environnement | Effet |
 |---|---|
-| `KPB_US_VISA_SUSPENDED_COUNTRIES` | Codes ISO alpha-2 séparés par des virgules. **Vide : la liste vérifiée le 17/10/2026** (proclamation 10998 : BF, ML, NE, TD, CG, BJ, CI, SN, GA, MR, BI, TG). `none` : liste vide, l'app ne montre plus l'avis. Une valeur sans aucun code lisible garde le défaut (une faute de frappe ne retire pas l'avis). |
+| `KPB_US_VISA_SUSPENDED_COUNTRIES` | Codes ISO alpha-2 séparés par des virgules. **Vide : la liste vérifiée le 25/12/2026** (proclamation 10998, 38 pays : `AF,AO,AG,BJ,MM,BF,BI,CG,CI,CU,DM,ER,GA,GM,GQ,HT,IR,LA,LY,MW,ML,MR,NE,NG,SN,SL,SO,SD,SS,SY,TZ,TD,TG,TO,VE,YE,ZM,ZW`). La valeur posée REMPLACE toute la liste : pour ajouter ou retirer un pays, partir de celle-ci. `none` : liste vide, l'app ne montre plus l'avis. Une valeur sans aucun code lisible garde le défaut (une faute de frappe ne retire pas l'avis). |
 | `KPB_US_VISA_SUSPENSION_VERIFIED_AT` | Jour `AAAA-MM-JJ` de la vérification. Une liste personnalisée sans date est servie avec `lastVerifiedAt: null`. |
 | `KPB_US_VISA_SUSPENSION_SOURCE_URL` | La page officielle ouverte par le bouton (https seulement). Défaut : la page du Département d'État ci-dessus. |
 
 **Mettre la liste à jour, sans build** : poser les variables dans le `.env` du
 VPS (elles sont relayées par `docker-compose.yml`), recréer le conteneur API,
 puis relire `curl https://…/api/config/app | jq .usVisaSuspension`. L'app
-embarque la même liste par défaut (`lib/app/core/models/us_visa_suspension.dart`)
-pour un serveur plus ancien ou injoignable ; elle la remplace dès que la
-réponse arrive.
+embarque la même liste par défaut
+(`lib/app/core/models/student_visa_restriction.dart`) pour un serveur plus ancien
+ou injoignable ; elle la remplace dès que la réponse arrive.
+
+Depuis la build 60, l'app lit d'abord l'entrée `usa` de `studentVisaRestrictions`
+(section suivante) ; cette clé reste servie, à l'identique, pour les builds
+jusqu'à la 59. Les deux viennent des mêmes variables : elles ne peuvent pas se
+contredire.
 
 **Vie privée** : l'app compare la liste au pays de résidence du profil, **sur le
 téléphone**. Aucun pays, aucune nationalité, aucun « concerné / pas concerné »
 ne part vers le serveur ni vers les mesures d'audience (le renvoi WhatsApp
 mesuré porte une source et un contexte constants : `us_visa_notice` /
 `us_visa`).
+
+### Refus de visa étudiant par destination : `studentVisaRestrictions` (25/12/2026)
+
+Toujours présente. Sert le **quiz d'éligibilité d'une fiche pays** : l'app ne
+donne aucun verdict « éligible » à un élève dont le visa étudiant est refusé
+d'avance, quel que soit son dossier.
+
+```json
+"studentVisaRestrictions": [
+  {
+    "destinationId": "can",
+    "basis": "residence",
+    "countries": [{ "code": "UG", "nameFr": "Ouganda", "nameEn": "Uganda" }, …],
+    "lastVerifiedAt": "2026-12-25",
+    "endsAt": "2027-02-25",
+    "sourceUrl": "https://www.canada.ca/fr/…/ebola-2026.html",
+    "sourceUrlEn": "https://www.canada.ca/en/…/ebola-2026.html"
+  }, …
+]
+```
+
+- `destinationId` : l'identifiant de catalogue de la destination. Servies : `usa`,
+  `gbr`, `can`, `are`. L'app accepte une destination qu'elle ne connaît pas.
+- `basis` : ce que la destination regarde, `nationality` (le passeport) ou
+  `residence` (le pays où l'on vit).
+- `endsAt` : la fin **annoncée**, ou `null`. Passée, elle ne lève rien : l'app
+  continue de retenir le verdict et dit de vérifier (la fin canadienne a déjà
+  été repoussée une fois).
+- `sourceUrlEn` : seulement quand la page anglaise a une autre adresse.
+
+| Destination | Critère | Variables d'environnement | Vide : la liste vérifiée |
+|---|---|---|---|
+| États-Unis (`usa`) | nationalité | les trois `KPB_US_VISA_…` ci-dessus | 25/12/2026, voir ci-dessus |
+| Royaume-Uni (`gbr`) | nationalité | `KPB_UK_VISA_SUSPENDED_COUNTRIES`, `KPB_UK_VISA_SUSPENSION_VERIFIED_AT`, `KPB_UK_VISA_SUSPENSION_SOURCE_URL` | 25/12/2026 : AF, CM, MM, SD |
+| Canada (`can`) | résidence | `KPB_CANADA_VISA_SUSPENDED_COUNTRIES`, `KPB_CANADA_VISA_SUSPENSION_VERIFIED_AT`, `KPB_CANADA_VISA_SUSPENSION_ENDS_AT`, `KPB_CANADA_VISA_SUSPENSION_SOURCE_URL` | 25/12/2026 : CD, SS, UG, jusqu'au 25/02/2027 |
+| Émirats arabes unis (`are`) | nationalité | `KPB_UAE_VISA_SUSPENDED_COUNTRIES`, `KPB_UAE_VISA_SUSPENSION_VERIFIED_AT`, `KPB_UAE_VISA_SUSPENSION_SOURCE_URL` | 25/12/2026 : CD, SS |
+
+Mêmes règles de saisie que pour les États-Unis. Une liste personnalisée est
+servie sans la date de vérification ni la fin annoncée de la liste par défaut :
+les poser avec elle. **Pour lever une mesure, poser `none`** (liste vide
+servie) : une destination absente de la réponse, ou illisible, garde au
+contraire la liste embarquée dans l'app.
+
+Les listes par défaut existent en deux copies, serveur
+(`backend/src/modules/config/student-visa-restrictions.ts`, où sont les sources)
+et app (`lib/app/core/models/student_visa_restriction.dart`), comparées chacune
+au même fichier par leurs tests :
+`backend/src/modules/config/contracts/fixtures/student-visa-restrictions-v1.fixture.json`.
+
+**Vie privée** : la comparaison est faite **sur le téléphone**. La nationalité
+que l'élève choisit sur l'écran de résultat ne vit que dans cet écran : ni
+enregistrée, ni envoyée, ni mesurée, et la nationalité du test « Mes 10
+bourses » (consentement limité à ce test) n'est pas réutilisée. Le renvoi
+WhatsApp mesuré porte une source et un contexte constants, `country_quiz_visa` /
+`student_visa`, les mêmes que l'élève soit refusé ou inconnu ; le message
+prérempli nomme la destination, jamais son pays.
 
 **Toute URL servie est `https`, sans identifiants**, sinon elle est écartée :
 ces valeurs sont écrites à la main, et `javascript:` ne doit jamais atteindre un

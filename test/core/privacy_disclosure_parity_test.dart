@@ -117,6 +117,12 @@ const _nonProcessorSuffixes = <String>[
   // la fiche pays Belgique ajoutée le 12/11/2026. Un lien que l'étudiant OUVRE,
   // jamais un destinataire de ses données.
   'studyinbelgium.be',
+  // Pages officielles des refus de visa étudiant (Canada, Émirats arabes unis),
+  // ouvertes depuis le quiz d'une fiche pays (build 60). Des liens que
+  // l'étudiant OUVRE, jamais des destinataires de ses données : la comparaison
+  // avec son pays est faite sur le téléphone.
+  'canada.ca',
+  'wam.ae',
   'studyin.kz',
   'studyinazerbaijan.edu.az',
   'turkiyeburslari.gov.tr',
@@ -378,6 +384,24 @@ void main() {
       }
     }
     expect(missing, isEmpty, reason: missing.join('\n'));
+  });
+
+  test('chaque texte légal porte la même date dans l\'app et en ligne', () {
+    final fr = File('lib/app/core/translations/app_translations_fr.dart')
+        .readAsStringSync();
+    // Dans l'ordre de legal_pages.dart : la politique, puis les conditions.
+    final inApp = RegExp(r"'(last_updated_\w+)'\.tr")
+        .allMatches(_legalPages())
+        .map((m) =>
+            RegExp("'${m.group(1)}':\\s*'([^']*)'").firstMatch(fr)!.group(1))
+        .toList();
+    final online = [
+      for (final page in ['confidentialite', 'conditions'])
+        RegExp(r'class="updated">([^<]*)<')
+            .firstMatch(File('web/public/$page.html').readAsStringSync())!
+            .group(1),
+    ];
+    expect(inApp, online);
   });
 
   test('plus de www.kpbeducation.com ni de conservation « 3 ans »', () {

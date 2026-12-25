@@ -735,7 +735,10 @@ const Map<String, String> appTranslationsFr = {
   'privacy_s9_title': '9. Analytique produit & enregistrement de session',
   'privacy_s10_title': '10. Modifications',
   'privacy_transfers_title': 'Transferts hors de votre pays',
+  // Les conditions d'utilisation.
   'last_updated_october_2026': 'Dernière mise à jour : octobre 2026',
+  // La politique de confidentialité (même date sur la page web).
+  'last_updated_december_2026': 'Dernière mise à jour : décembre 2026',
   // L'éditeur. « KPB Education » est un SERVICE, pas une personne
   // morale : le responsable du traitement est KPB Global L.L.C-FZ, et
   // la politique doit le dire, sinon l'utilisateur consent au profit
@@ -875,6 +878,8 @@ const Map<String, String> appTranslationsFr = {
       '• Base légale : votre consentement explicite. Vous donnez votre nationalité seulement si vous passez le test, et elle n\'est envoyée qu\'après que vous avez coché « J\'accepte que KPB Education utilise ma nationalité pour vérifier les conditions des bourses »\n'
           '• Facultative : sans elle, le test ne calcule pas de résultat, et le reste de l\'app reste utilisable\n'
           '• Usage : uniquement vérifier les conditions de nationalité des bourses. Elle n\'est transmise à aucune école, à aucun organisme de bourse ni à notre équipe commerciale, et ne part ni dans l\'analytique ni dans les notifications\n'
+          // Build 60 — validé par le propriétaire le 25/12/2026.
+          '• Quiz d\'éligibilité d\'une fiche pays : la nationalité ou le pays de résidence que vous y choisissez sert seulement à afficher votre résultat. Ce choix reste sur votre téléphone : il n\'est ni envoyé, ni enregistré\n'
           '• Conservation : sur votre profil tant que votre compte existe ; elle est supprimée avec votre compte\n'
           // Correctifs 57, 19/10/2026 — à relire par le propriétaire.
           '• Retrait : vous pouvez retirer votre consentement à tout moment avec le bouton « Effacer ma nationalité » de l\'espace « Mes 10 bourses » : votre nationalité est effacée de votre profil, ainsi que les résultats du test calculés avec elle. Vous pouvez aussi écrire à privacy@kpbeducation.com',
@@ -4098,11 +4103,50 @@ const Map<String, String> appTranslationsFr = {
       'Les demandes de visa étudiant sont actuellement suspendues pour les ressortissants de : @countries.',
   'us_visa_notice_check':
       'Vérifie ta situation sur travel.state.gov, ou écris-nous sur WhatsApp pour en parler.',
-  'us_visa_notice_verified': 'Liste vérifiée le @date.',
-  'us_visa_notice_official_cta': 'Voir la page officielle',
-  'us_visa_notice_whatsapp_cta': 'En parler sur WhatsApp',
   'us_visa_whatsapp_prefill':
       'Bonjour KPB Education, je regarde les études aux États-Unis et j\'aimerais savoir si la suspension des visas étudiants me concerne.',
+  // Communs à l'avis ci-dessus et au quiz d'éligibilité d'une fiche pays.
+  'student_visa_verified': 'Liste vérifiée le @date.',
+  'student_visa_official_cta': 'Voir la page officielle',
+  'student_visa_whatsapp_cta': 'En parler sur WhatsApp',
+  // ── Quiz d'une fiche pays : le visa étudiant est-il refusé d'avance ? ──────
+  // Deux familles, selon ce que la destination regarde : `_nationality` (le
+  // passeport) et `_residence` (le pays où l'on vit). @country est un nom SANS
+  // article : il est toujours entre parenthèses ou après deux points.
+  'quiz_visa_refused_title': '@destination : visa étudiant refusé',
+  'quiz_visa_refused_body_nationality':
+      'En ce moment, cette destination ne délivre pas de visa étudiant aux personnes de ta nationalité (@country), même si ton dossier est bon.',
+  'quiz_visa_refused_body_residence':
+      'En ce moment, cette destination n\'approuve aucune demande de visa ou de permis d\'études venant de ton pays de résidence (@country), même si ton dossier est bon.',
+  'quiz_visa_end_announced': 'Fin annoncée de la mesure : @date.',
+  'quiz_visa_end_passed':
+      'La fin de la mesure était annoncée pour le @date. Vérifie sur la page officielle si elle est bien levée.',
+  'quiz_visa_unknown_title_nationality': 'Vérifie d\'abord ta nationalité',
+  'quiz_visa_unknown_title_residence': 'Vérifie d\'abord ton pays de résidence',
+  'quiz_visa_unknown_body_nationality':
+      'Ce quiz ne connaît pas ta nationalité, et elle peut tout changer. En ce moment, cette destination ne délivre pas de visa étudiant aux personnes de ces nationalités : @countries.',
+  // Longue liste (38 pays aux États-Unis) : le nombre, pas les noms.
+  'quiz_visa_unknown_body_nationality_many':
+      'Ce quiz ne connaît pas ta nationalité, et elle peut tout changer. En ce moment, cette destination a une liste de @count nationalités à qui elle ne délivre pas de visa étudiant.',
+  'quiz_visa_unknown_body_residence':
+      'Ce quiz ne sait pas dans quel pays tu vis, et cela peut tout changer. En ce moment, cette destination n\'approuve aucune demande de visa ou de permis d\'études venant de ces pays : @countries.',
+  'quiz_visa_residence_listed':
+      'Ton pays de résidence (@country) est dans cette liste.',
+  'quiz_visa_unknown_ask_nationality':
+      'Choisis la nationalité du passeport que tu donneras pour ta demande. Ton choix reste sur ton téléphone.',
+  'quiz_visa_unknown_ask_residence':
+      'Choisis le pays où tu vis aujourd\'hui. Ton choix reste sur ton téléphone.',
+  'quiz_visa_pick_nationality': 'Choisir ma nationalité',
+  'quiz_visa_pick_residence': 'Choisir mon pays de résidence',
+  'quiz_visa_change_nationality': 'Choisir une autre nationalité',
+  'quiz_visa_change_residence': 'Choisir un autre pays',
+  'quiz_visa_clear_nationality':
+      'Nationalité choisie : @country. Elle n\'est pas dans notre liste des refus de visa étudiant pour cette destination. Cette liste peut être incomplète ou changer : vérifie sur la page officielle avant de t\'engager.',
+  'quiz_visa_clear_residence':
+      'Pays de résidence : @country. Il n\'est pas dans notre liste des refus de visa étudiant pour cette destination. Cette liste peut être incomplète ou changer : vérifie sur la page officielle avant de t\'engager.',
+  'quiz_visa_advisor_cta': 'Parler à un conseiller',
+  'quiz_visa_whatsapp_prefill':
+      'Bonjour KPB Education, j\'ai fait le quiz d\'éligibilité (@destination) et j\'aimerais parler de ma demande de visa étudiant.',
   // ── Universités : vue Partenaires / Tous (décision du 17/10/2026) ──────────
   'uni_view_switch_label': 'Universités à afficher',
   'uni_view_partners': 'Partenaires',

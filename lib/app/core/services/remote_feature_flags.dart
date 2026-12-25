@@ -6,7 +6,7 @@ import '../config/app_config.dart';
 import '../config/support_contact.dart';
 import '../models/app_notice.dart';
 import '../models/eef_catalog_attribution.dart';
-import '../models/us_visa_suspension.dart';
+import '../models/student_visa_restriction.dart';
 import '../repositories/app_api_client.dart';
 import 'remote_config_cache.dart';
 import '../utils/external_link.dart';
@@ -284,7 +284,7 @@ class RemoteFeatureFlags {
     instance._iosStoreUrl = null;
     instance._androidStoreUrl = null;
     instance._catalogAttribution = null;
-    instance._usVisaSuspension = UsVisaSuspension.fallback;
+    instance._studentVisaRestrictions = StudentVisaRestrictions.fallback;
     instance._loaded = false;
     instance._featuresServed = false;
     instance._notice = null;
@@ -303,7 +303,8 @@ class RemoteFeatureFlags {
   String? _iosStoreUrl;
   String? _androidStoreUrl;
   EefCatalogAttribution? _catalogAttribution;
-  UsVisaSuspension _usVisaSuspension = UsVisaSuspension.fallback;
+  StudentVisaRestrictions _studentVisaRestrictions =
+      StudentVisaRestrictions.fallback;
   bool _loaded = false;
   bool _featuresServed = false;
   AppNotice? _notice;
@@ -367,15 +368,17 @@ class RemoteFeatureFlags {
   /// pas (plus ancien, ou charge incomplète).
   EefCatalogAttribution? get catalogAttribution => _catalogAttribution;
 
-  /// La suspension des visas étudiants américains (avis des fiches
-  /// États-Unis). [UsVisaSuspension.fallback] — la liste vérifiée embarquée —
-  /// tant que le serveur n'a pas répondu, ou s'il ne sert pas la clé.
-  UsVisaSuspension get usVisaSuspension => _usVisaSuspension;
+  /// Les refus de visa étudiant par destination : l'avis des fiches États-Unis
+  /// et le quiz d'éligibilité d'une fiche pays.
+  /// [StudentVisaRestrictions.fallback] — les listes vérifiées embarquées — tant
+  /// que le serveur n'a pas répondu, ou s'il ne sert pas la clé.
+  StudentVisaRestrictions get studentVisaRestrictions =>
+      _studentVisaRestrictions;
 
-  /// Pose la suspension sans passer par `refresh`, pour un test d'écran.
+  /// Pose les refus de visa sans passer par `refresh`, pour un test d'écran.
   @visibleForTesting
-  void debugSetUsVisaSuspensionForTest(UsVisaSuspension value) {
-    _usVisaSuspension = value;
+  void debugSetStudentVisaRestrictionsForTest(StudentVisaRestrictions value) {
+    _studentVisaRestrictions = value;
     flagsVersion.value++;
   }
 
@@ -669,7 +672,7 @@ class RemoteFeatureFlags {
     final iosStoreUrl = _readWebUrl(config['iosStoreUrl']);
     final androidStoreUrl = _readWebUrl(config['androidStoreUrl']);
     final attribution = EefCatalogAttribution.fromJson(config['eefCatalog']);
-    final usVisa = UsVisaSuspension.fromJson(config['usVisaSuspension']);
+    final studentVisas = StudentVisaRestrictions.fromConfig(config);
     final notice = AppNotice.fromJson(config['notice']);
     final support = config['support'];
 
@@ -681,7 +684,7 @@ class RemoteFeatureFlags {
     _iosStoreUrl = iosStoreUrl;
     _androidStoreUrl = androidStoreUrl;
     _catalogAttribution = attribution;
-    _usVisaSuspension = usVisa;
+    _studentVisaRestrictions = studentVisas;
     _notice = notice;
     SupportContact.setServed(support is Map ? support['whatsappNumber'] : null);
   }

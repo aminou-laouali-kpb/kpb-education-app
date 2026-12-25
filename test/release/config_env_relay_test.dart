@@ -281,16 +281,21 @@ void main() {
         reason: '`features.assistBridge` ne doit s\'ouvrir qu\'en mode on.');
   });
 
-  // Visas étudiants américains (décision du 17/10/2026) : la liste est
-  // PILOTABLE sans build. Défauts VIDES dans compose — le serveur sert alors la
-  // liste vérifiée et datée ; une liste écrite dans compose serait figée dans le
-  // dépôt, donc périmée à la première évolution de la proclamation.
-  test('la suspension des visas américains est lue, relayée et documentée', () {
+  // Visas étudiants refusés par pays (États-Unis : décision du 17/10/2026 ;
+  // Royaume-Uni, Canada, Émirats : build 60). Les listes sont PILOTABLES sans
+  // build. Défauts VIDES dans compose — le serveur sert alors les listes
+  // vérifiées et datées ; une liste écrite dans compose serait figée dans le
+  // dépôt, donc périmée à la première évolution de la mesure.
+  test('les refus de visa étudiant sont lus, relayés et documentés', () {
     final compose = File('docker-compose.yml').readAsStringSync();
+    final contracts = File('docs/api-contracts.md').readAsStringSync();
     for (final variable in [
-      'KPB_US_VISA_SUSPENDED_COUNTRIES',
-      'KPB_US_VISA_SUSPENSION_VERIFIED_AT',
-      'KPB_US_VISA_SUSPENSION_SOURCE_URL',
+      for (final country in ['US', 'UK', 'CANADA', 'UAE']) ...[
+        'KPB_${country}_VISA_SUSPENDED_COUNTRIES',
+        'KPB_${country}_VISA_SUSPENSION_VERIFIED_AT',
+        'KPB_${country}_VISA_SUSPENSION_SOURCE_URL',
+      ],
+      'KPB_CANADA_VISA_SUSPENSION_ENDS_AT',
     ]) {
       expect(read, contains(variable),
           reason: '$controllerPath ne lit plus $variable.');
@@ -298,12 +303,13 @@ void main() {
           reason: '$variable doit être relayée avec un défaut VIDE.');
       expect(documented, contains(variable),
           reason: '$variable n\'est pas documentée dans .env.example.');
+      expect(contracts, contains('`$variable`'),
+          reason: '$variable doit être documentée dans api-contracts.');
     }
-    expect(
-      File('docs/api-contracts.md').readAsStringSync(),
-      contains('`usVisaSuspension`'),
-      reason: 'usVisaSuspension doit être documenté dans api-contracts.',
-    );
+    for (final key in ['usVisaSuspension', 'studentVisaRestrictions']) {
+      expect(contracts, contains('`$key`'),
+          reason: '$key doit être documenté dans api-contracts.');
+    }
   });
 
   test('les drapeaux KPB_EEF_* sont fermés par défaut dans compose', () {
