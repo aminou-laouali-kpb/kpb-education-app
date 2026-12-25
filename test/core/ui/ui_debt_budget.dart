@@ -40,7 +40,7 @@ const fontSizeBudget = <String, int>{
   'lib/app/features/compare/institution_compare_screen.dart': 20,
   'lib/app/features/deadlines/deadline_calendar_screen.dart': 3,
   'lib/app/features/destinations/destinations_screen.dart': 2,
-  'lib/app/features/eligibility/eligibility_pdf.dart': 11,
+  'lib/app/features/eligibility/eligibility_pdf.dart': 8,
   'lib/app/features/eligibility/eligibility_simulator_screen.dart': 3,
   'lib/app/features/etudes_en_france/eef_interest_sheet.dart': 1,
   'lib/app/features/explore/country_detail_screen.dart': 17,

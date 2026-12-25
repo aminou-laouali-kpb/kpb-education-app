@@ -10,6 +10,7 @@ import '../../core/ui/components/country_picker_sheet.dart';
 import '../../core/ui/kpb_components.dart';
 import '../../core/utils/country_utils.dart';
 import '../cases/case_composer_sheet.dart';
+import '../eligibility/eligibility_result_ui.dart';
 import '../eligibility/eligibility_simulator_data.dart';
 import '../eligibility/student_visa_check.dart';
 import 'country_detail_screen.dart';
@@ -450,17 +451,6 @@ class _ResultView extends StatelessWidget {
   /// n'en a pas.
   final Widget? visaNote;
 
-  QuizResultTone _tone() {
-    switch (result.verdict) {
-      case EligibilityVerdict.eligible:
-        return QuizResultTone.success;
-      case EligibilityVerdict.eligibleWithConditions:
-        return QuizResultTone.warning;
-      case EligibilityVerdict.notEligible:
-        return QuizResultTone.error;
-    }
-  }
-
   IconData _icon() {
     switch (result.verdict) {
       case EligibilityVerdict.eligible:
@@ -513,8 +503,8 @@ class _ResultView extends StatelessWidget {
     return ListView(
       padding: const EdgeInsets.all(KpbSpacing.pagePad),
       children: [
-        QuizResultCard(
-          tone: _tone(),
+        EligibilityResultCard(
+          tone: EligibilityTone.of(result.verdict),
           icon: _icon(),
           title: result.verdictTitle,
           children: [
@@ -530,13 +520,13 @@ class _ResultView extends StatelessWidget {
             controller: controller,
           ),
         FilledButton(
-          style: FilledButton.styleFrom(padding: quizResultButtonPadding),
+          style: FilledButton.styleFrom(padding: eligibilityButtonPadding),
           onPressed: () => _primaryCta(context),
           child: Text(result.ctaLabel, textAlign: TextAlign.center),
         ),
         const SizedBox(height: 10),
         OutlinedButton(
-          style: OutlinedButton.styleFrom(padding: quizResultButtonPadding),
+          style: OutlinedButton.styleFrom(padding: eligibilityButtonPadding),
           onPressed: () => Get.back<void>(),
           child: Text('back_to_country'.tr, textAlign: TextAlign.center),
         ),

@@ -4,6 +4,10 @@
 // it to the OS share sheet via the `printing` package. Avoids emoji/flags in
 // the document because the standard PDF fonts don't render them; uses coloured
 // text labels instead.
+//
+// Vie privée : l'élève partage ce document avec qui il veut. Sa nationalité et
+// son pays de résidence n'y sont jamais écrits — d'où des phrases propres au PDF
+// (`eligibility_pdf_visa_*`), qui ne nomment pas le pays comparé.
 
 import 'package:get/get.dart';
 import 'package:pdf/pdf.dart';
@@ -11,22 +15,86 @@ import 'package:pdf/widgets.dart' as pw;
 import 'package:printing/printing.dart';
 
 import '../../core/models/app_models.dart';
+import '../../core/utils/whatsapp_utils.dart';
 import 'eligibility_simulator_data.dart';
+import 'student_visa_texts.dart';
 
-PdfColor _verdictColor(EligibilityVerdict v) {
-  switch (v) {
-    case EligibilityVerdict.eligible:
-      return PdfColors.green700;
-    case EligibilityVerdict.eligibleWithConditions:
-      return PdfColors.orange700;
-    case EligibilityVerdict.notEligible:
-      return PdfColors.red700;
-  }
+/// Le petit corps du document, en points de papier.
+const _small = 8.0;
+
+PdfColor _statusColor(EligibilityResult result) => switch (result.verdict) {
+      EligibilityVerdict.eligible => PdfColors.green700,
+      EligibilityVerdict.eligibleWithConditions => PdfColors.orange700,
+      EligibilityVerdict.notEligible => PdfColors.red700,
+      null => result.visaRefused ? PdfColors.red700 : PdfColors.orange700,
+    };
+
+/// Ce que le document dit d'une destination : les raisons du verdict, ou
+/// pourquoi il n'y en a pas.
+List<String> _lines(EligibilityResult result, StudentVisaTexts? visa) {
+  if (visa == null) return result.reasons;
+  if (result.verdict != null) return [...result.reasons, visa.clearReason];
+  final endLine = result.visaRefused ? visa.endLine(DateTime.now()) : null;
+  final verifiedLine = visa.verifiedLine;
+  return [
+    result.visaRefused
+        ? visa.byBasis(
+            nationality: 'eligibility_pdf_visa_refused_nationality',
+            residence: 'eligibility_pdf_visa_refused_residence',
+          )
+        : visa.byBasis(
+            nationality: 'eligibility_pdf_visa_unknown_nationality',
+            residence: 'eligibility_pdf_visa_unknown_residence',
+          ),
+    if (endLine != null) endLine,
+    if (verifiedLine != null) verifiedLine,
+  ];
+}
+
+pw.Widget _link(String label, String url) => pw.Padding(
+      padding: const pw.EdgeInsets.only(top: 3),
+      child: pw.UrlLink(
+        destination: url,
+        child: pw.Text(
+          label,
+          style: const pw.TextStyle(
+            fontSize: _small,
+            color: PdfColors.blue700,
+            decoration: pw.TextDecoration.underline,
+          ),
+        ),
+      ),
+    );
+
+/// La page officielle, et un conseiller quand le visa est refusé.
+List<pw.Widget> _links(
+  EligibilityResult result,
+  StudentVisaTexts? visa,
+  String localeCode,
+) {
+  final sourceUrl = visa?.sourceUrl;
+  return [
+    if (sourceUrl != null)
+      // L'adresse du site : une fois imprimé, le lien ne se touche plus.
+      _link(
+        '${'student_visa_official_cta'.tr} (${Uri.parse(sourceUrl).host})',
+        sourceUrl,
+      ),
+    if (result.visaRefused)
+      _link(
+        'eligibility_pdf_advisor'.tr,
+        buildWhatsAppUri(
+          prefill: 'eligibility_visa_whatsapp_prefill'
+              .trParams({'destination': result.rule.nameFor(localeCode)}),
+        ).toString(),
+      ),
+  ];
 }
 
 Future<void> shareEligibilityPdf({
   required EligibilityInput input,
   required List<EligibilityResult> results,
+  required String localeCode,
   String? studentName,
 }) async {
   final doc = pw.Document();
@@ -72,7 +140,8 @@ Future<void> shareEligibilityPdf({
               pw.Text(
                   'eligibility_pdf_generated_on'
                       .trParams({'date': dateStr}), // date
-                  style: pw.TextStyle(fontSize: 8, color: PdfColors.grey600)),
+                  style:
+                      pw.TextStyle(fontSize: _small, color: PdfColors.grey600)),
             ],
           ),
         ),
@@ -94,56 +163,67 @@ Future<void> shareEligibilityPdf({
                 : 'eligibility_pdf_to_confirm'.tr),
         inputLine('eligibility_french_level'.tr, input.frenchLevel.labelFr),
         inputLine('eligibility_english_level'.tr, input.englishLevel.labelFr),
+        pw.SizedBox(height: 4),
+        pw.Text('eligibility_pdf_visa_privacy'.tr,
+            style: pw.TextStyle(fontSize: _small, color: PdfColors.grey600)),
         pw.SizedBox(height: 14),
         pw.Text('eligibility_pdf_verdicts_by_destination'.tr,
             style: pw.TextStyle(fontSize: 11, fontWeight: pw.FontWeight.bold)),
         pw.SizedBox(height: 6),
-        ...results.map(
-          (r) => pw.Container(
-            margin: const pw.EdgeInsets.only(bottom: 8),
-            padding: const pw.EdgeInsets.all(8),
-            decoration: pw.BoxDecoration(
-              border: pw.Border.all(color: PdfColors.grey300),
-              borderRadius: pw.BorderRadius.circular(6),
-            ),
-            child: pw.Column(
-              crossAxisAlignment: pw.CrossAxisAlignment.start,
-              children: [
-                pw.Row(
-                  mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
-                  children: [
-                    pw.Text(r.rule.nameFr,
-                        style: pw.TextStyle(
-                            fontSize: 11, fontWeight: pw.FontWeight.bold)),
-                    pw.Container(
-                      padding: const pw.EdgeInsets.symmetric(
-                          horizontal: 6, vertical: 2),
-                      decoration: pw.BoxDecoration(
-                        color: _verdictColor(r.verdict),
-                        borderRadius: pw.BorderRadius.circular(4),
+        ...results.map((r) {
+          final visa = r.visa.restriction == null
+              ? null
+              : StudentVisaTexts(r.visa, localeCode: localeCode);
+          // D'un seul tenant : un refus ne se lit pas à cheval sur deux pages, son
+          // statut d'un côté et sa raison de l'autre.
+          return pw.Inseparable(
+            child: pw.Container(
+              margin: const pw.EdgeInsets.only(bottom: 8),
+              padding: const pw.EdgeInsets.all(8),
+              decoration: pw.BoxDecoration(
+                border: pw.Border.all(color: PdfColors.grey300),
+                borderRadius: pw.BorderRadius.circular(6),
+              ),
+              child: pw.Column(
+                crossAxisAlignment: pw.CrossAxisAlignment.start,
+                children: [
+                  pw.Row(
+                    mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
+                    children: [
+                      pw.Text(r.rule.nameFor(localeCode),
+                          style: pw.TextStyle(
+                              fontSize: 11, fontWeight: pw.FontWeight.bold)),
+                      pw.Container(
+                        padding: const pw.EdgeInsets.symmetric(
+                            horizontal: 6, vertical: 2),
+                        decoration: pw.BoxDecoration(
+                          color: _statusColor(r),
+                          borderRadius: pw.BorderRadius.circular(4),
+                        ),
+                        child: pw.Text(
+                          // Le statut seul : pas de « % » qui se lirait comme des
+                          // chances (voir eligibility_simulator_screen.dart).
+                          r.statusLabel.toUpperCase(),
+                          style: const pw.TextStyle(
+                              fontSize: _small, color: PdfColors.white),
+                        ),
                       ),
-                      child: pw.Text(
-                        // Verdict seul : pas de « % » qui se lirait comme des
-                        // chances (voir eligibility_simulator_screen.dart).
-                        r.verdictLabel.toUpperCase(),
-                        style: const pw.TextStyle(
-                            fontSize: 8, color: PdfColors.white),
-                      ),
-                    ),
-                  ],
-                ),
-                pw.SizedBox(height: 3),
-                ...r.reasons.map(
-                  (reason) => pw.Bullet(
-                    text: reason,
-                    style: const pw.TextStyle(fontSize: 8),
-                    bulletColor: PdfColors.grey500,
+                    ],
                   ),
-                ),
-              ],
+                  pw.SizedBox(height: 3),
+                  ..._lines(r, visa).map(
+                    (line) => pw.Bullet(
+                      text: line,
+                      style: const pw.TextStyle(fontSize: _small),
+                      bulletColor: PdfColors.grey500,
+                    ),
+                  ),
+                  ..._links(r, visa, localeCode),
+                ],
+              ),
             ),
-          ),
-        ),
+          );
+        }),
         pw.SizedBox(height: 8),
         pw.Text(
           'eligibility_pdf_disclaimer'.tr,

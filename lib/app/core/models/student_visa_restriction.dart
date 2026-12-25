@@ -151,7 +151,7 @@ class StudentVisaRestriction {
   ///
   /// **Le sens de l'échec est choisi** : un pays vide, inconnu ou ambigu rend
   /// `false`. À n'utiliser que là où l'avis reste affiché de toute façon (fiches
-  /// États-Unis). Le quiz, lui, distingue « pas dans la liste » de « inconnu »
+  /// États-Unis). Un verdict, lui, distingue « pas dans la liste » de « inconnu »
   /// avec [countryCodeOf].
   bool concerns(String? country) => concernsCode(countryCodeOf(country));
 

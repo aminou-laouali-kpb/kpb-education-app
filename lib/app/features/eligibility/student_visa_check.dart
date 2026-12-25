@@ -74,7 +74,7 @@ class StudentVisaCheck {
   /// souvent aussi sa nationalité. L'écran le dit, sans conclure à sa place.
   final String? listedResidenceCode;
 
-  /// Le quiz peut-il donner son verdict ?
+  /// Le quiz d'une fiche pays et le simulateur peuvent-ils donner leur verdict ?
   bool get allowsVerdict =>
       status == StudentVisaStatus.unrestricted ||
       status == StudentVisaStatus.clear;

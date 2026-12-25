@@ -1,18 +1,24 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:karatou/app/core/models/app_models.dart';
+import 'package:karatou/app/core/models/student_visa_restriction.dart';
 import 'package:karatou/app/features/eligibility/eligibility_simulator_data.dart';
 
 void main() {
   const engine = EligibilityEngine();
 
+  /// Le score seul : aucune destination ne refuse de visa. Les refus ont leur
+  /// groupe plus bas.
+  List<EligibilityResult> evaluate(EligibilityInput input) => engine
+      .evaluate(input, visaRestrictions: StudentVisaRestrictions(const []));
+
   test('returns a result for each MVP destination', () {
-    final results = engine.evaluate(const EligibilityInput());
+    final results = evaluate(const EligibilityInput());
     expect(results.length, kEligibilityRules.length);
     expect(kEligibilityRules.length, 10);
   });
 
   test('results are sorted by score descending', () {
-    final results = engine.evaluate(const EligibilityInput(
+    final results = evaluate(const EligibilityInput(
       monthlyBudgetEur: 1000,
       frenchLevel: LangLevel.bon,
       englishLevel: LangLevel.bon,
@@ -24,7 +30,7 @@ void main() {
   });
 
   test('strong profile is green for affordable francophone destinations', () {
-    final results = engine.evaluate(const EligibilityInput(
+    final results = evaluate(const EligibilityInput(
       studyLevel: 'M1',
       monthlyBudgetEur: 1200,
       frenchLevel: LangLevel.bon,
@@ -37,7 +43,7 @@ void main() {
   });
 
   test('budget below the country minimum forces a red verdict', () {
-    final results = engine.evaluate(const EligibilityInput(
+    final results = evaluate(const EligibilityInput(
       studyLevel: 'L3',
       monthlyBudgetEur: 200, // below every country minimum
       frenchLevel: LangLevel.bon,
@@ -48,7 +54,7 @@ void main() {
   });
 
   test('zero language ability forces a red verdict on language', () {
-    final results = engine.evaluate(const EligibilityInput(
+    final results = evaluate(const EligibilityInput(
       studyLevel: 'M2',
       monthlyBudgetEur: 2000,
       frenchLevel: LangLevel.faible,
@@ -62,7 +68,7 @@ void main() {
   });
 
   test('every result carries reasons and an advice string', () {
-    final results = engine.evaluate(const EligibilityInput(
+    final results = evaluate(const EligibilityInput(
       studyLevel: 'M1',
       monthlyBudgetEur: 900,
     ));
@@ -73,7 +79,81 @@ void main() {
     }
   });
 
-  test('fromProfile prefills the five inputs', () {
+  group('refus de visa étudiant', () {
+    // Un dossier que les points seuls jugent « éligible » partout.
+    const strong = EligibilityInput(
+      studyLevel: 'M1',
+      monthlyBudgetEur: 2000,
+      frenchLevel: LangLevel.bon,
+      englishLevel: LangLevel.bon,
+    );
+    Map<String, EligibilityResult> withVisas(EligibilityInput input) => {
+          for (final result in engine.evaluate(input,
+              visaRestrictions: StudentVisaRestrictions.fallback))
+            result.rule.countryId: result,
+        };
+
+    test('ce dossier est « éligible » partout quand personne ne refuse', () {
+      expect(evaluate(strong).map((r) => r.verdict).toSet(),
+          {EligibilityVerdict.eligible});
+    });
+
+    test('refusé : aucun verdict, aucun point, aucun encouragement', () {
+      final results = withVisas(
+          strong.copyWith(nationalityCode: 'CM', residenceCode: 'UG'));
+      for (final id in ['gbr', 'can']) {
+        final refused = results[id]!;
+        expect(refused.verdict, isNull, reason: id);
+        expect(refused.visaRefused, isTrue, reason: id);
+        expect(refused.missing, isNull, reason: id);
+        expect(refused.score, 0, reason: id);
+        expect(refused.reasons, isEmpty, reason: id);
+        expect(refused.advice, isEmpty, reason: id);
+      }
+      expect(results['usa']!.verdict, EligibilityVerdict.eligible);
+      expect(results['fra']!.verdict, EligibilityVerdict.eligible);
+    });
+
+    test('inconnu : aucun verdict, et ce qu\'il faut demander', () {
+      final results = withVisas(strong);
+      for (final id in ['usa', 'gbr', 'are']) {
+        expect(results[id]!.verdict, isNull, reason: id);
+        expect(results[id]!.visaRefused, isFalse, reason: id);
+        expect(results[id]!.missing, VisaRestrictionBasis.nationality,
+            reason: id);
+      }
+      expect(results['can']!.verdict, isNull);
+      expect(results['can']!.missing, VisaRestrictionBasis.residence);
+      expect(results['fra']!.missing, isNull);
+    });
+
+    test('les verdicts d\'abord, puis à vérifier, les refus en dernier', () {
+      final order = engine
+          .evaluate(strong.copyWith(residenceCode: 'UG'),
+              visaRestrictions: StudentVisaRestrictions.fallback)
+          .map((r) => r.verdict != null
+              ? 'verdict'
+              : r.visaRefused
+                  ? 'refusé'
+                  : 'à vérifier');
+      expect(order, [
+        ...List.filled(6, 'verdict'),
+        ...List.filled(3, 'à vérifier'),
+        'refusé',
+      ]);
+    });
+  });
+
+  test('chaque destination a un nom dans les deux langues', () {
+    for (final rule in kEligibilityRules) {
+      expect(rule.nameFor('fr'), rule.nameFr);
+      expect(rule.nameFor('en'), rule.nameEn);
+      expect(rule.nameEn.trim(), isNotEmpty, reason: rule.countryId);
+    }
+  });
+
+  test('fromProfile prefills what the profile knows, never the nationality',
+      () {
     const profile = UserProfile(
       id: 'u1',
       accountType: AccountType.student,
@@ -81,7 +161,7 @@ void main() {
       email: 'awa@example.com',
       phone: '',
       whatsApp: '',
-      countryOfResidence: 'sen',
+      countryOfResidence: 'Sénégal',
       preferredLanguage: 'fr',
       currentLevel: 'M1',
       bacSeries: 'C',
@@ -91,5 +171,7 @@ void main() {
     expect(input.studyLevel, 'M1');
     expect(input.bacSeries, 'C');
     expect(input.monthlyBudgetEur, 850);
+    expect(input.residenceCode, 'SN');
+    expect(input.nationalityCode, isNull);
   });
 }

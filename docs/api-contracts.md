@@ -1224,9 +1224,10 @@ mesuré porte une source et un contexte constants : `us_visa_notice` /
 
 ### Refus de visa étudiant par destination : `studentVisaRestrictions` (25/12/2026)
 
-Toujours présente. Sert le **quiz d'éligibilité d'une fiche pays** : l'app ne
-donne aucun verdict « éligible » à un élève dont le visa étudiant est refusé
-d'avance, quel que soit son dossier.
+Toujours présente. Sert le **quiz d'éligibilité d'une fiche pays** et le
+**simulateur d'éligibilité** (ses résultats, son résumé chiffré et son PDF) :
+l'app ne donne aucun verdict « éligible » à un élève dont le visa étudiant est
+refusé d'avance, quel que soit son dossier.
 
 ```json
 "studentVisaRestrictions": [
@@ -1271,12 +1272,16 @@ au même fichier par leurs tests :
 `backend/src/modules/config/contracts/fixtures/student-visa-restrictions-v1.fixture.json`.
 
 **Vie privée** : la comparaison est faite **sur le téléphone**. La nationalité
-que l'élève choisit sur l'écran de résultat ne vit que dans cet écran : ni
+que l'élève choisit dans le quiz ou le simulateur ne vit que dans cet écran : ni
 enregistrée, ni envoyée, ni mesurée, et la nationalité du test « Mes 10
-bourses » (consentement limité à ce test) n'est pas réutilisée. Le renvoi
-WhatsApp mesuré porte une source et un contexte constants, `country_quiz_visa` /
-`student_visa`, les mêmes que l'élève soit refusé ou inconnu ; le message
-prérempli nomme la destination, jamais son pays.
+bourses » (consentement limité à ce test) n'est pas réutilisée. Le pays de
+résidence vient du profil ; le corriger dans l'un de ces écrans ne change pas le
+profil. Le renvoi WhatsApp mesuré porte une source et un contexte constants,
+`country_quiz_visa` ou `eligibility_simulator_visa` / `student_visa`, les mêmes
+que l'élève soit refusé ou inconnu ; le message prérempli nomme la destination,
+jamais son pays. Le PDF du simulateur, que l'élève partage lui-même, n'écrit ni sa
+nationalité ni son pays de résidence, mais il dit quelles destinations lui
+refusent le visa.
 
 **Toute URL servie est `https`, sans identifiants**, sinon elle est écartée :
 ces valeurs sont écrites à la main, et `javascript:` ne doit jamais atteindre un
