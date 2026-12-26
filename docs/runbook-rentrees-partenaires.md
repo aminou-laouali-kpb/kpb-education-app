@@ -187,7 +187,9 @@ Pour porter une correction en base, sans nouvelle version de l'app :
 1. corriger le texte dans le seed, avec `lastVerifiedAt` et `sourceUrl` ;
 2. décrire l'ancien texte servi dans un relevé daté (modèle :
    `data/country-copy.served-2026-12-24.ts`), qui sert de garde ; les textes du
-   quiz d'éligibilité y ont leur propre table (`QUIZ_SERVIS_…`) ;
+   quiz d'éligibilité y ont leur propre table (`QUIZ_SERVIS_…`). Un champ déjà
+   corrigé une fois prend place dans un relevé plus récent, qui l'emporte
+   (modèle : `data/country-copy.served-2026-12-26.ts`) ;
 3. déployer, puis lancer `vps-ops` → `fix-country-copy`, d'abord avec
    `dry_run` coché. La sortie compte, par pays, les champs réécrits, déjà à
    jour, et gardés parce qu'ils ont été retouchés dans l'admin. Rejouable : 0.
