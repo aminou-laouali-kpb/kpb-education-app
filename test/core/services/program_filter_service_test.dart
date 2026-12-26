@@ -287,6 +287,38 @@ void main() {
       }
     });
   });
+
+  group('filtre de langue', () {
+    List<String> idsFor(String key) => ProgramFilterService.apply(
+          [
+            _program(id: 'french', language: 'French'),
+            _program(id: 'francais', language: 'Français (B2)'),
+            _program(id: 'en-francais', language: 'Cours en français'),
+            _program(id: 'english', language: 'English'),
+            _program(id: 'anglais', language: 'Anglais'),
+            _program(id: 'bilingue', language: 'Bilingue EN/FR'),
+            _program(id: 'code', language: 'en'),
+            _program(id: 'chinese', language: 'Chinese'),
+            _program(id: 'spanish', language: 'Spanish'),
+          ],
+          ProgramFilterState(partnerOnly: false, languageKey: key),
+          controller,
+        ).map((p) => p.id).toList();
+
+    test('« Anglais » écarte « French », qui contient les lettres « en »', () {
+      expect(idsFor('en'),
+          unorderedEquals(['english', 'anglais', 'bilingue', 'code']));
+    });
+
+    test('« Français » garde le français et le bilingue', () {
+      expect(idsFor('fr'),
+          unorderedEquals(['french', 'francais', 'en-francais', 'bilingue']));
+    });
+
+    test('« Espagnol » écarte « Chinese », qui contient « es »', () {
+      expect(idsFor('es'), ['spanish']);
+    });
+  });
 }
 
 /// La devise déclarée, lue ici de façon volontairement naïve : ce test ne doit pas

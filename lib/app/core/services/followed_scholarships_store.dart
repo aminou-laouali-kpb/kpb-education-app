@@ -94,6 +94,11 @@ class FollowedScholarshipsStore extends ChangeNotifier {
   bool _loading = false;
   bool _offline = false;
   Future<void>? _inFlight;
+  String? _inFlightUserId;
+
+  /// Change à la déconnexion et au changement de compte : une réponse demandée
+  /// sous une session dépassée est jetée, elle appartient au compte parti.
+  int _session = 0;
 
   /// La dernière page connue (serveur ou cache), ou null.
   FollowedScholarshipsPage? get page => _page;
@@ -116,10 +121,14 @@ class FollowedScholarshipsStore extends ChangeNotifier {
     required String lang,
   }) {
     final running = _inFlight;
-    if (running != null) return running;
+    if (running != null && _inFlightUserId == userId) return running;
     final future = _load(client: client, userId: userId, lang: lang);
     _inFlight = future;
-    return future.whenComplete(() => _inFlight = null);
+    _inFlightUserId = userId;
+    return future.whenComplete(() {
+      // Une requête plus récente a pu prendre la place.
+      if (identical(_inFlight, future)) _inFlight = null;
+    });
   }
 
   Future<void> _load({
@@ -127,21 +136,27 @@ class FollowedScholarshipsStore extends ChangeNotifier {
     required String userId,
     required String lang,
   }) async {
-    if (_pageUserId != userId) {
+    final accountChanged = _pageUserId != userId;
+    if (accountChanged) _session++;
+    final session = _session;
+    if (accountChanged) {
       _page = null;
       _pageUserId = userId;
       final cached = await _readCache(userId);
+      if (session != _session) return;
       if (cached != null) _page = cached;
     }
     _loading = true;
     notifyListeners();
     try {
       final fresh = await client.fetchFollowedScholarships(lang);
+      if (session != _session) return;
       _page = fresh;
       _endpoint = FollowedEndpointState.available;
       _offline = false;
       unawaited(_writeCache(userId, fresh));
     } catch (error) {
+      if (session != _session) return;
       if (isEndpointUnavailable(error)) {
         _endpoint = FollowedEndpointState.unavailable;
         _offline = false;
@@ -149,16 +164,21 @@ class FollowedScholarshipsStore extends ChangeNotifier {
         _offline = true;
       }
     } finally {
-      _loading = false;
-      notifyListeners();
+      if (session == _session) {
+        _loading = false;
+        notifyListeners();
+      }
     }
   }
 
   /// Le compte se déconnecte : tout ce qui lui appartient part.
   Future<void> clear() async {
+    _session++;
+    _inFlight = null;
     _page = null;
     _pageUserId = null;
     _endpoint = FollowedEndpointState.unknown;
+    _loading = false;
     _offline = false;
     try {
       await _cache.clear();
@@ -168,6 +188,7 @@ class FollowedScholarshipsStore extends ChangeNotifier {
 
   @visibleForTesting
   void debugReset() {
+    _session++;
     _page = null;
     _pageUserId = null;
     _endpoint = FollowedEndpointState.unknown;
