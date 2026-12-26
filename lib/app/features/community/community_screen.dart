@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:intl/intl.dart';
 
 import '../../core/controllers/app_controller.dart';
 import '../../core/models/app_models.dart';
 import '../../core/ui/components/kpb_empty_state.dart';
 import '../../core/ui/components/kpb_refresh.dart';
+import '../../core/utils/display_day.dart';
 import '../../core/utils/whatsapp_utils.dart';
 import '../alumni/alumni_directory_screen.dart';
 import '../parcours/parcours_screen.dart';
@@ -996,5 +996,5 @@ String _articleBody(AppController controller, ArticleModel article) {
 
 String _formatDate(DateTime dt) {
   final ctrl = Get.find<AppController>();
-  return DateFormat('d MMM yyyy', ctrl.localeCode).format(dt);
+  return formatDisplayDay(dt, 'd MMM yyyy', ctrl.localeCode);
 }

@@ -2,6 +2,7 @@ import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 
 import '../../core/models/scholarship_match.dart';
+import '../../core/utils/display_day.dart';
 
 /// « 13/10 » — jour et mois, heure locale (un instant : la date d'un run).
 String matchDayMonth(DateTime instant) {
@@ -24,7 +25,7 @@ String _locale() => Get.locale?.languageCode == 'en' ? 'en' : 'fr';
 String matchCatalogDay(DateTime date) {
   final utc = date.toUtc();
   try {
-    return DateFormat('d MMM', _locale()).format(utc);
+    return formatDisplayDay(utc, 'd MMM', _locale());
   } catch (_) {
     // Données de locale absentes (hors MaterialApp, tests) : repli numérique.
     return '${utc.day.toString().padLeft(2, '0')}/'

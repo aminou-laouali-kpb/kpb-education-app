@@ -530,6 +530,8 @@ mixin _SessionMixin on _AppControllerBase {
   void _closeSessionWindow() {
     _sessionGeneration++;
     _sessionClosings--;
+    // L'écran de démarrage attendait la fin (voir `isSigningOut`).
+    update();
   }
 
   bool _sessionLossInProgress = false;

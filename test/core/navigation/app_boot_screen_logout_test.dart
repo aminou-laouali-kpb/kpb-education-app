@@ -1,0 +1,115 @@
+// « Créons ton profil » s'affichait à la déconnexion (recette de la 60, défaut
+// n° 7).
+//
+// `logout` vide l'état tout de suite, puis ferme la session : entre les deux,
+// l'écran de démarrage voyait un compte connecté sans profil et ouvrait le
+// formulaire d'inscription à l'élève qui part.
+
+import 'dart:async';
+
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:get/get.dart';
+import 'package:mocktail/mocktail.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
+
+import 'package:karatou/app/core/controllers/app_controller.dart';
+import 'package:karatou/app/core/navigation/app_boot_screen.dart';
+import 'package:karatou/app/core/repositories/app_snapshot.dart';
+import 'package:karatou/app/core/services/auth_service.dart';
+import 'package:karatou/app/core/translations/app_translations.dart';
+import 'package:karatou/app/features/auth/account_recovery_screen.dart';
+import 'package:karatou/app/features/auth/auth_welcome_screen.dart';
+import 'package:karatou/app/features/onboarding/onboarding_screen.dart';
+
+import '../../support/screen_harness.dart';
+import '../../widget_test_helpers.dart';
+
+/// Une session que `clearSession` ne ferme qu'au bout de [closing].
+class _SlowSignOut extends Mock implements AuthService {
+  final closing = Completer<void>();
+  bool _open = true;
+
+  @override
+  bool get isLoggedIn => _open;
+
+  @override
+  Stream<AuthState> get onAuthStateChange => const Stream.empty();
+
+  @override
+  Future<void> clearSession() async {
+    await closing.future;
+    _open = false;
+  }
+}
+
+const _phone = KpbViewport(
+  id: 'phone393',
+  name: 'phone 393×852',
+  size: Size(393, 852),
+  padding: EdgeInsets.only(top: 47, bottom: 34),
+);
+
+Map<String, String> get _fr => AppTranslations().keys['fr']!;
+
+void main() {
+  setUp(resetGetxSingleton);
+  tearDown(resetGetxSingleton);
+
+  late _SlowSignOut auth;
+  late AppController controller;
+
+  Future<void> openRecovery(WidgetTester tester) async {
+    auth = _SlowSignOut();
+    Get.put<AuthService>(auth, permanent: true);
+    setupPlatformChannelMocks();
+    controller = AppController(
+      repository: FakeRepository(
+        snapshot: AppSnapshot(localeCode: 'fr', hasCompletedOnboarding: false),
+      ),
+      apiClient: MockApiClient(),
+    );
+    await controller.hydrate();
+    // Le bouton de déconnexion le plus proche de l'écran de démarrage.
+    controller.accountLoadFailed = true;
+    Get.put<AppController>(controller, permanent: true);
+    await pumpKpbScreen(tester,
+        screen: const AppBootScreen(), viewport: _phone);
+    expect(find.byType(AccountRecoveryScreen), findsOneWidget);
+  }
+
+  testWidgets('se déconnecter : une attente, jamais le formulaire',
+      (tester) async {
+    await openRecovery(tester);
+
+    await tester.tap(find.text(_fr['auth_account_unavailable_logout']!));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 100));
+
+    expect(find.byType(OnboardingScreen), findsNothing);
+    expect(find.byType(AuthWelcomeScreen), findsNothing,
+        reason: 'ses boutons seraient sans effet, la session est ouverte');
+    expect(find.text(_fr['logout_in_progress']!), findsOneWidget);
+
+    auth.closing.complete();
+    await settleBounded(tester);
+
+    expect(find.byType(AuthWelcomeScreen), findsOneWidget);
+    expect(find.text(_fr['logout_in_progress']!), findsNothing);
+  });
+
+  testWidgets('sans navigation de l\'appelant, l\'attente se termine aussi',
+      (tester) async {
+    await openRecovery(tester);
+
+    unawaited(controller.logout());
+    await tester.pump();
+    expect(find.text(_fr['logout_in_progress']!), findsOneWidget);
+
+    auth.closing.complete();
+    await settleBounded(tester);
+
+    expect(find.byType(AuthWelcomeScreen), findsOneWidget);
+    expect(find.byType(OnboardingScreen), findsNothing);
+  });
+}

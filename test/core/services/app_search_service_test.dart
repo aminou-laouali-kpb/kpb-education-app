@@ -24,7 +24,66 @@ FieldModel _field({
   );
 }
 
+CountryModel _country(String id, String nameFr, String nameEn) {
+  const none = LocalizedText(fr: '', en: '');
+  return CountryModel(
+    id: id,
+    name: LocalizedText(fr: nameFr, en: nameEn),
+    whyStudy: none,
+    tuitionRange: none,
+    livingCostRange: none,
+    visaOverview: none,
+    admissionDifficulty: none,
+    popularFieldIds: const [],
+  );
+}
+
 void main() {
+  // Recette de la 60, défaut n° 6 : le serveur nomme ces pays « USA » et « EAU
+  // (Dubaï) », et la recherche ne connaissait que ces noms-là.
+  group('un pays se trouve sous son nom courant', () {
+    final service = AppSearchService(AppSearchContext(
+      localeCode: 'fr',
+      fields: const [],
+      countries: [
+        _country('fra', 'France', 'France'),
+        _country('usa', 'USA', 'USA'),
+        _country('are', 'EAU (Dubaï)', 'UAE (Dubai)'),
+        _country('gbr', 'Royaume-Uni', 'United Kingdom'),
+      ],
+      institutions: const [],
+      programs: const [],
+      scholarships: const [],
+      profile: null,
+      latestOrientationSession: null,
+    ));
+    List<String> found(String query) =>
+        service.run(query).map((result) => result.id).toList();
+
+    const queries = <String, List<String>>{
+      'états-unis': ['usa'],
+      'etats-unis': ['usa'],
+      'Etats Unis': ['usa'],
+      'united states': ['usa'],
+      'usa': ['usa'],
+      'royaume uni': ['gbr'],
+      'royaume-uni': ['gbr'],
+      'émirats': ['are'],
+      'emirats arabes unis': ['are'],
+      'dubai': ['are'],
+      'unis': ['usa', 'are'],
+      'france': ['fra'],
+      '-': [],
+    };
+    queries.forEach((query, ids) {
+      test('« $query »', () => expect(found(query), ids));
+    });
+
+    test('le titre affiché reste celui du serveur', () {
+      expect(service.run('états-unis').single.title, 'USA');
+    });
+  });
+
   group('AppSearchService', () {
     late AppSearchContext ctx;
     late AppSearchService service;

@@ -160,7 +160,7 @@ void main() {
       );
       expect(urgency(s).kind, ScholarshipUrgencyKind.closingEstimated);
       expect(urgency(s).isClosingSoon, isFalse);
-      expect(label(s), 'Clôture estimée 10/2026');
+      expect(label(s), 'Clôture estimée : 10/2026');
       expect(
         scholarshipListStatusOf(s, now: _now),
         ScholarshipListStatus.forecast,

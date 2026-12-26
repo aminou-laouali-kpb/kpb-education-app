@@ -1,8 +1,8 @@
 import 'package:flutter/foundation.dart';
 import 'package:get/get.dart';
-import 'package:intl/intl.dart';
 
 import '../services/remote_feature_flags.dart';
+import '../utils/display_day.dart';
 
 /// Où en est la campagne « Études en France », maintenant.
 enum EefCampaignPhase {
@@ -168,16 +168,9 @@ abstract final class EefCalendar {
   static String? dayLabel(DateTime? date) {
     if (date == null) return null;
     try {
-      // « 1er octobre », jamais « 1 octobre ». `DateFormat` français ne pose pas
-      // l'ordinal du premier du mois : il rend « 1 octobre 2026 », qui est une
-      // faute de français. Or la date d'ouverture de la campagne EST un premier
-      // du mois, donc c'est la chaîne que tout le monde verra — et toutes les
-      // sources officielles écrivent « 1er octobre ». Un test l'a attrapée.
-      if (!_isEnglish && date.day == 1) {
-        final monthYear = DateFormat('MMMM yyyy', 'fr').format(date);
-        return '1er $monthYear';
-      }
-      return DateFormat('d MMMM yyyy', _isEnglish ? 'en' : 'fr').format(date);
+      // « 1er octobre » : la date d'ouverture de la campagne EST un premier du
+      // mois, donc c'est la chaîne que tout le monde verra.
+      return formatDisplayDay(date, 'd MMMM yyyy', _isEnglish ? 'en' : 'fr');
     } catch (_) {
       final day = date.day.toString().padLeft(2, '0');
       final month = date.month.toString().padLeft(2, '0');

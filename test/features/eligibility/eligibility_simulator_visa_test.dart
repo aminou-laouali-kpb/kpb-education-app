@@ -378,7 +378,7 @@ void main() {
       ('BF', 'Burkina Faso', ['États-Unis']),
       ('SN', 'Sénégal', ['États-Unis']),
       ('AO', 'Angola', ['États-Unis']),
-      ('CD', 'République démocratique du Congo', ['EAU (Dubaï)']),
+      ('CD', 'RD Congo', ['EAU (Dubaï)']),
       ('SS', 'Soudan du Sud', ['États-Unis', 'EAU (Dubaï)']),
     ]) {
       testWidgets('nationalité $nationality : ${refusedBy.join(', ')}',
@@ -648,6 +648,43 @@ void main() {
   });
 
   group('le PDF', () {
+    // Le champ « Série du bac » disparaît en Master, mais la série restait dans
+    // le PDF partagé, et revenait si l'élève repassait en Terminale.
+    testWidgets('n\'écrit plus une série du bac que le niveau a masquée',
+        (tester) async {
+      Future<void> pick(String label, String value) async {
+        final field = find.ancestor(
+            of: find.text(label),
+            matching: find.byType(DropdownButtonFormField<String>));
+        await tester.ensureVisible(field);
+        await tester.tap(field);
+        await settleBounded(tester);
+        await tester.tap(find.text(value).last);
+        await settleBounded(tester);
+      }
+
+      Future<String> exported() async {
+        await tester.ensureVisible(find.text('Évaluer mon éligibilité'));
+        await tester.tap(find.text('Évaluer mon éligibilité'));
+        await settleBounded(tester);
+        return (await exportPdf(tester)).$1;
+      }
+
+      await _seed();
+      await _simulate(tester);
+      await pick('Série du bac', 'C');
+      expect(await exported(), contains('Série du bac'));
+
+      await pick('Niveau d\'études actuel', 'Master 1');
+      expect(find.text('Série du bac'), findsNothing);
+      final pdf = await exported();
+      expect(pdf, contains('Master 1'));
+      expect(pdf, isNot(contains('Série du bac')));
+
+      await pick('Niveau d\'études actuel', 'Terminale');
+      expect(await exported(), isNot(contains('Série du bac')));
+    });
+
     testWidgets('dit le refus, sa date, la page officielle et le conseiller',
         (tester) async {
       await _seed(countryOfResidence: 'Ouganda');

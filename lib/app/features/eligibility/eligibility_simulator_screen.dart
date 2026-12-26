@@ -307,7 +307,7 @@ class _EligibilitySimulatorScreenState
             onChanged: (v) => setState(() {
               _input = _input.copyWith(studyLevel: v);
               if (v == null || !studyLevelNeedsBacSeries(v)) {
-                _input = _input.copyWith(bacSeries: null);
+                _input = _input.copyWith(clearBacSeries: true);
               }
             }),
           ),

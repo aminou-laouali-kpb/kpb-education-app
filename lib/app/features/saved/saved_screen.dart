@@ -86,13 +86,29 @@ class _SavedScreenState extends State<SavedScreen> {
     ]);
   }
 
-  /// La section serveur s'affiche dès qu'une page existe (fraîche ou du
-  /// cache) ; elle se masque si le serveur ne connaît pas la route (404).
+  /// La section s'affiche dès qu'une page existe (fraîche ou du cache) ; elle se
+  /// masque si le serveur ne connaît pas la route (404).
+  ///
+  /// Aucune page encore (premier passage, réseau lent ou coupé) : une page vide,
+  /// que la section complète avec les bourses suivies du catalogue local et
+  /// leurs dates. Hors ligne, elle dit aussi combien ne peuvent pas s'afficher.
   FollowedScholarshipsPage? _sectionPage(AppController controller) {
     if (!_followedEnabled(controller)) return null;
     if (_store.endpoint == FollowedEndpointState.unavailable) return null;
-    return _store.page;
+    final page = _store.page;
+    if (page != null) return page;
+    final local = followedRows(controller, FollowedScholarshipsPage.empty);
+    final canShow =
+        local.items.isNotEmpty || (_store.offline && local.missing > 0);
+    return canShow ? FollowedScholarshipsPage.empty : null;
   }
+
+  /// Le serveur peut encore nommer des bourses que ce téléphone ne connaît pas :
+  /// il n'a pas répondu, ou le réseau est coupé.
+  bool _serverMayNameMore(AppController controller) =>
+      _followedEnabled(controller) &&
+      _store.endpoint != FollowedEndpointState.unavailable &&
+      (_store.page == null || _store.offline);
 
   void _onUnfollowed(AppController controller, FollowedScholarship item) {
     showSavedUndoSnackbar(
@@ -128,14 +144,35 @@ class _SavedScreenState extends State<SavedScreen> {
                       (e) => controller.scholarshipByIdOrNull(e.itemId) != null)
                   .toList();
 
-          final fields =
-              items.where((e) => e.type == SavedItemType.field).toList();
+          // Un favori que le catalogue ne porte plus n'a pas de ligne : il ne
+          // compte ni dans son groupe, ni dans le total.
+          List<SavedItem> known(
+            SavedItemType type,
+            Object? Function(String id) find,
+          ) =>
+              items
+                  .where((e) => e.type == type && find(e.itemId) != null)
+                  .toList();
+          final fields = known(SavedItemType.field, controller.fieldByIdOrNull);
           final countries =
-              items.where((e) => e.type == SavedItemType.country).toList();
-          final institutions =
-              items.where((e) => e.type == SavedItemType.institution).toList();
+              known(SavedItemType.country, controller.countryByIdOrNull);
+          final institutions = known(
+              SavedItemType.institution, controller.institutionByIdOrNull);
           final programs =
-              items.where((e) => e.type == SavedItemType.program).toList();
+              known(SavedItemType.program, controller.programByIdOrNull);
+
+          // Le total est celui des lignes affichées, plus les bourses que seul
+          // le serveur peut nommer ; hors ligne, la section les annonce.
+          final followed = followedRows(
+            controller,
+            sectionPage ?? FollowedScholarshipsPage.empty,
+          );
+          final count = followed.items.length +
+              (_serverMayNameMore(controller) ? followed.missing : 0) +
+              fields.length +
+              countries.length +
+              institutions.length +
+              programs.length;
 
           return KpbRefresh(
             onRefresh: _refresh,
@@ -155,12 +192,12 @@ class _SavedScreenState extends State<SavedScreen> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          items.isEmpty
+                          count == 0
                               ? 'saved_none_yet'.tr
-                              : (items.length > 1
+                              : (count > 1
                                       ? 'saved_count_other'
                                       : 'saved_count_one')
-                                  .trParams({'count': '${items.length}'}),
+                                  .trParams({'count': '$count'}),
                           style: KpbTextStyles.bodySm,
                         ),
                       ],
@@ -246,7 +283,7 @@ class _SavedScreenState extends State<SavedScreen> {
                 ),
 
                 // ── Empty state ─────────────────────────────────────────────
-                if (items.isEmpty && !showSection)
+                if (count == 0 && !showSection)
                   SliverFillRemaining(
                     child: KpbEmptyState(
                       icon: Icons.bookmark_border_rounded,

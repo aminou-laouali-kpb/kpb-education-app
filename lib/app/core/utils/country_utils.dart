@@ -158,13 +158,19 @@ String? _flagFromIso2(String code) {
 String countryFlag(String id, {String fallbackEmoji = '🌍'}) {
   final known = countryFlagById[id] ?? countryFlagById[normalizeCountryId(id)];
   if (known != null) return known;
+  final iso2 = countryIso2(id);
+  return (iso2 == null ? null : _flagFromIso2(iso2)) ?? fallbackEmoji;
+}
+
+/// Le code ISO alpha-2 d'un pays du catalogue (`usa` → `US`), ou `null` si
+/// [id] n'en désigne pas un.
+String? countryIso2(String id) {
   final key = normalizeCountryId(id);
   final iso3 = _legacyCountryNameToIso3[key] ?? key;
   // Un alpha-2 n'est accepté que s'il est CONNU : deux lettres quelconques
   // donneraient une paire d'indicateurs régionaux sans drapeau.
-  final iso2 = _iso3ToIso2[iso3] ??
-      (_knownIso2.contains(iso3.toUpperCase()) ? iso3 : null);
-  return (iso2 == null ? null : _flagFromIso2(iso2)) ?? fallbackEmoji;
+  return _iso3ToIso2[iso3] ??
+      (_knownIso2.contains(iso3.toUpperCase()) ? iso3.toUpperCase() : null);
 }
 
 final Set<String> _knownIso2 = _iso3ToIso2.values.toSet();

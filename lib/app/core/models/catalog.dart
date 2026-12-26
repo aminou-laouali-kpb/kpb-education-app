@@ -686,6 +686,7 @@ class ScholarshipModel {
     this.eligibility = const [],
     this.deadlineAt,
     this.deadlineIsEstimated = false,
+    this.cycleStatus,
   });
 
   final String id;
@@ -715,6 +716,11 @@ class ScholarshipModel {
   /// autant. Faux par défaut : une fiche sans cycle est traitée comme
   /// confirmée pour ne pas dégrader l'historique.
   final bool deadlineIsEstimated;
+
+  /// Le statut du cycle tel que le serveur le sert (`open`, `forecast`…), ou
+  /// null pour une fiche sans cycle. Une date limite confirmée ne dit pas que
+  /// les candidatures sont ouvertes.
+  final String? cycleStatus;
 
   /// Jours CALENDAIRES restants jusqu'à la clôture confirmée (0 = le jour
   /// même), ou null si la date est inconnue, ESTIMÉE ou passée. Seule source
@@ -800,6 +806,7 @@ class ScholarshipModel {
       eligibility: parseLocList('eligibility'),
       deadlineAt: DateTime.tryParse(json['deadlineAt'] as String? ?? ''),
       deadlineIsEstimated: (json['dateConfidence'] as String?) == 'estimated',
+      cycleStatus: json['cycleStatus'] as String?,
     );
   }
 
@@ -822,6 +829,7 @@ class ScholarshipModel {
         // « confirmée » au simple aller-retour par le disque, et le compte à
         // rebours réapparaissait sur une projection.
         'dateConfidence': deadlineIsEstimated ? 'estimated' : 'confirmed',
+        'cycleStatus': cycleStatus,
       };
 }
 
