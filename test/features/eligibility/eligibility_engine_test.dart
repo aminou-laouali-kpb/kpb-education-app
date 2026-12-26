@@ -53,6 +53,21 @@ void main() {
     expect(usa.verdict, EligibilityVerdict.notEligible);
   });
 
+  test('la langue se dit avec sa préposition : « Niveau d\'anglais »', () {
+    for (final level in LangLevel.values) {
+      final said = {
+        for (final result in evaluate(EligibilityInput(
+          frenchLevel: LangLevel.faible,
+          englishLevel: level,
+        )))
+          result.rule.countryId: result.reasons.join(' '),
+      };
+      expect(said['gbr'], contains('Niveau d\'anglais'));
+      expect(said['can'], contains('Niveau de français ou d\'anglais'));
+      expect(said.values, everyElement(isNot(contains('de anglais'))));
+    }
+  });
+
   test('zero language ability forces a red verdict on language', () {
     final results = evaluate(const EligibilityInput(
       studyLevel: 'M2',

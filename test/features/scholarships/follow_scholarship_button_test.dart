@@ -107,6 +107,31 @@ void main() {
     });
   }
 
+  testWidgets('au lecteur d\'écran : un interrupteur actif, pas « estompé »',
+      (tester) async {
+    PushPermission.debugOverride =
+        _FakePermission(PushPermissionStatus.unavailable);
+    final semantics = tester.ensureSemantics();
+    await _pump(tester);
+    final button = find.byKey(const ValueKey('follow-chevening'));
+    for (final following in [false, true]) {
+      expect(
+        tester.getSemantics(button),
+        isSemantics(
+          isButton: true,
+          hasEnabledState: true,
+          isEnabled: true,
+          hasToggledState: true,
+          isToggled: following,
+          hasTapAction: true,
+        ),
+      );
+      await tester.tap(button);
+      await tester.pumpAndSettle();
+    }
+    semantics.dispose();
+  });
+
   testWidgets('« Suivre » passe par le favori local et devient « Suivie »',
       (tester) async {
     PushPermission.debugOverride =

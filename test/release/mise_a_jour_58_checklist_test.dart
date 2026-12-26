@@ -492,7 +492,6 @@ void main() {
       // Plus aucune ligne « 58 » sous Courant.
       expect(
           RegExp(r'^-\s+`58`\s+—', multiLine: true).hasMatch(courant), isFalse);
-      expect(ledger, contains('Version marketing EN VENTE : `2.3.0`'));
 
       final start57 =
           consumed.indexOf(RegExp(r'^-\s+`57`\s+—', multiLine: true));

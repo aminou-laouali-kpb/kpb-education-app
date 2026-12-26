@@ -103,6 +103,8 @@ class FollowScholarshipButton extends StatelessWidget {
 
         return Semantics(
           button: true,
+          // À dire : sinon, l'iPhone le déclare inactif au lecteur d'écran.
+          enabled: true,
           toggled: following,
           label: semanticsLabel,
           // Le libellé complet (« Suivre la bourse X ») remplace celui des

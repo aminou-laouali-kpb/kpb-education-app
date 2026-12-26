@@ -1,5 +1,10 @@
 # Fiche de QA appareil — build 59 : la 58 complétée, recette TestFlight en release
 
+> **✅ TERMINÉE : la 59 est en vente (App Store le 11/12/2026, Google Play constaté le 26/12/2026).
+> La suite est dans `docs/mise-a-jour-60-checklist.md`.** Le contenu ci-dessous est conservé tel
+> qu'écrit ; ce qui s'est vraiment passé à l'envoi (notes de revue avec un paragraphe « COURSES »,
+> cours ouverts, Google Play à 100 % d'emblée) est au registre, entrée « Envoi de la build 59 ».
+
 > **Pour qui.** Le propriétaire (ou un testeur désigné), sur **un iPhone, dont un iPhone SE**, et
 > **un Android d'entrée de gamme en 360 dp**, physiques, avec la **build soumise** `2.3.1 (59)`
 > installée depuis TestFlight / Play Internal — **en release**, jamais un build de debug : le

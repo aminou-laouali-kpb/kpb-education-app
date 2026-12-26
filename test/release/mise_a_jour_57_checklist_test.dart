@@ -537,9 +537,10 @@ void main() {
       multiLine: true,
     ).firstMatch(courant)!.group(1);
     expect(first, _pubspec().build);
-    // La 56 est consommée, la 2.3.0 en vente ; ce que le dépôt ne sait pas
-    // (build réellement en vente, date, SHA) reste À VALIDER, jamais inventé.
-    expect(ledger, contains('Version marketing EN VENTE : `2.3.0`'));
+    // La 56 est consommée ; ce que le dépôt ne sait pas (build réellement en
+    // vente, date, SHA) reste À VALIDER, jamais inventé. La version en vente
+    // change à chaque mise en vente : `build_number_test.dart` et le test de la
+    // version courante la gardent.
     final consumed = ledger.split('## Courant').first;
     final line56 = consumed.substring(
       consumed.indexOf(RegExp(r'^-\s+`56`\s+—', multiLine: true)),

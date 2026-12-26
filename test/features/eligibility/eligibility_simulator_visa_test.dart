@@ -25,6 +25,8 @@
 // l'ancien code, et chaque cas de refus y échoue pour la bonne raison : un
 // « Éligible » affiché ou imprimé, AVANT toute recherche d'un champ nouveau.
 
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -42,6 +44,7 @@ import 'package:karatou/app/core/repositories/app_snapshot.dart';
 import 'package:karatou/app/core/services/remote_config_cache.dart';
 import 'package:karatou/app/core/services/remote_feature_flags.dart';
 import 'package:karatou/app/core/ui/kpb_components.dart';
+import 'package:karatou/app/features/eligibility/eligibility_simulator_data.dart';
 import 'package:karatou/app/features/eligibility/eligibility_simulator_screen.dart';
 
 import '../../support/pdf_text.dart';
@@ -107,6 +110,7 @@ const _allOfItNarrow = KpbViewport(
 Future<AppController> _seed({
   String? countryOfResidence = 'Sénégal',
   String localeCode = 'fr',
+  String fullName = 'Test User',
 }) async {
   final controller = await seedKpbController(
     snapshot: AppSnapshot(
@@ -114,7 +118,8 @@ Future<AppController> _seed({
       hasCompletedOnboarding: true,
       profile: countryOfResidence == null
           ? null
-          : createTestProfile(countryOfResidence: countryOfResidence),
+          : createTestProfile(
+              fullName: fullName, countryOfResidence: countryOfResidence),
     ),
   );
   // L'app ne livre que le français : `hydrate` ramène « en » à « fr ». On pose
@@ -326,7 +331,18 @@ void main() {
   }) async {
     shared.bytes = null;
     await tester.ensureVisible(find.text(button));
-    await tester.tap(find.text(button));
+    // Un signe que la police ne sait pas écrire sort en case barrée, et le paquet
+    // le dit dans le journal.
+    final boxes = <String>[];
+    await runZoned(
+      () => tester.tap(find.text(button)),
+      zoneSpecification: ZoneSpecification(
+        print: (self, parent, zone, line) =>
+            line.startsWith('Unable to find a font')
+                ? boxes.add(line)
+                : parent.print(zone, line),
+      ),
+    );
     await tester.runAsync(() async {
       // S'arrête dès que le PDF arrive ; large pour une machine chargée.
       for (var i = 0; i < 1000 && shared.bytes == null; i++) {
@@ -336,6 +352,7 @@ void main() {
     await tester.pump();
     final bytes = shared.bytes;
     expect(bytes, isNotNull, reason: 'aucun PDF partagé');
+    expect(boxes, isEmpty, reason: 'des cases barrées dans le PDF');
     return (pdfText(bytes!), pdfLinks(bytes));
   }
 
@@ -664,6 +681,30 @@ void main() {
         expect(all, isNot(contains(secret)));
       }
     });
+
+    testWidgets('écrit « € » et toutes les lettres du nom, sans case barrée',
+        (tester) async {
+      await _seed(fullName: 'Kœnig Ŋgom');
+      await _simulate(tester, budget: '900');
+      final (text, _) = await exportPdf(tester);
+      expect(text, contains('Kœnig Ŋgom'));
+      expect(text, contains('900 € / mois'));
+      for (final (destination, budget) in const [
+        ('France', 'Budget suffisant (900 € pour 900 €/mois recommandés).'),
+        (
+          'Allemagne',
+          'Budget serré (900 €) : vise 950 €/mois ou une bourse.',
+        ),
+        ('Belgique', 'Budget insuffisant (900 € < 1062 €/mois minimum).'),
+      ]) {
+        expect(section(text, destination), contains(budget));
+      }
+
+      await _simulate(tester, budget: '');
+      final (unknown, _) = await exportPdf(tester);
+      expect(section(unknown, 'France'),
+          contains('Budget à confirmer (environ 900 €/mois recommandés).'));
+    });
   });
 
   testWidgets('en anglais, ce que le simulateur dit du visa est en anglais',
@@ -728,6 +769,34 @@ void main() {
     final screen = Offset.zero & compactAndroid.size;
     expect(screen.contains(tester.getTopLeft(summary)), isTrue);
     expect(screen.contains(tester.getBottomRight(summary)), isTrue);
+  });
+
+  testWidgets('« Évaluer » amène les résultats à l\'écran', (tester) async {
+    await _seed();
+    await _simulate(tester, viewport: compactAndroid);
+    final screen = Offset.zero & compactAndroid.size;
+    expect(screen.contains(tester.getTopLeft(_summary)), isTrue);
+    expect(screen.contains(tester.getBottomRight(_summary)), isTrue);
+  });
+
+  testWidgets('au lecteur d\'écran, chaque carte se lit à part',
+      (tester) async {
+    final semantics = tester.ensureSemantics();
+    await _seed();
+    await _simulate(tester);
+    final prompt =
+        tester.getSemantics(_key('eligibility_visa_prompt_nationality')).label;
+    expect(prompt, contains('Vérifie d\'abord ta nationalité'));
+    for (final rule in kEligibilityRules) {
+      expect(prompt, isNot(contains(rule.flag)));
+      final card = tester.getSemantics(_card(rule.nameFr));
+      expect(card.label, startsWith('${rule.flag}\n${rule.nameFr}'));
+      for (final other in kEligibilityRules) {
+        if (other != rule) expect(card.label, isNot(contains(other.flag)));
+      }
+      expect(card.value, isEmpty, reason: 'le score, lu comme un nombre');
+    }
+    semantics.dispose();
   });
 
   testWidgets(

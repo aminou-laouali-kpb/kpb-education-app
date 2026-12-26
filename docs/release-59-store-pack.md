@@ -1,5 +1,10 @@
 # Build 59 — pack de soumission : ce qui change par rapport aux packs 57 et 58
 
+> **✅ TERMINÉE : la 59 est en vente (App Store le 11/12/2026, Google Play constaté le 26/12/2026).
+> La suite est dans `docs/mise-a-jour-60-checklist.md`.** Le contenu ci-dessous est conservé tel
+> qu'écrit ; ce qui s'est vraiment passé à l'envoi (notes de revue avec un paragraphe « COURSES »,
+> cours ouverts, Google Play à 100 % d'emblée) est au registre, entrée « Envoi de la build 59 ».
+
 > **À quoi sert ce fichier.** La 59 remplace la 58 (téléversée le 08/11/2026, jamais soumise) :
 > décision du propriétaire du 09/11/2026, « je veux qu'il y ait tout déjà ». Même version
 > marketing `2.3.1`. Le pack `docs/release-57-store-pack.md` **reste la référence** pour tout ce

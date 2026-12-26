@@ -4,10 +4,11 @@ Un numéro listé sous **Consommés** ne peut plus figurer dans `pubspec.yaml`.
 Le numéro sous **Courant** est le seul autorisé. Le test
 `test/release/build_number_test.dart` lit ce fichier.
 
-Version marketing EN VENTE : `2.3.0` (depuis le 07/10/2026 sur l'App Store, et sur Google Play :
-constat du 16/10/2026 en lecture seule). Le test lit cette ligne :
+Version marketing EN VENTE : `2.3.1` (depuis le 11/12/2026 sur l'App Store ; sur Google Play :
+constat du 26/12/2026 en lecture seule). Le test lit cette ligne :
 la version de `pubspec.yaml` doit lui être strictement supérieure (ITMS-90062). La mettre
-à jour le jour où une nouvelle version passe en vente, pas avant.
+à jour quand une nouvelle version est en vente, avec la préparation de la suivante : tant que
+`pubspec.yaml` porte encore la version qui vient de passer en vente, le test refuse.
 
 La ligne du numéro courant a **deux états**, et le test accepte les deux mais refuse tout
 état mixte :
@@ -187,35 +188,44 @@ Un numéro ne passe sous **Consommés** que quand le numéro suivant est prépar
   pack, recette) portent un bandeau « REMPLACÉE par la 59 ». Entrée ci-dessous :
   `### Préparation de la build 58 (07/11/2026)`.
 
+- `59` — **`2.3.1 (59)` : consommé le 09/12/2026 (téléversée sur App Store Connect), soumise le
+  11/12/2026 à l'App Review et à l'examen Google Play, EN VENTE sur l'App Store depuis le
+  11/12/2026 et sur Google Play (constat du 26/12/2026). Suivie par la 60.** Première 2.3.1 mise en
+  vente : la 60 doit donc porter une version marketing supérieure (`2.3.2`, ITMS-90062).
+
+  Faits gardés : commit archivé `8912c53542da2afc5c0d79bcaef689a87d38a460` (#427, servi par la
+  production depuis le 07/12/2026) ; AAB du run 47913254544 ; détail de l'envoi :
+  `### Envoi de la build 59 (09 au 11/12/2026)` ci-dessous.
+  La 59 est la 58 plus ce que le propriétaire a voulu dans la version de lancement (décision du
+  09/11/2026) : espace parent sans aucun prix (onglet « Accompagnement », « Demander le tarif »),
+  « Premium » renommé « Pass Karatou », carte invité « Découvre les bourses pour lesquelles tu es
+  éligible » (derrière `scholarshipMatch`), « Déjà un compte ? » à l'entrée, messagerie du dossier
+  dans les deux sens (derrière le drapeau `caseMessaging`, fermé par défaut), compétition des
+  ambassadeurs corrigée (statut `ineligible`, refus expliqués, fin annoncée) et la partie
+  « Cours » (derrière `courses`, ouvert avant la revue).
+  Couplage backend **`requires-new`** depuis le 13/11/2026 (d'abord `tolerates-old` : la 59
+  fonctionne contre le serveur de la 58, `5332a128`, comme contre le sien —
+  `### Préparation de la build 59 (09/11/2026)`).
+  Ses papiers portent un bandeau « TERMINÉE » : `docs/mise-a-jour-59-checklist.md`,
+  `docs/release-59-store-pack.md`, `docs/device-qa-build59.md`. La recette appareil n'a jamais été
+  signée (À VALIDER (propriétaire) : ce qui en a été joué sur TestFlight).
+
 ## Courant
 
-- `59` — **`2.3.1 (59)`, téléversée le 09/12/2026, soumise le 11/12/2026 à l'App Review et
-  à l'examen Google Play (production).**
-  Commit archivé : `RELEASE` = `8912c53542da2afc5c0d79bcaef689a87d38a460` (#427, servi par la
-  production depuis le 07/12/2026). Détail de l'envoi : `### Envoi de la build 59 (09 au
-  11/12/2026)` ci-dessous.
-  La 59 est la 58 plus ce que le propriétaire a voulu dans la version de lancement (décision
-  du 09/11/2026) : espace parent sans aucun prix (onglet « Accompagnement », « Demander le
-  tarif »), « Premium » renommé « Pass Karatou », carte invité « Découvre les bourses pour
-  lesquelles tu es éligible » (derrière `scholarshipMatch`), « Déjà un compte ? » à l'entrée,
-  messagerie du dossier dans les deux sens (derrière le nouveau drapeau `caseMessaging`, fermé
-  par défaut) et la compétition des ambassadeurs corrigée (statut `ineligible`, refus
-  expliqués, fin annoncée). La version marketing reste `2.3.1` : la 2.3.0 est en vente, la
-  2.3.1 ne l'a jamais été.
-  Couplage backend **`requires-new`** depuis le 13/11/2026 (d'abord `tolerates-old` : la 59
-  fonctionne contre le serveur de la 58, `5332a128`, comme contre le serveur de la 59 —
-  `### Préparation de la build 59 (09/11/2026)`). Le 13/11/2026, la production a été déployée
-  sur `main` (`b730a4ef`) avant l'archive : décision du propriétaire, la 59 se construit sur le
-  commit que sert la production, et le préflight passe en `requires-new`
-  (checklist 59, révision du 13/11/2026). Le 14/11/2026, #417 à #421 ont été fusionnées puis
-  déployées : la production sert `92a5fea1` (seule #421 change du code serveur : SQL brut
-  indépendant du fuseau de la base, sans migration). `RELEASE` se relève sur la tête de `main`
-  une fois celle-ci déployée (checklist 59, §0.3).
+- `60` — **`2.3.2 (60)`, EN COURS (archive à faire) : non téléversée, non soumise.**
+  Commit à archiver : `<RELEASE>` — À RENSEIGNER une fois la dernière PR fusionnée et la tête de
+  `main` déployée (checklist 60, §0.3), jamais un SHA écrit de mémoire.
+  Mise à jour d'entretien de la 59 : le quiz des fiches pays et le simulateur d'éligibilité (avec
+  son PDF) vérifient les refus de visa étudiant annoncés (États-Unis, Royaume-Uni, Canada, Émirats
+  arabes unis) ; « Mes suivis » n'annonce plus une ouverture estimée déjà passée ; la session
+  survit aux coupures de réseau. Aucune bibliothèque, aucune autorisation, aucun fichier natif.
+  Couplage backend **`requires-new`** : la production sert exactement `<RELEASE>` au préflight.
 
-  **Papiers** : `docs/mise-a-jour-59-checklist.md` (l'ordre des opérations),
-  `docs/release-59-store-pack.md` (ce qui change par rapport aux packs 57 et 58 : notes de
-  revue recomptées, notes de version), `docs/device-qa-build59.md` (recette appareil, jamais
-  jouée). Le pack 57 reste la référence pour le reste (déclarations, drapeaux, paliers).
+  **Papiers** : `docs/mise-a-jour-60-checklist.md` (l'ordre des opérations),
+  `docs/release-60-store-pack.md` (notes de version, notes de revue recomptées),
+  `docs/device-qa-build60.md` (essais au simulateur du 26/12/2026, défauts à trancher, recette sur
+  téléphone). Le pack 57 reste la référence pour les déclarations et les paliers. Détail :
+  `### Préparation de la build 60 (26/12/2026)` ci-dessous.
 
 ### Ce que 55 embarque
 
@@ -988,7 +998,7 @@ est dû avant l'archive (checklist 59, §1). La recette appareil des cours
 
 ### Envoi de la build 59 (09 au 11/12/2026) — téléversée, soumise aux deux stores
 
-**Commit** : `RELEASE` = `8912c53542da2afc5c0d79bcaef689a87d38a460` (#427). La production le sert
+**Commit archivé** : `8912c53542da2afc5c0d79bcaef689a87d38a460` (#427). La production le sert
 depuis le 07/12/2026 (run 47898499869). `main` l'a dépassé de #440 et #441 (documents, tests et
 workflows seulement : aucune différence dans `backend/src` ni dans l'app).
 
@@ -1036,12 +1046,52 @@ part chez les utilisateurs dès l'acceptation de Google. Écart avec la checklis
 actives).
 
 **Reste ouvert** :
-- la ligne « Version marketing EN VENTE » passe à `2.3.1` le jour où la 2.3.1 est en vente,
-  pas avant ;
-- les notes de version et de revue disent « anglais 1 et 2 gratuits ». Le propriétaire a parlé
-  d'ouvrir seulement HSK 1 et anglais 1 (question ouverte) : si anglais 2 devient réservé,
-  mettre les textes à jour à la version suivante ;
-- `KPB_RECOMMENDED_APP_VERSION=2.3.1` après la publication (checklist 59 §9).
+- ~~la ligne « Version marketing EN VENTE » passe à `2.3.1` le jour où la 2.3.1 est en vente~~ :
+  fait le 26/12/2026 (en vente sur l'App Store depuis le 11/12/2026) ;
+- ~~les notes de version et de revue disent « anglais 1 et 2 gratuits »~~ : tranché par le
+  propriétaire le 13/12/2026, anglais 2 reste gratuit ;
+- `KPB_RECOMMENDED_APP_VERSION=2.3.1` après la publication (checklist 59 §9) : **jamais posé**
+  (mesuré le 26/12/2026 : `recommendedVersion` = `null`). Repris par la checklist 60 §9.
+
+### Préparation de la build 60 (26/12/2026) — version posée, couplage `requires-new`
+
+**Demandes du propriétaire** (26/12/2026), sans aucun envoi : essayer les nouveaux écrans au
+simulateur, puis écrire les notes et la checklist ; ensuite, corriger six des défauts trouvés, les
+réessayer et ouvrir la PR.
+
+**Contenu** : quatorze PR depuis l'archive de la 59 (`8912c535`), dont quatre changent les écrans :
+- #449 : le quiz des fiches pays ne dit plus « éligible » quand le visa étudiant est refusé
+  d'avance (États-Unis, Royaume-Uni, Canada, Émirats arabes unis) ;
+- #455 : même contrôle dans le simulateur d'éligibilité et son PDF ;
+- #452 : « Mes suivis » n'affiche plus une « Ouverture estimée » avec un mois déjà passé ;
+- #447 : un seul renouvellement de session quand plusieurs requêtes échouent ensemble, coupures de
+  réseau à la connexion ignorées, message si la connexion Google n'aboutit pas.
+
+Les autres sont du serveur (#446, #450, #454, #456), des textes servis (#448, #451, #453, #457) ou des
+documents (#441, #442). La PR de préparation ajoute six corrections (essais ci-dessous). `ios/`,
+`android/`, `assets/` et `pubspec.lock` sont identiques à la 59.
+
+**Ce que l'app garde en mémoire** : la nationalité ou le pays de résidence choisi dans le quiz ou
+le simulateur reste sur le téléphone, ni enregistré, ni envoyé, ni écrit dans le PDF, et
+l'enregistrement d'écran PostHog s'arrête pendant ce choix. Aucune déclaration de confidentialité à
+changer.
+
+**Couplage backend : `requires-new`.** La production doit servir exactement `<RELEASE>`. L'app
+garde un repli : sans la clé `studentVisaRestrictions`, elle utilise les quatre listes compilées.
+Une seule migration depuis la 59 (`20261222120000_case_contact_tracking`), déjà appliquée.
+
+**Essais au simulateur** (iPhone 17e, iOS 26.5, 26/12/2026) : les nouveaux écrans font ce qu'ils
+doivent. Douze défauts relevés. **Six corrigés** (n° 1 à 5 et 11) et réessayés au simulateur le
+même jour ; deux d'entre eux n'étaient sur aucune version en vente et seraient venus avec la 60 : le
+n° 3 (résultats du simulateur lus d'une traite par VoiceOver et TalkBack, depuis #455) et le n° 11
+(enregistrement d'écran PostHog pendant le choix du pays). **Six restent à trancher par le
+propriétaire avant l'archive** (n° 6 à 10 et 12). Le n° 12 (bibliothèque PostHog à mettre à jour)
+concerne aussi la 59 en vente. Liste et conseils : `docs/device-qa-build60.md`, §2.
+
+**Écarts relevés entre les documents et ce qui s'est passé pour la 59** : les notes de revue
+envoyées ont 3 849 caractères et un paragraphe « COURSES » (le pack 59 §3 en donne 3 947, sans ce
+paragraphe) ; `courses` était ouvert à la soumission (le pack 59 §5 dit `false`) ; Google Play est
+parti à 100 % (la checklist 59 §8 dit 10 %). Le pack 60 part du texte réellement envoyé.
 
 ## Déploiements backend sans build
 

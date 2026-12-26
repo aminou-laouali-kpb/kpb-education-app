@@ -1,5 +1,10 @@
 # Mise à jour 2.3.1 (59) — la checklist du 09/11/2026
 
+> **✅ TERMINÉE : la 59 est en vente (App Store le 11/12/2026, Google Play constaté le 26/12/2026).
+> La suite est dans `docs/mise-a-jour-60-checklist.md`.** Le contenu ci-dessous est conservé tel
+> qu'écrit ; ce qui s'est vraiment passé à l'envoi (notes de revue avec un paragraphe « COURSES »,
+> cours ouverts, Google Play à 100 % d'emblée) est au registre, entrée « Envoi de la build 59 ».
+
 > **Ce que ce fichier est.** L'ordre exact des opérations pour vérifier, archiver, recetter,
 > soumettre et déployer **par étapes** la 59, avec les commandes. Il **succède** à
 > `docs/mise-a-jour-58-checklist.md`. La 58 (`5332a128`, téléversée le 08/11/2026 sur App Store
