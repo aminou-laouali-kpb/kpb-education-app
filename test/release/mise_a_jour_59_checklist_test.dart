@@ -23,6 +23,13 @@
 // production sert `92a5fea1`. La fusion de cette révision déplace la tête de
 // `main` : on la redéploie, puis on relève RELEASE (§0.3).
 //
+// La 59 a été téléversée le 09/12/2026 (commit archivé `8912c535`), soumise le
+// 11/12/2026, et elle est en vente. Depuis la préparation de la 60 (26/12/2026),
+// `pubspec.yaml` porte `2.3.2+60` : ce test ne lit plus la version du dépôt ni
+// l'état courant du registre. Il garde le document de la 59 tel qu'il doit
+// rester, et sa ligne sous « Consommés »
+// (`mise_a_jour_60_checklist_test.dart` garde désormais la version posée).
+//
 // Ce test lit les documents et le code ; il ne lance aucune commande (elles
 // touchent les boutiques et la production).
 
@@ -76,18 +83,9 @@ String _section(String doc, String headingStart) {
   return end == -1 ? rest : rest.substring(0, end);
 }
 
-({String name, String build}) _pubspec() {
-  final m = RegExp(
-    r'^version:\s*(\d+\.\d+\.\d+)\+(\d+)\s*$',
-    multiLine: true,
-  ).firstMatch(_read('pubspec.yaml'))!;
-  return (name: m.group(1)!, build: m.group(2)!);
-}
-
-String _expected(String script, String variable) =>
-    RegExp('^$variable="([^"]*)"', multiLine: true)
-        .firstMatch(_read(script))!
-        .group(1)!;
+/// La version que la checklist de la 59 décrit. Depuis la préparation de la 60
+/// (26/12/2026), `pubspec.yaml` porte `2.3.2+60`.
+const ({String name, String build}) _documented = (name: '2.3.1', build: '59');
 
 int _utf8Length(String s) => s.runes.fold<int>(0, (n, r) {
       if (r <= 0x7f) return n + 1;
@@ -108,16 +106,9 @@ void main() {
     final flat = _flat(doc);
 
     test('porte la version 2.3.1 (59) et plus aucune commande de la 58', () {
-      final shipping = _pubspec();
+      expect(doc, contains('${_documented.name} (${_documented.build})'));
       expect(
-        shipping.build,
-        '59',
-        reason: 'pubspec.yaml porte +${shipping.build}, pas la 59 préparée '
-            'par cette checklist',
-      );
-      expect(shipping.name, '2.3.1');
-      expect(doc, contains('${shipping.name} (59)'));
-      expect(doc, contains('version: ${shipping.name}+59'));
+          doc, contains('version: ${_documented.name}+${_documented.build}'));
       expect(doc, contains('FLUTTER_BUILD_NUMBER=59'));
       expect(doc, contains('Préflight iOS OK — 2.3.1 (59)'));
       expect(doc, contains('Préflight Android OK — 2.3.1 (59)'));
@@ -138,23 +129,8 @@ void main() {
           reason: 'la checklist de la 59 contient encore « $stale »',
         );
       }
-      // Les préflights attendent la build que la checklist décrit.
-      expect(_expected('scripts/preflight-ios-archive.sh', 'EXPECTED_BUILD'),
-          '59');
-      expect(_expected('scripts/preflight-ios-archive.sh', 'EXPECTED_VERSION'),
-          '2.3.1');
-      expect(
-          _expected(
-              'scripts/preflight-android-aab.sh', 'EXPECTED_VERSION_CODE'),
-          '59');
-      expect(
-          _expected(
-              'scripts/preflight-android-aab.sh', 'EXPECTED_VERSION_NAME'),
-          '2.3.1');
-      // Les messages d'erreur du préflight iOS renvoient à CETTE checklist.
-      final ios = _read('scripts/preflight-ios-archive.sh');
-      expect(ios, contains('docs/mise-a-jour-59-checklist.md, étape 4'));
-      expect(ios, isNot(contains('docs/mise-a-jour-58-checklist.md')));
+      // Les préflights attendent désormais la 60 : c'est
+      // `mise_a_jour_60_checklist_test.dart` qui les garde.
     });
 
     test('même version marketing : 2.3.0 en vente, 2.3.1 jamais vendue', () {
@@ -234,8 +210,8 @@ void main() {
         '+version: 2.3.1+59',
         '+  just_audio: ^0.10.6',
       ]);
+      // La ligne `version:` du dépôt est celle de la 60 depuis le 26/12/2026.
       final pubspecLines = _read('pubspec.yaml').split('\n').toSet();
-      expect(pubspecLines, contains('version: ${_pubspec().name}+59'));
       expect(pubspecLines, contains('  just_audio: ^0.10.6'));
       expect(pubspecLines.contains('version: 2.3.1+58'), isFalse);
       final flatStep = _flat(step);
@@ -734,33 +710,32 @@ void main() {
     final consumed = ledger.split('## Courant').first;
     final courant = ledger.split('## Courant').last;
 
-    test('la 59 est courante, téléversée et soumise ; la 58 est consommée', () {
-      final first = RegExp(r'^-\s+`(\d+)`\s+—', multiLine: true)
-          .firstMatch(courant)!
-          .group(1);
-      expect(first, _pubspec().build);
-      expect(first, '59');
-      final line59 = _flat(courant.substring(0, courant.indexOf('\n### ')));
-      expect(line59, contains('`2.3.1 (59)`'));
-      // Après l'envoi (09 au 11/12/2026) : plus aucun marqueur « avant »,
-      // la date d'envoi et le SHA de RELEASE (checklist 59, §8).
-      for (final before in [
-        'EN COURS (archive à faire)',
-        'non téléversée',
-        '`<RELEASE>`',
+    test('la 59 est consommée et en vente ; la 58 est consommée', () {
+      final start59 =
+          consumed.indexOf(RegExp(r'^-\s+`59`\s+—', multiLine: true));
+      expect(start59, isNot(-1), reason: 'la 59 n\'est pas sous Consommés');
+      final line59 = _flat(consumed.substring(start59));
+      for (final needle in [
+        '`2.3.1 (59)`',
+        'consommé le 09/12/2026',
+        'soumise le 11/12/2026',
+        'EN VENTE sur l\'App Store depuis le 11/12/2026',
+        'commit archivé `8912c53542da2afc5c0d79bcaef689a87d38a460`',
+        '47913254544',
+        '**`requires-new`** depuis le 13/11/2026',
+        'caseMessaging',
       ]) {
-        expect(line59, isNot(contains(before)),
-            reason: 'la ligne « 59 » garde un marqueur « avant » : $before');
+        expect(line59, contains(needle),
+            reason: 'la ligne « 59 » du registre ne dit plus « $needle »');
       }
-      expect(line59, contains('téléversée le 09/12/2026'));
-      expect(line59,
-          contains('`RELEASE` = `8912c53542da2afc5c0d79bcaef689a87d38a460`'));
-      expect(line59, contains('**`requires-new`** depuis le 13/11/2026'));
-      expect(line59, contains('caseMessaging'));
       for (final paper in [_path, _packPath, _qaPath]) {
         expect(line59, contains(paper));
+        expect(_read(paper), contains('TERMINÉE : la 59 est en vente'),
+            reason: '$paper sans bandeau');
       }
-      expect(ledger, contains('Version marketing EN VENTE : `2.3.0`'));
+      // Plus aucune ligne « 59 » sous Courant.
+      expect(
+          RegExp(r'^-\s+`59`\s+—', multiLine: true).hasMatch(courant), isFalse);
 
       final start58 =
           consumed.indexOf(RegExp(r'^-\s+`58`\s+—', multiLine: true));
@@ -774,12 +749,12 @@ void main() {
       ]) {
         expect(line58, contains(needle));
       }
-      // Un seul SHA est posé comme RELEASE : celui de la 59.
-      final shas = RegExp(r'RELEASE`?\s*(=|:)\s*`?([0-9a-f]{40})')
-          .allMatches(ledger)
-          .map((m) => m.group(2))
-          .toSet();
-      expect(shas, {'8912c53542da2afc5c0d79bcaef689a87d38a460'});
+      // Le SHA de la 59 n'est plus posé comme RELEASE : la 60, courante, est
+      // avant l'archive (`build_number_test.dart`).
+      expect(
+        RegExp(r'RELEASE`?\s*(=|:)\s*`?8912c535').hasMatch(ledger),
+        isFalse,
+      );
     });
   });
 }

@@ -225,10 +225,14 @@ void main() {
   // depuis le 07/10/2026 et sur Google Play ; une 57 en 2.3.0 serait refusée
   // (ITMS-90062) et indiscernable de la 56 pour `isVersionBelow`.
   //
+  // Passé à 2.3.2 pour la build 60, délibérément (26/12/2026) : la 2.3.1 (59) est
+  // en vente depuis le 11/12/2026, donc une 60 en 2.3.1 serait refusée pour la
+  // même raison.
+  //
   // Le NUMÉRO de build, lui, n'est pas épinglé ici : `build_number_test.dart`
   // le confronte au registre de release, qui en est la source.
-  test('the shipping marketing version stays 2.3.1', () {
-    expect(_shippingVersion().name, '2.3.1');
+  test('the shipping marketing version stays 2.3.2', () {
+    expect(_shippingVersion().name, '2.3.2');
   });
 
   // Revue du build 49 : la mesure d'audience est passée d'OPT-IN à ACTIVE PAR
