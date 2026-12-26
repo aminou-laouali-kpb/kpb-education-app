@@ -214,6 +214,7 @@ bourses AS (
 ),
 lignes AS (
   -- Attendus, bourses : un par favori posé avant le passage. Sans favori, la bourse reste listée.
+  -- Une bourse fermée avant le passage du jour même n'a plus de rappel : pas de ligne.
   -- En mode outbox_followers, une alerte seule en reçoit un aussi : ecrits peut dépasser attendus.
   SELECT j.jour, 'bourse' AS rappel, b."deadlineAt"::date - j.jour AS seuil, b."id" AS bourse,
          'deadline:scholarship:' || b."id" || ':' || to_char(b."deadlineAt", 'YYYY-MM-DD') || ':'
@@ -221,6 +222,7 @@ lignes AS (
          NULL::timestamp AS ecrit, NULL::timestamp AS pousse
   FROM jours j
   JOIN bourses b ON b.en_ligne AND b."deadlineAt"::date - j.jour IN (30, 14, 7, 3, 1, 0)
+                AND b."deadlineAt" > j.passage
   LEFT JOIN "SavedItem" f ON f."itemType" = 'scholarship' AND f."itemId" = b."id"
                          AND f."createdAt" < j.passage AND NOT b.estimee
   UNION ALL
