@@ -45,10 +45,13 @@ String scholarshipStatusLabel(ScholarshipStatusLine line) {
       return 'scholarship_status_opens_on'
           .trParams({'date': formatScholarshipDay(date!)});
     case ScholarshipStatusKind.openingEstimated:
-      return date == null
-          ? 'scholarship_status_opening_unknown'.tr
-          : 'scholarship_status_opening_estimated'
-              .trParams({'date': formatScholarshipMonth(date)});
+      return 'scholarship_status_opening_estimated'
+          .trParams({'date': formatScholarshipMonth(date!)});
+    case ScholarshipStatusKind.closingEstimated:
+      return 'scholarship_urgency_closing_estimated'
+          .trParams({'date': formatScholarshipMonth(date!)});
+    case ScholarshipStatusKind.dateToConfirm:
+      return 'scholarship_urgency_date_to_confirm'.tr;
     case ScholarshipStatusKind.closed:
       return 'scholarship_status_closed'.tr;
   }
@@ -69,10 +72,17 @@ String scholarshipStatusLabel(ScholarshipStatusLine line) {
           KpbColors.actionPrimarySoft,
           Icons.event_available_rounded,
         ),
-      ScholarshipStatusKind.openingEstimated => (
+      ScholarshipStatusKind.openingEstimated ||
+      ScholarshipStatusKind.closingEstimated =>
+        (
           KpbColors.warning,
           KpbColors.warningLight,
           Icons.schedule_rounded,
+        ),
+      ScholarshipStatusKind.dateToConfirm => (
+          KpbColors.textSecondary,
+          KpbColors.surfaceMuted,
+          Icons.event_note_rounded,
         ),
       ScholarshipStatusKind.closed => (
           KpbColors.textMuted,

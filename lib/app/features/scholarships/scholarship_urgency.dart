@@ -29,6 +29,8 @@ import 'widgets/scholarship_status_line.dart';
 //   · une période ESTIMÉE déjà commencée se dit par sa clôture estimée, au
 //     mois près (« Clôture estimée nov. 2026 ») ;
 //   · aucune date fiable : « Date à confirmer ».
+// Les deux dernières viennent de la ligne de statut : « Mes suivis » dit donc
+// la même chose.
 //
 // La liste en dérive aussi ce qu'elle MASQUE hors ligne ([isScholarshipClosed])
 // et le statut filtrable de chaque carte ([scholarshipListStatusOf]) — même
@@ -144,23 +146,16 @@ ScholarshipUrgency scholarshipUrgencyOf(
     case ScholarshipStatusKind.opensOn:
       return ScholarshipUrgency(ScholarshipUrgencyKind.opensOn, date: date);
     case ScholarshipStatusKind.openingEstimated:
-      if (date != null && date.isAfter(ref)) {
-        return ScholarshipUrgency(
-          ScholarshipUrgencyKind.openingEstimated,
-          date: date,
-        );
-      }
-      // Ouverture estimée déjà passée (ou inconnue) : la période estimée est
-      // peut-être en cours. On cite sa clôture estimée si elle est à venir —
-      // une « Ouverture estimée » au passé ne dirait rien d'utile.
-      final cycle = scholarship.currentCycle;
-      final estimatedClose = cycle?.estimatedCloseAt ?? cycle?.closesAt;
-      if (estimatedClose != null && estimatedClose.isAfter(ref)) {
-        return ScholarshipUrgency(
-          ScholarshipUrgencyKind.closingEstimated,
-          date: estimatedClose,
-        );
-      }
+      return ScholarshipUrgency(
+        ScholarshipUrgencyKind.openingEstimated,
+        date: date,
+      );
+    case ScholarshipStatusKind.closingEstimated:
+      return ScholarshipUrgency(
+        ScholarshipUrgencyKind.closingEstimated,
+        date: date,
+      );
+    case ScholarshipStatusKind.dateToConfirm:
       return const ScholarshipUrgency(ScholarshipUrgencyKind.dateToConfirm);
   }
 }

@@ -3530,7 +3530,6 @@ const Map<String, String> appTranslationsEn = {
   'scholarship_status_open_no_date': 'Open · closing date to be confirmed',
   'scholarship_status_opens_on': 'Opens @date',
   'scholarship_status_opening_estimated': 'Expected to open: @date',
-  'scholarship_status_opening_unknown': 'Opening date to be confirmed',
   'scholarship_status_closed': 'Closed',
   // ── Scholarship detail: urgency header, verification, actions (I2) ──
   'scholarship_urgency_open': 'Open · closes @date',

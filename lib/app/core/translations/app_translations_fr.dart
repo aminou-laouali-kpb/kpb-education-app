@@ -3803,7 +3803,6 @@ const Map<String, String> appTranslationsFr = {
   'scholarship_status_open_no_date': 'Ouverte · date de clôture à confirmer',
   'scholarship_status_opens_on': 'Ouvre le @date',
   'scholarship_status_opening_estimated': 'Ouverture estimée : @date',
-  'scholarship_status_opening_unknown': 'Date d\'ouverture à confirmer',
   'scholarship_status_closed': 'Clôturée',
   // ── Fiche d'une bourse : en-tête d'urgence, vérification, actions (I2) ──
   'scholarship_urgency_open': 'Ouverte · clôture @date',
