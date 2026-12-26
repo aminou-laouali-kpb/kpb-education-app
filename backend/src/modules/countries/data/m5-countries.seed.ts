@@ -553,9 +553,9 @@ export const M5_COUNTRY_SEEDS: M5CountrySeed[] = [
     whatsAppPrefillFr: 'Bonjour KPB, je veux étudier au Canada.',
     whatsAppPrefillEn: 'Hello KPB, I want to study in Canada.',
     mvpNoteFr:
-      "Tu résides en RD Congo ? À cause d'Ebola, le Canada n'approuve aucune demande pour le moment. La mesure est prévue jusqu'au 25 février 2027. Parle à un conseiller KPB avant de payer quoi que ce soit.",
+      "Tu résides en RD Congo, au Soudan du Sud ou en Ouganda ? À cause d'Ebola, le Canada n'approuve aucune demande pour le moment. La mesure est prévue jusqu'au 25 février 2027. Parle à un conseiller KPB avant de payer quoi que ce soit.",
     mvpNoteEn:
-      'Living in DR Congo? Because of Ebola, Canada is not approving any applications for now. The measure is set to run until 25 February 2027. Talk to a KPB advisor before paying anything.',
+      'Living in DR Congo, South Sudan or Uganda? Because of Ebola, Canada is not approving any applications for now. The measure is set to run until 25 February 2027. Talk to a KPB advisor before paying anything.',
     tuitionRangeFr: '10 000 – 65 168 CAD / an',
     tuitionRangeEn: 'CAD 10,000 – 65,168 / year',
     livingCostRangeFr: 'à partir de 1 950 CAD / mois',
@@ -748,9 +748,9 @@ export const M5_COUNTRY_SEEDS: M5CountrySeed[] = [
     whatsAppPrefillFr: 'Bonjour KPB, je veux étudier à Dubaï.',
     whatsAppPrefillEn: 'Hello KPB, I want to study in Dubai.',
     mvpNoteFr:
-      "Nationalité de la RD Congo : depuis le 6 juin 2026, les Émirats ne délivrent plus de nouveau visa à cause d'Ebola. La mesure était encore en vigueur le 1er décembre 2026. Parle à un conseiller KPB avant de payer quoi que ce soit.",
+      "Nationalité de la RD Congo ou du Soudan du Sud : depuis le 6 juin 2026, les Émirats ne délivrent plus de nouveau visa à cause d'Ebola. La mesure était encore en vigueur le 1er décembre 2026. Parle à un conseiller KPB avant de payer quoi que ce soit.",
     mvpNoteEn:
-      'DR Congo nationals: since 6 June 2026 the UAE has stopped issuing new visas because of Ebola. The measure was still in force on 1 December 2026. Talk to a KPB advisor before paying anything.',
+      'Nationals of DR Congo or South Sudan: since 6 June 2026 the UAE has stopped issuing new visas because of Ebola. The measure was still in force on 1 December 2026. Talk to a KPB advisor before paying anything.',
     tuitionRangeFr: '25 000 – 40 000 AED / an',
     tuitionRangeEn: 'AED 25,000 – 40,000 / year',
     livingCostRangeFr: 'environ 6 900 AED / mois',

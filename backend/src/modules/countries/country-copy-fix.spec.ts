@@ -5,6 +5,8 @@ import {
   type ClientPays,
   type ValeurDeFiche,
 } from './country-copy-fix';
+import { studentVisaRestrictionsConfig } from '../config/student-visa-restrictions';
+import { TEXTES_SERVIS_2026_12_26 } from './data/country-copy.served-2026-12-26';
 import { M5_COUNTRY_SEEDS } from './data/m5-countries.seed';
 import { SENEGAL_COUNTRY } from './data/senegal.seed';
 
@@ -124,6 +126,26 @@ describe('correction des fiches pays en base (24/12/2026)', () => {
     }
     const second = await corrigerFichesPays(db);
     expect(second.every((r) => r.etat === 'à jour')).toBe(true);
+  });
+
+  it('production au 26/12/2026 : seules les notes Canada et Émirats changent', async () => {
+    const lignes = FICHES.map((c) => ({
+      ...c,
+      lastVerifiedAt: new Date(c.lastVerifiedAt as string),
+      ...TEXTES_SERVIS_2026_12_26[c.id as string],
+    }));
+    const quiz = M5_COUNTRY_SEEDS.map((c) => ({ countryId: c.id, ...c.quiz }));
+    const { db, table } = base(lignes, quiz);
+    const r = await corrigerFichesPays(db);
+    expect(
+      r.filter((x) => x.etat !== 'à jour').map((x) => `${x.pays}.${x.colonne} ${x.etat}`).sort(),
+    ).toEqual([
+      'are.mvpNoteEn réécrit',
+      'are.mvpNoteFr réécrit',
+      'can.mvpNoteEn réécrit',
+      'can.mvpNoteFr réécrit',
+    ]);
+    expect(table.get('can')!.mvpNoteFr).toMatch(/^Tu résides en RD Congo, au Soudan du Sud ou en Ouganda \?/);
   });
 
   it('garde une retouche faite dans l’admin et le dit', async () => {
@@ -266,6 +288,27 @@ describe('textes des fiches pays', () => {
     expect(texte(gbr.mvpNoteEn)).toMatch(/Cameroonian.*26 March 2026/);
     expect(texte(gbr.whyStudyBulletsFr)).toContain('18 mois');
     expect(texte(gbr.whyStudyBulletsEn)).toContain('18 months');
+  });
+
+  it('Canada et Émirats : la note nomme chaque pays que le quiz refuse, et lui seul', () => {
+    const court: Record<string, [string, string]> = { CD: ['RD Congo', 'DR Congo'] };
+    const refus = new Map(
+      studentVisaRestrictionsConfig().map((r) => [
+        r.destinationId,
+        r.countries.map((c) => court[c.code] ?? [c.nameFr, c.nameEn]),
+      ]),
+    );
+    const cites = [...refus.get('can')!];
+    for (const id of ['can', 'are']) {
+      const fiche = FICHES.find((c) => c.id === id)!;
+      const attendus = refus.get(id)!;
+      expect(attendus.length).toBeGreaterThan(1);
+      for (const [fr, en] of cites) {
+        const refuse = attendus.some(([x]) => x === fr);
+        expect([id, fr, texte(fiche.mvpNoteFr).includes(fr)]).toEqual([id, fr, refuse]);
+        expect([id, en, texte(fiche.mvpNoteEn).includes(en)]).toEqual([id, en, refuse]);
+      }
+    }
   });
 
   it('Sénégal : le Mali, le Burkina Faso et le Niger ne sont plus dans la CEDEAO', () => {

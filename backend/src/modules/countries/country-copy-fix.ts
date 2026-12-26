@@ -3,7 +3,8 @@
 // pour la France, rentrées passées, étapes affichées d'un seul bloc…).
 //
 // Le nouveau texte est lu dans les seeds (m5-countries.seed.ts, senegal.seed.ts),
-// l'ancien dans le relevé de production du même jour. On ne réécrit QUE les
+// l'ancien dans les relevés de production (24/12/2026, puis 26/12/2026 pour les
+// notes du Canada et des Émirats, corrigées deux fois). On ne réécrit QUE les
 // champs qui portent encore l'ancien texte mot pour mot : une retouche faite
 // dans l'admin reste intacte, et la condition est portée par l'UPDATE lui-même.
 // Rejouable : 0 la seconde fois.
@@ -15,6 +16,7 @@ import {
   QUIZ_SERVIS_2026_12_24,
   TEXTES_SERVIS_2026_12_24,
 } from './data/country-copy.served-2026-12-24';
+import { TEXTES_SERVIS_2026_12_26 } from './data/country-copy.served-2026-12-26';
 import { M5_COUNTRY_SEEDS } from './data/m5-countries.seed';
 import { SENEGAL_COUNTRY } from './data/senegal.seed';
 
@@ -89,8 +91,10 @@ function nouveauxTextes(pays: string): Record<string, unknown> {
 
 export const COUNTRY_COPY_FIXES: readonly CorrectionDeFiche[] = Object.entries(
   TEXTES_SERVIS_2026_12_24,
-).flatMap(([pays, anciens]) => {
+).flatMap(([pays, releve]) => {
   const textes = nouveauxTextes(pays);
+  // Le dernier texte servi l'emporte : c'est lui qui est en base.
+  const anciens = { ...releve, ...TEXTES_SERVIS_2026_12_26[pays] };
   return Object.entries(anciens).map(([colonne, ancien]) => ({
     pays,
     colonne,
