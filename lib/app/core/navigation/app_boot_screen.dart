@@ -46,8 +46,7 @@ class AppBootScreen extends StatelessWidget {
   }
 }
 
-/// Le temps de fermer la session ; l'appelant de `logout` ouvre ensuite l'écran
-/// d'entrée.
+/// Le temps de fermer la session ; l'écran d'entrée suit.
 class _SigningOutView extends StatelessWidget {
   const _SigningOutView();
 

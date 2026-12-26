@@ -4,6 +4,10 @@
 // `logout` vide l'état tout de suite, puis ferme la session : entre les deux,
 // l'écran de démarrage voyait un compte connecté sans profil et ouvrait le
 // formulaire d'inscription à l'élève qui part.
+//
+// Vu au simulateur ensuite : quand l'élève vient de se connecter, la racine est
+// l'accueil, pas l'écran de démarrage. La déconnexion le montrait vidé (« Salut
+// 👋 », « Devenir partenaire ») le temps de fermer la session.
 
 import 'dart:async';
 
@@ -21,6 +25,7 @@ import 'package:karatou/app/core/translations/app_translations.dart';
 import 'package:karatou/app/features/auth/account_recovery_screen.dart';
 import 'package:karatou/app/features/auth/auth_welcome_screen.dart';
 import 'package:karatou/app/features/onboarding/onboarding_screen.dart';
+import 'package:karatou/app/features/profile/profile_screen.dart';
 
 import '../../support/screen_harness.dart';
 import '../../widget_test_helpers.dart';
@@ -78,13 +83,32 @@ void main() {
     expect(find.byType(AccountRecoveryScreen), findsOneWidget);
   }
 
+  /// L'élève est connecté, et la racine de l'app n'est pas l'écran de démarrage.
+  Future<void> openSignedIn(WidgetTester tester, Widget screen) async {
+    auth = _SlowSignOut();
+    Get.put<AuthService>(auth, permanent: true);
+    setupPlatformChannelMocks();
+    controller = AppController(
+      repository: FakeRepository(
+        snapshot: AppSnapshot(
+          localeCode: 'fr',
+          hasCompletedOnboarding: true,
+          profile: createTestProfile(),
+        ),
+      ),
+      apiClient: MockApiClient(),
+    );
+    await controller.hydrate();
+    Get.put<AppController>(controller, permanent: true);
+    await pumpKpbScreen(tester, screen: screen, viewport: _phone);
+  }
+
   testWidgets('se déconnecter : une attente, jamais le formulaire',
       (tester) async {
     await openRecovery(tester);
 
     await tester.tap(find.text(_fr['auth_account_unavailable_logout']!));
-    await tester.pump();
-    await tester.pump(const Duration(milliseconds: 100));
+    await settleBounded(tester);
 
     expect(find.byType(OnboardingScreen), findsNothing);
     expect(find.byType(AuthWelcomeScreen), findsNothing,
@@ -96,6 +120,47 @@ void main() {
 
     expect(find.byType(AuthWelcomeScreen), findsOneWidget);
     expect(find.text(_fr['logout_in_progress']!), findsNothing);
+  });
+
+  testWidgets('depuis le profil : l\'attente, jamais un profil vidé',
+      (tester) async {
+    await openSignedIn(tester, const ProfileScreen());
+
+    final logout = find.text(_fr['logout']!);
+    await tester.scrollUntilVisible(logout, 400,
+        scrollable: find.byType(Scrollable).first);
+    await settleBounded(tester);
+    await tester.tap(logout);
+    await settleBounded(tester);
+    await tester.tap(find.text(_fr['logout']!).last);
+    await settleBounded(tester);
+
+    expect(controller.profile, isNull);
+    expect(find.text(_fr['logout_in_progress']!), findsOneWidget);
+    expect(find.byType(ProfileScreen), findsNothing);
+
+    auth.closing.complete();
+    await settleBounded(tester);
+    expect(find.byType(AuthWelcomeScreen), findsOneWidget);
+  });
+
+  testWidgets('session perdue : l\'attente aussi, puis l\'explication',
+      (tester) async {
+    await openSignedIn(tester, const Scaffold(body: Text('accueil')));
+
+    unawaited(controller.handleSessionLost());
+    await settleBounded(tester);
+    expect(find.text('accueil'), findsNothing);
+    expect(find.text(_fr['logout_in_progress']!), findsOneWidget);
+
+    auth.closing.complete();
+    await settleBounded(tester);
+    expect(find.byType(AuthWelcomeScreen), findsOneWidget);
+    expect(find.text(_fr['api_client_session_expired_title']!), findsOneWidget);
+    // Le message s'en va avant la fin du test : il porte une minuterie.
+    await tester.pump(const Duration(seconds: 10));
+    await tester.pump(const Duration(seconds: 1));
+    await tester.pump(const Duration(seconds: 1));
   });
 
   testWidgets('sans navigation de l\'appelant, l\'attente se termine aussi',
