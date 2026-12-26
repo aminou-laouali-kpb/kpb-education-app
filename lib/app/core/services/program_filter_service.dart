@@ -228,35 +228,31 @@ abstract final class ProgramFilterService {
     return normalizeProgramLevel(levelText).filterKey == key;
   }
 
+  /// Les mots qui nomment chaque langue, en français et en anglais.
+  static const _languageStems = <String, List<String>>{
+    'fr': ['fran', 'french'],
+    'en': ['anglais', 'english'],
+    'de': ['allemand', 'german', 'deutsch'],
+    'es': ['espagnol', 'spanish', 'español'],
+    'tr': ['turc', 'turkish', 'türk'],
+    'ar': ['arabe', 'arabic'],
+  };
+
+  static final _notALetter = RegExp(r'[^A-Za-zÀ-ÿ]+');
+
+  /// Un code à deux lettres ne compte que comme CODE (« EN/FR », « en »),
+  /// jamais comme morceau de mot : « French » contient « en », « Chinese »
+  /// contient « es ». En minuscules, il doit être seul ou entouré de codes :
+  /// « Cours en français » n'est pas un cours en anglais.
   static bool _matchesLanguage(String key, String languageText) {
+    final stems = _languageStems[key];
+    if (stems == null) return true;
     final normalized = languageText.toLowerCase();
-    switch (key) {
-      case 'fr':
-        return normalized.contains('fr') ||
-            normalized.contains('français') ||
-            normalized.contains('french');
-      case 'en':
-        return normalized.contains('en') ||
-            normalized.contains('anglais') ||
-            normalized.contains('english');
-      case 'de':
-        return normalized.contains('de') ||
-            normalized.contains('allemand') ||
-            normalized.contains('german');
-      case 'es':
-        return normalized.contains('es') ||
-            normalized.contains('espagnol') ||
-            normalized.contains('spanish');
-      case 'tr':
-        return normalized.contains('tr') ||
-            normalized.contains('turc') ||
-            normalized.contains('turkish');
-      case 'ar':
-        return normalized.contains('ar') ||
-            normalized.contains('arabe') ||
-            normalized.contains('arabic');
-      default:
-        return true;
-    }
+    if (stems.any(normalized.contains)) return true;
+    final words =
+        languageText.split(_notALetter).where((w) => w.isNotEmpty).toList();
+    if (words.contains(key.toUpperCase())) return true;
+    return words.every((w) => w.length == 2) &&
+        words.any((w) => w.toLowerCase() == key);
   }
 }

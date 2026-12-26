@@ -39,7 +39,7 @@ abstract final class ProfileApiCodec {
       fieldIds: stringListFromJson(json['fieldIds']),
       targetCountryIds: stringListFromJson(json['targetCountryIds']),
       gradeRange: json['gradeRange'] as String?,
-      bacSeries: json['bacSeries'] as String?,
+      bacSeries: bacSeriesFromJson(json['bacSeries']),
       annualTuitionBudgetEur: json['annualTuitionBudgetEur'] as int? ??
           ((json['monthlyBudgetEur'] as int?) != null
               ? (json['monthlyBudgetEur'] as int) * 12
