@@ -391,11 +391,11 @@ class EligibilityEngine {
     if (budget == null) {
       budgetPoints = 1;
       reasons.add(
-          'Budget à confirmer (≈ ${rule.budgetComfortEur} €/mois recommandé).');
+          'Budget à confirmer (environ ${rule.budgetComfortEur} €/mois recommandés).');
     } else if (budget >= rule.budgetComfortEur) {
       budgetPoints = 2;
       reasons.add(
-          'Budget suffisant ($budget € ≥ ${rule.budgetComfortEur} €/mois).');
+          'Budget suffisant ($budget € pour ${rule.budgetComfortEur} €/mois recommandés).');
     } else if (budget >= rule.budgetMinimumEur) {
       budgetPoints = 1;
       reasons.add(
@@ -447,40 +447,41 @@ class EligibilityEngine {
   ) {
     // Determine the best relevant language level for this country.
     LangLevel relevant;
-    String langName;
+    // Avec sa préposition : « de français », mais « d'anglais ».
+    String ofLanguage;
     if (rule.bilingualFrEn) {
       relevant = input.frenchLevel.points >= input.englishLevel.points
           ? input.frenchLevel
           : input.englishLevel;
-      langName = 'français ou anglais';
+      ofLanguage = 'de français ou d\'anglais';
     } else if (rule.primaryLanguage == PrimaryLang.fr) {
       relevant = input.frenchLevel;
-      langName = 'français';
+      ofLanguage = 'de français';
       if (rule.acceptsEnglishPrograms &&
           input.englishLevel.points > relevant.points) {
         relevant = input.englishLevel;
-        langName = 'anglais (programmes internationaux)';
+        ofLanguage = 'd\'anglais (programmes internationaux)';
       }
     } else {
       relevant = input.englishLevel;
-      langName = 'anglais';
+      ofLanguage = 'd\'anglais';
       if (rule.acceptsEnglishPrograms &&
           input.frenchLevel.points > relevant.points &&
           (rule.countryId == 'can')) {
         relevant = input.frenchLevel;
-        langName = 'français';
+        ofLanguage = 'de français';
       }
     }
 
     switch (relevant) {
       case LangLevel.bon:
-        reasons.add('Niveau de $langName courant : atout fort.');
+        reasons.add('Niveau $ofLanguage courant : atout fort.');
       case LangLevel.moyen:
         reasons.add(
-            'Niveau de $langName intermédiaire : une remise à niveau aidera.');
+            'Niveau $ofLanguage intermédiaire : une remise à niveau aidera.');
       case LangLevel.faible:
-        reasons.add(
-            'Niveau de $langName trop faible : test de langue à préparer.');
+        reasons
+            .add('Niveau $ofLanguage trop faible : test de langue à préparer.');
     }
     return relevant.points;
   }

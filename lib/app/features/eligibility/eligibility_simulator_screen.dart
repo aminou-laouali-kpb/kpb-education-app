@@ -5,6 +5,7 @@ import 'package:get/get.dart';
 import '../../core/controllers/app_controller.dart';
 import '../../core/models/app_models.dart';
 import '../../core/models/student_visa_restriction.dart';
+import '../../core/observability/unrecorded_screen.dart';
 import '../../core/services/remote_feature_flags.dart';
 import '../../core/ui/components/country_picker_sheet.dart';
 import '../../core/ui/kpb_components.dart';
@@ -21,7 +22,7 @@ import 'student_visa_texts.dart';
 ///
 /// Vie privée : la nationalité et le pays de résidence choisis ici ne vivent que
 /// dans cet écran. Ils ne sont ni enregistrés (le profil ne change pas), ni
-/// envoyés, ni mesurés, et le PDF ne les écrit pas.
+/// envoyés, ni mesurés ([UnrecordedScreen]), et le PDF ne les écrit pas.
 class EligibilitySimulatorScreen extends StatefulWidget {
   const EligibilitySimulatorScreen({super.key});
 
@@ -90,6 +91,9 @@ class _EligibilitySimulatorScreenState
       );
       _evaluated = _input;
     });
+    // Les résultats s'affichent sous le bouton, hors de l'écran : sans cela, rien
+    // ne semble se passer.
+    _showResultsStart();
   }
 
   List<EligibilityResult> _resultsFor(EligibilityInput input) =>
@@ -164,47 +168,56 @@ class _EligibilitySimulatorScreenState
   @override
   Widget build(BuildContext context) {
     final evaluated = _evaluated;
-    return Scaffold(
-      backgroundColor: context.kpb.pageBg,
-      appBar: AppBar(
-        // Le titre se réduit au lieu d'être coupé (360 pt, texte ×1,5).
-        title: FittedBox(
-          fit: BoxFit.scaleDown,
-          alignment: AlignmentDirectional.centerStart,
-          child: Text('eligibility_simulator_title'.tr),
-        ),
-        backgroundColor: Colors.transparent,
-      ),
-      body: ListView(
-        padding: const EdgeInsets.all(KpbSpacing.pagePad),
-        children: [
-          const _IntroCard(),
-          const SizedBox(height: KpbSpacing.lg),
-          _buildForm(context),
-          const SizedBox(height: KpbSpacing.lg),
-          FilledButton.icon(
-            style: FilledButton.styleFrom(padding: eligibilityButtonPadding),
-            onPressed: _evaluate,
-            icon: const Icon(Icons.travel_explore_rounded),
-            label: Text('evaluate_eligibility'.tr),
+    return UnrecordedScreen(
+      child: Scaffold(
+        backgroundColor: context.kpb.pageBg,
+        appBar: AppBar(
+          // Le titre se réduit au lieu d'être coupé (360 pt, texte ×1,5).
+          title: FittedBox(
+            fit: BoxFit.scaleDown,
+            alignment: AlignmentDirectional.centerStart,
+            child: Text('eligibility_simulator_title'.tr),
           ),
-          if (evaluated != null)
-            ValueListenableBuilder<int>(
-              valueListenable: RemoteFeatureFlags.instance.flagsVersion,
-              builder: (context, _, __) => _buildResults(evaluated),
+          backgroundColor: Colors.transparent,
+        ),
+        body: ListView(
+          padding: const EdgeInsets.all(KpbSpacing.pagePad),
+          children: [
+            const _IntroCard(),
+            const SizedBox(height: KpbSpacing.lg),
+            _buildForm(context),
+            const SizedBox(height: KpbSpacing.lg),
+            FilledButton.icon(
+              style: FilledButton.styleFrom(padding: eligibilityButtonPadding),
+              onPressed: _evaluate,
+              icon: const Icon(Icons.travel_explore_rounded),
+              label: Text('evaluate_eligibility'.tr),
             ),
-        ],
+            if (evaluated != null)
+              ValueListenableBuilder<int>(
+                valueListenable: RemoteFeatureFlags.instance.flagsVersion,
+                builder: (context, _, __) => _buildResults(evaluated),
+              ),
+          ],
+        ),
       ),
     );
   }
 
-  /// Une seule colonne : son début reste joignable quand l'élève choisit un pays
-  /// depuis le bas de la liste (voir [_showResultsStart]).
+  /// Une seule colonne : son début reste joignable depuis « Évaluer » et depuis le
+  /// bas de la liste (voir [_showResultsStart]).
   Widget _buildResults(EligibilityInput evaluated) {
     final results = _resultsFor(evaluated);
     final localeCode = _controller.localeCode;
     void pick(VisaRestrictionBasis basis) =>
         _pickCountry(basis, fromResults: true);
+
+    // Une annonce par carte : TalkBack et VoiceOver liraient sinon les dix
+    // destinations d'une traite, sans pouvoir passer de l'une à l'autre.
+    Widget card(Widget child) => Padding(
+          padding: const EdgeInsets.only(bottom: KpbSpacing.md),
+          child: Semantics(container: true, child: child),
+        );
 
     return Column(
       key: _resultsKey,
@@ -215,26 +228,20 @@ class _EligibilitySimulatorScreenState
         const SizedBox(height: KpbSpacing.md),
         for (final basis in VisaRestrictionBasis.values)
           if (results.any((r) => r.missing == basis))
-            Padding(
-              padding: const EdgeInsets.only(bottom: KpbSpacing.md),
-              child: EligibilityVisaPrompt(
-                key: ValueKey('eligibility_visa_prompt_${basis.name}'),
-                basis: basis,
-                destinations: _names(
-                    results.where((r) => r.missing == basis), localeCode),
-                onPick: () => pick(basis),
-              ),
-            ),
+            card(EligibilityVisaPrompt(
+              key: ValueKey('eligibility_visa_prompt_${basis.name}'),
+              basis: basis,
+              destinations:
+                  _names(results.where((r) => r.missing == basis), localeCode),
+              onPick: () => pick(basis),
+            )),
         for (final result in results)
-          Padding(
-            padding: const EdgeInsets.only(bottom: KpbSpacing.md),
-            child: _ResultCard(
-              key: ValueKey('eligibility_result_${result.rule.countryId}'),
-              result: result,
-              localeCode: localeCode,
-              onPickCountry: pick,
-            ),
-          ),
+          card(_ResultCard(
+            key: ValueKey('eligibility_result_${result.rule.countryId}'),
+            result: result,
+            localeCode: localeCode,
+            onPickCountry: pick,
+          )),
         const SizedBox(height: KpbSpacing.sm),
         OutlinedButton.icon(
           style: OutlinedButton.styleFrom(padding: eligibilityButtonPadding),
@@ -614,13 +621,16 @@ class _ResultCard extends StatelessWidget {
         : StudentVisaTexts(result.visa, localeCode: localeCode);
     final sourceUrl = visa?.sourceUrl;
     return [
-      ClipRRect(
-        borderRadius: KpbRadius.pillBr,
-        child: LinearProgressIndicator(
-          value: result.score / 100,
-          minHeight: 6,
-          backgroundColor: context.kpb.gray100,
-          color: accent,
+      // Muette : lue, elle dirait « 80 » (voir la pastille du verdict).
+      ExcludeSemantics(
+        child: ClipRRect(
+          borderRadius: KpbRadius.pillBr,
+          child: LinearProgressIndicator(
+            value: result.score / 100,
+            minHeight: 6,
+            backgroundColor: context.kpb.gray100,
+            color: accent,
+          ),
         ),
       ),
       const SizedBox(height: KpbSpacing.md),

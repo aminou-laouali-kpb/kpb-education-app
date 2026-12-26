@@ -2,13 +2,14 @@
 //
 // Builds a one-page summary (student inputs + per-country verdicts) and hands
 // it to the OS share sheet via the `printing` package. Avoids emoji/flags in
-// the document because the standard PDF fonts don't render them; uses coloured
-// text labels instead.
+// the document because no font of the app draws them; uses coloured text labels
+// instead.
 //
 // Vie privée : l'élève partage ce document avec qui il veut. Sa nationalité et
 // son pays de résidence n'y sont jamais écrits — d'où des phrases propres au PDF
 // (`eligibility_pdf_visa_*`), qui ne nomment pas le pays comparé.
 
+import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart' as pw;
@@ -91,13 +92,25 @@ List<pw.Widget> _links(
   ];
 }
 
+/// Inter, la police de l'app. Celles que tout lecteur de PDF connaît s'arrêtent au
+/// latin de base : « € » sortait en case barrée, et des lettres de noms avec lui
+/// (œ, ŋ, ɗ).
+Future<pw.ThemeData> _theme() async {
+  Future<pw.Font> inter(String weight) async =>
+      pw.Font.ttf(await rootBundle.load('assets/fonts/Inter-$weight.ttf'));
+  return pw.ThemeData.withFont(
+    base: await inter('Regular'),
+    bold: await inter('Bold'),
+  );
+}
+
 Future<void> shareEligibilityPdf({
   required EligibilityInput input,
   required List<EligibilityResult> results,
   required String localeCode,
   String? studentName,
 }) async {
-  final doc = pw.Document();
+  final doc = pw.Document(theme: await _theme());
   final now = DateTime.now();
   final dateStr =
       '${now.day.toString().padLeft(2, '0')}/${now.month.toString().padLeft(2, '0')}/${now.year}';
@@ -227,10 +240,7 @@ Future<void> shareEligibilityPdf({
         pw.SizedBox(height: 8),
         pw.Text(
           'eligibility_pdf_disclaimer'.tr,
-          style: pw.TextStyle(
-              fontSize: 7,
-              color: PdfColors.grey600,
-              fontStyle: pw.FontStyle.italic),
+          style: const pw.TextStyle(fontSize: 7, color: PdfColors.grey600),
         ),
       ],
     ),

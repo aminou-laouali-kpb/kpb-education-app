@@ -13,6 +13,9 @@ Flutter SDK (`posthog_flutter`) is wired in `lib/main.dart` and
 - **Session replay** — screenshots of navigation, with **all text and images
   masked** (`maskAllTexts` + `maskAllImages`). The app shows passports,
   transcripts and personal data; masking means none of it is recorded.
+  Recording stops where the student picks a nationality or a country of
+  residence: wrap such a screen in `UnrecordedScreen`
+  (`lib/app/core/observability/unrecorded_screen.dart`).
 - **Identity** — on login the backend user id (a UUID, not PII) is sent via
   `identify`; `logout` calls `reset`. `personProfiles` is `identifiedOnly`, so
   anonymous sessions create no person profile until login.

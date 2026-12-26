@@ -7,10 +7,10 @@
 > l'historique dans `docs/release-ledger.md`.
 >
 > **État de départ — relevé du 26/12/2026.** **2.3.1 en vente** sur l'App Store (depuis le
-> 11/12/2026) et sur Google Play. Archive de la 59 : `8912c535`. `main` = `ae324c56`. Production :
-> API et administration `fa93fd35`, pages web `174d4782`. La 60 est une mise à jour d'entretien :
-> le visa étudiant dans le quiz et le simulateur, « Mes suivis », la connexion. Elle n'ajoute ni
-> bibliothèque, ni autorisation, ni fichier natif.
+> 11/12/2026) et sur Google Play. Archive de la 59 : `8912c535`. `main` = `7d2638be`, et la
+> production sert ce même commit. La 60 est une mise à jour d'entretien : le visa étudiant dans le
+> quiz et le simulateur, « Mes suivis », la connexion. Elle n'ajoute ni bibliothèque, ni
+> autorisation, ni fichier natif.
 >
 > **🔒 = étape de distribution ou de production.** Déploiement, AAB importé, IPA envoyée,
 > soumission, ouverture d'un drapeau : **aucune ne se fait sans le feu vert explicite du
@@ -30,7 +30,7 @@
 
 1. Prendre les décisions du §0.1.
 2. Fusionner ce qui doit entrer, puis la PR de préparation (§0.2).
-3. 🔒 Déployer la tête de `main` (§1). Ce déploiement met aussi en ligne le rappel de York.
+3. 🔒 Déployer la tête de `main` (§1).
 4. Relever `RELEASE` (§0.3), et ne plus rien fusionner ni déployer jusqu'au geste 7.
 5. 🔒 Construire l'AAB Android par la CI (§3).
 6. 🔒 Construire l'archive iOS sur le Mac (§4).
@@ -60,9 +60,9 @@
 
 | | Décision | Ce que ça change |
 |---|---|---|
-| **a** | **Les défauts trouvés le 26/12/2026** (`docs/device-qa-build60.md`, §2) : les corriger dans la 60, ou les laisser | Ils sont **compilés** : après l'archive, ils ne se corrigent qu'avec une 61. Recommandé : corriger les n° 1 à 5 et le n° 11 avant. Les n° 3 (lecture par VoiceOver et TalkBack) et 11 (enregistrement d'écran pendant le choix du pays) ne sont sur aucune version en vente : la 60 les apporterait. **Laisser le n° 11 oblige à corriger, avant l'archive aussi, la phrase de confidentialité de l'app et de la page web** (« ni envoyé, ni enregistré ») |
-| **b** | **Textes Canada et Émirats** ([#457](https://github.com/aminou-laouali-kpb/kpb-education-app/pull/457), prête) : la fusionner avant `RELEASE`, ou après le préflight | Textes servis par le serveur : pas besoin d'une build. Avant `RELEASE`, un seul déploiement suffit pour tout. Entre les deux, elle casse le `requires-new` |
-| **c** | **Rappel de York** (#456, fusionnée) : déployé avec `RELEASE` | **Au plus tard le 28/01/2027 avant 8 h UTC.** Si la 60 n'est pas prête mi-janvier, le déployer sans l'attendre |
+| **a** | **Les six défauts restants** (`docs/device-qa-build60.md`, §2, n° 6 à 10 et n° 12) : les corriger dans la 60, ou les laisser. Les six autres sont corrigés (§0.2) | Ils sont **compilés** : après l'archive, ils ne se corrigent qu'avec une 61. **Le n° 12 d'abord** (enregistrements d'écran PostHog) : il concerne aussi la 59 en vente. Couper l'enregistrement dans les réglages du projet PostHog suffit, sans build. Mettre à jour la bibliothèque toucherait au natif : le contrôle « rien de natif » du §0.3 et toute la recette seraient à reprendre. Les n° 6 à 10 peuvent attendre |
+| **b** | **Trois bugs du compte, du profil et du filtre de langue** ([#458](https://github.com/aminou-laouali-kpb/kpb-education-app/pull/458), ouverte le 26/12/2026) : dans la 60, ou plus tard | **Compilés** : non fusionnés avant l'archive, ils attendent une 61. Le premier peut montrer les bourses suivies d'un compte au compte suivant, sur le même téléphone. Testés automatiquement, jamais essayés à l'écran. Conseil : dans la 60, après un essai au simulateur |
+| **c** | ~~Rappel de York (#456), textes Canada et Émirats (#457)~~ : **réglé**, en ligne depuis le 26/12/2026 | Rien à faire |
 | **d** | **Notes de version** | Texte de console, ne bloque pas l'archive : pack 60 §2 |
 | **e** | **Le concours des ambassadeurs** ouvre `referralOnboardingCode` et `referralLeaderboard` le 25/01/2027 | Les notes de revue les disent fermés. Finir la revue avant cette date, ou réécrire et recompter les notes (pack 60 §5) |
 | **f** | **Google Play** : 100 % d'emblée comme la 59, ou paliers 10 % → 50 % → 100 % | Ne bloque pas l'archive (§8) |
@@ -70,8 +70,8 @@
 
 ### 0.2 La PR de préparation de la 60 (avant de relever `RELEASE`)
 
-> **Écrite le 26/12/2026** sur la branche `claude/version-60-preparation`. À ouvrir, puis à
-> fusionner **après** les corrections du §0.1.
+> **Écrite le 26/12/2026** sur la branche `claude/version-60-preparation`. Elle porte aussi les six
+> corrections : une seule PR à fusionner.
 
 1. `pubspec.yaml` : `version: 2.3.2+60`.
 2. `scripts/preflight-ios-archive.sh` : `EXPECTED_BUILD="60"`, `EXPECTED_VERSION="2.3.2"` ;
@@ -81,6 +81,7 @@
 4. `test/release/mise_a_jour_60_checklist_test.dart` prend le relais de celui de la 59, qui ne
    garde plus que son propre document.
 5. Les trois papiers de la 59 reçoivent un bandeau « TERMINÉE », sans réécriture.
+6. Les corrections n° 1 à 5 et n° 11 de `docs/device-qa-build60.md`, avec leurs tests.
 
 ### 0.3 L'état à constater
 
@@ -130,11 +131,11 @@ git diff --quiet 8912c535 "${RELEASE:?}" -- pubspec.lock ios android assets && e
 git --no-pager log --oneline --first-parent 8912c535.."${RELEASE:?}"
 ```
 
-Attendu, treize PR au 26/12/2026 : #441, #442 (documents de la 59), #446 (suivi des demandes), #447
-(session et réseau), #448, #451, #453 (textes des pays et des bourses), #450, #454, #456 (rappels
-d'échéance), #449 (quiz), #455 (simulateur), #452 (« Mes suivis »). Puis, selon les décisions du
-§0.1 : #457 (b), #428 (g), la PR des corrections (a), et la PR de préparation de la 60 — et rien
-d'autre. Une PR de plus : la nommer ici et arbitrer avant d'archiver.
+Attendu, quatorze PR au 26/12/2026 : #441, #442 (documents de la 59), #446 (suivi des demandes),
+#447 (session et réseau), #448, #451, #453, #457 (textes des pays et des bourses), #450, #454, #456
+(rappels d'échéance), #449 (quiz), #455 (simulateur), #452 (« Mes suivis »). Puis la PR de
+préparation de la 60, qui porte aussi les six corrections. Enfin, selon les décisions du §0.1 : #458
+(b), #428 (g) — et rien d'autre. Une PR de plus : la nommer ici et arbitrer avant d'archiver.
 
 ```bash
 git diff -U0 8912c535 "${RELEASE:?}" -- pubspec.yaml | grep '^[+-]' | grep -v '^+++\|^---' | grep -v '^[+-][[:space:]]*#'
@@ -156,19 +157,20 @@ Si une commande affiche autre chose que l'attendu, **ne pas archiver** : arbitre
 
 ## 1. Serveur et administration 🔒
 
-La production sert `fa93fd35` depuis le 26/12/2026 (00 h 29 UTC). L'écart avec `main` tient en un
-fichier de service : le rappel de York (#456). Aucune migration n'est en attente.
+La production sert `7d2638be` depuis le 26/12/2026 (7 h 11 UTC). La PR de préparation ne touche ni
+le serveur, ni l'administration, ni les pages web : ce déploiement ne change rien pour les élèves. Il
+aligne le commit servi sur `RELEASE`, ce que le préflight `requires-new` exige.
 
 ```bash
 git fetch origin
 PROD=$(curl -fsS https://api.kpbeducation.cloud/api/health/version | jq -r .sha)
 echo "la production sert : $PROD"
 git --no-pager diff --stat "$PROD" origin/main -- backend admin docker-compose.yml web
+git diff --quiet "$PROD" origin/main -- backend admin docker-compose.yml web && echo "serveur identique à la production : OK"
 ```
 
-Attendu au 26/12/2026 : `backend/src/modules/notifications` (le service des rappels et ses deux
-tests, #456) et `web/public/confidentialite.html` (#455, déjà en ligne) ; plus
-`backend/src/modules/countries` si #457 est fusionnée.
+Attendu au 26/12/2026 : la ligne « OK », seule. Des fichiers s'affichent : une autre PR est entrée,
+la lire avant de déployer.
 
 ```bash
 git --no-pager diff --stat 8912c535 origin/main -- backend/prisma/migrations
@@ -178,13 +180,10 @@ Attendu : une migration, `20261222120000_case_contact_tracking` (additive, appli
 
 1. 🔒 Actions → **Deploy backend (VPS)** : `ref` = la tête de `main`, `scope` = `full`, `run_seed`
    **décoché**. Contrôle de santé vert à la fin.
-2. Si #457 est dans `RELEASE` : 🔒 Actions → **VPS ops** → `fix-country-copy`, en **simulation**
-   d'abord. Attendu : **quatre textes**, deux au Canada et deux aux Émirats, rien ailleurs. Puis la
-   même action avec `dry_run` décoché.
-3. Relever `RELEASE` et comparer avec la production (§0.3).
+2. Relever `RELEASE` et comparer avec la production (§0.3).
 
 - **Ne déployer aucun autre commit avant la fin du préflight.**
-- La 59 en vente continue de marcher avec ce serveur : #456 et #457 n'ajoutent ni route, ni clé.
+- La 59 en vente continue de marcher avec ce serveur : c'est celui qu'elle utilise déjà.
 
 ## 2. Vérifications de départ (5 min)
 
@@ -418,14 +417,15 @@ Le journal doit dire « backend is on … ✅ ». Garder l'adresse de l'exécuti
    écoutés**, **connexion Google**, **une mise à jour par-dessus la 59** (le compte et les suivis
    restent).
 4. Aucune fenêtre de drapeau à ouvrir pour la 60 : rien de nouveau n'est derrière un interrupteur.
-5. Un ✗ non résolu bloque la soumission, sauf s'il s'agit d'un défaut que le propriétaire a choisi de
-   laisser (§0.1, a). La recette ne vaut que signée en bas de la fiche.
+5. Un ✗ non résolu bloque la soumission, sauf un défaut que le propriétaire a choisi de laisser
+   (§0.1, a), et sauf Push-2 et Push-3 sur iPhone : ils ne peuvent pas réussir tant que la clé d'Apple
+   (APNs) n'est pas posée dans la console Firebase. La recette ne vaut que signée en bas de la fiche.
 
 ## 7. Consoles
 
 | Quoi | Où | Note |
 |---|---|---|
-| Data Safety (Play), App Privacy (Apple) | Pack 60 §4 | Inchangées : la nationalité et le pays choisis dans le quiz et le simulateur ne quittent pas le téléphone, sous réserve du défaut n° 11 (enregistrement d'écran) |
+| Data Safety (Play), App Privacy (Apple) | Pack 60 §4 | Inchangées : la nationalité et le pays choisis dans le quiz et le simulateur ne quittent pas le téléphone, et l'enregistrement d'écran s'arrête pendant ce choix. Les enregistrements eux-mêmes : §0.1, a (n° 12) |
 | Classification par âge | Pack 60 §4 | « Réseaux sociaux » reste à « non » tant que `community` est fermé |
 | Captures d'écran | App Store Connect, Play Console | À refaire seulement si l'une d'elles montre le quiz d'une fiche pays, le simulateur ou « Mes suivis » (pas vérifié) |
 

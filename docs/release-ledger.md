@@ -1055,10 +1055,11 @@ actives).
 
 ### Préparation de la build 60 (26/12/2026) — version posée, couplage `requires-new`
 
-**Demande du propriétaire** (26/12/2026) : essayer les nouveaux écrans au simulateur, puis écrire
-les notes et la checklist, sans aucun envoi.
+**Demandes du propriétaire** (26/12/2026), sans aucun envoi : essayer les nouveaux écrans au
+simulateur, puis écrire les notes et la checklist ; ensuite, corriger six des défauts trouvés, les
+réessayer et ouvrir la PR.
 
-**Contenu** : treize PR depuis l'archive de la 59 (`8912c535`), dont quatre changent les écrans :
+**Contenu** : quatorze PR depuis l'archive de la 59 (`8912c535`), dont quatre changent les écrans :
 - #449 : le quiz des fiches pays ne dit plus « éligible » quand le visa étudiant est refusé
   d'avance (États-Unis, Royaume-Uni, Canada, Émirats arabes unis) ;
 - #455 : même contrôle dans le simulateur d'éligibilité et son PDF ;
@@ -1066,24 +1067,26 @@ les notes et la checklist, sans aucun envoi.
 - #447 : un seul renouvellement de session quand plusieurs requêtes échouent ensemble, coupures de
   réseau à la connexion ignorées, message si la connexion Google n'aboutit pas.
 
-Les autres sont du serveur (#446, #450, #454, #456), des textes servis (#448, #451, #453) ou des
-documents (#441, #442). `ios/`, `android/`, `assets/` et `pubspec.lock` sont identiques à la 59.
+Les autres sont du serveur (#446, #450, #454, #456), des textes servis (#448, #451, #453, #457) ou des
+documents (#441, #442). La PR de préparation ajoute six corrections (essais ci-dessous). `ios/`,
+`android/`, `assets/` et `pubspec.lock` sont identiques à la 59.
 
 **Ce que l'app garde en mémoire** : la nationalité ou le pays de résidence choisi dans le quiz ou
-le simulateur reste sur le téléphone, ni enregistré, ni envoyé, ni écrit dans le PDF — sous réserve
-du défaut n° 11 : l'enregistrement d'écran PostHog, textes masqués, continue pendant ce choix. Aucune
-déclaration de confidentialité à changer.
+le simulateur reste sur le téléphone, ni enregistré, ni envoyé, ni écrit dans le PDF, et
+l'enregistrement d'écran PostHog s'arrête pendant ce choix. Aucune déclaration de confidentialité à
+changer.
 
 **Couplage backend : `requires-new`.** La production doit servir exactement `<RELEASE>`. L'app
 garde un repli : sans la clé `studentVisaRestrictions`, elle utilise les quatre listes compilées.
 Une seule migration depuis la 59 (`20261222120000_case_contact_tracking`), déjà appliquée.
 
 **Essais au simulateur** (iPhone 17e, iOS 26.5, 26/12/2026) : les nouveaux écrans font ce qu'ils
-doivent. Onze défauts relevés (dix à l'écran, un à la relecture du code), aucun corrigé à ce jour.
-Deux ne sont sur aucune version en vente et viendraient avec la 60 : le n° 3 (résultats du
-simulateur lus d'une traite par VoiceOver et TalkBack, depuis #455) et le n° 11 (l'enregistrement
-d'écran PostHog continue pendant le choix du pays). Liste et conseils :
-`docs/device-qa-build60.md`, §2. **À trancher par le propriétaire avant l'archive.**
+doivent. Douze défauts relevés. **Six corrigés** (n° 1 à 5 et 11) et réessayés au simulateur le
+même jour ; deux d'entre eux n'étaient sur aucune version en vente et seraient venus avec la 60 : le
+n° 3 (résultats du simulateur lus d'une traite par VoiceOver et TalkBack, depuis #455) et le n° 11
+(enregistrement d'écran PostHog pendant le choix du pays). **Six restent à trancher par le
+propriétaire avant l'archive** (n° 6 à 10 et 12). Le n° 12 (bibliothèque PostHog à mettre à jour)
+concerne aussi la 59 en vente. Liste et conseils : `docs/device-qa-build60.md`, §2.
 
 **Écarts relevés entre les documents et ce qui s'est passé pour la 59** : les notes de revue
 envoyées ont 3 849 caractères et un paragraphe « COURSES » (le pack 59 §3 en donne 3 947, sans ce

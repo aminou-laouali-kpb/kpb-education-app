@@ -5,6 +5,7 @@ import '../../core/utils/program_intakes.dart';
 import '../../core/controllers/app_controller.dart';
 import '../../core/models/app_models.dart';
 import '../../core/models/student_visa_restriction.dart';
+import '../../core/observability/unrecorded_screen.dart';
 import '../../core/services/remote_feature_flags.dart';
 import '../../core/ui/components/country_picker_sheet.dart';
 import '../../core/ui/kpb_components.dart';
@@ -36,8 +37,8 @@ class _EligibilityQuizScreenState extends State<EligibilityQuizScreen> {
 
   /// La nationalité et le pays de résidence choisis sur l'écran de résultat
   /// (codes ISO alpha-2). Ils ne vivent QUE dans cet écran : jamais enregistrés,
-  /// envoyés ni mesurés. La nationalité du test « Mes 10 bourses » n'est pas
-  /// reprise ici : l'élève l'a donnée pour ce seul test.
+  /// envoyés ni mesurés ([UnrecordedScreen]). La nationalité du test « Mes 10
+  /// bourses » n'est pas reprise ici : l'élève l'a donnée pour ce seul test.
   String? _nationalityCode;
   String? _residenceCode;
 
@@ -162,12 +163,10 @@ class _EligibilityQuizScreenState extends State<EligibilityQuizScreen> {
     );
   }
 
-  Widget _buildResult() {
+  Widget _buildResult(String countryId, StudentVisaCheck visa) {
     final country = _country!;
     final quiz = country.eligibilityQuiz!;
     final locale = _controller.localeCode;
-    final countryId = normalizeCountryId(widget.countryId);
-    final visa = _visaCheckFor(countryId);
 
     // KPB-62: the verdict comes from the single client-side EligibilityEngine
     // (no backend round-trip, no second scorer); the display copy comes from
@@ -239,7 +238,15 @@ class _EligibilityQuizScreenState extends State<EligibilityQuizScreen> {
       // résultat : l'écran se reconstruit alors.
       return ValueListenableBuilder<int>(
         valueListenable: RemoteFeatureFlags.instance.flagsVersion,
-        builder: (context, _, __) => _buildResult(),
+        builder: (context, _, __) {
+          final countryId = normalizeCountryId(widget.countryId);
+          final visa = _visaCheckFor(countryId);
+          final result = _buildResult(countryId, visa);
+          // Le pays de l'élève n'entre en jeu que si la destination en refuse.
+          return visa.restriction == null
+              ? result
+              : UnrecordedScreen(child: result);
+        },
       );
     }
 

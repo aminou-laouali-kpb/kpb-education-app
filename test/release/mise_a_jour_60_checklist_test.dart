@@ -168,7 +168,7 @@ void main() {
       ).firstMatch(_flat(step))!.group(1)!;
       for (final pr in [
         '#441', '#442', '#446', '#447', '#448', '#449', '#450', //
-        '#451', '#452', '#453', '#454', '#455', '#456', '#457', '#428',
+        '#451', '#452', '#453', '#454', '#455', '#456', '#457', '#458', '#428',
       ]) {
         expect(list, contains(pr), reason: '$pr absente de la liste du §0.3');
       }
@@ -413,7 +413,7 @@ void main() {
           .map((m) => m.group(1)!)
           .toSet();
       expect(actions, hasLength(greaterThanOrEqualTo(12)));
-      for (final action in {...actions, 'fix-country-copy'}) {
+      for (final action in actions) {
         expect(workflow, contains('          - $action\n'),
             reason: 'l\'action VPS « $action » n\'existe pas');
       }
@@ -425,8 +425,6 @@ void main() {
       expect(submit, contains('**relire les quatre listes de refus de visa**'));
       expect(submit, contains('**compte de démonstration**'));
       expect(submit, contains('Phased release for automatic updates'));
-      // York a une date limite : le rappel se tromperait le 28/01/2027.
-      expect(flat, contains('**Au plus tard le 28/01/2027 avant 8 h UTC.**'));
     });
 
     test('les chemins cités par les papiers de la 60 existent', () {
@@ -521,21 +519,18 @@ void main() {
       }
     });
 
-    test('la ligne de plus tient aussi dans Google Play, décompte exact', () {
-      for (final lang in ['FR', 'EN']) {
-        final base = RegExp(
-          '\\*\\*Google Play — $lang \\(500 caractères au plus\\)\\*\\*\n'
-          '```\n(.*?)\n```',
-          dotAll: true,
-        ).firstMatch(pack)!.group(1)!;
-        final row = RegExp(
-          '^\\| Google Play — $lang \\| (• .*?) \\| \\*\\*(\\d+)\\*\\* sur 500',
-          multiLine: true,
-        ).firstMatch(pack)!;
-        final total = '$base\n${row.group(1)!}'.length;
-        expect(total, lessThanOrEqualTo(_playLimit));
-        expect(int.parse(row.group(2)!), total,
-            reason: 'le total Google Play $lang est faux');
+    test('elles annoncent les corrections visibles, et elles seules', () {
+      final blocks = RegExp(r'```\n(.*?)\n```', dotAll: true)
+          .allMatches(_section(pack, '## 2. Notes de version'))
+          .map((m) => m.group(1)!)
+          .toList();
+      expect(blocks, hasLength(4));
+      for (final block in blocks) {
+        expect(block, contains('euro'));
+        // Ces deux défauts n'ont jamais été sur une version en vente.
+        for (final unseen in ['VoiceOver', 'TalkBack', 'écran', 'record']) {
+          expect(block, isNot(contains(unseen)));
+        }
       }
     });
 
@@ -597,7 +592,7 @@ void main() {
           .allMatches(defects)
           .map((m) => int.parse(m.group(1)!))
           .toList();
-      expect(numbers, List<int>.generate(11, (i) => i + 1));
+      expect(numbers, List<int>.generate(12, (i) => i + 1));
       expect(qa, contains('**iPhone SE**'));
       expect(qa, contains('360 dp'));
       expect(qa, contains('| Boutique-1 | **C\'est la build soumise**'));
