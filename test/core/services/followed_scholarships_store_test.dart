@@ -2,6 +2,8 @@
 // réseau ensuite, et une dégradation propre face à un backend sans la route
 // (404 : la section se masque, rien ne casse).
 
+import 'dart:async';
+
 import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
@@ -120,5 +122,51 @@ void main() {
     expect(store.page, isNull);
     expect(store.endpoint, FollowedEndpointState.unknown);
     expect(await cache.read('u1'), isNull);
+  });
+
+  test('réponse arrivée après la déconnexion : jetée, ni mémoire ni cache',
+      () async {
+    final late = Completer<FollowedScholarshipsPage>();
+    when(() => api.fetchFollowedScholarships(any()))
+        .thenAnswer((_) => late.future);
+    final loading = store.load(client: api, userId: 'u1', lang: 'fr');
+    await Future<void>.delayed(Duration.zero);
+
+    await store.clear();
+    late.complete(_page(['chevening']));
+    await loading;
+    await Future<void>.delayed(Duration.zero);
+
+    expect(store.page, isNull);
+    expect(store.endpoint, FollowedEndpointState.unknown);
+    expect(store.loading, isFalse);
+    expect(await cache.read('u1'), isNull);
+  });
+
+  test('compte suivant : sa propre requête, pas celle du compte parti',
+      () async {
+    final first = Completer<FollowedScholarshipsPage>();
+    final second = Completer<FollowedScholarshipsPage>();
+    final answers = [first, second];
+    when(() => api.fetchFollowedScholarships(any()))
+        .thenAnswer((_) => answers.removeAt(0).future);
+    final loadingA = store.load(client: api, userId: 'u1', lang: 'fr');
+    await Future<void>.delayed(Duration.zero);
+    await store.clear();
+
+    final loadingB = store.load(client: api, userId: 'u2', lang: 'fr');
+    await Future<void>.delayed(Duration.zero);
+    expect(answers, isEmpty, reason: 'le compte B lance sa propre requête');
+
+    // La réponse de A arrive pendant que B charge encore.
+    first.complete(_page(['chevening']));
+    await loadingA;
+    expect(store.page, isNull);
+    expect(store.loading, isTrue, reason: 'B charge toujours');
+
+    second.complete(_page(['daad']));
+    await loadingB;
+    expect(store.page?.items.single.id, 'daad');
+    expect(store.loading, isFalse);
   });
 }

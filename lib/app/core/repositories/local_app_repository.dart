@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../config/app_config.dart';
+import '../data/json_parse_utils.dart';
 import '../data/notification_opt_out.dart';
 import '../models/app_models.dart';
 import 'app_repository.dart';
@@ -208,7 +209,9 @@ class LocalAppRepository implements AppRepository {
       fieldIds: _stringList(json['fieldIds']),
       targetCountryIds: _stringList(json['targetCountryIds']),
       gradeRange: json['gradeRange'] as String?,
-      bacSeries: json['bacSeries'] as String? ?? json['gradeRange'] as String?,
+      // Repli : d'anciennes copies rangeaient la série dans la moyenne.
+      bacSeries: bacSeriesFromJson(json['bacSeries']) ??
+          bacSeriesFromJson(json['gradeRange']),
       annualTuitionBudgetEur: json['annualTuitionBudgetEur'] as int? ??
           ((json['monthlyBudgetEur'] as int?) != null
               ? (json['monthlyBudgetEur'] as int) * 12
