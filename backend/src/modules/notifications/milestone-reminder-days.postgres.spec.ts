@@ -220,6 +220,19 @@ describePostgres('Le jour de chaque rappel — intégration PostgreSQL', () => {
     },
   );
 
+  // York : 23 h 59 à Toronto. Le dernier rappel utile est celui de la veille.
+  it('bourse close à 04:59 UTC, avant le passage : J-1 la veille, rien le jour même', async () => {
+    await rolledBack(async (tx) => {
+      const id = await followScholarship(tx, 'matin', at(40, '04:59'));
+      expect(await everyMorningUntil(tx, 40)).toEqual(
+        [30, 14, 7, 3, 1].map((days) => [
+          days,
+          `deadline:scholarship:${id}:2031-04-19:${userId}:d${days}`,
+        ]),
+      );
+    });
+  });
+
   it('J-30 : le 30e jour à toute heure, rien au 31e, jamais sur une date estimée', async () => {
     await rolledBack(async (tx) => {
       const due = [

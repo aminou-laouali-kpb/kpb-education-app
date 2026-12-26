@@ -202,6 +202,9 @@ export class MilestoneReminderService {
     const dueScholarships = new Map<string, DueScholarship>();
     for (const scholarship of scholarships) {
       if (!scholarship.deadlineAt) continue;
+      // Déjà fermée à l'heure du passage : l'app ne la montre plus
+      // (`publicScholarshipWhere`), « Échéance bourse aujourd'hui » mentirait.
+      if (scholarship.deadlineAt < now) continue;
       // ── Ne jamais pousser un rappel J-30/14/7/3/1 sur une date ESTIMÉE ──
       //
       // L'importeur remplit `deadlineAt` depuis `estimatedCloseAt` quand le

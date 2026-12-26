@@ -399,6 +399,28 @@ describe('MilestoneReminderService', () => {
     expect(reminders).toHaveLength(0);
   });
 
+  // York ferme à 23 h 59 à Toronto, soit 4 h 59 UTC : trois heures avant le
+  // passage. « Échéance bourse aujourd'hui » arrivait après la clôture.
+  it('ne dit pas « aujourd’hui » d’une bourse déjà fermée à l’heure du passage', async () => {
+    const closingAt = (time: string, id: string) => ({
+      ...scholarshipDueInDays(0, [], id),
+      deadlineAt: new Date(`2026-10-20T${time}Z`),
+    });
+    const { service } = makeService({
+      saved: [savedFor('fr', 'u1', 'fermee'), savedFor('fr', 'u1', 'ouverte')],
+      scholarships: [
+        closingAt('04:59:00', 'fermee'),
+        closingAt('20:59:59', 'ouverte'),
+      ],
+    });
+    const reminders = await service.collectDueReminders(
+      new Date('2026-10-20T08:00:00.000Z'),
+    );
+    expect(reminders.map((r) => [r.scholarshipId, r.titleFr])).toEqual([
+      ['ouverte', 'Échéance bourse aujourd’hui'],
+    ]);
+  });
+
   it('queries only approved + active scholarships', async () => {
     const { service, calls } = makeService({
       saved: [savedFor('fr')],
