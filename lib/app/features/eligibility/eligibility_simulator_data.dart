@@ -1,12 +1,14 @@
 // M11 — Simulateur d'éligibilité.
 //
-// Deterministic, fully client-side engine: the student provides ~5 inputs and
-// receives a 🟢 / 🟡 / 🔴 verdict for each of the 9 MVP destinations, with
-// human-readable reasons. No backend round-trip — works offline and is cheap
-// to unit-test.
+// Deterministic, fully client-side engine: the student provides a few inputs and
+// receives a 🟢 / 🟡 / 🔴 verdict for each MVP destination, with human-readable
+// reasons — or no verdict at all when the destination refuses them the student
+// visa, or when we do not know yet. No backend round-trip — works offline and is
+// cheap to unit-test.
 
 import 'package:get/get.dart';
 import '../../core/models/app_models.dart';
+import '../../core/models/student_visa_restriction.dart';
 import 'student_visa_check.dart';
 
 /// Self-rated proficiency for a given language.
@@ -37,8 +39,9 @@ extension LangLevelLabel on LangLevel {
   }
 }
 
-/// The five inputs that drive the simulation. All are optional so the form can
-/// run with partial data (missing budget is treated as "à confirmer").
+/// The inputs that drive the simulation. All are optional so the form can run
+/// with partial data (missing budget is treated as "à confirmer", an unknown
+/// nationality as "à vérifier" — never as "fine").
 class EligibilityInput {
   const EligibilityInput({
     this.studyLevel,
@@ -46,6 +49,8 @@ class EligibilityInput {
     this.monthlyBudgetEur,
     this.frenchLevel = LangLevel.bon,
     this.englishLevel = LangLevel.moyen,
+    this.nationalityCode,
+    this.residenceCode,
   });
 
   final String? studyLevel;
@@ -54,12 +59,23 @@ class EligibilityInput {
   final LangLevel frenchLevel;
   final LangLevel englishLevel;
 
+  /// La nationalité et le pays où l'élève vit (codes ISO alpha-2), ou `null`
+  /// quand on ne sait pas. Ils servent au seul [StudentVisaCheck] et ne vivent
+  /// que dans l'écran : jamais enregistrés, envoyés ni mesurés.
+  final String? nationalityCode;
+  final String? residenceCode;
+
   /// Build sensible defaults from the user's saved profile.
+  ///
+  /// La nationalité n'en vient PAS : l'élève ne l'a donnée que pour le test « Mes
+  /// 10 bourses », et on ne la reprend pas ici.
   factory EligibilityInput.fromProfile(UserProfile profile) {
     return EligibilityInput(
       studyLevel: profile.currentLevel,
       bacSeries: profile.bacSeries,
       monthlyBudgetEur: profile.monthlyBudgetEur,
+      residenceCode:
+          StudentVisaRestriction.countryCodeOf(profile.countryOfResidence),
     );
   }
 
@@ -69,6 +85,8 @@ class EligibilityInput {
     int? monthlyBudgetEur,
     LangLevel? frenchLevel,
     LangLevel? englishLevel,
+    String? nationalityCode,
+    String? residenceCode,
     bool clearBudget = false,
     bool clearStudyLevel = false,
     bool clearBacSeries = false,
@@ -80,6 +98,8 @@ class EligibilityInput {
           clearBudget ? null : (monthlyBudgetEur ?? this.monthlyBudgetEur),
       frenchLevel: frenchLevel ?? this.frenchLevel,
       englishLevel: englishLevel ?? this.englishLevel,
+      nationalityCode: nationalityCode ?? this.nationalityCode,
+      residenceCode: residenceCode ?? this.residenceCode,
     );
   }
 }
@@ -93,6 +113,7 @@ class EligibilityRule {
   const EligibilityRule({
     required this.countryId,
     required this.nameFr,
+    required this.nameEn,
     required this.flag,
     required this.budgetComfortEur,
     required this.budgetMinimumEur,
@@ -104,6 +125,7 @@ class EligibilityRule {
 
   final String countryId;
   final String nameFr;
+  final String nameEn;
   final String flag;
 
   /// Monthly budget (EUR) for a comfortable 🟢 verdict.
@@ -121,6 +143,8 @@ class EligibilityRule {
 
   /// Canada: French OR English both fully count.
   final bool bilingualFrEn;
+
+  String nameFor(String localeCode) => localeCode == 'en' ? nameEn : nameFr;
 }
 
 /// The MVP destinations, in canonical order (Belgique ajoutée le 12/11/2026).
@@ -128,6 +152,7 @@ const kEligibilityRules = <EligibilityRule>[
   EligibilityRule(
     countryId: 'fra',
     nameFr: 'France',
+    nameEn: 'France',
     flag: '🇫🇷',
     budgetComfortEur: 900,
     budgetMinimumEur: 650,
@@ -139,6 +164,7 @@ const kEligibilityRules = <EligibilityRule>[
   EligibilityRule(
     countryId: 'deu',
     nameFr: 'Allemagne',
+    nameEn: 'Germany',
     flag: '🇩🇪',
     budgetComfortEur: 950,
     budgetMinimumEur: 700,
@@ -150,6 +176,7 @@ const kEligibilityRules = <EligibilityRule>[
   EligibilityRule(
     countryId: 'usa',
     nameFr: 'États-Unis',
+    nameEn: 'United States',
     flag: '🇺🇸',
     budgetComfortEur: 1500,
     budgetMinimumEur: 1100,
@@ -160,6 +187,7 @@ const kEligibilityRules = <EligibilityRule>[
   EligibilityRule(
     countryId: 'can',
     nameFr: 'Canada',
+    nameEn: 'Canada',
     flag: '🇨🇦',
     budgetComfortEur: 1100,
     budgetMinimumEur: 850,
@@ -172,6 +200,7 @@ const kEligibilityRules = <EligibilityRule>[
   EligibilityRule(
     countryId: 'mar',
     nameFr: 'Maroc',
+    nameEn: 'Morocco',
     flag: '🇲🇦',
     budgetComfortEur: 450,
     budgetMinimumEur: 300,
@@ -182,6 +211,7 @@ const kEligibilityRules = <EligibilityRule>[
   EligibilityRule(
     countryId: 'tur',
     nameFr: 'Turquie',
+    nameEn: 'Turkey',
     flag: '🇹🇷',
     budgetComfortEur: 600,
     budgetMinimumEur: 450,
@@ -193,6 +223,7 @@ const kEligibilityRules = <EligibilityRule>[
   EligibilityRule(
     countryId: 'are',
     nameFr: 'EAU (Dubaï)',
+    nameEn: 'UAE (Dubai)',
     flag: '🇦🇪',
     budgetComfortEur: 1300,
     budgetMinimumEur: 1000,
@@ -203,6 +234,7 @@ const kEligibilityRules = <EligibilityRule>[
   EligibilityRule(
     countryId: 'gbr',
     nameFr: 'Royaume-Uni',
+    nameEn: 'United Kingdom',
     flag: '🇬🇧',
     budgetComfortEur: 1350,
     budgetMinimumEur: 1050,
@@ -213,6 +245,7 @@ const kEligibilityRules = <EligibilityRule>[
   EligibilityRule(
     countryId: 'esp',
     nameFr: 'Espagne',
+    nameEn: 'Spain',
     flag: '🇪🇸',
     budgetComfortEur: 850,
     budgetMinimumEur: 650,
@@ -227,6 +260,7 @@ const kEligibilityRules = <EligibilityRule>[
   EligibilityRule(
     countryId: 'bel',
     nameFr: 'Belgique',
+    nameEn: 'Belgium',
     flag: '🇧🇪',
     budgetComfortEur: 1300,
     budgetMinimumEur: 1062,
@@ -240,59 +274,115 @@ const kEligibilityRules = <EligibilityRule>[
 class EligibilityResult {
   const EligibilityResult({
     required this.rule,
-    required this.verdict,
+    required this.visa,
+    required EligibilityVerdict this.verdict,
     required this.score,
     required this.reasons,
     required this.advice,
   });
 
+  /// Aucun verdict : la destination refuse le visa étudiant à cet élève, ou on
+  /// ne sait pas encore ([visa] dit lequel des deux). Ni score, ni raisons, ni
+  /// conseil : « Budget suffisant » ou « Tu peux démarrer un dossier » se
+  /// liraient comme un feu vert.
+  const EligibilityResult.withoutVerdict({
+    required this.rule,
+    required this.visa,
+  })  : verdict = null,
+        score = 0,
+        reasons = const [],
+        advice = '';
+
   final EligibilityRule rule;
-  final EligibilityVerdict verdict;
+
+  /// Où en est l'élève face au refus de visa de cette destination.
+  final StudentVisaCheck visa;
+
+  /// `null` tant que [visa] interdit de conclure : à ne compter ni afficher
+  /// nulle part comme un verdict.
+  final EligibilityVerdict? verdict;
 
   /// 0–100, for the progress bar / sorting.
   final int score;
   final List<String> reasons;
   final String advice;
 
-  String get verdictLabel {
-    switch (verdict) {
-      case EligibilityVerdict.eligible:
-        return 'eligibility_summary_eligible'.tr;
-      case EligibilityVerdict.eligibleWithConditions:
-        return 'eligibility_verdict_conditions'.tr;
-      case EligibilityVerdict.notEligible:
-        return 'eligibility_verdict_not_eligible'.tr;
-    }
-  }
+  bool get visaRefused => visa.status == StudentVisaStatus.refused;
 
-  String get verdictEmoji {
-    switch (verdict) {
-      case EligibilityVerdict.eligible:
-        return '🟢';
-      case EligibilityVerdict.eligibleWithConditions:
-        return '🟡';
-      case EligibilityVerdict.notEligible:
-        return '🔴';
-    }
-  }
+  /// Ce que la destination regarde et qu'on ne connaît pas encore, ou `null`.
+  VisaRestrictionBasis? get missing =>
+      visa.status == StudentVisaStatus.unknown ? visa.restriction?.basis : null;
+
+  /// Le statut affiché dans la liste et le PDF : le verdict, ou ce qui le
+  /// remplace.
+  String get statusLabel => switch (verdict) {
+        EligibilityVerdict.eligible => 'eligibility_summary_eligible',
+        EligibilityVerdict.eligibleWithConditions =>
+          'eligibility_verdict_conditions',
+        EligibilityVerdict.notEligible => 'eligibility_verdict_not_eligible',
+        null => switch (missing) {
+            VisaRestrictionBasis.nationality =>
+              'eligibility_visa_check_nationality',
+            VisaRestrictionBasis.residence =>
+              'eligibility_visa_check_residence',
+            null => 'eligibility_visa_refused',
+          },
+      }
+          .tr;
+
+  String get statusEmoji => switch (verdict) {
+        EligibilityVerdict.eligible => '🟢',
+        EligibilityVerdict.eligibleWithConditions => '🟡',
+        EligibilityVerdict.notEligible => '🔴',
+        null => visaRefused ? '⛔' : '❔',
+      };
 }
 
 /// Pure scoring engine. No I/O, no Flutter — trivially unit-testable.
 class EligibilityEngine {
   const EligibilityEngine();
 
-  List<EligibilityResult> evaluate(EligibilityInput input) {
-    final results =
-        kEligibilityRules.map((rule) => _evaluateCountry(rule, input)).toList()
-          // Best matches first.
-          ..sort((a, b) => b.score.compareTo(a.score));
-    return results;
+  /// Un résultat par destination.
+  ///
+  /// [visaRestrictions] est obligatoire : sans lui, le moteur ne pèserait que le
+  /// niveau, le budget et les langues, et dirait « éligible » à un élève dont la
+  /// demande est refusée d'avance.
+  List<EligibilityResult> evaluate(
+    EligibilityInput input, {
+    required StudentVisaRestrictions visaRestrictions,
+  }) =>
+      [
+        for (final rule in kEligibilityRules)
+          _evaluateCountry(
+            rule,
+            input,
+            StudentVisaCheck.of(
+              restriction: visaRestrictions.forDestination(rule.countryId),
+              nationalityCode: input.nationalityCode,
+              residenceCode: input.residenceCode,
+            ),
+          ),
+      ]..sort(_byInterest);
+
+  /// Best matches first, then the destinations to check, the refused ones last.
+  static int _byInterest(EligibilityResult a, EligibilityResult b) {
+    int rank(EligibilityResult r) => r.verdict != null
+        ? 0
+        : r.visaRefused
+            ? 2
+            : 1;
+    final byRank = rank(a).compareTo(rank(b));
+    return byRank != 0 ? byRank : b.score.compareTo(a.score);
   }
 
   EligibilityResult _evaluateCountry(
     EligibilityRule rule,
     EligibilityInput input,
+    StudentVisaCheck visa,
   ) {
+    if (!visa.allowsVerdict) {
+      return EligibilityResult.withoutVerdict(rule: rule, visa: visa);
+    }
     final reasons = <String>[];
 
     // ── Budget (weight 2, points 0–2) ──────────────────────────────
@@ -342,6 +432,7 @@ class EligibilityEngine {
 
     return EligibilityResult(
       rule: rule,
+      visa: visa,
       verdict: verdict,
       score: score,
       reasons: reasons,

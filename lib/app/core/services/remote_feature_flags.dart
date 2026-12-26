@@ -368,8 +368,8 @@ class RemoteFeatureFlags {
   /// pas (plus ancien, ou charge incomplète).
   EefCatalogAttribution? get catalogAttribution => _catalogAttribution;
 
-  /// Les refus de visa étudiant par destination : l'avis des fiches États-Unis
-  /// et le quiz d'éligibilité d'une fiche pays.
+  /// Les refus de visa étudiant par destination : l'avis des fiches États-Unis,
+  /// le quiz d'éligibilité d'une fiche pays et le simulateur d'éligibilité.
   /// [StudentVisaRestrictions.fallback] — les listes vérifiées embarquées — tant
   /// que le serveur n'a pas répondu, ou s'il ne sert pas la clé.
   StudentVisaRestrictions get studentVisaRestrictions =>

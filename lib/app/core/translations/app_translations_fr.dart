@@ -879,7 +879,7 @@ const Map<String, String> appTranslationsFr = {
           '• Facultative : sans elle, le test ne calcule pas de résultat, et le reste de l\'app reste utilisable\n'
           '• Usage : uniquement vérifier les conditions de nationalité des bourses. Elle n\'est transmise à aucune école, à aucun organisme de bourse ni à notre équipe commerciale, et ne part ni dans l\'analytique ni dans les notifications\n'
           // Build 60 — validé par le propriétaire le 25/12/2026.
-          '• Quiz d\'éligibilité d\'une fiche pays : la nationalité ou le pays de résidence que vous y choisissez sert seulement à afficher votre résultat. Ce choix reste sur votre téléphone : il n\'est ni envoyé, ni enregistré\n'
+          '• Quiz d\'éligibilité d\'une fiche pays et simulateur d\'éligibilité : la nationalité ou le pays de résidence que vous y choisissez sert seulement à afficher votre résultat. Ce choix reste sur votre téléphone : il n\'est ni envoyé, ni enregistré. Le PDF du simulateur, que vous partagez vous-même, n\'écrit ni l\'un ni l\'autre, mais il indique les destinations qui vous refusent le visa étudiant\n'
           '• Conservation : sur votre profil tant que votre compte existe ; elle est supprimée avec votre compte\n'
           // Correctifs 57, 19/10/2026 — à relire par le propriétaire.
           '• Retrait : vous pouvez retirer votre consentement à tout moment avec le bouton « Effacer ma nationalité » de l\'espace « Mes 10 bourses » : votre nationalité est effacée de votre profil, ainsi que les résultats du test calculés avec elle. Vous pouvez aussi écrire à privacy@kpbeducation.com',
@@ -1462,6 +1462,14 @@ const Map<String, String> appTranslationsFr = {
   'roadmap_book_expert': 'Réserver un expert',
   'eligibility_export_pdf': 'Exporter / partager en PDF',
   'eligibility_your_info': 'Tes informations',
+  'eligibility_nationality': 'Nationalité',
+  'eligibility_nationality_help':
+      'Celle du passeport que tu donneras pour ta demande. Ton choix reste sur ton téléphone.',
+  'eligibility_residence': 'Pays de résidence',
+  'eligibility_residence_help':
+      'Le pays où tu vis aujourd\'hui. Ton choix reste sur ton téléphone.',
+  'eligibility_residence_from_profile':
+      'Repris de ton profil. Tu peux le corriger ici, ton profil ne changera pas.',
   'eligibility_current_study_level': 'Niveau d\'études actuel',
   'eligibility_bac_series': 'Série du bac',
   'eligibility_monthly_budget_eur': 'Budget mensuel (EUR)',
@@ -1488,6 +1496,36 @@ const Map<String, String> appTranslationsFr = {
   'lang_level_fluent': 'Courant',
   'eligibility_verdict_conditions': 'Éligible sous conditions',
   'eligibility_verdict_not_eligible': 'Non éligible pour l\'instant',
+  // Simulateur : la destination refuse le visa étudiant à cet élève, ou on ne
+  // connaît pas son pays. @destinations est une liste de noms SANS article : elle
+  // est toujours après deux points. Les phrases `eligibility_pdf_visa_*` ne
+  // nomment JAMAIS le pays de l'élève : il partage ce document.
+  'eligibility_visa_refused': 'Visa étudiant refusé',
+  'eligibility_visa_check_nationality': 'Nationalité à vérifier',
+  'eligibility_visa_check_residence': 'Pays de résidence à vérifier',
+  'eligibility_visa_refused_summary':
+      'Visa étudiant refusé (@count) : @destinations',
+  'eligibility_visa_prompt_nationality':
+      'Sans elle, pas de verdict pour : @destinations. Le visa étudiant y est refusé à certaines nationalités, même avec un bon dossier.',
+  'eligibility_visa_prompt_residence':
+      'Sans lui, pas de verdict pour : @destinations. Le visa étudiant y est refusé aux personnes qui vivent dans certains pays, même avec un bon dossier.',
+  'eligibility_visa_clear_nationality':
+      'Visa étudiant : ta nationalité n\'est pas dans notre liste des refus pour cette destination. Cette liste peut être incomplète ou changer.',
+  'eligibility_visa_clear_residence':
+      'Visa étudiant : ton pays de résidence n\'est pas dans notre liste des refus pour cette destination. Cette liste peut être incomplète ou changer.',
+  'eligibility_visa_whatsapp_prefill':
+      'Bonjour KPB Education, j\'ai fait le simulateur d\'éligibilité (@destination) et j\'aimerais parler de ma demande de visa étudiant.',
+  'eligibility_pdf_visa_privacy':
+      'Ta nationalité et ton pays de résidence servent à vérifier les refus de visa étudiant, mais ne sont pas écrits dans ce document.',
+  'eligibility_pdf_visa_refused_nationality':
+      'En ce moment, cette destination ne délivre pas de visa étudiant aux personnes de ta nationalité, même si ton dossier est bon.',
+  'eligibility_pdf_visa_refused_residence':
+      'En ce moment, cette destination n\'approuve aucune demande de visa ou de permis d\'études venant de ton pays de résidence, même si ton dossier est bon.',
+  'eligibility_pdf_visa_unknown_nationality':
+      'Pas de verdict sans ta nationalité : cette destination refuse le visa étudiant à certaines nationalités.',
+  'eligibility_pdf_visa_unknown_residence':
+      'Pas de verdict sans ton pays de résidence : cette destination refuse le visa étudiant aux personnes qui vivent dans certains pays.',
+  'eligibility_pdf_advisor': 'Parler à un conseiller KPB sur WhatsApp',
   'case_whatsapp_advisor_prefill_provisional':
       'Bonjour, je reviens vers toi au sujet de ma demande « @title » (référence en cours d\'enregistrement).',
   'case_whatsapp_advisor_prefill':
@@ -2693,7 +2731,7 @@ const Map<String, String> appTranslationsFr = {
   'eligibility_simulator_title': 'Simulateur d\'éligibilité',
   'eligibility_hook': 'En 1 minute, vérifie les critères de base',
   'eligibility_intro':
-      'Réponds à 5 questions et obtiens un verdict 🟢 🟡 🔴 pour chacune des 9 destinations KPB, puis exporte ton bilan en PDF.',
+      'Réponds à quelques questions et compare ton profil à @count destinations KPB : 🟢 🟡 🔴, ou ⛔ si le visa étudiant t\'est refusé d\'avance. Exporte ensuite ton bilan en PDF.',
   'offline_cache_notice': 'Mode hors ligne. Affichage des données en cache.',
   'next_step': 'Prochaine étape',
   'deadlines_title': 'Mes échéances',
@@ -4105,11 +4143,20 @@ const Map<String, String> appTranslationsFr = {
       'Vérifie ta situation sur travel.state.gov, ou écris-nous sur WhatsApp pour en parler.',
   'us_visa_whatsapp_prefill':
       'Bonjour KPB Education, je regarde les études aux États-Unis et j\'aimerais savoir si la suspension des visas étudiants me concerne.',
-  // Communs à l'avis ci-dessus et au quiz d'éligibilité d'une fiche pays.
+  // Communs à l'avis ci-dessus, au quiz d'éligibilité d'une fiche pays et au
+  // simulateur d'éligibilité.
   'student_visa_verified': 'Liste vérifiée le @date.',
+  'student_visa_listed_nationality':
+      'En ce moment, cette destination ne délivre pas de visa étudiant aux personnes de ces nationalités : @countries.',
+  // Longue liste (38 pays aux États-Unis) : le nombre, pas les noms.
+  'student_visa_listed_nationality_many':
+      'En ce moment, cette destination a une liste de @count nationalités à qui elle ne délivre pas de visa étudiant.',
+  'student_visa_listed_residence':
+      'En ce moment, cette destination n\'approuve aucune demande de visa ou de permis d\'études venant de ces pays : @countries.',
   'student_visa_official_cta': 'Voir la page officielle',
   'student_visa_whatsapp_cta': 'En parler sur WhatsApp',
   // ── Quiz d'une fiche pays : le visa étudiant est-il refusé d'avance ? ──────
+  // Le simulateur d'éligibilité reprend ces phrases (`StudentVisaTexts`).
   // Deux familles, selon ce que la destination regarde : `_nationality` (le
   // passeport) et `_residence` (le pays où l'on vit). @country est un nom SANS
   // article : il est toujours entre parenthèses ou après deux points.
@@ -4123,13 +4170,11 @@ const Map<String, String> appTranslationsFr = {
       'La fin de la mesure était annoncée pour le @date. Vérifie sur la page officielle si elle est bien levée.',
   'quiz_visa_unknown_title_nationality': 'Vérifie d\'abord ta nationalité',
   'quiz_visa_unknown_title_residence': 'Vérifie d\'abord ton pays de résidence',
-  'quiz_visa_unknown_body_nationality':
-      'Ce quiz ne connaît pas ta nationalité, et elle peut tout changer. En ce moment, cette destination ne délivre pas de visa étudiant aux personnes de ces nationalités : @countries.',
-  // Longue liste (38 pays aux États-Unis) : le nombre, pas les noms.
-  'quiz_visa_unknown_body_nationality_many':
-      'Ce quiz ne connaît pas ta nationalité, et elle peut tout changer. En ce moment, cette destination a une liste de @count nationalités à qui elle ne délivre pas de visa étudiant.',
-  'quiz_visa_unknown_body_residence':
-      'Ce quiz ne sait pas dans quel pays tu vis, et cela peut tout changer. En ce moment, cette destination n\'approuve aucune demande de visa ou de permis d\'études venant de ces pays : @countries.',
+  // Suivies, dans le même paragraphe, de `student_visa_listed_*`.
+  'quiz_visa_unknown_lead_nationality':
+      'Ce quiz ne connaît pas ta nationalité, et elle peut tout changer.',
+  'quiz_visa_unknown_lead_residence':
+      'Ce quiz ne sait pas dans quel pays tu vis, et cela peut tout changer.',
   'quiz_visa_residence_listed':
       'Ton pays de résidence (@country) est dans cette liste.',
   'quiz_visa_unknown_ask_nationality':

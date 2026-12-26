@@ -807,7 +807,7 @@ const Map<String, String> appTranslationsEn = {
           '• Optional: without it, the test does not compute a result, and the rest of the app remains usable\n'
           '• Use: only to check the nationality conditions of scholarships. It is not sent to any school, any scholarship body or our sales team, and goes neither into analytics nor into notifications\n'
           // Build 60 — validé par le propriétaire le 25/12/2026.
-          '• Eligibility quiz of a country page: the nationality or country of residence you choose there is used only to show your result. That choice stays on your phone: it is neither sent nor saved\n'
+          '• Eligibility quiz of a country page and eligibility simulator: the nationality or country of residence you choose there is used only to show your result. That choice stays on your phone: it is neither sent nor saved. The simulator\'s PDF, which you share yourself, writes neither of them, but it shows the destinations that refuse you the student visa\n'
           '• Retention: on your profile while your account exists; it is deleted with your account\n'
           // Correctifs 57, 19/10/2026 — à relire par le propriétaire.
           '• Withdrawal: you can withdraw your consent at any time with the "Erase my nationality" button in the "My 10 scholarships" space: your nationality is erased from your profile, together with the test results computed with it. You can also write to privacy@kpbeducation.com',
@@ -1337,8 +1337,17 @@ const Map<String, String> appTranslationsEn = {
   'roadmap_book_expert': 'Book an expert',
   'eligibility_export_pdf': 'Export / share as PDF',
   'eligibility_your_info': 'Your information',
+  'eligibility_nationality': 'Nationality',
+  'eligibility_nationality_help':
+      'The one on the passport you will apply with. Your choice stays on your phone.',
+  'eligibility_residence': 'Country of residence',
+  'eligibility_residence_help':
+      'The country you live in today. Your choice stays on your phone.',
+  'eligibility_residence_from_profile':
+      'Taken from your profile. You can correct it here, your profile will not change.',
   'eligibility_current_study_level': 'Current study level',
-  'eligibility_bac_series': 'Baccalauréat track',
+  // Court : « Baccalauréat track » était coupé (360 pt, texte ×1,5).
+  'eligibility_bac_series': 'Bac track',
   'eligibility_monthly_budget_eur': 'Monthly budget (EUR)',
   'eligibility_budget_hint': 'e.g. 900',
   'eligibility_french_level': 'French level',
@@ -1364,6 +1373,35 @@ const Map<String, String> appTranslationsEn = {
   'lang_level_fluent': 'Fluent',
   'eligibility_verdict_conditions': 'Eligible with conditions',
   'eligibility_verdict_not_eligible': 'Not eligible for now',
+  // Simulator: the destination refuses this student the student visa, or we do
+  // not know their country. The `eligibility_pdf_visa_*` lines NEVER name the
+  // student's country: they share that document.
+  'eligibility_visa_refused': 'Student visa refused',
+  'eligibility_visa_check_nationality': 'Nationality to check',
+  'eligibility_visa_check_residence': 'Country of residence to check',
+  'eligibility_visa_refused_summary':
+      'Student visa refused (@count): @destinations',
+  'eligibility_visa_prompt_nationality':
+      'Without it, no verdict for: @destinations. Some nationalities are refused the student visa there, even with a strong application.',
+  'eligibility_visa_prompt_residence':
+      'Without it, no verdict for: @destinations. People living in some countries are refused the student visa there, even with a strong application.',
+  'eligibility_visa_clear_nationality':
+      'Student visa: your nationality is not on our list of refusals for this destination. That list may be incomplete or change.',
+  'eligibility_visa_clear_residence':
+      'Student visa: your country of residence is not on our list of refusals for this destination. That list may be incomplete or change.',
+  'eligibility_visa_whatsapp_prefill':
+      'Hello KPB Education, I used the eligibility simulator (@destination) and I\'d like to talk about my student visa application.',
+  'eligibility_pdf_visa_privacy':
+      'Your nationality and country of residence are used to check student visa refusals, but are not written in this document.',
+  'eligibility_pdf_visa_refused_nationality':
+      'At the moment, this destination does not issue student visas to people of your nationality, even if your application is strong.',
+  'eligibility_pdf_visa_refused_residence':
+      'At the moment, this destination is not approving any visa or study permit application from your country of residence, even if your application is strong.',
+  'eligibility_pdf_visa_unknown_nationality':
+      'No verdict without your nationality: this destination refuses the student visa to some nationalities.',
+  'eligibility_pdf_visa_unknown_residence':
+      'No verdict without your country of residence: this destination refuses the student visa to people living in some countries.',
+  'eligibility_pdf_advisor': 'Talk to a KPB advisor on WhatsApp',
   'case_whatsapp_advisor_prefill_provisional':
       'Hello, I\'m getting back to you about my request « @title » (reference being registered).',
   'case_whatsapp_advisor_prefill':
@@ -2471,7 +2509,7 @@ const Map<String, String> appTranslationsEn = {
   'eligibility_simulator_title': 'Eligibility simulator',
   'eligibility_hook': 'In 1 minute, check the basic criteria',
   'eligibility_intro':
-      'Answer 5 questions and get a 🟢 🟡 🔴 verdict for each of the 9 KPB destinations, then export your report as a PDF.',
+      'Answer a few questions and compare your profile with @count KPB destinations: 🟢 🟡 🔴, or ⛔ if your student visa would be refused from the start. Then export your report as a PDF.',
   'offline_cache_notice': 'Offline mode. Showing cached data.',
   'next_step': 'Next step',
   'deadlines_title': 'My deadlines',
@@ -3827,9 +3865,17 @@ const Map<String, String> appTranslationsEn = {
       'Hello KPB Education, I\'m looking at studying in the United States and I\'d like to know if the student visa suspension affects me.',
   // Shared by the notice above and the eligibility quiz of a country page.
   'student_visa_verified': 'List checked on @date.',
+  'student_visa_listed_nationality':
+      'At the moment, this destination does not issue student visas to people of these nationalities: @countries.',
+  // Long list (38 countries for the United States): the number, not the names.
+  'student_visa_listed_nationality_many':
+      'At the moment, this destination has a list of @count nationalities it does not issue student visas to.',
+  'student_visa_listed_residence':
+      'At the moment, this destination is not approving any visa or study permit application from these countries: @countries.',
   'student_visa_official_cta': 'See the official page',
   'student_visa_whatsapp_cta': 'Talk about it on WhatsApp',
   // ── Country page quiz: is the student visa refused from the start? ───────
+  // The eligibility simulator reuses these sentences (`StudentVisaTexts`).
   'quiz_visa_refused_title': '@destination: student visa refused',
   'quiz_visa_refused_body_nationality':
       'At the moment, this destination does not issue student visas to people of your nationality (@country), even if your application is strong.',
@@ -3840,13 +3886,11 @@ const Map<String, String> appTranslationsEn = {
       'The measure was announced to end on @date. Check on the official page whether it has really been lifted.',
   'quiz_visa_unknown_title_nationality': 'Check your nationality first',
   'quiz_visa_unknown_title_residence': 'Check your country of residence first',
-  'quiz_visa_unknown_body_nationality':
-      'This quiz does not know your nationality, and it can change everything. At the moment, this destination does not issue student visas to people of these nationalities: @countries.',
-  // Long list (38 countries for the United States): the number, not the names.
-  'quiz_visa_unknown_body_nationality_many':
-      'This quiz does not know your nationality, and it can change everything. At the moment, this destination has a list of @count nationalities it does not issue student visas to.',
-  'quiz_visa_unknown_body_residence':
-      'This quiz does not know which country you live in, and it can change everything. At the moment, this destination is not approving any visa or study permit application from these countries: @countries.',
+  // Followed, in the same paragraph, by `student_visa_listed_*`.
+  'quiz_visa_unknown_lead_nationality':
+      'This quiz does not know your nationality, and it can change everything.',
+  'quiz_visa_unknown_lead_residence':
+      'This quiz does not know which country you live in, and it can change everything.',
   'quiz_visa_residence_listed':
       'Your country of residence (@country) is on this list.',
   'quiz_visa_unknown_ask_nationality':
