@@ -3,10 +3,10 @@
 > **Pour qui.** Le propriétaire, ou un testeur désigné, avec la **build soumise** `2.3.2 (60)`
 > installée depuis TestFlight et Play Internal, **en release**, contre la production.
 >
-> **Ce qu'il y a dedans.** §1 : ce qui a déjà été vu au simulateur. §2 : les douze défauts trouvés,
-> six corrigés et six à trancher avant l'archive. §3 : les nouveautés à vérifier sur un vrai
-> téléphone. §4 : ce qui marchait dans la 59 et doit encore marcher. §5 : les contrôles des
-> boutiques.
+> **Ce qu'il y a dedans.** §1 : ce qui a déjà été vu au simulateur. §2 : les dix-sept défauts
+> trouvés et ce qu'ils sont devenus ; **un seul reste à trancher avant l'archive, le n° 17**. §3 :
+> les nouveautés à vérifier sur un vrai téléphone. §4 : ce qui marchait dans la 59 et doit encore
+> marcher. §5 : les contrôles des boutiques.
 >
 > **Appareils.** Un **iPhone SE** et un **Android d'entrée de gamme en 360 dp** (360 × 640, 2 Go).
 > Une vraie 3G (réglage « 3G seulement », ou *Network Link Conditioner* sur « 3G »), le vrai mode
@@ -18,13 +18,13 @@
 > Cocher ☐ → ☑, ou ✗ avec ce qu'on a vu. Un « attendu » qui se révèle faux se corrige ici : on ne
 > plie pas la recette à la build.
 
-## 1. Vu au simulateur le 26/12/2026
+## 1. Vu au simulateur les 26 et 27/12/2026
 
 iPhone 17e simulé, iOS 26.5, construit en mode développement, contre un serveur local réglé comme la
 production (mêmes drapeaux, mêmes quatre listes de visa). **Ce n'est pas la build des boutiques, et
 ce n'est pas une preuve sur téléphone.**
 
-### Premier passage : le code de `main`
+### Premier passage, le 26/12 : le code de `main`
 
 | Quoi | Résultat |
 |---|---|
@@ -36,7 +36,7 @@ ce n'est pas une preuve sur téléphone.**
 | **Installation neuve** | Visite guidée, « Explorer sans compte », connexion par code reçu par e-mail, déconnexion |
 | **Autres écrans** | Accueil, Dossiers, Outils KPB, Cours, « Études en France » |
 
-### Second passage : les six corrections du §2
+### Second passage, le 26/12 : les corrections n° 1 à 5 et n° 11
 
 | Défaut | Vu |
 |---|---|
@@ -46,10 +46,28 @@ ce n'est pas une preuve sur téléphone.**
 | n° 5 | « Suivre » et « Suivie » : un interrupteur actif, éteint ou allumé |
 | n° 11 | L'app envoyait ses enregistrements à un faux serveur PostHog, sur le Mac. Ailleurs dans l'app, images et appuis arrivent. Dans le simulateur et sur le résultat du quiz du Royaume-Uni : rien, même quand PostHog se relance tout seul parce que ses réglages arrivent tard. L'enregistrement reprend en sortant. Pour un élève qui a refusé la mesure, rien n'est parti, ni pendant ni après |
 
-## 2. Défauts trouvés : six corrigés, six à trancher AVANT l'archive
+### Troisième passage, le 27/12 : la PR #458 et les défauts n° 6 à 10
+
+Même simulateur, avec une copie locale du catalogue public et deux comptes de test sur le même
+téléphone.
+
+| Défaut | Vu |
+|---|---|
+| n° 6 | « etats unis » trouve la fiche USA |
+| n° 7 | Déconnexion ralentie à six secondes : « Déconnexion… » jusqu'à l'écran d'entrée, depuis une app relancée comme juste après une connexion. Ce second cas montrait un accueil vidé : trouvé pendant cet essai, corrigé, revu |
+| n° 8 et 9 | Réseau coupé sur une page jamais ouverte en ligne : « 7 éléments sauvegardés », cinq bourses avec leurs dates, « Hors ligne — données gardées sur ton téléphone » et « Sans réseau, 2 bourses suivies ne peuvent pas s'afficher. ». Réseau revenu : les sept, la date limite la plus proche en tête, les bourses clôturées à la fin |
+| n° 10 | « 1er févr. », « Clôture estimée : janv. 2027 », et « RD Congo » dans le refus des Émirats. Le nouveau titre de la demande de notifications n'a été vérifié que par un test automatique |
+| n° 13 | « Mes suivis » du premier compte ouvert, réponse du serveur retenue, déconnexion, connexion du second compte : il ne voit que sa bourse. La réponse du premier, arrivée ensuite, n'y change rien |
+| n° 14 | Un profil déjà abîmé (« 12 - 14/20 » à la place de la série du bac) : le CV en PDF n'imprime plus de série, et la valeur fausse a disparu de la base à la modification suivante du profil |
+| n° 15 | Filtre « Allemand » : sept formations, toutes en Allemagne. Filtre « Espagnol » : aucune, comme dans le catalogue |
+| n° 16 | Bilan en PDF d'une élève en Bachelor 3 dont le profil porte la série S1 : plus de ligne « Série du bac » ; toujours ni nationalité ni pays de résidence |
+
+## 2. Défauts trouvés : un seul à trancher AVANT l'archive, le n° 17
 
 Tous sont **compilés** : après l'archive, il faut une 61. Les n° 1 à 10 ont été vus à l'écran ; le
-n° 11 vient de la relecture du code ; le n° 12 est apparu en vérifiant la correction du n° 11.
+n° 11 vient de la relecture du code ; le n° 12 est apparu en vérifiant la correction du n° 11. Les
+n° 13 à 15 sont ceux de la PR #458, le n° 16 vient de la relecture du bilan en PDF, et le n° 17 est
+apparu pendant l'essai du 27/12/2026.
 
 | N° | Défaut | Dans la 59 en vente ? | État |
 |---|---|---|---|
@@ -58,13 +76,18 @@ n° 11 vient de la relecture du code ; le n° 12 est apparu en vérifiant la cor
 | 3 | **VoiceOver et TalkBack lisaient tous les résultats du simulateur d'une traite** : un seul arrêt de 3 012 caractères. Venait de #455 | **Non** : serait venu avec la 60 | **Corrigé** : un arrêt par destination, sans le score lu comme un nombre |
 | 4 | **« Évaluer » semblait ne rien faire** : les résultats s'affichaient plus bas, hors de l'écran | Oui | **Corrigé** : l'écran va jusqu'aux résultats |
 | 5 | **Le bouton « Suivre » était annoncé comme désactivé** par les lecteurs d'écran | Oui | **Corrigé** |
-| 6 | La recherche trouve « USA », pas « États-Unis » | Oui | À décider |
-| 7 | À la déconnexion, le formulaire « Créons ton profil » apparaît environ une seconde | Pas vérifié | À décider |
-| 8 | Hors ligne, « Mes suivis » annonce 8 éléments et en montre 6, sans dates ni explication | Oui | À décider |
-| 9 | Le tri « Date limite » place les bourses clôturées en premier | Oui | À décider |
-| 10 | Petits textes : « RD Congo » et « République démocratique du Congo » selon l'écran ; « 1 févr. » au lieu de « 1er févr. » ; « Clôture estimée janv. 2027 » sans deux-points ; « On te prévient dès qu'elle ouvre » pour une bourse déjà ouverte | Oui, sauf la clôture estimée (nouvelle) | À décider |
+| 6 | La recherche trouve « USA », pas « États-Unis » | Oui | **Corrigé** : un pays se trouve aussi par son nom usuel, avec ou sans accents ; le titre affiché reste « USA » |
+| 7 | À la déconnexion, le formulaire « Créons ton profil » apparaît environ une seconde. Juste après une connexion, c'est l'accueil, vidé de son profil, qui restait à l'écran | Oui, d'après le code | **Corrigé** : « Déconnexion… » jusqu'à la fermeture de la session |
+| 8 | Hors ligne, « Mes suivis » annonce 8 éléments et en montre 6, sans dates ni explication | Oui | **Corrigé** : les dates s'affichent, et l'app dit combien de bourses manquent |
+| 9 | Le tri « Date limite » place les bourses clôturées en premier | Oui | **Corrigé** : elles sont à la fin |
+| 10 | Petits textes : « RD Congo » et « République démocratique du Congo » selon l'écran ; « 1 févr. » au lieu de « 1er févr. » ; « Clôture estimée janv. 2027 » sans deux-points ; « On te prévient dès qu'elle ouvre » pour une bourse déjà ouverte | Oui, sauf la clôture estimée (nouvelle) | **Corrigé** : « RD Congo » partout, « 1er févr. », « Clôture estimée : janv. 2027 », « On te prévient au bon moment » |
 | 11 | **L'enregistrement d'écran PostHog continuait pendant le choix du pays** : textes masqués, mais endroit des appuis et couleurs visibles. On pouvait parfois en déduire la nationalité choisie, ou le refus. Or l'app, la page web et les notes pour Apple disent ce choix « ni envoyé, ni enregistré » | **Non** : serait venu avec la 60 | **Corrigé** (`lib/app/core/observability/unrecorded_screen.dart`) : l'enregistrement s'arrête dans tout le simulateur, et sur le résultat du quiz des quatre destinations concernées. Si PostHog se relance de lui-même, l'app le recoupe en un dixième de seconde. Reste sur iPhone : trois appuis très rapides au même endroit envoient leur position, comme partout dans l'app |
-| 12 | **Bibliothèque PostHog à mettre à jour** : l'app a la 5.32.0, et la 5.36.4 corrige le placement des masques dans les enregistrements d'écran. Vu au simulateur, pas vérifié sur un vrai téléphone | **Oui** : même bibliothèque, mêmes réglages | **À décider, en premier.** Sans build : couper l'enregistrement dans les réglages du projet PostHog, ce qui vaut pour toutes les versions. Avec une build : mettre à jour la bibliothèque, un changement natif à réessayer en entier |
+| 12 | **Bibliothèque PostHog à mettre à jour** : l'app a la 5.32.0, et la 5.36.4 corrige le placement des masques dans les enregistrements d'écran. Vu au simulateur, pas vérifié sur un vrai téléphone | **Oui** : même bibliothèque, mêmes réglages | **Réglé sans build le 26/12/2026** : l'enregistrement d'écran est coupé dans les réglages du projet PostHog, ce qui vaut pour toutes les versions. Ne pas le rallumer avant que l'app installée chez les élèves ait la 5.36.4 |
+| 13 | **« Mes suivis » pouvait montrer à un compte les bourses du compte précédent**, sur le même téléphone, quand la réponse du serveur arrivait après la déconnexion (#458) | Oui | **Corrigé** : une réponse d'une session terminée est jetée |
+| 14 | **La tranche de notes prenait la place de la série du bac** dans le profil, puis dans le CV (#458) | Oui | **Corrigé** : ce qui n'est pas une série est ignoré, et s'efface du serveur à la modification suivante du profil |
+| 15 | **Filtre de langue trop large** : « Anglais » gardait des formations en français, « Espagnol » en gardait en chinois (#458) | Oui | **Corrigé** |
+| 16 | **Le bilan en PDF du simulateur imprimait la série du bac** d'un élève déjà en études supérieures, alors que la question ne lui est pas posée | Oui, d'après le code | **Corrigé** |
+| 17 | **Menu des outils : l'accord donné à KPB Intelligence se perd.** L'élève touche CV, Lettre de motivation, Simulateur d'entretien ou Relecture IA, puis « J'active KPB Intelligence » : il revient à l'accueil, l'outil ne s'ouvre pas, rien n'est enregistré, et la demande revient à chaque essai. Celui qui a déjà donné son accord ailleurs (bulle KPB Intelligence, dossier, « Études en France ») n'est pas concerné | **Oui** : même code | **À décider, avant l'archive.** Correction courte, dans l'app seulement. Conseil : dans la 60, car les notes de revue envoient la personne d'Apple vers ces outils |
 
 ## 3. Nouveautés de la 60 — à vérifier sur téléphone
 
@@ -78,11 +101,16 @@ n° 11 vient de la relecture du code ; le n° 12 est apparu en vérifiant la cor
 | Nouveau-6 | **Simulateur** : « Évaluer » sans nationalité, puis avec | Les résultats arrivent à l'écran. Sans : « Nationalité à vérifier » pour les destinations concernées ; avec : les refus en tête, le compte juste | ☐ | ☐ |
 | Nouveau-7 | **PDF du simulateur** : le partager, l'ouvrir dans une autre app | Mêmes verdicts, ni nationalité ni pays écrits ; les montants en euros se lisent | ☐ | ☐ |
 | Nouveau-8 | **Ton choix reste sur ton téléphone** : fermer l'app, la rouvrir, revenir au simulateur | La nationalité est vide | ☐ | ☐ |
-| Nouveau-9 | **« Mes suivis »** avec une bourse dont l'ouverture estimée est passée | « Clôture estimée … » ou « Date à confirmer », jamais « Ouverture estimée » avec un mois passé | ☐ | ☐ |
+| Nouveau-9 | **« Mes suivis »** avec une bourse dont l'ouverture estimée est passée | « Clôture estimée : … » ou « Date à confirmer », jamais « Ouverture estimée » avec un mois passé | ☐ | ☐ |
 | Nouveau-10 | **Coupure de réseau de plusieurs minutes**, app ouverte puis en arrière-plan, compte connecté | On reste connecté, sans message d'erreur en boucle ; les données reviennent au retour du réseau | ☐ | ☐ |
 | Nouveau-11 | **Connexion Google, réseau coupé juste après le choix du compte** | « Connexion Google impossible. Réessaie. » ; un second essai, réseau revenu, aboutit | ☐ | ☐ |
 | Nouveau-12 | **Prénom avec un emoji** (profil) | L'accueil, le profil et le dossier s'affichent normalement | ☐ | ☐ |
-| Nouveau-13 | **Enregistrement d'écran** (n° 11) : « Analyse d'usage » allumée, faire le quiz jusqu'au refus, puis le simulateur avec une nationalité, puis ouvrir la session dans PostHog. Sans objet si l'enregistrement y est coupé (n° 12) | Rien n'y montre la liste des pays, le résultat du quiz ni le simulateur | ☐ | ☐ |
+| Nouveau-13 | **Enregistrement d'écran** (n° 11 et 12) : dans PostHog, réglages du projet, vérifier que « Record user sessions » est toujours éteint. S'il a été rallumé : « Analyse d'usage » allumée, faire le quiz jusqu'au refus, puis le simulateur avec une nationalité, puis ouvrir la session dans PostHog | Éteint : rien d'autre à essayer. Rallumé : rien n'y montre la liste des pays, le résultat du quiz ni le simulateur | ☐ | ☐ |
+| Nouveau-14 | **« Mes suivis » hors ligne** : ouvrir l'app en ligne, couper le réseau, puis ouvrir « Mes suivis » | « Hors ligne — données gardées sur ton téléphone » ; les bourses avec leurs dates ; s'il en manque, une phrase dit combien. Tri « Date limite » : les clôturées à la fin | ☐ | ☐ |
+| Nouveau-15 | **Recherche** depuis l'accueil : « États-Unis », puis « etats unis » | La fiche « USA » sort dans les deux cas | ☐ | ☐ |
+| Nouveau-16 | **Déconnexion en vraie 3G**, juste après s'être connecté, puis après avoir relancé l'app | « Déconnexion… », puis l'écran d'entrée ; jamais « Créons ton profil » ni un accueil sans prénom | ☐ | ☐ |
+| Nouveau-17 | **Filtre de langue** : Universités → Filtres → Langue → « Anglais », puis « Allemand » | Seulement des formations dans cette langue, au moins en partie | ☐ | ☐ |
+| Nouveau-18 | **CV et bilan du simulateur en PDF**, avec un profil déjà en études supérieures | Aucune série du bac fausse dans le CV ; pas de ligne « Série du bac » dans le bilan | ☐ | ☐ |
 
 ## 4. Ce qui marchait dans la 59 et doit encore marcher
 
@@ -99,7 +127,7 @@ n° 11 vient de la relecture du code ; le n° 12 est apparu en vérifiant la cor
 | Socle-9 | **KPB Intelligence** en vraie 3G | La réponse arrive ; noter la durée. Invité : l'écran qui propose de créer un compte | ☐ | ☐ |
 | Socle-10 | **Cours** : HSK 1 (gratuit), puis un cours réservé | La vidéo se lit, le quiz a du son, la reprise revient à la bonne leçon ; cours réservé : « En parler à un conseiller », aucun prix | ☐ | ☐ |
 | Socle-11 | **Verrou biométrique** (Profil → Biométrie) | L'empreinte ou le visage déverrouille ; une annulation laisse réessayer, personne n'est enfermé | ☐ | ☐ |
-| Socle-12 | **Déconnexion, puis un autre compte** | Rien du premier compte n'apparaît | ☐ | ☐ |
+| Socle-12 | **Déconnexion, puis un autre compte** : ouvrir « Mes suivis », se déconnecter aussitôt, se connecter avec le second compte, rouvrir « Mes suivis » | Rien du premier compte n'apparaît | ☐ | ☐ |
 | Socle-13 | **Taille de texte 1.5** : accueil, liste et fiche des bourses, « Mes suivis », quiz et simulateur | Aucun texte coupé, aucun bouton hors de l'écran | ☐ | ☐ |
 | HorsLigne-1 | **Démarrage en mode avion**, compte déjà synchronisé, puis retour du réseau | L'accueil s'affiche, avec le bandeau hors ligne ; tout revient sans relancer l'app | ☐ | ☐ |
 | HorsLigne-2 | **Bourses hors ligne** | « Hors ligne — données du … » ; une fiche déjà vue s'ouvre | ☐ | ☐ |
@@ -125,11 +153,11 @@ n° 11 vient de la relecture du code ; le n° 12 est apparu en vérifiant la cor
 
 - Les notifications, la vraie 3G, la lecture à voix haute, la connexion Google et son message
   d'échec (couvert par un test automatique seulement).
-- L'onglet Universités : la base d'essai n'en contenait aucune.
+- L'onglet Universités : seuls la liste et le filtre de langue ont été essayés.
 - Android : aucun essai n'y a été fait.
 - Le PDF ouvert dans une autre app : la feuille de partage s'ouvre, l'essai s'est arrêté là.
 - Les enregistrements tels que PostHog les montre : seul un faux serveur les a reçus, pour voir ce
-  qui part du téléphone.
+  qui part du téléphone. Ils sont coupés depuis le 26/12/2026.
 
 ## Signature
 

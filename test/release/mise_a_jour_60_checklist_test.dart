@@ -592,7 +592,20 @@ void main() {
           .allMatches(defects)
           .map((m) => int.parse(m.group(1)!))
           .toList();
-      expect(numbers, List<int>.generate(12, (i) => i + 1));
+      expect(numbers, List<int>.generate(17, (i) => i + 1));
+      // Le titre, la checklist et le pack nomment le seul défaut ouvert : un
+      // état changé dans le tableau doit l'être dans les trois.
+      final open = RegExp(r'^\| (\d+) \|.*\*\*À décider', multiLine: true)
+          .allMatches(defects)
+          .map((m) => m.group(1)!)
+          .toList();
+      expect(open, ['17']);
+      expect(_section(_read(_path), '### 0.1'), contains('n° 17'));
+      expect(_section(_read(_packPath), '## 6. Ce que'), contains('n° 17'));
+      expect(_flat(qa),
+          contains('**un seul reste à trancher avant l\'archive, le n° 17**'));
+      // Le n° 12 est réglé par un réglage, pas par du code : il faut le dire.
+      expect(defects, contains('**Réglé sans build le 26/12/2026**'));
       expect(qa, contains('**iPhone SE**'));
       expect(qa, contains('360 dp'));
       expect(qa, contains('| Boutique-1 | **C\'est la build soumise**'));

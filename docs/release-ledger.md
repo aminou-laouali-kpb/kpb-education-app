@@ -223,7 +223,7 @@ Un numéro ne passe sous **Consommés** que quand le numéro suivant est prépar
 
   **Papiers** : `docs/mise-a-jour-60-checklist.md` (l'ordre des opérations),
   `docs/release-60-store-pack.md` (notes de version, notes de revue recomptées),
-  `docs/device-qa-build60.md` (essais au simulateur du 26/12/2026, défauts à trancher, recette sur
+  `docs/device-qa-build60.md` (essais au simulateur des 26 et 27/12/2026, défauts, recette sur
   téléphone). Le pack 57 reste la référence pour les déclarations et les paliers. Détail :
   `### Préparation de la build 60 (26/12/2026)` ci-dessous.
 
@@ -1068,7 +1068,7 @@ réessayer et ouvrir la PR.
   réseau à la connexion ignorées, message si la connexion Google n'aboutit pas.
 
 Les autres sont du serveur (#446, #450, #454, #456), des textes servis (#448, #451, #453, #457) ou des
-documents (#441, #442). La PR de préparation ajoute six corrections (essais ci-dessous). `ios/`,
+documents (#441, #442). La PR de préparation (#459) ajoute six corrections (essais ci-dessous). `ios/`,
 `android/`, `assets/` et `pubspec.lock` sont identiques à la 59.
 
 **Ce que l'app garde en mémoire** : la nationalité ou le pays de résidence choisi dans le quiz ou
@@ -1084,9 +1084,18 @@ Une seule migration depuis la 59 (`20261222120000_case_contact_tracking`), déj�
 doivent. Douze défauts relevés. **Six corrigés** (n° 1 à 5 et 11) et réessayés au simulateur le
 même jour ; deux d'entre eux n'étaient sur aucune version en vente et seraient venus avec la 60 : le
 n° 3 (résultats du simulateur lus d'une traite par VoiceOver et TalkBack, depuis #455) et le n° 11
-(enregistrement d'écran PostHog pendant le choix du pays). **Six restent à trancher par le
-propriétaire avant l'archive** (n° 6 à 10 et 12). Le n° 12 (bibliothèque PostHog à mettre à jour)
-concerne aussi la 59 en vente. Liste et conseils : `docs/device-qa-build60.md`, §2.
+(enregistrement d'écran PostHog pendant le choix du pays). ~~Six restent à trancher par le
+propriétaire avant l'archive (n° 6 à 10 et 12)~~ : réglés les 26 et 27/12/2026, voir **Finition**.
+Liste et conseils : `docs/device-qa-build60.md`, §2.
+
+**Finition (27/12/2026)**, demandée par le propriétaire, sans aucun envoi. Branche
+`claude/version-60-finition` : les trois corrections de #458 (bourses suivies mélangées entre deux
+comptes, série du bac, filtre de langue), les défauts n° 6 à 10, et la série du bac dans le bilan en
+PDF (n° 16). Essayés au simulateur le même jour ; l'essai a montré un second cas du n° 7, corrigé
+aussi. Le n° 12 est réglé sans build : l'enregistrement d'écran est coupé dans PostHog depuis le
+26/12/2026, pour toutes les versions. **Un défaut reste à trancher par le propriétaire avant
+l'archive**, le n° 17 : depuis le menu des outils, l'accord donné à KPB Intelligence se perd. Il est
+aussi dans la 59 en vente.
 
 **Écarts relevés entre les documents et ce qui s'est passé pour la 59** : les notes de revue
 envoyées ont 3 849 caractères et un paragraphe « COURSES » (le pack 59 §3 en donne 3 947, sans ce
