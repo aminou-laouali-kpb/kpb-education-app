@@ -61,7 +61,7 @@
 
 | | Décision | Ce que ça change |
 |---|---|---|
-| **a** | **Les outils d'IA redemandent en boucle quand l'accord n'a pas pu partir** (`docs/device-qa-build60.md`, §2, n° 18, trouvé le 27/12/2026) : le corriger dans la 60, ou le laisser. **Les dix-sept autres défauts sont réglés** : seize corrigés (§0.2), et le n° 12 sans build, l'enregistrement d'écran étant coupé dans PostHog depuis le 26/12/2026 pour toutes les versions | **Compilé** : après l'archive, il ne se corrige qu'avec une 61. Il touche l'élève dont le réseau lâche au moment où il donne son accord. Déjà dans la 59 en vente. Conseil : dans la 60 |
+| **a** | ~~Les dix-huit défauts de `docs/device-qa-build60.md`, §2~~ : **réglés**. Dix-sept corrigés (§0.2), dont les n° 17 et 18, l'accord donné à KPB Intelligence qui se perdait, ou n'arrivait pas au serveur ; et le n° 12 sans build, l'enregistrement d'écran étant coupé dans PostHog depuis le 26/12/2026 pour toutes les versions | Rien à faire |
 | **b** | ~~Trois bugs du compte, du profil et du filtre de langue ([#458](https://github.com/aminou-laouali-kpb/kpb-education-app/pull/458))~~ : **réglé**, dans la finition, #460 (§0.2) ; essayés au simulateur le 27/12/2026 | Rien à faire : #460 contient #458 en entier, qui se ferme sans être fusionnée |
 | **c** | ~~Rappel de York (#456), textes Canada et Émirats (#457)~~ : **réglé**, en ligne depuis le 26/12/2026 | Rien à faire |
 | **d** | **Notes de version** | Texte de console, ne bloque pas l'archive : pack 60 §2 |
@@ -88,7 +88,7 @@ commit de `main` qui apporte cette ligne. Elle ne touche ni le serveur, ni `ios/
 les dépendances.
 
 1. Les trois corrections de #458 (n° 13 à 15), reprises telles quelles.
-2. Les corrections n° 6 à 10, n° 16 et n° 17, avec leurs tests.
+2. Les corrections n° 6 à 10 et n° 16 à 18, avec leurs tests.
 3. Ces papiers, remis à jour.
 
 ### 0.3 L'état à constater

@@ -4,8 +4,8 @@
 > installée depuis TestFlight et Play Internal, **en release**, contre la production.
 >
 > **Ce qu'il y a dedans.** §1 : ce qui a déjà été vu au simulateur. §2 : les dix-huit défauts
-> trouvés et ce qu'ils sont devenus ; **un seul reste à trancher avant l'archive, le n° 18**. §3 :
-> les nouveautés à vérifier sur un vrai téléphone. §4 : ce qui marchait dans la 59 et doit encore
+> trouvés et ce qu'ils sont devenus ; **aucun ne reste à trancher avant l'archive**. §3 : les
+> nouveautés à vérifier sur un vrai téléphone. §4 : ce qui marchait dans la 59 et doit encore
 > marcher. §5 : les contrôles des boutiques.
 >
 > **Appareils.** Un **iPhone SE** et un **Android d'entrée de gamme en 360 dp** (360 × 640, 2 Go).
@@ -85,7 +85,22 @@ Même simulateur, avec un compte qui n'avait jamais donné son accord à KPB Int
 | Simulateur d'entretien de nouveau, puis « J'active KPB Intelligence » | La demande revient, l'accord s'enregistre, le simulateur s'ouvre |
 | Relecture IA, après avoir relancé l'app | Elle s'ouvre sans redemander |
 
-## 2. Défauts trouvés : un seul à trancher AVANT l'archive, le n° 18
+### Cinquième passage, le 27/12 : le défaut n° 18
+
+Même simulateur, même compte, avec un faux service d'IA local. L'envoi de l'accord est coupé à la
+main, comme si le réseau lâchait au moment du « oui ».
+
+| Geste | Vu |
+|---|---|
+| ☰ → CV, puis « J'active KPB Intelligence », envoi coupé | Le CV s'ouvre ; le serveur n'a pas l'accord |
+| « Améliorer avec l'IA », envoi toujours coupé | « Erreur IA — vérifie ta connexion » ; l'accord a été retenté une fois, rien n'est parti à l'IA |
+| Le même bouton, réseau rétabli | L'accord arrive avec l'heure du « oui », puis une seule demande ; le résumé s'affiche, sans reposer la question |
+| Relecture IA, accord effacé du serveur avant | La question revient ; après « J'active KPB Intelligence », une seule nouvelle demande, et la relecture s'affiche |
+
+Lettre de motivation et Simulateur d'entretien : vus par les tests automatiques seulement, comme le
+délai dépassé et l'app qui se croit encore hors ligne.
+
+## 2. Défauts trouvés : tous réglés
 
 Tous sont **compilés** : après l'archive, il faut une 61. Les n° 1 à 10 ont été vus à l'écran ; le
 n° 11 vient de la relecture du code ; le n° 12 est apparu en vérifiant la correction du n° 11. Les
@@ -111,7 +126,7 @@ apparu pendant l'essai du 27/12/2026, et le n° 18 à la relecture de sa correct
 | 15 | **Filtre de langue trop large** : « Anglais » gardait des formations en français, « Espagnol » en gardait en chinois (#458) | Oui | **Corrigé** |
 | 16 | **Le bilan en PDF du simulateur imprimait la série du bac** d'un élève déjà en études supérieures, alors que la question ne lui est pas posée | Oui, d'après le code | **Corrigé**, que la série vienne du profil ou de l'écran |
 | 17 | **Menu des outils : l'accord donné à KPB Intelligence se perd.** L'élève touche CV, Lettre de motivation, Simulateur d'entretien ou Relecture IA, puis « J'active KPB Intelligence » : il revient à l'accueil, l'outil ne s'ouvre pas, rien n'est enregistré, et la demande revient à chaque essai. Celui qui a déjà donné son accord ailleurs (bulle KPB Intelligence, dossier, « Études en France ») n'est pas concerné | **Oui** : même code | **Corrigé** : l'accord s'enregistre et l'outil s'ouvre. L'app vérifiait que la ligne touchée existait encore, or le menu se ferme avant que la demande s'affiche |
-| 18 | **Accord donné, mais pas arrivé au serveur : l'outil redemande en boucle.** Si l'envoi de l'accord échoue (réseau trop lent au moment du « oui »), l'outil s'ouvre quand même. Au moment de générer, le serveur refuse, et l'app renvoie la même demande sans s'arrêter : 61 en vingt secondes dans un essai automatique, jusqu'à la limite du serveur, puis « Trop de demandes d'affilée. ». Cela recommence à chaque essai, tant que l'accord n'est pas reparti : au retour du réseau, en tirant l'écran pour actualiser, ou en relançant l'app. Concerne CV, Lettre de motivation, Simulateur d'entretien et Relecture IA, d'où qu'on les ouvre | **Oui** : même code | **À décider, avant l'archive.** Correction courte, dans l'app seulement : renvoyer l'accord avant de redemander, une seule fois, et le dire si le réseau manque encore. Conseil : dans la 60 |
+| 18 | **Accord donné à KPB Intelligence, mais pas arrivé au serveur : l'outil redemande en boucle.** Si l'envoi de l'accord échoue (réseau trop lent au moment du « oui »), l'outil s'ouvre quand même. Au moment de générer, le serveur refuse, et l'app renvoyait la même demande sans s'arrêter : 61 en vingt secondes dans un essai automatique, jusqu'à la limite du serveur, puis « Trop de demandes d'affilée. ». CV, Lettre de motivation et Simulateur d'entretien, d'où qu'on les ouvre ; Relecture IA, elle, s'arrêtait sans rien dire | **Oui** : même code | **Corrigé** : l'accord en attente part d'abord, puis la demande, répétée une seule fois. S'il ne part pas, l'app dit de vérifier la connexion, et rien n'est demandé à l'IA |
 
 ## 3. Nouveautés de la 60 — à vérifier sur téléphone
 
@@ -136,6 +151,7 @@ apparu pendant l'essai du 27/12/2026, et le n° 18 à la relecture de sa correct
 | Nouveau-17 | **Filtre de langue** : Universités → Filtres → Langue → « Anglais », puis « Allemand » | Seulement des formations dans cette langue, au moins en partie | ☐ | ☐ |
 | Nouveau-18 | **CV et bilan du simulateur en PDF**, avec un profil à partir de la deuxième année | Aucune série du bac fausse dans le CV ; pas de ligne « Série du bac » dans le bilan | ☐ | ☐ |
 | Nouveau-19 | **Menu des outils, avec un compte qui n'a jamais donné son accord à KPB Intelligence** : ☰ → CV → « J'active KPB Intelligence » ; revenir, puis ☰ → Lettre de motivation | Le CV s'ouvre dès l'accord ; la lettre s'ouvre sans redemander | ☐ | ☐ |
+| Nouveau-20 | **Accord donné sans réseau**, avec un compte qui n'a jamais donné son accord : ☰ → CV ; passer en mode avion, puis « J'active KPB Intelligence » ; « Améliorer avec l'IA » ; couper le mode avion, et de nouveau « Améliorer avec l'IA » | Un message de connexion, une fois, et l'écran reste utilisable ; puis le résumé, sans que la question revienne | ☐ | ☐ |
 
 ## 4. Ce qui marchait dans la 59 et doit encore marcher
 
