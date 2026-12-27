@@ -3,7 +3,7 @@
 > **Pour qui.** Le propriétaire, ou un testeur désigné, avec la **build soumise** `2.3.2 (60)`
 > installée depuis TestFlight et Play Internal, **en release**, contre la production.
 >
-> **Ce qu'il y a dedans.** §1 : ce qui a déjà été vu au simulateur. §2 : les dix-huit défauts
+> **Ce qu'il y a dedans.** §1 : ce qui a déjà été vu au simulateur. §2 : les dix-neuf défauts
 > trouvés et ce qu'ils sont devenus ; **aucun ne reste à trancher avant l'archive**. §3 : les
 > nouveautés à vérifier sur un vrai téléphone. §4 : ce qui marchait dans la 59 et doit encore
 > marcher. §5 : les contrôles des boutiques.
@@ -100,12 +100,28 @@ l'accord est coupé à la main, comme si le réseau lâchait au moment du « oui
 Lettre de motivation et Simulateur d'entretien : vus par les tests automatiques seulement, comme le
 délai dépassé et l'app qui se croit encore hors ligne.
 
+### Sixième passage, le 27/12 : le défaut n° 19
+
+Même genre de simulateur et de compte, avec le serveur corrigé.
+
+| Geste, dans le chat KPB Intelligence | Vu |
+|---|---|
+| Accueil → KPB Intelligence, « J'active KPB Intelligence », puis un message ; envoi de l'accord coupé | « Impossible de joindre KPB Intelligence pour le moment. » ; l'accord a été retenté une fois, rien n'est parti à l'IA |
+| Un message, réseau rétabli | L'accord arrive avec l'heure du « oui », puis le message ; la réponse s'affiche |
+| Un message, accord effacé du serveur avant | « KPB Intelligence n'a pas encore reçu ton accord. Vérifie ta connexion, ferme complètement l'app, puis rouvre-la et réessaie. » |
+| App fermée complètement, puis rouverte, comme la phrase le demande | La question revient ; après « J'active KPB Intelligence », le chat répond |
+
+Les phrases de la conversation introuvable et de la date de naissance absente ont été lues dans la
+réponse du serveur, pas à l'écran ; celle de l'accord du parent, dans un test automatique.
+
 ## 2. Défauts trouvés : tous réglés
 
-Tous sont **compilés** : après l'archive, il faut une 61. Les n° 1 à 10 ont été vus à l'écran ; le
+Tous sont **compilés**, sauf le n° 12, un réglage de PostHog, et les phrases du n° 19, qui viennent du
+serveur : après l'archive, il faut une 61. Les n° 1 à 10 ont été vus à l'écran ; le
 n° 11 vient de la relecture du code ; le n° 12 est apparu en vérifiant la correction du n° 11. Les
 n° 13 à 15 sont ceux de la PR #458, le n° 16 vient de la relecture du bilan en PDF, le n° 17 est
-apparu pendant l'essai du 27/12/2026, et le n° 18 à la relecture de sa correction.
+apparu pendant l'essai du 27/12/2026, le n° 18 à la relecture de sa correction, et le n° 19 pendant
+l'essai du n° 18.
 
 | N° | Défaut | Dans la 59 en vente ? | État |
 |---|---|---|---|
@@ -127,6 +143,7 @@ apparu pendant l'essai du 27/12/2026, et le n° 18 à la relecture de sa correct
 | 16 | **Le bilan en PDF du simulateur imprimait la série du bac** d'un élève déjà en études supérieures, alors que la question ne lui est pas posée | Oui, d'après le code | **Corrigé**, que la série vienne du profil ou de l'écran |
 | 17 | **Menu des outils : l'accord donné à KPB Intelligence se perd.** L'élève touche CV, Lettre de motivation, Simulateur d'entretien ou Relecture IA, puis « J'active KPB Intelligence » : il revient à l'accueil, l'outil ne s'ouvre pas, rien n'est enregistré, et la demande revient à chaque essai. Celui qui a déjà donné son accord ailleurs (bulle KPB Intelligence, dossier, « Études en France ») n'est pas concerné | **Oui** : même code | **Corrigé** : l'accord s'enregistre et l'outil s'ouvre. L'app vérifiait que la ligne touchée existait encore, or le menu se ferme avant que la demande s'affiche |
 | 18 | **Accord donné à KPB Intelligence, mais pas arrivé au serveur : l'outil redemande en boucle.** Si l'envoi de l'accord échoue (réseau trop lent au moment du « oui »), l'outil s'ouvre quand même. Au moment de générer, le serveur refuse, et l'app renvoyait la même demande sans s'arrêter : 61 en vingt secondes dans un essai automatique, jusqu'à la limite du serveur, puis « Trop de demandes d'affilée. ». CV, Lettre de motivation et Simulateur d'entretien, d'où qu'on les ouvre ; Relecture IA, elle, s'arrêtait sans rien dire | **Oui** : même code | **Corrigé** : l'accord en attente part d'abord, puis la demande, répétée une seule fois. S'il ne part pas, l'app dit de vérifier la connexion, et rien n'est demandé à l'IA |
+| 19 | **Chat KPB Intelligence : une phrase en anglais quand le serveur n'a pas l'accord.** L'élève écrit, et la bulle répond « AI processing consent required. ». Trois autres refus étaient en anglais aussi : date de naissance absente, accord du parent absent, conversation introuvable | **Oui** : ces phrases viennent du serveur | **Corrigé** : le serveur les dit en français, avec quoi faire (en anglais pour un profil en anglais). La 59 les affichera aussi, dès le déploiement (checklist 60, §1). Et dans la 60, un accord en attente part avant le message, comme dans les outils |
 
 ## 3. Nouveautés de la 60 — à vérifier sur téléphone
 
@@ -151,7 +168,7 @@ apparu pendant l'essai du 27/12/2026, et le n° 18 à la relecture de sa correct
 | Nouveau-17 | **Filtre de langue** : Universités → Filtres → Langue → « Anglais », puis « Allemand » | Seulement des formations dans cette langue, au moins en partie | ☐ | ☐ |
 | Nouveau-18 | **CV et bilan du simulateur en PDF**, avec un profil à partir de la deuxième année | Aucune série du bac fausse dans le CV ; pas de ligne « Série du bac » dans le bilan | ☐ | ☐ |
 | Nouveau-19 | **Menu des outils, avec un compte qui n'a jamais donné son accord à KPB Intelligence** : ☰ → CV → « J'active KPB Intelligence » ; revenir, puis ☰ → Lettre de motivation | Le CV s'ouvre dès l'accord ; la lettre s'ouvre sans redemander | ☐ | ☐ |
-| Nouveau-20 | **Accord donné sans réseau**, avec un compte qui n'a jamais donné son accord : ☰ → CV ; passer en mode avion, puis « J'active KPB Intelligence » ; « Améliorer avec l'IA » ; couper le mode avion, et de nouveau « Améliorer avec l'IA » | Un message de connexion, une fois, et l'écran reste utilisable ; puis le résumé, sans que la question revienne | ☐ | ☐ |
+| Nouveau-20 | **Accord donné sans réseau**, avec un compte qui n'a jamais donné son accord : ☰ → CV ; passer en mode avion, puis « J'active KPB Intelligence » ; « Améliorer avec l'IA » ; couper le mode avion, et de nouveau « Améliorer avec l'IA » ; enfin, un message dans le chat KPB Intelligence | Un message de connexion, une fois, et l'écran reste utilisable ; puis le résumé, et la réponse du chat, sans que la question revienne | ☐ | ☐ |
 
 ## 4. Ce qui marchait dans la 59 et doit encore marcher
 

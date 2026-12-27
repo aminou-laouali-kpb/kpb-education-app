@@ -592,7 +592,7 @@ void main() {
           .allMatches(defects)
           .map((m) => int.parse(m.group(1)!))
           .toList();
-      expect(numbers, List<int>.generate(18, (i) => i + 1));
+      expect(numbers, List<int>.generate(19, (i) => i + 1));
       // Plus rien à trancher : chaque ligne dit ce qu'elle est devenue, et la
       // fiche, la checklist et le registre le disent aussi. Un défaut rouvert
       // dans le tableau doit l'être partout.

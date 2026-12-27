@@ -27,7 +27,7 @@ de la 60 : la préparation (#459) et la finition (#460), qui n'en touchent pas n
 | #446, #450, #454, #456 | Suivi des demandes, rappels d'échéance | Serveur et administration : **rien dans l'app** |
 | #441, #442 | Documents de la 59 | Aucun |
 | #459, préparation de la 60 | **Six corrections** (`docs/device-qa-build60.md`, §2) : montants en euros lisibles dans le PDF du simulateur, « Niveau d'anglais », résultats à l'écran dès « Évaluer », « Suivre » et résultats bien annoncés par VoiceOver et TalkBack, enregistrement d'écran arrêté pendant le choix du pays | App |
-| #460, finition de la 60 (avec #458) | **Onze corrections** (même fiche, n° 6 à 10 et n° 13 à 18) : « États-Unis » trouve la fiche USA ; « Mes suivis » garde ses dates hors ligne et range les bourses clôturées à la fin ; « Déconnexion… » à la place d'un écran vidé ; bourses suivies jamais mélangées entre deux comptes ; filtre de langue juste ; plus de fausse série du bac dans le CV et le bilan ; l'accord donné à KPB Intelligence depuis le menu des outils est gardé, et l'outil s'ouvre ; un accord donné sans réseau repart avant la demande, au lieu d'une boucle ; petits textes | App |
+| #460, finition de la 60 (avec #458) | **Douze corrections** (même fiche, n° 6 à 10 et n° 13 à 19) : « États-Unis » trouve la fiche USA ; « Mes suivis » garde ses dates hors ligne et range les bourses clôturées à la fin ; « Déconnexion… » à la place d'un écran vidé ; bourses suivies jamais mélangées entre deux comptes ; filtre de langue juste ; plus de fausse série du bac dans le CV et le bilan ; l'accord donné à KPB Intelligence depuis le menu des outils est gardé, et l'outil s'ouvre ; un accord donné sans réseau repart avant la demande, au lieu d'une boucle ; le chat ne répond plus en anglais quand l'accord manque ; petits textes | App. Les phrases du chat : serveur, pour la 59 aussi |
 
 Si autre chose entre avant l'archive (checklist 60, §0.1 : la vidéo en tête des fiches bourses de la
 #428), le nommer ici et relire le §2.
@@ -38,7 +38,7 @@ Si autre chose entre avant l'archive (checklist 60, §0.1 : la vidéo en tête d
 
 Tout a été vu à l'écran, au simulateur iPhone, le 26/12/2026 (`docs/device-qa-build60.md`), sauf le
 message de l'échec Google, couvert par un test automatique seulement. À VALIDER (propriétaire).
-Les onze corrections de la finition n'y sont pas annoncées : de petits défauts, sans fonction nouvelle.
+Les douze corrections de la finition n'y sont pas annoncées : de petits défauts, sans fonction nouvelle.
 
 L'app est en français seulement : les notes anglaises décrivent les écrans sans citer de libellé
 anglais, qui n'existe pas à l'écran. Le nom du bouton du simulateur y reste donc en français.

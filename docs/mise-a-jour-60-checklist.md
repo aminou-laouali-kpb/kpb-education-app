@@ -46,7 +46,8 @@
   qui ne lui est pas strictement supérieure (ITMS-90062).
 - **Couplage backend : `requires-new`**, comme la 59 : la production doit servir **exactement**
   `RELEASE` au moment du préflight. L'app marche aussi avec un serveur plus ancien (sans la clé
-  `studentVisaRestrictions`, elle garde les listes compilées). Si déployer juste avant l'archive ne
+  `studentVisaRestrictions`, elle garde les listes compilées ; le chat garde quatre phrases en
+  anglais, défaut n° 19). Si déployer juste avant l'archive ne
   convient pas, `tolerates-old` passe aussi : la production doit alors être **en retard** sur
   `RELEASE`, jamais en avance.
 - **Rien de natif ne bouge** : `ios/`, `android/`, `assets/` et `pubspec.lock` sont ceux de la 59 ;
@@ -61,7 +62,7 @@
 
 | | Décision | Ce que ça change |
 |---|---|---|
-| **a** | ~~Les dix-huit défauts de `docs/device-qa-build60.md`, §2~~ : **réglés**. Dix-sept corrigés (§0.2), dont les n° 17 et 18, l'accord donné à KPB Intelligence qui se perdait, ou n'arrivait pas au serveur ; et le n° 12 sans build, l'enregistrement d'écran étant coupé dans PostHog depuis le 26/12/2026 pour toutes les versions | Rien à faire |
+| **a** | ~~Les dix-neuf défauts de `docs/device-qa-build60.md`, §2~~ : **réglés**. Dix-huit corrigés (§0.2), dont les n° 17 à 19, l'accord donné à KPB Intelligence qui se perdait, ou n'arrivait pas au serveur ; et le n° 12 sans build, l'enregistrement d'écran étant coupé dans PostHog depuis le 26/12/2026 pour toutes les versions | Rien à faire |
 | **b** | ~~Trois bugs du compte, du profil et du filtre de langue ([#458](https://github.com/aminou-laouali-kpb/kpb-education-app/pull/458))~~ : **réglé**, dans la finition, #460 (§0.2) ; essayés au simulateur le 27/12/2026 | Rien à faire : #460 contient #458 en entier, qui se ferme sans être fusionnée |
 | **c** | ~~Rappel de York (#456), textes Canada et Émirats (#457)~~ : **réglé**, en ligne depuis le 26/12/2026 | Rien à faire |
 | **d** | **Notes de version** | Texte de console, ne bloque pas l'archive : pack 60 §2 |
@@ -84,11 +85,11 @@
 6. Les corrections n° 1 à 5 et n° 11 de `docs/device-qa-build60.md`, avec leurs tests.
 
 **La finition, #460** : écrite et fusionnée le 27/12/2026, à la demande du propriétaire ; c'est le
-commit de `main` qui apporte cette ligne. Elle ne touche ni le serveur, ni `ios/`, ni `android/`, ni
-les dépendances.
+commit de `main` qui apporte cette ligne. Elle ne touche ni `ios/`, ni `android/`, ni les
+dépendances. Sur le serveur, elle ne change que quatre phrases du chat (n° 19).
 
 1. Les trois corrections de #458 (n° 13 à 15), reprises telles quelles.
-2. Les corrections n° 6 à 10 et n° 16 à 18, avec leurs tests.
+2. Les corrections n° 6 à 10 et n° 16 à 19, avec leurs tests.
 3. Ces papiers, remis à jour.
 
 ### 0.3 L'état à constater
@@ -166,19 +167,20 @@ Si une commande affiche autre chose que l'attendu, **ne pas archiver** : arbitre
 ## 1. Serveur et administration 🔒
 
 La production sert `7d2638be` depuis le 26/12/2026 (7 h 11 UTC). Les deux PR de la 60 ne touchent ni
-le serveur, ni l'administration, ni les pages web : ce déploiement ne change rien pour les élèves. Il
-aligne le commit servi sur `RELEASE`, ce que le préflight `requires-new` exige.
+l'administration, ni les pages web. Pour les élèves, ce déploiement ne change que quatre phrases du
+chat KPB Intelligence, en anglais jusque-là (n° 19) : la 59 les affiche en français dès qu'il est
+fait. Il aligne aussi le commit servi sur `RELEASE`, ce que le préflight `requires-new` exige.
 
 ```bash
 git fetch origin
 PROD=$(curl -fsS https://api.kpbeducation.cloud/api/health/version | jq -r .sha)
 echo "la production sert : $PROD"
 git --no-pager diff --stat "$PROD" origin/main -- backend admin docker-compose.yml web
-git diff --quiet "$PROD" origin/main -- backend admin docker-compose.yml web && echo "serveur identique à la production : OK"
+git diff --quiet "$PROD" origin/main -- backend admin docker-compose.yml web ':(exclude)backend/src/modules/coach/coach.service.ts' ':(exclude)backend/src/modules/coach/coach.service.spec.ts' && echo "rien d'autre que les phrases du chat : OK"
 ```
 
-Attendu au 27/12/2026 : la ligne « OK », seule. Des fichiers s'affichent : une autre PR est entrée,
-la lire avant de déployer.
+Attendu avant le déploiement : `coach.service.ts` et son test, puis la ligne « OK ». Après : la ligne
+« OK », seule. D'autres fichiers s'affichent : une autre PR est entrée, la lire avant de déployer.
 
 ```bash
 git --no-pager diff --stat 8912c535 origin/main -- backend/prisma/migrations

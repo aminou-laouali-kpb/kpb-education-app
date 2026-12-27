@@ -1098,8 +1098,10 @@ versions. Le n° 17, trouvé pendant l'essai (depuis le menu des outils, l'accor
 Intelligence se perdait), est corrigé à la demande du propriétaire et revu au simulateur le même
 jour ; il est aussi dans la 59 en vente. Le n° 18, trouvé à la relecture de cette correction (quand
 l'accord n'avait pas pu partir, faute de réseau, les outils d'IA redemandaient en boucle jusqu'à la
-limite du serveur), est corrigé et revu de même ; la 59 en vente l'a aussi. **Aucun défaut ne reste
-à trancher avant l'archive.**
+limite du serveur), est corrigé et revu de même ; la 59 en vente l'a aussi. Le n° 19, vu pendant cet
+essai (le chat répondait en anglais quand l'accord manquait au serveur), est corrigé et revu de même :
+quatre phrases du serveur, que la 59 affichera en français dès le déploiement de cette tête.
+**Aucun défaut ne reste à trancher avant l'archive.**
 
 **Écarts relevés entre les documents et ce qui s'est passé pour la 59** : les notes de revue
 envoyées ont 3 849 caractères et un paragraphe « COURSES » (le pack 59 §3 en donne 3 947, sans ce
