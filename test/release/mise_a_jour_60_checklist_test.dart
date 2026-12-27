@@ -168,7 +168,8 @@ void main() {
       ).firstMatch(_flat(step))!.group(1)!;
       for (final pr in [
         '#441', '#442', '#446', '#447', '#448', '#449', '#450', //
-        '#451', '#452', '#453', '#454', '#455', '#456', '#457', '#458', '#428',
+        '#451', '#452', '#453', '#454', '#455', '#456', '#457', '#458', //
+        '#459', '#460', '#428',
       ]) {
         expect(list, contains(pr), reason: '$pr absente de la liste du §0.3');
       }
@@ -580,8 +581,7 @@ void main() {
       }
     });
 
-    test('elle dit ce qui n\'est pas une preuve, et les défauts à trancher',
-        () {
+    test('elle dit ce qui n\'est pas une preuve, et l\'état des défauts', () {
       expect(
           _flat(qa),
           contains(
@@ -593,17 +593,18 @@ void main() {
           .map((m) => int.parse(m.group(1)!))
           .toList();
       expect(numbers, List<int>.generate(17, (i) => i + 1));
-      // Le titre, la checklist et le pack nomment le seul défaut ouvert : un
-      // état changé dans le tableau doit l'être dans les trois.
-      final open = RegExp(r'^\| (\d+) \|.*\*\*À décider', multiLine: true)
-          .allMatches(defects)
-          .map((m) => m.group(1)!)
-          .toList();
-      expect(open, ['17']);
-      expect(_section(_read(_path), '### 0.1'), contains('n° 17'));
-      expect(_section(_read(_packPath), '## 6. Ce que'), contains('n° 17'));
+      // Plus rien à trancher : chaque ligne dit ce qu'elle est devenue, et la
+      // fiche, la checklist et le registre le disent aussi. Un défaut rouvert
+      // dans le tableau doit l'être partout.
+      final settled =
+          RegExp(r'^\| \d+ \|.*\*\*(?:Corrigé|Réglé)', multiLine: true);
+      expect(settled.allMatches(defects), hasLength(numbers.length));
+      expect(defects, isNot(contains('À décider')));
       expect(_flat(qa),
-          contains('**un seul reste à trancher avant l\'archive, le n° 17**'));
+          contains('**aucun ne reste à trancher avant l\'archive**'));
+      expect(_section(_read(_path), '### 0.1'), contains('**réglés**'));
+      expect(_flat(_read('docs/release-ledger.md')),
+          contains('**Aucun défaut ne reste à trancher avant l\'archive.**'));
       // Le n° 12 est réglé par un réglage, pas par du code : il faut le dire.
       expect(defects, contains('**Réglé sans build le 26/12/2026**'));
       expect(qa, contains('**iPhone SE**'));

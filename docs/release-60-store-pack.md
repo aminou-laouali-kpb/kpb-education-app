@@ -15,7 +15,7 @@
 
 Écart entre l'archive de la 59 (`8912c535`) et `main` au 26/12/2026 (`7d2638be`) : quatorze PR,
 **aucun fichier natif** (`ios/`, `android/`), aucun actif, aucune dépendance. S'y ajoutent les deux PR
-de la 60 : la préparation (#459) et la finition, qui n'en touchent pas non plus.
+de la 60 : la préparation (#459) et la finition (#460), qui n'en touchent pas non plus.
 
 | PR | Ce que ça change pour l'élève | Où |
 |---|---|---|
@@ -27,10 +27,10 @@ de la 60 : la préparation (#459) et la finition, qui n'en touchent pas non plus
 | #446, #450, #454, #456 | Suivi des demandes, rappels d'échéance | Serveur et administration : **rien dans l'app** |
 | #441, #442 | Documents de la 59 | Aucun |
 | #459, préparation de la 60 | **Six corrections** (`docs/device-qa-build60.md`, §2) : montants en euros lisibles dans le PDF du simulateur, « Niveau d'anglais », résultats à l'écran dès « Évaluer », « Suivre » et résultats bien annoncés par VoiceOver et TalkBack, enregistrement d'écran arrêté pendant le choix du pays | App |
-| Finition de la 60, avec #458 | **Neuf corrections** (même fiche, n° 6 à 10 et n° 13 à 16) : « États-Unis » trouve la fiche USA ; « Mes suivis » garde ses dates hors ligne et range les bourses clôturées à la fin ; « Déconnexion… » à la place d'un écran vidé ; bourses suivies jamais mélangées entre deux comptes ; filtre de langue juste ; plus de fausse série du bac dans le CV et le bilan ; petits textes | App |
+| #460, finition de la 60 (avec #458) | **Dix corrections** (même fiche, n° 6 à 10 et n° 13 à 17) : « États-Unis » trouve la fiche USA ; « Mes suivis » garde ses dates hors ligne et range les bourses clôturées à la fin ; « Déconnexion… » à la place d'un écran vidé ; bourses suivies jamais mélangées entre deux comptes ; filtre de langue juste ; plus de fausse série du bac dans le CV et le bilan ; l'accord donné à KPB Intelligence depuis le menu des outils est gardé, et l'outil s'ouvre ; petits textes | App |
 
-Si autre chose entre avant l'archive (checklist 60, §0.1 : le défaut n° 17 du menu des outils, la
-vidéo en tête des fiches bourses de la #428), le nommer ici et relire le §2.
+Si autre chose entre avant l'archive (checklist 60, §0.1 : la vidéo en tête des fiches bourses de la
+#428), le nommer ici et relire le §2.
 
 ---
 
@@ -38,7 +38,7 @@ vidéo en tête des fiches bourses de la #428), le nommer ici et relire le §2.
 
 Tout a été vu à l'écran, au simulateur iPhone, le 26/12/2026 (`docs/device-qa-build60.md`), sauf le
 message de l'échec Google, couvert par un test automatique seulement. À VALIDER (propriétaire).
-Les neuf corrections de la finition n'y sont pas annoncées : de petits défauts, sans fonction nouvelle.
+Les dix corrections de la finition n'y sont pas annoncées : de petits défauts, sans fonction nouvelle.
 
 L'app est en français seulement : les notes anglaises décrivent les écrans sans citer de libellé
 anglais, qui n'existe pas à l'écran. Le nom du bouton du simulateur y reste donc en français.
@@ -194,6 +194,5 @@ organisateur, Apple non sponsor) et recomptées avant de soumettre.
 | Point | Qui | Où |
 |---|---|---|
 | Les notes de version (§2) | À VALIDER (propriétaire), **avant la soumission** | §2 |
-| Le défaut n° 17 (accord donné à KPB Intelligence perdu depuis le menu des outils) : corrigé dans la 60, ou laissé à une 61 | À VALIDER (propriétaire), **avant l'archive** | checklist 60, §0.1 |
 | Google Play : 100 % d'emblée comme la 59, ou par paliers | À VALIDER (propriétaire), **avant la soumission** | checklist 60, §8 |
 | Tout ce que seul un vrai téléphone prouve (notifications, vraie 3G, VoiceOver écouté, connexion Google) | Pas encore joué | `docs/device-qa-build60.md` |

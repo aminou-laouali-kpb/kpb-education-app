@@ -29,10 +29,18 @@ Future<bool> ensureAiConsent(
 
   final granted = await askAiConsent(context);
   if (granted != true) return false;
-  if (!context.mounted) return false;
 
+  // Le « oui » s'enregistre même si le widget qui a posé la question n'existe
+  // plus : le menu des outils se ferme avant qu'elle s'affiche. Exiger son
+  // contexte jetait l'accord, et l'outil ne s'ouvrait jamais. Rien, plus bas,
+  // ne se sert de ce contexte.
+  //
+  // Le profil se relit : pendant la lecture, une synchro a pu le changer, ou la
+  // session se fermer.
+  final current = controller.profile;
+  if (current == null) return false;
   await controller.updateProfile(
-    profile.copyWith(aiConsentedAt: DateTime.now()),
+    current.copyWith(aiConsentedAt: DateTime.now()),
   );
   return true;
 }

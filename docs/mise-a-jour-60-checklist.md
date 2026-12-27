@@ -8,9 +8,10 @@
 >
 > **État de départ — relevé du 27/12/2026.** **2.3.1 en vente** sur l'App Store (depuis le
 > 11/12/2026) et sur Google Play. Archive de la 59 : `8912c535`. La production sert `7d2638be` ;
-> `main` a un commit de plus, `1ba82354` (#459, la préparation de la 60). La 60 est une mise à jour
-> d'entretien : le visa étudiant dans le quiz et le simulateur, « Mes suivis », la connexion. Elle
-> n'ajoute ni bibliothèque, ni autorisation, ni fichier natif.
+> `main` a deux commits de plus : `1ba82354` (#459, la préparation de la 60) et la finition (#460),
+> qui apporte cette ligne. La 60 est une mise à jour d'entretien : le visa étudiant dans le quiz et
+> le simulateur, « Mes suivis », la connexion. Elle n'ajoute ni bibliothèque, ni autorisation, ni
+> fichier natif.
 >
 > **🔒 = étape de distribution ou de production.** Déploiement, AAB importé, IPA envoyée,
 > soumission, ouverture d'un drapeau : **aucune ne se fait sans le feu vert explicite du
@@ -29,7 +30,7 @@
 ## Le chemin en dix gestes
 
 1. Prendre les décisions du §0.1.
-2. Fusionner la PR de finition (§0.2), et rien de plus sauf décision contraire.
+2. ~~Fusionner les deux PR de la 60 (§0.2)~~ : fait. Rien de plus, sauf décision contraire.
 3. 🔒 Déployer la tête de `main` (§1).
 4. Relever `RELEASE` (§0.3), et ne plus rien fusionner ni déployer jusqu'au geste 7.
 5. 🔒 Construire l'AAB Android par la CI (§3).
@@ -60,8 +61,8 @@
 
 | | Décision | Ce que ça change |
 |---|---|---|
-| **a** | **Le menu des outils perd l'accord donné à KPB Intelligence** (`docs/device-qa-build60.md`, §2, n° 17, trouvé le 27/12/2026) : le corriger dans la 60, ou le laisser. **Les seize autres défauts sont réglés** : quinze corrigés (§0.2), et le n° 12 sans build, l'enregistrement d'écran étant coupé dans PostHog depuis le 26/12/2026 pour toutes les versions | **Compilé** : après l'archive, il ne se corrige qu'avec une 61. Il bloque CV, Lettre de motivation, Simulateur d'entretien et Relecture IA pour un élève qui passe par le menu avant d'avoir donné son accord ailleurs, donc aussi pour la personne d'Apple qui suivrait les notes de revue. Déjà dans la 59 en vente. Conseil : dans la 60 |
-| **b** | ~~Trois bugs du compte, du profil et du filtre de langue ([#458](https://github.com/aminou-laouali-kpb/kpb-education-app/pull/458))~~ : **réglé**, dans la PR de finition (§0.2) ; essayés au simulateur le 27/12/2026 | Fermer #458 une fois la PR de finition fusionnée : son contenu y est en entier |
+| **a** | ~~Les dix-sept défauts de `docs/device-qa-build60.md`, §2~~ : **réglés**. Seize corrigés (§0.2), dont le n° 17, l'accord donné à KPB Intelligence qui se perdait depuis le menu des outils ; et le n° 12 sans build, l'enregistrement d'écran étant coupé dans PostHog depuis le 26/12/2026 pour toutes les versions | Rien à faire |
+| **b** | ~~Trois bugs du compte, du profil et du filtre de langue ([#458](https://github.com/aminou-laouali-kpb/kpb-education-app/pull/458))~~ : **réglé**, dans la finition, #460 (§0.2) ; essayés au simulateur le 27/12/2026 | Rien à faire : #460 contient #458 en entier, qui se ferme sans être fusionnée |
 | **c** | ~~Rappel de York (#456), textes Canada et Émirats (#457)~~ : **réglé**, en ligne depuis le 26/12/2026 | Rien à faire |
 | **d** | **Notes de version** | Texte de console, ne bloque pas l'archive : pack 60 §2 |
 | **e** | **Le concours des ambassadeurs** ouvre `referralOnboardingCode` et `referralLeaderboard` le 25/01/2027 | Les notes de revue les disent fermés. Finir la revue avant cette date, ou réécrire et recompter les notes (pack 60 §5) |
@@ -82,11 +83,12 @@
 5. Les trois papiers de la 59 reçoivent un bandeau « TERMINÉE », sans réécriture.
 6. Les corrections n° 1 à 5 et n° 11 de `docs/device-qa-build60.md`, avec leurs tests.
 
-**La finition** : écrite le 27/12/2026 sur la branche `claude/version-60-finition`, **à fusionner
-avant l'archive**. Elle ne touche ni le serveur, ni `ios/`, ni `android/`, ni les dépendances.
+**La finition, #460** : écrite et fusionnée le 27/12/2026, à la demande du propriétaire ; c'est le
+commit de `main` qui apporte cette ligne. Elle ne touche ni le serveur, ni `ios/`, ni `android/`, ni
+les dépendances.
 
-1. Les trois corrections de #458 (n° 13 à 15), reprises telles quelles : une seule PR à fusionner.
-2. Les corrections n° 6 à 10 et n° 16, avec leurs tests.
+1. Les trois corrections de #458 (n° 13 à 15), reprises telles quelles.
+2. Les corrections n° 6 à 10, n° 16 et n° 17, avec leurs tests.
 3. Ces papiers, remis à jour.
 
 ### 0.3 L'état à constater
@@ -137,12 +139,11 @@ git diff --quiet 8912c535 "${RELEASE:?}" -- pubspec.lock ios android assets && e
 git --no-pager log --oneline --first-parent 8912c535.."${RELEASE:?}"
 ```
 
-Attendu, quinze PR au 27/12/2026 : #441, #442 (documents de la 59), #446 (suivi des demandes),
+Attendu, seize PR au 27/12/2026 : #441, #442 (documents de la 59), #446 (suivi des demandes),
 #447 (session et réseau), #448, #451, #453, #457 (textes des pays et des bourses), #450, #454, #456
-(rappels d'échéance), #449 (quiz), #455 (simulateur), #452 (« Mes suivis ») et #459 (préparation de
-la 60, avec six corrections). Puis la PR de finition, qui porte aussi #458 (§0.2). Enfin, selon la
-décision **g** du §0.1 : #428 — et rien d'autre. Une PR de plus : la nommer ici et arbitrer avant
-d'archiver.
+(rappels d'échéance), #449 (quiz), #455 (simulateur), #452 (« Mes suivis »), #459 (préparation de la
+60, avec six corrections) et #460 (sa finition, qui porte aussi #458). Puis, selon la décision **g**
+du §0.1 : #428 — et rien d'autre. Une PR de plus : la nommer ici et arbitrer avant d'archiver.
 
 ```bash
 git diff -U0 8912c535 "${RELEASE:?}" -- pubspec.yaml | grep '^[+-]' | grep -v '^+++\|^---' | grep -v '^[+-][[:space:]]*#'

@@ -4,8 +4,8 @@
 > installée depuis TestFlight et Play Internal, **en release**, contre la production.
 >
 > **Ce qu'il y a dedans.** §1 : ce qui a déjà été vu au simulateur. §2 : les dix-sept défauts
-> trouvés et ce qu'ils sont devenus ; **un seul reste à trancher avant l'archive, le n° 17**. §3 :
-> les nouveautés à vérifier sur un vrai téléphone. §4 : ce qui marchait dans la 59 et doit encore
+> trouvés et ce qu'ils sont devenus ; **aucun ne reste à trancher avant l'archive**. §3 : les
+> nouveautés à vérifier sur un vrai téléphone. §4 : ce qui marchait dans la 59 et doit encore
 > marcher. §5 : les contrôles des boutiques.
 >
 > **Appareils.** Un **iPhone SE** et un **Android d'entrée de gamme en 360 dp** (360 × 640, 2 Go).
@@ -73,7 +73,19 @@ simulateur.
 | n° 8 | Première ouverture avec un réseau lent, aucune bourse suivie connue du téléphone : un total, et rien dessous | Une bourse suivie dont la date est passée, que seul le serveur connaît encore : « 1 élément sauvegardé » et deux cartes grises, lues « Chargement… », puis la bourse |
 | n° 16 | La série du profil passait dans le bilan tant que l'élève ne touchait pas au niveau | Profil en Bachelor 3 avec la série D : pas de ligne « Série du bac » dans le bilan ; la série reste dans le profil |
 
-## 2. Défauts trouvés : un seul à trancher AVANT l'archive, le n° 17
+### Quatrième passage, le 27/12 : le défaut n° 17
+
+Même simulateur, avec un compte qui n'avait jamais donné son accord à KPB Intelligence.
+
+| Geste, depuis le menu des outils | Vu |
+|---|---|
+| CV, puis « J'active KPB Intelligence » | Le CV s'ouvre aussitôt ; l'accord est enregistré sur le serveur, avec son heure |
+| Lettre de motivation, juste après | Elle s'ouvre sans redemander |
+| Simulateur d'entretien, puis « Plus tard » (accord effacé avant) | Retour à l'accueil ; rien n'est enregistré ni envoyé |
+| Simulateur d'entretien de nouveau, puis « J'active KPB Intelligence » | La demande revient, l'accord s'enregistre, le simulateur s'ouvre |
+| Relecture IA, après avoir relancé l'app | Elle s'ouvre sans redemander |
+
+## 2. Défauts trouvés : tous réglés
 
 Tous sont **compilés** : après l'archive, il faut une 61. Les n° 1 à 10 ont été vus à l'écran ; le
 n° 11 vient de la relecture du code ; le n° 12 est apparu en vérifiant la correction du n° 11. Les
@@ -98,7 +110,7 @@ apparu pendant l'essai du 27/12/2026.
 | 14 | **La tranche de notes prenait la place de la série du bac** dans le profil, puis dans le CV (#458) | Oui | **Corrigé** : ce qui n'est pas une série est ignoré, et s'efface du serveur à la modification suivante du profil |
 | 15 | **Filtre de langue trop large** : « Anglais » gardait des formations en français, « Espagnol » en gardait en chinois (#458) | Oui | **Corrigé** |
 | 16 | **Le bilan en PDF du simulateur imprimait la série du bac** d'un élève déjà en études supérieures, alors que la question ne lui est pas posée | Oui, d'après le code | **Corrigé**, que la série vienne du profil ou de l'écran |
-| 17 | **Menu des outils : l'accord donné à KPB Intelligence se perd.** L'élève touche CV, Lettre de motivation, Simulateur d'entretien ou Relecture IA, puis « J'active KPB Intelligence » : il revient à l'accueil, l'outil ne s'ouvre pas, rien n'est enregistré, et la demande revient à chaque essai. Celui qui a déjà donné son accord ailleurs (bulle KPB Intelligence, dossier, « Études en France ») n'est pas concerné | **Oui** : même code | **À décider, avant l'archive.** Correction courte, dans l'app seulement. Conseil : dans la 60, car les notes de revue envoient la personne d'Apple vers ces outils |
+| 17 | **Menu des outils : l'accord donné à KPB Intelligence se perd.** L'élève touche CV, Lettre de motivation, Simulateur d'entretien ou Relecture IA, puis « J'active KPB Intelligence » : il revient à l'accueil, l'outil ne s'ouvre pas, rien n'est enregistré, et la demande revient à chaque essai. Celui qui a déjà donné son accord ailleurs (bulle KPB Intelligence, dossier, « Études en France ») n'est pas concerné | **Oui** : même code | **Corrigé** : l'accord s'enregistre et l'outil s'ouvre. L'app vérifiait que la ligne touchée existait encore, or le menu se ferme avant que la demande s'affiche |
 
 ## 3. Nouveautés de la 60 — à vérifier sur téléphone
 
@@ -122,6 +134,7 @@ apparu pendant l'essai du 27/12/2026.
 | Nouveau-16 | **Déconnexion en vraie 3G**, juste après s'être connecté, puis après avoir relancé l'app | « Déconnexion… » moins de dix secondes, puis l'écran d'entrée ; jamais « Créons ton profil » ni un accueil sans prénom | ☐ | ☐ |
 | Nouveau-17 | **Filtre de langue** : Universités → Filtres → Langue → « Anglais », puis « Allemand » | Seulement des formations dans cette langue, au moins en partie | ☐ | ☐ |
 | Nouveau-18 | **CV et bilan du simulateur en PDF**, avec un profil à partir de la deuxième année | Aucune série du bac fausse dans le CV ; pas de ligne « Série du bac » dans le bilan | ☐ | ☐ |
+| Nouveau-19 | **Menu des outils, avec un compte qui n'a jamais donné son accord à KPB Intelligence** : ☰ → CV → « J'active KPB Intelligence » ; revenir, puis ☰ → Lettre de motivation | Le CV s'ouvre dès l'accord ; la lettre s'ouvre sans redemander | ☐ | ☐ |
 
 ## 4. Ce qui marchait dans la 59 et doit encore marcher
 

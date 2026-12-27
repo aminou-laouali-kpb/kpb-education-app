@@ -1088,15 +1088,15 @@ n° 3 (résultats du simulateur lus d'une traite par VoiceOver et TalkBack, depu
 propriétaire avant l'archive (n° 6 à 10 et 12)~~ : réglés les 26 et 27/12/2026, voir **Finition**.
 Liste et conseils : `docs/device-qa-build60.md`, §2.
 
-**Finition (27/12/2026)**, demandée par le propriétaire, sans aucun envoi. Branche
-`claude/version-60-finition` : les trois corrections de #458 (bourses suivies mélangées entre deux
-comptes, série du bac, filtre de langue), les défauts n° 6 à 10, et la série du bac dans le bilan en
-PDF (n° 16). Essayés au simulateur le même jour ; l'essai a montré un second cas du n° 7, corrigé
-aussi. Une relecture du code a ensuite trouvé trois manques (n° 7, 8 et 16), corrigés et revus le
-même jour. Le n° 12 est réglé sans build : l'enregistrement d'écran est coupé dans PostHog depuis le
-26/12/2026, pour toutes les versions. **Un défaut reste à trancher par le propriétaire avant
-l'archive**, le n° 17 : depuis le menu des outils, l'accord donné à KPB Intelligence se perd. Il est
-aussi dans la 59 en vente.
+**Finition (27/12/2026)**, demandée par le propriétaire, sans aucun envoi (#460) : les trois
+corrections de #458 (bourses suivies mélangées entre deux comptes, série du bac, filtre de langue),
+les défauts n° 6 à 10, et la série du bac dans le bilan en PDF (n° 16). Essayés au simulateur le
+même jour ; l'essai a montré un second cas du n° 7, corrigé aussi. Une relecture du code a ensuite
+trouvé trois manques (n° 7, 8 et 16), corrigés et revus le même jour. Le n° 12 est réglé sans
+build : l'enregistrement d'écran est coupé dans PostHog depuis le 26/12/2026, pour toutes les
+versions. Le n° 17, trouvé pendant l'essai (depuis le menu des outils, l'accord donné à KPB Intelligence se
+perdait), est corrigé à la demande du propriétaire et revu au simulateur le même jour ; il est aussi
+dans la 59 en vente. **Aucun défaut ne reste à trancher avant l'archive.**
 
 **Écarts relevés entre les documents et ce qui s'est passé pour la 59** : les notes de revue
 envoyées ont 3 849 caractères et un paragraphe « COURSES » (le pack 59 §3 en donne 3 947, sans ce
