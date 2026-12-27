@@ -60,7 +60,18 @@ téléphone.
 | n° 13 | « Mes suivis » du premier compte ouvert, réponse du serveur retenue, déconnexion, connexion du second compte : il ne voit que sa bourse. La réponse du premier, arrivée ensuite, n'y change rien |
 | n° 14 | Un profil déjà abîmé (« 12 - 14/20 » à la place de la série du bac) : le CV en PDF n'imprime plus de série, et la valeur fausse a disparu de la base à la modification suivante du profil |
 | n° 15 | Filtre « Allemand » : sept formations, toutes en Allemagne. Filtre « Espagnol » : aucune, comme dans le catalogue |
-| n° 16 | Bilan en PDF d'une élève en Bachelor 3 dont le profil porte la série S1 : plus de ligne « Série du bac » ; toujours ni nationalité ni pays de résidence |
+| n° 16 | Bilan en PDF d'une élève en Bachelor 3 : plus de ligne « Série du bac » ; toujours ni nationalité ni pays de résidence. **Essai refait plus bas** : son profil portait « S1 », une série absente de la liste de l'app, déjà effacée avant la correction |
+
+### Retouches après relecture, le 27/12
+
+Une relecture du code a trouvé trois manques dans ces corrections. Corrigés, puis revus dans le même
+simulateur.
+
+| Défaut | Ce qui manquait | Vu ensuite |
+|---|---|---|
+| n° 7 | L'attente « Déconnexion… » durait tant que le serveur de connexion ne répondait pas | Serveur de connexion muet pendant vingt secondes : « Déconnexion… », puis l'écran d'entrée trois secondes après l'appel, sans attendre la réponse |
+| n° 8 | Première ouverture avec un réseau lent, aucune bourse suivie connue du téléphone : un total, et rien dessous | Une bourse suivie dont la date est passée, que seul le serveur connaît encore : « 1 élément sauvegardé » et deux cartes grises, lues « Chargement… », puis la bourse |
+| n° 16 | La série du profil passait dans le bilan tant que l'élève ne touchait pas au niveau | Profil en Bachelor 3 avec la série D : pas de ligne « Série du bac » dans le bilan ; la série reste dans le profil |
 
 ## 2. Défauts trouvés : un seul à trancher AVANT l'archive, le n° 17
 
@@ -77,8 +88,8 @@ apparu pendant l'essai du 27/12/2026.
 | 4 | **« Évaluer » semblait ne rien faire** : les résultats s'affichaient plus bas, hors de l'écran | Oui | **Corrigé** : l'écran va jusqu'aux résultats |
 | 5 | **Le bouton « Suivre » était annoncé comme désactivé** par les lecteurs d'écran | Oui | **Corrigé** |
 | 6 | La recherche trouve « USA », pas « États-Unis » | Oui | **Corrigé** : un pays se trouve aussi par son nom usuel, avec ou sans accents ; le titre affiché reste « USA » |
-| 7 | À la déconnexion, le formulaire « Créons ton profil » apparaît environ une seconde. Juste après une connexion, c'est l'accueil, vidé de son profil, qui restait à l'écran | Oui, d'après le code | **Corrigé** : « Déconnexion… » jusqu'à la fermeture de la session |
-| 8 | Hors ligne, « Mes suivis » annonce 8 éléments et en montre 6, sans dates ni explication | Oui | **Corrigé** : les dates s'affichent, et l'app dit combien de bourses manquent |
+| 7 | À la déconnexion, le formulaire « Créons ton profil » apparaît environ une seconde. Juste après une connexion, c'est l'accueil, vidé de son profil, qui restait à l'écran | Oui, d'après le code | **Corrigé** : « Déconnexion… » jusqu'à la fermeture de la session, environ six secondes au plus si le serveur ne répond pas |
+| 8 | Hors ligne, « Mes suivis » annonce 8 éléments et en montre 6, sans dates ni explication | Oui | **Corrigé** : les dates s'affichent, et l'app dit combien de bourses manquent. Réseau lent : l'attente se voit |
 | 9 | Le tri « Date limite » place les bourses clôturées en premier | Oui | **Corrigé** : elles sont à la fin |
 | 10 | Petits textes : « RD Congo » et « République démocratique du Congo » selon l'écran ; « 1 févr. » au lieu de « 1er févr. » ; « Clôture estimée janv. 2027 » sans deux-points ; « On te prévient dès qu'elle ouvre » pour une bourse déjà ouverte | Oui, sauf la clôture estimée (nouvelle) | **Corrigé** : « RD Congo » partout, « 1er févr. », « Clôture estimée : janv. 2027 », « On te prévient au bon moment » |
 | 11 | **L'enregistrement d'écran PostHog continuait pendant le choix du pays** : textes masqués, mais endroit des appuis et couleurs visibles. On pouvait parfois en déduire la nationalité choisie, ou le refus. Or l'app, la page web et les notes pour Apple disent ce choix « ni envoyé, ni enregistré » | **Non** : serait venu avec la 60 | **Corrigé** (`lib/app/core/observability/unrecorded_screen.dart`) : l'enregistrement s'arrête dans tout le simulateur, et sur le résultat du quiz des quatre destinations concernées. Si PostHog se relance de lui-même, l'app le recoupe en un dixième de seconde. Reste sur iPhone : trois appuis très rapides au même endroit envoient leur position, comme partout dans l'app |
@@ -86,7 +97,7 @@ apparu pendant l'essai du 27/12/2026.
 | 13 | **« Mes suivis » pouvait montrer à un compte les bourses du compte précédent**, sur le même téléphone, quand la réponse du serveur arrivait après la déconnexion (#458) | Oui | **Corrigé** : une réponse d'une session terminée est jetée |
 | 14 | **La tranche de notes prenait la place de la série du bac** dans le profil, puis dans le CV (#458) | Oui | **Corrigé** : ce qui n'est pas une série est ignoré, et s'efface du serveur à la modification suivante du profil |
 | 15 | **Filtre de langue trop large** : « Anglais » gardait des formations en français, « Espagnol » en gardait en chinois (#458) | Oui | **Corrigé** |
-| 16 | **Le bilan en PDF du simulateur imprimait la série du bac** d'un élève déjà en études supérieures, alors que la question ne lui est pas posée | Oui, d'après le code | **Corrigé** |
+| 16 | **Le bilan en PDF du simulateur imprimait la série du bac** d'un élève déjà en études supérieures, alors que la question ne lui est pas posée | Oui, d'après le code | **Corrigé**, que la série vienne du profil ou de l'écran |
 | 17 | **Menu des outils : l'accord donné à KPB Intelligence se perd.** L'élève touche CV, Lettre de motivation, Simulateur d'entretien ou Relecture IA, puis « J'active KPB Intelligence » : il revient à l'accueil, l'outil ne s'ouvre pas, rien n'est enregistré, et la demande revient à chaque essai. Celui qui a déjà donné son accord ailleurs (bulle KPB Intelligence, dossier, « Études en France ») n'est pas concerné | **Oui** : même code | **À décider, avant l'archive.** Correction courte, dans l'app seulement. Conseil : dans la 60, car les notes de revue envoient la personne d'Apple vers ces outils |
 
 ## 3. Nouveautés de la 60 — à vérifier sur téléphone
@@ -108,9 +119,9 @@ apparu pendant l'essai du 27/12/2026.
 | Nouveau-13 | **Enregistrement d'écran** (n° 11 et 12) : dans PostHog, réglages du projet, vérifier que « Record user sessions » est toujours éteint. S'il a été rallumé : « Analyse d'usage » allumée, faire le quiz jusqu'au refus, puis le simulateur avec une nationalité, puis ouvrir la session dans PostHog | Éteint : rien d'autre à essayer. Rallumé : rien n'y montre la liste des pays, le résultat du quiz ni le simulateur | ☐ | ☐ |
 | Nouveau-14 | **« Mes suivis » hors ligne** : ouvrir l'app en ligne, couper le réseau, puis ouvrir « Mes suivis » | « Hors ligne — données gardées sur ton téléphone » ; les bourses avec leurs dates ; s'il en manque, une phrase dit combien. Tri « Date limite » : les clôturées à la fin | ☐ | ☐ |
 | Nouveau-15 | **Recherche** depuis l'accueil : « États-Unis », puis « etats unis » | La fiche « USA » sort dans les deux cas | ☐ | ☐ |
-| Nouveau-16 | **Déconnexion en vraie 3G**, juste après s'être connecté, puis après avoir relancé l'app | « Déconnexion… », puis l'écran d'entrée ; jamais « Créons ton profil » ni un accueil sans prénom | ☐ | ☐ |
+| Nouveau-16 | **Déconnexion en vraie 3G**, juste après s'être connecté, puis après avoir relancé l'app | « Déconnexion… » moins de dix secondes, puis l'écran d'entrée ; jamais « Créons ton profil » ni un accueil sans prénom | ☐ | ☐ |
 | Nouveau-17 | **Filtre de langue** : Universités → Filtres → Langue → « Anglais », puis « Allemand » | Seulement des formations dans cette langue, au moins en partie | ☐ | ☐ |
-| Nouveau-18 | **CV et bilan du simulateur en PDF**, avec un profil déjà en études supérieures | Aucune série du bac fausse dans le CV ; pas de ligne « Série du bac » dans le bilan | ☐ | ☐ |
+| Nouveau-18 | **CV et bilan du simulateur en PDF**, avec un profil à partir de la deuxième année | Aucune série du bac fausse dans le CV ; pas de ligne « Série du bac » dans le bilan | ☐ | ☐ |
 
 ## 4. Ce qui marchait dans la 59 et doit encore marcher
 

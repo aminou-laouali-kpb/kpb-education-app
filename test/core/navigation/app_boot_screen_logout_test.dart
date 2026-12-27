@@ -48,6 +48,32 @@ class _SlowSignOut extends Mock implements AuthService {
   }
 }
 
+class _MockSupabaseClient extends Mock implements SupabaseClient {}
+
+class _MockGoTrueClient extends Mock implements GoTrueClient {}
+
+class _MockSession extends Mock implements Session {}
+
+/// Le vrai service, devant un serveur qui ne répond jamais. Comme
+/// `GoTrueClient.signOut`, la session du téléphone part avant l'appel.
+(AuthService, Completer<void>) _silentServer() {
+  final client = _MockSupabaseClient();
+  final gotrue = _MockGoTrueClient();
+  final session = _MockSession();
+  final answer = Completer<void>();
+  var open = true;
+  when(() => client.auth).thenReturn(gotrue);
+  when(() => session.accessToken).thenReturn('jeton');
+  when(() => gotrue.currentSession).thenAnswer((_) => open ? session : null);
+  when(() => gotrue.onAuthStateChange)
+      .thenAnswer((_) => const Stream<AuthState>.empty());
+  when(() => gotrue.signOut()).thenAnswer((_) {
+    open = false;
+    return answer.future;
+  });
+  return (AuthService.withClient(client, MockApiClient()), answer);
+}
+
 const _phone = KpbViewport(
   id: 'phone393',
   name: 'phone 393×852',
@@ -84,9 +110,13 @@ void main() {
   }
 
   /// L'élève est connecté, et la racine de l'app n'est pas l'écran de démarrage.
-  Future<void> openSignedIn(WidgetTester tester, Widget screen) async {
+  Future<void> openSignedIn(
+    WidgetTester tester,
+    Widget screen, {
+    AuthService? service,
+  }) async {
     auth = _SlowSignOut();
-    Get.put<AuthService>(auth, permanent: true);
+    Get.put<AuthService>(service ?? auth, permanent: true);
     setupPlatformChannelMocks();
     controller = AppController(
       repository: FakeRepository(
@@ -161,6 +191,29 @@ void main() {
     await tester.pump(const Duration(seconds: 10));
     await tester.pump(const Duration(seconds: 1));
     await tester.pump(const Duration(seconds: 1));
+  });
+
+  // L'écran d'attente n'a pas de sortie : il ne doit pas dépendre d'un réseau
+  // qui ne répond plus.
+  testWidgets('serveur muet : l\'attente a une fin', (tester) async {
+    final (service, answer) = _silentServer();
+    await openSignedIn(tester, const Scaffold(body: Text('accueil')),
+        service: service);
+
+    unawaited(controller.logoutToBootScreen());
+    await tester.pump();
+    await tester.pump(const Duration(seconds: 1));
+    expect(find.text(_fr['logout_in_progress']!), findsOneWidget);
+
+    await tester.pump(AuthService.signOutBudget);
+    await settleBounded(tester);
+    expect(find.byType(AuthWelcomeScreen), findsOneWidget);
+    expect(find.text(_fr['logout_in_progress']!), findsNothing);
+
+    // La réponse arrive enfin, en erreur : elle ne dérange plus personne.
+    answer.completeError(const AuthException('trop tard'));
+    await tester.pump();
+    expect(find.byType(AuthWelcomeScreen), findsOneWidget);
   });
 
   testWidgets('sans navigation de l\'appelant, l\'attente se termine aussi',

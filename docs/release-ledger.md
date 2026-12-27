@@ -1092,7 +1092,8 @@ Liste et conseils : `docs/device-qa-build60.md`, §2.
 `claude/version-60-finition` : les trois corrections de #458 (bourses suivies mélangées entre deux
 comptes, série du bac, filtre de langue), les défauts n° 6 à 10, et la série du bac dans le bilan en
 PDF (n° 16). Essayés au simulateur le même jour ; l'essai a montré un second cas du n° 7, corrigé
-aussi. Le n° 12 est réglé sans build : l'enregistrement d'écran est coupé dans PostHog depuis le
+aussi. Une relecture du code a ensuite trouvé trois manques (n° 7, 8 et 16), corrigés et revus le
+même jour. Le n° 12 est réglé sans build : l'enregistrement d'écran est coupé dans PostHog depuis le
 26/12/2026, pour toutes les versions. **Un défaut reste à trancher par le propriétaire avant
 l'archive**, le n° 17 : depuis le menu des outils, l'accord donné à KPB Intelligence se perd. Il est
 aussi dans la 59 en vente.

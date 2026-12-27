@@ -10,6 +10,7 @@ import '../../core/models/app_models.dart';
 import '../../core/services/followed_scholarships_store.dart';
 import '../../core/services/remote_feature_flags.dart';
 import '../../core/ui/kpb_components.dart';
+import '../../core/ui/skeleton.dart';
 import '../../core/utils/country_utils.dart';
 import '../../core/utils/study_level.dart';
 import '../deadlines/deadline_calendar_screen.dart';
@@ -173,6 +174,12 @@ class _SavedScreenState extends State<SavedScreen> {
               countries.length +
               institutions.length +
               programs.length;
+          // Aucune ligne encore, mais le total compte des bourses que seul le
+          // serveur peut nommer : l'attente se voit, jamais un chiffre au-dessus
+          // d'une page vide.
+          final awaitingServer = !showSection &&
+              followed.missing > 0 &&
+              _serverMayNameMore(controller);
 
           return KpbRefresh(
             onRefresh: _refresh,
@@ -212,6 +219,18 @@ class _SavedScreenState extends State<SavedScreen> {
                       page: sectionPage,
                       offline: _store.offline,
                       onUnfollowed: (item) => _onUnfollowed(controller, item),
+                    ),
+                  )
+                else if (awaitingServer)
+                  SliverToBoxAdapter(
+                    child: Semantics(
+                      label: 'async_loading'.tr,
+                      liveRegion: true,
+                      child: const KpbSkeletonList(
+                        itemCount: 2,
+                        padding: EdgeInsets.fromLTRB(
+                            KpbSpacing.pagePad, 0, KpbSpacing.pagePad, 12),
+                      ),
                     ),
                   ),
 

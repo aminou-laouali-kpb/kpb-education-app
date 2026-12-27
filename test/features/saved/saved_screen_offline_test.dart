@@ -5,6 +5,8 @@
 // sans date, et rien n'expliquait l'écart : les bourses absentes du catalogue du
 // téléphone étaient comptées puis laissées de côté en silence.
 
+import 'dart:async';
+
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -18,6 +20,7 @@ import 'package:karatou/app/core/models/app_models.dart';
 import 'package:karatou/app/core/repositories/app_snapshot.dart';
 import 'package:karatou/app/core/services/followed_scholarships_store.dart';
 import 'package:karatou/app/core/translations/app_translations.dart';
+import 'package:karatou/app/core/ui/skeleton.dart';
 import 'package:karatou/app/features/saved/saved_screen.dart';
 import 'package:karatou/app/features/scholarships/widgets/scholarship_status_line.dart';
 
@@ -55,6 +58,25 @@ DioException _down() => DioException(
 bool _online = false;
 FollowedScholarshipsPage _served = FollowedScholarshipsPage.empty;
 
+/// Non nul : le serveur ne répond qu'une fois ce verrou ouvert.
+Completer<void>? _silence;
+
+final _fromServer = FollowedScholarshipsPage(
+  items: [
+    FollowedScholarship(
+      id: 'x1',
+      title: 'Bourse du serveur',
+      countryId: 'gbr',
+      countryName: 'Royaume-Uni',
+      displayStatus: FollowedDisplayStatus.open,
+      dateConfidence: 'confirmed',
+      closesAt: _now.add(const Duration(days: 20)),
+    ),
+  ],
+  total: 1,
+  globalOptOut: false,
+);
+
 Future<(MockApiClient, AppController)> _open(
   WidgetTester tester, {
   bool guest = false,
@@ -63,8 +85,10 @@ Future<(MockApiClient, AppController)> _open(
   tester.view.devicePixelRatio = 1.0;
   addTearDown(tester.view.reset);
   final api = MockApiClient();
-  when(() => api.fetchFollowedScholarships(any()))
-      .thenAnswer((_) async => _online ? _served : throw _down());
+  when(() => api.fetchFollowedScholarships(any())).thenAnswer((_) async {
+    await _silence?.future;
+    return _online ? _served : throw _down();
+  });
   when(() => api.subscribeScholarshipAlert(any())).thenAnswer((_) async {});
   when(() => api.createSavedItem(any()))
       .thenAnswer((_) async => <String, dynamic>{'id': 'saved-1'});
@@ -105,6 +129,7 @@ void main() {
     Get.addTranslations(AppTranslations().keys);
     Get.locale = const Locale('fr');
     _online = false;
+    _silence = null;
     _served = FollowedScholarshipsPage.empty;
   });
 
@@ -162,21 +187,7 @@ void main() {
     expect(find.textContaining('Hors ligne'), findsOneWidget);
 
     _online = true;
-    _served = FollowedScholarshipsPage(
-      items: [
-        FollowedScholarship(
-          id: 'x1',
-          title: 'Bourse du serveur',
-          countryId: 'gbr',
-          countryName: 'Royaume-Uni',
-          displayStatus: FollowedDisplayStatus.open,
-          dateConfidence: 'confirmed',
-          closesAt: _now.add(const Duration(days: 20)),
-        ),
-      ],
-      total: 1,
-      globalOptOut: false,
-    );
+    _served = _fromServer;
     await FollowedScholarshipsStore.instance.load(
       client: api,
       userId: controller.profile!.id,
@@ -188,6 +199,37 @@ void main() {
     expect(find.textContaining('Hors ligne'), findsNothing);
     expect(find.text('1 élément sauvegardé'), findsOneWidget);
   });
+
+  // Réseau lent : le total comptait déjà la bourse, au-dessus d'une page vide.
+  for (final online in [true, false]) {
+    testWidgets(
+        'le serveur se fait attendre, puis '
+        '${online ? 'répond' : 'reste injoignable'} : l\'attente se voit',
+        (tester) async {
+      _silence = Completer<void>();
+      _online = online;
+      _served = _fromServer;
+      final (_, controller) = await _open(tester);
+      expect(find.byType(KpbSkeletonList), findsNothing,
+          reason: 'rien n\'est suivi, rien n\'est attendu');
+
+      controller.setScholarshipFollow('x1', following: true);
+      await tester.pump();
+      expect(find.text('1 élément sauvegardé'), findsOneWidget);
+      expect(find.byType(KpbSkeletonList), findsOneWidget);
+      expect(find.bySemanticsLabel('Chargement…'), findsOneWidget);
+      expect(find.text('saved_empty_title'.tr), findsNothing);
+
+      _silence!.complete();
+      await tester.pumpAndSettle();
+      expect(find.byType(KpbSkeletonList), findsNothing);
+      expect(find.text('1 élément sauvegardé'), findsOneWidget);
+      expect(find.text('Bourse du serveur'),
+          online ? findsOneWidget : findsNothing);
+      expect(find.textContaining('Sans réseau, 1 bourse suivie ne peut pas'),
+          online ? findsNothing : findsOneWidget);
+    });
+  }
 
   testWidgets('invité : un favori que le catalogue ne porte plus ne compte pas',
       (tester) async {

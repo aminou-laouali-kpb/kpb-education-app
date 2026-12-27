@@ -66,8 +66,11 @@ class _EligibilitySimulatorScreenState
       studyLevel: level?.labelFr,
       clearStudyLevel: level == null,
     );
-    if (_input.bacSeries != null &&
-        !onboardingBacSeries.contains(_input.bacSeries)) {
+    // La série ne se demande qu'en Terminale et en première année. Reprise du
+    // profil d'un élève plus avancé, elle restait cachée à l'écran mais
+    // s'imprimait dans le bilan en PDF.
+    final asksBacSeries = level?.needsBacSeries ?? false;
+    if (!asksBacSeries || !onboardingBacSeries.contains(_input.bacSeries)) {
       _input = _input.copyWith(clearBacSeries: true);
     }
     if (_input.monthlyBudgetEur != null) {
