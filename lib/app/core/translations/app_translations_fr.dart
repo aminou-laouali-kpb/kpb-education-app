@@ -2726,6 +2726,7 @@ const Map<String, String> appTranslationsFr = {
       'Authentifie-toi pour accéder à tes documents et suivis KPB.',
   'auth_failed': 'Authentification échouée.',
   'logout_title': 'Déconnexion',
+  'logout_in_progress': 'Déconnexion…',
   'private_schools_admission': 'Admission écoles privées',
   'dedicated_path_intake': 'Parcours dédié · @intake',
   'eligibility_simulator_title': 'Simulateur d\'éligibilité',
@@ -3783,7 +3784,7 @@ const Map<String, String> appTranslationsFr = {
   'follow_scholarship_a11y_follow': 'Suivre la bourse @title',
   'follow_scholarship_a11y_following':
       'Bourse suivie : @title. Touche pour ne plus la suivre',
-  'push_primer_title': 'On te prévient dès qu\'elle ouvre',
+  'push_primer_title': 'On te prévient au bon moment',
   'push_primer_body':
       'Active les notifications pour savoir à temps quand une bourse que tu suis ouvre, et avant sa date limite. Tu peux les régler quand tu veux.',
   'push_primer_enable': 'Activer les notifications',
@@ -3807,7 +3808,7 @@ const Map<String, String> appTranslationsFr = {
   // ── Fiche d'une bourse : en-tête d'urgence, vérification, actions (I2) ──
   'scholarship_urgency_open': 'Ouverte · clôture @date',
   'scholarship_urgency_closing_soon': 'Clôture proche · @date',
-  'scholarship_urgency_closing_estimated': 'Clôture estimée @date',
+  'scholarship_urgency_closing_estimated': 'Clôture estimée : @date',
   'scholarship_urgency_date_to_confirm': 'Date à confirmer',
   'scholarship_urgency_last_day': 'Dernier jour pour candidater',
   'scholarship_urgency_one_day_left': 'Il te reste 1 jour pour candidater',
@@ -4111,6 +4112,11 @@ const Map<String, String> appTranslationsFr = {
   'followed_removed': 'Tu ne suis plus « @title »',
   'followed_undo': 'Annuler',
   'followed_offline': 'Hors ligne — données du @date',
+  'followed_offline_catalog': 'Hors ligne — données gardées sur ton téléphone',
+  'followed_offline_missing_one':
+      'Sans réseau, 1 bourse suivie ne peut pas s\'afficher.',
+  'followed_offline_missing_other':
+      'Sans réseau, @count bourses suivies ne peuvent pas s\'afficher.',
   'followed_detail_unavailable': 'Fiche indisponible pour le moment',
   'followed_opening_muted': 'Alerte d\'ouverture coupée',
   'followed_remove_a11y': 'Ne plus suivre @title',

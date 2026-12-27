@@ -166,9 +166,17 @@ class AuthService {
     await clearSession();
   }
 
+  /// Ce que la déconnexion attend au plus de Supabase.
+  ///
+  /// `signOut` efface la session du téléphone AVANT d'appeler le serveur : ce
+  /// qui reste est la révocation à distance, qui continue sans nous. Sans
+  /// limite, un réseau qui ne répond pas laissait l'élève devant
+  /// « Déconnexion… » aussi longtemps que le système gardait la connexion.
+  static const Duration signOutBudget = Duration(seconds: 3);
+
   Future<void> clearSession() async {
     try {
-      await _client.auth.signOut();
+      await _client.auth.signOut().timeout(signOutBudget);
     } catch (_) {}
   }
 }

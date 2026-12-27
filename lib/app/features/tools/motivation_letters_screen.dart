@@ -241,32 +241,28 @@ class _LetterCardState extends State<_LetterCard> {
 
       // Leading slash required: Dio concatenates `baseUrl + path`, and the base
       // ends with `/api`, so 'tools/…' resolved to `/apitools/…` → 404.
-      final result = await _ctrl.apiClient.postAi('/tools/personalize-letter', {
-        'templateKey': widget.template.key,
-        'templateBody': widget.template.bodyFr,
-        // No `name`: the server never put it in the prompt (IA-T2) and has no
-        // other use for it, so it no longer leaves the device at all.
-        'fieldOfStudy': field,
-        'targetCountry': country,
-        'strengths': _strengthsCtrl.text.trim(),
-        'keyEvent': _eventCtrl.text.trim(),
-      });
+      final result = await requestWithAiConsent(
+        context,
+        _ctrl,
+        () => _ctrl.apiClient.postAi('/tools/personalize-letter', {
+          'templateKey': widget.template.key,
+          'templateBody': widget.template.bodyFr,
+          // No `name`: the server never put it in the prompt (IA-T2) and has no
+          // other use for it, so it no longer leaves the device at all.
+          'fieldOfStudy': field,
+          'targetCountry': country,
+          'strengths': _strengthsCtrl.text.trim(),
+          'keyEvent': _eventCtrl.text.trim(),
+        }),
+      );
 
-      if (mounted) {
+      if (result != null && mounted) {
         setState(() {
           _personalizedFr = result['fr'] as String? ?? '';
           _personalizedEn = result['en'] as String? ?? '';
         });
       }
     } catch (error) {
-      if (!mounted) return;
-      if (isAiConsentRequiredError(error)) {
-        final granted = await ensureAiConsent(context, _ctrl);
-        if (granted && mounted) {
-          return _personalize();
-        }
-        return;
-      }
       if (mounted) {
         KpbToast.error(aiErrorMessage(error), context: context);
       }

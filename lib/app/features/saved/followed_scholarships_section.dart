@@ -15,7 +15,9 @@ enum FollowedSort { status, deadline, name }
 /// Le statut d'une bourse suivie connue SEULEMENT du catalogue local (suivie
 /// hors ligne, pas encore dans la page du serveur) : on n'affirme que ce que la
 /// date limite permet d'affirmer. Estimée, elle reste une clôture estimée,
-/// comme sur l'accueil.
+/// comme sur l'accueil. Confirmée, mais d'une campagne que le serveur dit
+/// encore « prévision » : jamais « Ouverte ». On cite le mois de sa clôture, le
+/// catalogue ne porte pas la date d'ouverture.
 FollowedScholarship followedFromCatalog(
   ScholarshipModel scholarship,
   String title,
@@ -24,6 +26,8 @@ FollowedScholarship followedFromCatalog(
   final estimated = scholarship.deadlineIsEstimated;
   final closed =
       !estimated && deadline != null && !DateTime.now().isBefore(deadline);
+  final forecast =
+      estimated || deadline == null || scholarship.cycleStatus == 'forecast';
   return FollowedScholarship(
     id: scholarship.id,
     title: title,
@@ -31,9 +35,10 @@ FollowedScholarship followedFromCatalog(
     countryName: '',
     displayStatus: closed
         ? FollowedDisplayStatus.closed
-        : estimated || deadline == null
+        : forecast
             ? FollowedDisplayStatus.forecast
             : FollowedDisplayStatus.open,
+    closesAt: estimated ? null : deadline,
     estimatedCloseAt: estimated ? deadline : null,
     deadlineAt: deadline,
     dateConfidence: estimated ? 'estimated' : 'confirmed',
@@ -54,7 +59,8 @@ int _statusRank(ScholarshipStatusKind kind) => switch (kind) {
     };
 
 /// Trie [items] : par statut (ouvertes d'abord, puis la plus proche), par date
-/// limite (la plus proche d'abord, inconnues à la fin) ou par nom.
+/// limite (la plus proche À VENIR d'abord, puis les dates à confirmer, puis les
+/// clôturées, la plus récente d'abord) ou par nom.
 @visibleForTesting
 List<FollowedScholarship> sortFollowedScholarships(
   List<FollowedScholarship> items,
@@ -68,8 +74,22 @@ List<FollowedScholarship> sortFollowedScholarships(
     return a.compareTo(b);
   }
 
+  int compareRecentFirst(DateTime? a, DateTime? b) =>
+      a == null || b == null ? compareDates(a, b) : b.compareTo(a);
+
   int byName(FollowedScholarship a, FollowedScholarship b) =>
       a.title.toLowerCase().compareTo(b.title.toLowerCase());
+
+  final ref = now ?? DateTime.now();
+  bool isClosed(FollowedScholarship s) =>
+      s.statusLine(now: ref).kind == ScholarshipStatusKind.closed;
+  DateTime? closeAt(FollowedScholarship s) =>
+      s.confirmedCloseAt ?? s.estimatedCloseAt;
+  // Une clôture ESTIMÉE dépassée ne dit plus rien : « Date à confirmer ».
+  DateTime? upcomingCloseAt(FollowedScholarship s) {
+    final date = closeAt(s);
+    return date != null && date.isAfter(ref) ? date : null;
+  }
 
   final sorted = List<FollowedScholarship>.of(items);
   switch (sort) {
@@ -77,10 +97,13 @@ List<FollowedScholarship> sortFollowedScholarships(
       sorted.sort(byName);
     case FollowedSort.deadline:
       sorted.sort((a, b) {
-        final byDate = compareDates(
-          a.confirmedCloseAt ?? a.estimatedCloseAt,
-          b.confirmedCloseAt ?? b.estimatedCloseAt,
-        );
+        final closed = isClosed(a);
+        // Il n'y a plus rien à faire pour une bourse clôturée : à la fin, pas
+        // en tête parce que sa date est la plus ancienne.
+        if (closed != isClosed(b)) return closed ? 1 : -1;
+        final byDate = closed
+            ? compareRecentFirst(closeAt(a), closeAt(b))
+            : compareDates(upcomingCloseAt(a), upcomingCloseAt(b));
         return byDate != 0 ? byDate : byName(a, b);
       });
     case FollowedSort.status:
@@ -96,6 +119,36 @@ List<FollowedScholarship> sortFollowedScholarships(
       });
   }
   return sorted;
+}
+
+/// Les bourses suivies qu'on peut montrer (non triées), et combien d'autres on
+/// ne peut pas nommer : suivies sur ce téléphone, mais absentes de [page] ET du
+/// catalogue local, qui ne porte qu'une partie des bourses.
+({List<FollowedScholarship> items, int missing}) followedRows(
+  AppController controller,
+  FollowedScholarshipsPage page,
+) {
+  final seen = <String>{};
+  final items = <FollowedScholarship>[];
+  for (final item in page.items) {
+    if (!controller.isFollowingScholarship(item.id)) continue;
+    if (seen.add(item.id)) items.add(item);
+  }
+  var missing = 0;
+  for (final saved in controller.savedItems) {
+    if (saved.type != SavedItemType.scholarship) continue;
+    if (!seen.add(saved.itemId)) continue;
+    final scholarship = controller.scholarshipByIdOrNull(saved.itemId);
+    if (scholarship == null) {
+      missing++;
+      continue;
+    }
+    items.add(followedFromCatalog(
+      scholarship,
+      controller.resolve(scholarship.name),
+    ));
+  }
+  return (items: items, missing: missing);
 }
 
 /// Section « Bourses suivies » de Mes suivis.
@@ -115,7 +168,8 @@ class FollowedScholarshipsSection extends StatefulWidget {
 
   final FollowedScholarshipsPage page;
 
-  /// La page vient du cache : le réseau a échoué.
+  /// Le réseau a échoué : la page vient du cache, ou n'a jamais été reçue et
+  /// les lignes viennent du catalogue local.
   final bool offline;
 
   /// Une bourse vient d'être retirée (glisser ou bouton) : l'écran propose
@@ -134,25 +188,20 @@ class _FollowedScholarshipsSectionState
     extends State<FollowedScholarshipsSection> {
   FollowedSort _sort = FollowedSort.status;
 
-  List<FollowedScholarship> _visible(AppController controller) {
-    final seen = <String>{};
-    final items = <FollowedScholarship>[];
-    for (final item in widget.page.items) {
-      if (!controller.isFollowingScholarship(item.id)) continue;
-      if (seen.add(item.id)) items.add(item);
-    }
-    for (final saved in controller.savedItems) {
-      if (saved.type != SavedItemType.scholarship) continue;
-      if (seen.contains(saved.itemId)) continue;
-      final scholarship = controller.scholarshipByIdOrNull(saved.itemId);
-      if (scholarship == null) continue;
-      seen.add(saved.itemId);
-      items.add(followedFromCatalog(
-        scholarship,
-        controller.resolve(scholarship.name),
-      ));
-    }
-    return sortFollowedScholarships(items, _sort, now: widget.now);
+  /// D'où viennent les lignes, et combien manquent faute de réseau.
+  String _offlineText(int missing) {
+    final fetchedAt = widget.page.fetchedAt;
+    return <String>[
+      if (fetchedAt == null)
+        'followed_offline_catalog'.tr
+      else
+        'followed_offline'.trParams({'date': formatScholarshipDay(fetchedAt)}),
+      if (missing > 0)
+        (missing == 1
+                ? 'followed_offline_missing_one'
+                : 'followed_offline_missing_other')
+            .trParams({'count': '$missing'}),
+    ].join('\n');
   }
 
   void _unfollow(AppController controller, FollowedScholarship item) {
@@ -164,7 +213,9 @@ class _FollowedScholarshipsSectionState
   Widget build(BuildContext context) {
     return GetBuilder<AppController>(
       builder: (controller) {
-        final items = _visible(controller);
+        final rows = followedRows(controller, widget.page);
+        final items =
+            sortFollowedScholarships(rows.items, _sort, now: widget.now);
         return Padding(
           padding: const EdgeInsets.fromLTRB(
               KpbSpacing.pagePad, 0, KpbSpacing.pagePad, KpbSpacing.md),
@@ -217,18 +268,17 @@ class _FollowedScholarshipsSectionState
                     ),
                 ],
               ),
-              if (widget.offline && widget.page.fetchedAt != null) ...[
+              if (widget.offline) ...[
                 const SizedBox(height: 6),
                 Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     const Icon(Icons.cloud_off_rounded,
                         size: 14, color: KpbColors.textMuted),
                     const SizedBox(width: 6),
                     Expanded(
                       child: Text(
-                        'followed_offline'.trParams({
-                          'date': formatScholarshipDay(widget.page.fetchedAt!),
-                        }),
+                        _offlineText(rows.missing),
                         style: const TextStyle(
                           fontSize: KpbFontSize.xs,
                           color: KpbColors.textMuted,
@@ -239,9 +289,12 @@ class _FollowedScholarshipsSectionState
                 ),
               ],
               const SizedBox(height: 10),
-              if (items.isEmpty)
-                _EmptyFollowed(controller: controller)
-              else ...[
+              // « Tu ne suis encore aucune bourse » serait faux quand on suit
+              // des bourses que le téléphone ne peut pas nommer.
+              if (items.isEmpty) ...[
+                if (!widget.offline || rows.missing == 0)
+                  _EmptyFollowed(controller: controller),
+              ] else ...[
                 if (items.length > 1) _sortBar(),
                 const SizedBox(height: 6),
                 KpbCard(

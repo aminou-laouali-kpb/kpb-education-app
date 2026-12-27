@@ -121,11 +121,11 @@ void main() {
       ),
     ]);
 
-    expect(_chip(tester, 'ashesi'), 'Clôture estimée août 2027');
-    expect(_chip(tester, 'brunei'), 'Clôture estimée févr. 2027');
-    expect(_chip(tester, 'daad'), 'Clôture estimée janv. 2027');
-    expect(_chip(tester, 'erasmus'), 'Clôture estimée janv. 2027');
-    expect(_chip(tester, 'mastercard'), 'Clôture estimée juin 2027');
+    expect(_chip(tester, 'ashesi'), 'Clôture estimée : août 2027');
+    expect(_chip(tester, 'brunei'), 'Clôture estimée : févr. 2027');
+    expect(_chip(tester, 'daad'), 'Clôture estimée : janv. 2027');
+    expect(_chip(tester, 'erasmus'), 'Clôture estimée : janv. 2027');
+    expect(_chip(tester, 'mastercard'), 'Clôture estimée : juin 2027');
   });
 
   testWidgets(
@@ -247,7 +247,7 @@ void main() {
       followedFromCatalog(scholarship, 'DAAD EPOS').statusLine(now: _now),
     );
 
-    expect(label, 'Clôture estimée janv. 2027');
+    expect(label, 'Clôture estimée : janv. 2027');
     expect(
       label,
       scholarshipUrgencyLabel(
@@ -287,6 +287,40 @@ void main() {
       'ferme-en-aout',
       'inconnue',
       'close',
+    ]);
+  });
+
+  // Recette de la 60, défaut n° 9 : la date la plus ANCIENNE venait en tête,
+  // donc les bourses clôturées, sur lesquelles il n'y a plus rien à faire.
+  test('tri par date limite : à venir d\'abord, clôturées à la fin', () {
+    final sorted = sortFollowedScholarships(
+      [
+        _followed('close-en-mars',
+            confidence: 'confirmed', closesAt: DateTime.utc(2026, 3, 1)),
+        _followed('close-en-novembre',
+            confidence: 'confirmed', closesAt: DateTime.utc(2026, 11, 1)),
+        _followed('close-sans-date', status: FollowedDisplayStatus.closed),
+        // Estimée et dépassée : « Date à confirmer », pas « clôturée ».
+        _followed('a-confirmer', estimatedCloseAt: DateTime.utc(2026, 10, 1)),
+        _followed('estimee-en-mai', estimatedCloseAt: DateTime.utc(2027, 5, 1)),
+        _followed('en-janvier',
+            status: FollowedDisplayStatus.open,
+            confidence: 'confirmed',
+            closesAt: DateTime.utc(2027, 1, 6)),
+        _followed('sans-date'),
+      ],
+      FollowedSort.deadline,
+      now: _now,
+    );
+
+    expect(sorted.map((item) => item.id), [
+      'en-janvier',
+      'estimee-en-mai',
+      'a-confirmer',
+      'sans-date',
+      'close-en-novembre',
+      'close-en-mars',
+      'close-sans-date',
     ]);
   });
 }

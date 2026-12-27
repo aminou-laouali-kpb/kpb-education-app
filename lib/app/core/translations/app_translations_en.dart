@@ -2504,6 +2504,7 @@ const Map<String, String> appTranslationsEn = {
       'Please authenticate to access your KPB documents and cases.',
   'auth_failed': 'Authentication failed.',
   'logout_title': 'Sign out',
+  'logout_in_progress': 'Signing out…',
   'private_schools_admission': 'Private schools admission',
   'dedicated_path_intake': 'Dedicated path · @intake',
   'eligibility_simulator_title': 'Eligibility simulator',
@@ -3510,7 +3511,7 @@ const Map<String, String> appTranslationsEn = {
   'follow_scholarship_following': 'Following',
   'follow_scholarship_a11y_follow': 'Follow the @title scholarship',
   'follow_scholarship_a11y_following': 'Following @title. Tap to unfollow',
-  'push_primer_title': 'We\'ll tell you as soon as it opens',
+  'push_primer_title': 'We\'ll tell you at the right time',
   'push_primer_body':
       'Turn on notifications to know in time when a scholarship you follow opens, and before its deadline. You can change this anytime.',
   'push_primer_enable': 'Turn on notifications',
@@ -3534,7 +3535,7 @@ const Map<String, String> appTranslationsEn = {
   // ── Scholarship detail: urgency header, verification, actions (I2) ──
   'scholarship_urgency_open': 'Open · closes @date',
   'scholarship_urgency_closing_soon': 'Closing soon · @date',
-  'scholarship_urgency_closing_estimated': 'Expected to close @date',
+  'scholarship_urgency_closing_estimated': 'Expected to close: @date',
   'scholarship_urgency_date_to_confirm': 'Date to be confirmed',
   'scholarship_urgency_last_day': 'Last day to apply',
   'scholarship_urgency_one_day_left': 'You have 1 day left to apply',
@@ -3833,6 +3834,11 @@ const Map<String, String> appTranslationsEn = {
   'followed_removed': 'You unfollowed "@title"',
   'followed_undo': 'Undo',
   'followed_offline': 'Offline — data from @date',
+  'followed_offline_catalog': 'Offline — data kept on your phone',
+  'followed_offline_missing_one':
+      'Offline, 1 followed scholarship cannot be shown.',
+  'followed_offline_missing_other':
+      'Offline, @count followed scholarships cannot be shown.',
   'followed_detail_unavailable': 'Details unavailable for now',
   'followed_opening_muted': 'Opening alert off',
   'followed_remove_a11y': 'Unfollow @title',

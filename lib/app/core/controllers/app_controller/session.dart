@@ -526,10 +526,23 @@ mixin _SessionMixin on _AppControllerBase {
     }
   }
 
+  /// La déconnexion demandée depuis un écran : l'écran de démarrage s'ouvre tout
+  /// de suite et montre l'attente, puis l'écran d'entrée.
+  ///
+  /// Attendre la fin de [logout] avant de changer d'écran laissait voir
+  /// l'accueil d'un compte déjà vidé : « Salut 👋 », « Devenir partenaire ».
+  Future<void> logoutToBootScreen() {
+    final done = logout();
+    unawaited(Get.offAll(() => const AppBootScreen()));
+    return done;
+  }
+
   /// Ferme la fenêtre de déconnexion ouverte par `logout` / `deleteAccount`.
   void _closeSessionWindow() {
     _sessionGeneration++;
     _sessionClosings--;
+    // L'écran de démarrage attendait la fin (voir `isSigningOut`).
+    update();
   }
 
   bool _sessionLossInProgress = false;
@@ -544,8 +557,7 @@ mixin _SessionMixin on _AppControllerBase {
     if (_sessionLossInProgress || profile == null || isGuestMode) return;
     _sessionLossInProgress = true;
     try {
-      await logout();
-      unawaited(Get.offAll(() => const AppBootScreen()));
+      await logoutToBootScreen();
       KpbToast.error(
         'api_client_session_expired_message'.tr,
         title: 'api_client_session_expired_title'.tr,

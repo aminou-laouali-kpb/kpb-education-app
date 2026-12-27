@@ -28,7 +28,12 @@ class VisaRestrictedCountry {
   final String nameFr;
   final String nameEn;
 
-  String nameFor(String localeCode) => localeCode == 'en' ? nameEn : nameFr;
+  /// Le nom affiché. En français, c'est celui des listes où l'élève choisit son
+  /// pays (« RD Congo ») : le serveur écrit « République démocratique du
+  /// Congo », et le même pays changeait de nom d'une phrase à l'autre. En
+  /// anglais, le nom servi reste : il distingue les deux Congo.
+  String nameFor(String localeCode) =>
+      localeCode == 'en' ? nameEn : worldCountryByIso2(code)?.nameFr ?? nameFr;
 }
 
 /// Le refus des visas étudiants d'UNE destination selon le pays de l'élève, tel

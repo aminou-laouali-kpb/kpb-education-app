@@ -4,6 +4,7 @@ import 'package:intl/intl.dart';
 
 import '../../../core/models/app_models.dart';
 import '../../../core/ui/app_tokens.dart';
+import '../../../core/utils/display_day.dart';
 
 /// « 6 janv. 2027 » dans la langue active, au jour près.
 ///
@@ -14,7 +15,7 @@ String formatScholarshipDay(DateTime date) {
   final local = date.toLocal();
   final locale = Get.locale?.languageCode == 'en' ? 'en' : 'fr';
   try {
-    return DateFormat('d MMM y', locale).format(local);
+    return formatDisplayDay(local, 'd MMM y', locale);
   } catch (_) {
     return '${local.day.toString().padLeft(2, '0')}/'
         '${local.month.toString().padLeft(2, '0')}/${local.year}';

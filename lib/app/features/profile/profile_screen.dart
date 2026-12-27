@@ -227,10 +227,9 @@ class ProfileScreen extends StatelessWidget {
             child: Text('cancel'.tr),
           ),
           FilledButton(
-            onPressed: () async {
+            onPressed: () {
               Navigator.pop(ctx);
-              await controller.logout();
-              unawaited(Get.offAll(() => const AppBootScreen()));
+              unawaited(controller.logoutToBootScreen());
             },
             style: FilledButton.styleFrom(backgroundColor: KpbColors.error),
             child: Text('logout'.tr),

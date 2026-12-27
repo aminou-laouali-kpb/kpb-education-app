@@ -3,8 +3,9 @@ import 'package:get/get.dart';
 
 import '../../core/controllers/app_controller.dart';
 import '../../core/ui/components/kpb_guest_gate.dart';
-import 'ai_chat_screen.dart';
 import '../../core/ui/components/kpb_toast.dart';
+import '../../core/utils/ai_error_message.dart';
+import 'ai_chat_screen.dart';
 
 /// Shared AI-processing consent gate (IA-T4).
 ///
@@ -26,15 +27,56 @@ Future<bool> ensureAiConsent(
   final profile = controller.profile;
   if (profile == null) return false;
   if (profile.hasAiConsent) return true;
+  return _askAndSaveAiConsent(context, controller);
+}
 
+Future<bool> _askAndSaveAiConsent(
+  BuildContext context,
+  AppController controller,
+) async {
   final granted = await askAiConsent(context);
   if (granted != true) return false;
-  if (!context.mounted) return false;
 
+  // Le « oui » s'enregistre même si le widget qui a posé la question n'existe
+  // plus : le menu des outils se ferme avant qu'elle s'affiche. Exiger son
+  // contexte jetait l'accord, et l'outil ne s'ouvrait jamais. Rien, plus bas,
+  // ne se sert de ce contexte.
+  //
+  // Le profil se relit : pendant la lecture, une synchro a pu le changer, ou la
+  // session se fermer.
+  final current = controller.profile;
+  if (current == null) return false;
   await controller.updateProfile(
-    profile.copyWith(aiConsentedAt: DateTime.now()),
+    current.copyWith(aiConsentedAt: DateTime.now()),
   );
   return true;
+}
+
+/// Envoie une demande à l'IA, en s'assurant que le serveur a l'accord.
+///
+/// L'accord donné ici part d'abord, s'il attendait encore. Si le serveur répond
+/// quand même qu'il ne l'a pas, on repose la question, puis on renvoie la
+/// demande : **une seule fois**. Se fier à l'accord connu du téléphone la
+/// renvoyait sans fin (recette de la 60, défaut n° 18).
+///
+/// Rend `null` si l'élève refuse ou quitte l'écran. Les autres échecs remontent,
+/// y compris celui de l'accord qui n'a pas pu partir.
+Future<T?> requestWithAiConsent<T>(
+  BuildContext context,
+  AppController controller,
+  Future<T> Function() request,
+) async {
+  Future<T?> send() async {
+    await controller.deliverPendingAiConsent();
+    return context.mounted ? await request() : null;
+  }
+
+  try {
+    return await send();
+  } catch (error) {
+    if (!isAiConsentRequiredError(error) || !context.mounted) rethrow;
+  }
+  return await _askAndSaveAiConsent(context, controller) ? send() : null;
 }
 
 Future<bool?> askAiConsent(BuildContext context) {

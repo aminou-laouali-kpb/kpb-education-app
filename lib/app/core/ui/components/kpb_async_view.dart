@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 
+import '../../utils/display_day.dart';
 import '../app_tokens.dart';
 import '../kpb_theme_ext.dart';
 import '../skeleton.dart';
@@ -198,7 +199,7 @@ String kpbOfflineDataLabel(DateTime updatedAt) {
   String date;
   String time;
   try {
-    date = DateFormat('d MMM', locale).format(local);
+    date = formatDisplayDay(local, 'd MMM', locale);
     time = DateFormat.Hm(locale).format(local);
   } catch (_) {
     date = '${local.day.toString().padLeft(2, '0')}/'

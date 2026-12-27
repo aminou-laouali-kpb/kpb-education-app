@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -66,6 +68,40 @@ void main() {
     await tester.tap(find.text('ai_consent_decline'.tr));
     await tester.pumpAndSettle();
     expect(controller.profile?.hasAiConsent, isFalse);
+  });
+
+  // L'élève peut lire longtemps : ce qui s'enregistre part du profil d'après la
+  // lecture, pas de celui d'avant.
+  testWidgets('un profil changé pendant la lecture n\'est pas écrasé',
+      (tester) async {
+    final controller = await pumpHost(
+      tester,
+      profile: createTestProfile(withAiConsent: false),
+    );
+    await tester.tap(find.text('open'));
+    await tester.pumpAndSettle();
+    await controller
+        .updateProfile(controller.profile!.copyWith(targetLevel: 'Doctorat'));
+    await tester.tap(find.text('ai_consent_accept'.tr));
+    await tester.pumpAndSettle();
+    expect(controller.profile?.hasAiConsent, isTrue);
+    expect(controller.profile?.targetLevel, 'Doctorat');
+  });
+
+  testWidgets('session fermée pendant la lecture : aucun profil ne revient',
+      (tester) async {
+    final controller = await pumpHost(
+      tester,
+      profile: createTestProfile(withAiConsent: false),
+    );
+    await tester.tap(find.text('open'));
+    await tester.pumpAndSettle();
+    unawaited(controller.logout());
+    await tester.pump();
+    expect(controller.profile, isNull);
+    await tester.tap(find.text('ai_consent_accept'.tr));
+    await tester.pumpAndSettle();
+    expect(controller.profile, isNull);
   });
 
   // Revue avant la 58 : le corps du consentement (~520 caractères) était dans

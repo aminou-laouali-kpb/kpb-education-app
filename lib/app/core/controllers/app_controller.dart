@@ -278,6 +278,10 @@ abstract class _AppControllerBase extends GetxController {
   /// aucune synchro ni écriture d'état du compte ne démarre dans ce créneau.
   bool get _isSessionClosing => _sessionClosings > 0;
 
+  /// Une déconnexion est en cours : l'état est déjà vide, la session encore
+  /// ouverte. L'écran de démarrage attend au lieu de router.
+  bool get isSigningOut => _isSessionClosing;
+
   /// Session ouverte mais profil illisible au dernier `finishAuthSession`
   /// (réseau, serveur). L'écran de démarrage propose alors « Réessayer »
   /// au lieu de l'onboarding. En mémoire seulement.

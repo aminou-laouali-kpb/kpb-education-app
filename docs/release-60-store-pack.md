@@ -14,8 +14,8 @@
 ## 1. Ce que la 60 ajoute à la 59
 
 Écart entre l'archive de la 59 (`8912c535`) et `main` au 26/12/2026 (`7d2638be`) : quatorze PR,
-**aucun fichier natif** (`ios/`, `android/`), aucun actif, aucune dépendance. S'y ajoute la PR de
-préparation de la 60, qui porte aussi six corrections.
+**aucun fichier natif** (`ios/`, `android/`), aucun actif, aucune dépendance. S'y ajoutent les deux PR
+de la 60 : la préparation (#459) et la finition (#460), qui n'en touchent pas non plus.
 
 | PR | Ce que ça change pour l'élève | Où |
 |---|---|---|
@@ -26,10 +26,11 @@ préparation de la 60, qui porte aussi six corrections.
 | #448, #451, #453, #457 | Textes des fiches pays et des bourses (Hongrie, Royaume-Uni, onze pays, ALU, AUC, Ashesi, puis Canada et Émirats) | Serveur : **déjà en ligne pour la 59**, à ne pas annoncer comme une nouveauté. #448 corrige aussi le catalogue de secours compilé |
 | #446, #450, #454, #456 | Suivi des demandes, rappels d'échéance | Serveur et administration : **rien dans l'app** |
 | #441, #442 | Documents de la 59 | Aucun |
-| Préparation de la 60 | **Six corrections** (`docs/device-qa-build60.md`, §2) : montants en euros lisibles dans le PDF du simulateur, « Niveau d'anglais », résultats à l'écran dès « Évaluer », « Suivre » et résultats bien annoncés par VoiceOver et TalkBack, enregistrement d'écran arrêté pendant le choix du pays | App |
+| #459, préparation de la 60 | **Six corrections** (`docs/device-qa-build60.md`, §2) : montants en euros lisibles dans le PDF du simulateur, « Niveau d'anglais », résultats à l'écran dès « Évaluer », « Suivre » et résultats bien annoncés par VoiceOver et TalkBack, enregistrement d'écran arrêté pendant le choix du pays | App |
+| #460, finition de la 60 (avec #458) | **Douze corrections** (même fiche, n° 6 à 10 et n° 13 à 19) : « États-Unis » trouve la fiche USA ; « Mes suivis » garde ses dates hors ligne et range les bourses clôturées à la fin ; « Déconnexion… » à la place d'un écran vidé ; bourses suivies jamais mélangées entre deux comptes ; filtre de langue juste ; plus de fausse série du bac dans le CV et le bilan ; l'accord donné à KPB Intelligence depuis le menu des outils est gardé, et l'outil s'ouvre ; un accord donné sans réseau repart avant la demande, au lieu d'une boucle ; le chat ne répond plus en anglais quand l'accord manque ; petits textes | App. Les phrases du chat : serveur, pour la 59 aussi |
 
-Si d'autres PR entrent avant l'archive (checklist 60, §0.1 : défauts restants, trois bugs de la #458,
-vidéo en tête des fiches bourses de la #428), les nommer ici et relire le §2.
+Si autre chose entre avant l'archive (checklist 60, §0.1 : la vidéo en tête des fiches bourses de la
+#428), le nommer ici et relire le §2.
 
 ---
 
@@ -37,6 +38,7 @@ vidéo en tête des fiches bourses de la #428), les nommer ici et relire le §2.
 
 Tout a été vu à l'écran, au simulateur iPhone, le 26/12/2026 (`docs/device-qa-build60.md`), sauf le
 message de l'échec Google, couvert par un test automatique seulement. À VALIDER (propriétaire).
+Les douze corrections de la finition n'y sont pas annoncées : de petits défauts, sans fonction nouvelle.
 
 L'app est en français seulement : les notes anglaises décrivent les écrans sans citer de libellé
 anglais, qui n'existe pas à l'écran. Le nom du bouton du simulateur y reste donc en français.
@@ -144,10 +146,10 @@ caractères de marge : une phrase ajoutée oblige à en raccourcir une autre.
    60, étape 2). Une clé ouverte pendant la revue rend le texte faux : le réécrire et le recompter
    avant de soumettre ;
 3. la version est toujours en français seulement ;
-4. « it stays on the device and is never stored, sent… » : l'essai Nouveau-13 de la recette est
-   réussi sur un vrai téléphone, ou sans objet parce que l'enregistrement d'écran est coupé dans
-   PostHog. Dans l'app, il s'arrête pendant ce choix, ce qui n'a été vu qu'au simulateur. Si l'essai
-   échoue, le couper dans les réglages du projet PostHog rend la phrase vraie, sans nouvelle build.
+4. « it stays on the device and is never stored, sent… » : l'enregistrement d'écran est toujours
+   éteint dans les réglages du projet PostHog, comme depuis le 26/12/2026 (Nouveau-13 de la recette).
+   S'il a été rallumé : l'app l'arrête pendant ce choix, mais cela n'a été vu qu'au simulateur. Jouer
+   alors l'essai sur un vrai téléphone, ou l'éteindre à nouveau.
 
 **Jamais ouvrir sans l'avoir déclaré** : `publicImpactStats` (une page de statistiques dans
 « Outils ») et `successLab` (un atelier de préparation dans l'onglet Bourses) existent dans l'app,
@@ -164,8 +166,9 @@ rien de plus à déclarer comme donnée collectée. La politique de confidential
 sur le web (`web/public/confidentialite.html`, en ligne depuis le 26/12/2026). Aucun SDK, aucun
 hôte, aucune permission nouvelle.
 
-**À régler avant l'envoi** : le n° 12 de `docs/device-qa-build60.md` (§2), qui porte sur ces
-enregistrements d'écran.
+**Réglé le 26/12/2026** : l'enregistrement d'écran est coupé dans PostHog, pour toutes les versions
+(`docs/device-qa-build60.md`, §2, n° 12). La mesure d'audience, elle, continue : les déclarations
+restent celles du pack 57.
 
 Classification par âge : « réseaux sociaux » reste à « non » (communauté fermée). À revoir avant
 d'ouvrir `community`.
@@ -191,6 +194,5 @@ organisateur, Apple non sponsor) et recomptées avant de soumettre.
 | Point | Qui | Où |
 |---|---|---|
 | Les notes de version (§2) | À VALIDER (propriétaire), **avant la soumission** | §2 |
-| Les six défauts restants (n° 6 à 10, et n° 12) : corrigés dans la 60, ou laissés à une 61 | À VALIDER (propriétaire), **avant l'archive** | checklist 60, §0.1 |
 | Google Play : 100 % d'emblée comme la 59, ou par paliers | À VALIDER (propriétaire), **avant la soumission** | checklist 60, §8 |
 | Tout ce que seul un vrai téléphone prouve (notifications, vraie 3G, VoiceOver écouté, connexion Google) | Pas encore joué | `docs/device-qa-build60.md` |

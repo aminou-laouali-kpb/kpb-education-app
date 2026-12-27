@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:intl/intl.dart';
 
 import '../../core/models/app_models.dart';
 import '../../core/models/live_scholarships_query.dart';
 import '../../core/ui/app_tokens.dart';
+import '../../core/utils/display_day.dart';
 import 'widgets/scholarship_status_line.dart';
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -254,7 +254,7 @@ String formatScholarshipShortDay(DateTime date, {DateTime? now}) {
   if (local.year != ref.year) return formatScholarshipDay(date);
   final locale = Get.locale?.languageCode == 'en' ? 'en' : 'fr';
   try {
-    return DateFormat('d MMM', locale).format(local);
+    return formatDisplayDay(local, 'd MMM', locale);
   } catch (_) {
     return '${local.day.toString().padLeft(2, '0')}/'
         '${local.month.toString().padLeft(2, '0')}';

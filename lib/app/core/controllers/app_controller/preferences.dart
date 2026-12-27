@@ -155,36 +155,61 @@ mixin _PreferencesMixin on _AppControllerBase {
     unawaited(updateProfile(current.copyWith(disabledNotificationTypes: next)));
   }
 
+  bool get _aiConsentPending =>
+      _pendingConsentKeys.contains(ProfileConsentFields.aiConsent);
+
+  /// Fait partir l'accord donné à KPB Intelligence, s'il attend encore : tant
+  /// que le serveur ne l'a pas, il refuse toute demande à l'IA. Rejoint un envoi
+  /// en cours au lieu d'en lancer un second. Lève ce qui arrête l'envoi.
+  ///
+  /// L'élève attend une réponse : on essaie même si l'app se croit hors ligne.
+  /// Après une coupure, elle le croit encore jusqu'à trente secondes.
+  Future<void> deliverPendingAiConsent() async {
+    if (!_aiConsentPending) return;
+    await _profilePushInFlight;
+    if (!_aiConsentPending) return;
+    final error = await _pushProfileUpdate(evenOffline: true);
+    if (error == null) return;
+    // Sans réponse, c'est la connexion, quel que soit le délai dépassé : les
+    // outils liraient sinon « La génération prend plus de temps que prévu »,
+    // alors que rien n'est parti à l'IA.
+    throw error is DioException && error.response == null
+        ? error.copyWith(type: DioExceptionType.connectionError)
+        : error;
+  }
+
+  /// Rend ce qui a arrêté l'envoi ; `null` s'il est arrivé, ou s'il n'y avait
+  /// rien à tenter (hors ligne, pas de session).
   @override
-  Future<void> _pushProfileUpdate() {
-    final push = _pushProfileUpdateNow();
+  Future<Object?> _pushProfileUpdate({bool evenOffline = false}) {
+    final push = _pushProfileUpdateNow(evenOffline: evenOffline);
     _profilePushInFlight = push;
     return push.whenComplete(() {
       if (identical(_profilePushInFlight, push)) _profilePushInFlight = null;
     });
   }
 
-  Future<void> _pushProfileUpdateNow() async {
+  Future<Object?> _pushProfileUpdateNow({required bool evenOffline}) async {
     if (!AppConfig.enableRemoteSync) {
       _profileNeedsPush = false;
-      return;
+      return null;
     }
-    if (profile == null) return;
+    if (profile == null) return null;
     // Après une déconnexion, ni drapeau ni snapshot réécrits : un
     // `_profileNeedsPush` remis à vrai empêchait le compte suivant de lire son
     // propre profil à la synchro.
     final generation = _sessionGeneration;
     final hasAuth = await _apiClient.hasAuthSession();
-    if (_isStaleSession(generation)) return;
+    if (_isStaleSession(generation)) return null;
     if (!hasAuth) {
       _profileNeedsPush = false;
       _persist();
-      return;
+      return null;
     }
-    if (!ConnectivityService.instance.isOnline) {
+    if (!evenOffline && !ConnectivityService.instance.isOnline) {
       _profileNeedsPush = true;
       _persist();
-      return;
+      return null;
     }
     try {
       final sent = profile!;
@@ -195,13 +220,14 @@ mixin _PreferencesMixin on _AppControllerBase {
           key: ProfileConsentFields.valueOf(sent, key),
       };
       await _apiClient.updateProfile(_userProfilePayload(sent));
-      if (_isStaleSession(generation)) return;
+      if (_isStaleSession(generation)) return null;
       _pendingConsentKeys.removeWhere((key) =>
           sentConsents.containsKey(key) &&
           ProfileConsentFields.same(
               sentConsents[key], ProfileConsentFields.valueOf(profile, key)));
       _profileNeedsPush = false;
       _persist();
+      return null;
     } catch (e, s) {
       safeRecordError(
         e,
@@ -210,9 +236,10 @@ mixin _PreferencesMixin on _AppControllerBase {
         domain: CrashlyticsObsDomain.profile,
         operation: 'push_profile_update',
       );
-      if (_isStaleSession(generation)) return;
+      if (_isStaleSession(generation)) return null;
       _profileNeedsPush = true;
       _persist();
+      return e;
     }
   }
 

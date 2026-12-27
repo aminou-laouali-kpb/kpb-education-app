@@ -4,7 +4,6 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import '../../core/controllers/app_controller.dart';
-import '../../core/navigation/app_boot_screen.dart';
 import '../../core/ui/kpb_components.dart';
 import 'auth_welcome_screen.dart';
 
@@ -47,10 +46,7 @@ class _AccountRecoveryScreenState extends State<AccountRecoveryScreen> {
     });
   }
 
-  Future<void> _logout() async {
-    await Get.find<AppController>().logout();
-    unawaited(Get.offAll(() => const AppBootScreen()));
-  }
+  Future<void> _logout() => Get.find<AppController>().logoutToBootScreen();
 
   @override
   Widget build(BuildContext context) {

@@ -64,6 +64,11 @@ String aiErrorMessage(Object error) {
   if (block == 'age_verification_required') {
     return trOr('tools_ai_error_birthdate_required');
   }
+  // L'accord vient d'être renvoyé (`requestWithAiConsent`) et le serveur dit
+  // encore ne pas l'avoir : l'élève est bien connecté, il n'a qu'à réessayer.
+  if (block == 'ai_consent_required') {
+    return trOr('tools_ai_error_unavailable');
+  }
   if (status == 401 || status == 403) {
     return trOr('tools_ai_error_signin_required');
   }

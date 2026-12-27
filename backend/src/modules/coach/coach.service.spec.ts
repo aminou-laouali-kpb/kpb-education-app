@@ -127,6 +127,75 @@ describe('CoachService — AI consent gate', () => {
     expect(events.some((e) => e.type === 'token')).toBe(false);
   });
 
+  // L'app affiche la phrase telle quelle : l'élève lisait « AI processing
+  // consent required. » dans la bulle.
+  describe("la phrase d'un refus suit la langue de l'élève", () => {
+    const refusals: Array<
+      [string, Date | null, { birthDate?: Date | null }, string, string]
+    > = [
+      ['ai_consent_required', null, {}, 'reçu ton accord', 'your consent'],
+      [
+        'age_verification_required',
+        new Date(),
+        { birthDate: null },
+        'ta date de naissance',
+        'your date of birth',
+      ],
+      [
+        'guardian_consent_required',
+        new Date(),
+        { birthDate: new Date() },
+        'ton parent ou tuteur',
+        "your parent or guardian's consent",
+      ],
+    ];
+
+    it.each(refusals)('%s', async (code, consent, extra, fr, en) => {
+      const service = makeService(consent, extra);
+      const created = await service.createConversation('user-a', {});
+      for (const [preferredLanguage, sentence] of [
+        ['fr', fr],
+        ['en', en],
+      ]) {
+        const events = await collect(
+          service.streamReply({
+            conversationId: created.conversationId,
+            userId: 'user-a',
+            message: 'Bonjour',
+            profile: { preferredLanguage },
+          }),
+        );
+        expect(events).toEqual([
+          { type: 'error', code, message: expect.stringContaining(sentence) },
+        ]);
+        // L'app prendrait une phrase qui dit « quota » pour la limite de la
+        // semaine, et fermerait le chat.
+        expect(events[0].message).not.toMatch(/quota/i);
+      }
+    });
+
+    it("conversation introuvable : sans l'identifiant", async () => {
+      const service = makeService(new Date());
+      for (const [preferredLanguage, sentence] of [
+        ['fr', "Cette conversation ne s'ouvre pas pour le moment"],
+        ['en', "This conversation can't be opened right now"],
+      ]) {
+        const events = await collect(
+          service.streamReply({
+            conversationId: 'inconnue-42',
+            userId: 'user-a',
+            message: 'Bonjour',
+            profile: { preferredLanguage },
+          }),
+        );
+        expect(events).toEqual([
+          { type: 'error', message: expect.stringContaining(sentence) },
+        ]);
+        expect(events[0].message).not.toContain('inconnue-42');
+      }
+    });
+  });
+
   it('streams the reply once AI consent is present', async () => {
     const service = makeService(new Date());
     const created = await service.createConversation('user-a', {});

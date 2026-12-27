@@ -124,12 +124,16 @@ class _DocumentReviewScreenState extends State<DocumentReviewScreen> {
     });
 
     try {
-      final result = await _api.reviewDocument(
-        kind: _kind.apiValue,
-        text: text,
-        language: Get.locale?.languageCode ?? 'fr',
+      final result = await requestWithAiConsent(
+        context,
+        Get.find<AppController>(),
+        () => _api.reviewDocument(
+          kind: _kind.apiValue,
+          text: text,
+          language: Get.locale?.languageCode ?? 'fr',
+        ),
       );
-      if (!mounted) return;
+      if (result == null || !mounted) return;
       final review = result['review'] as Map<String, dynamic>?;
       if (review == null) {
         setState(() => _error = 'doc_review_unavailable'.tr);
@@ -137,16 +141,7 @@ class _DocumentReviewScreenState extends State<DocumentReviewScreen> {
       }
       setState(() => _review = _DocumentReview.fromApi(review));
     } catch (error) {
-      if (!mounted) return;
-      if (isAiConsentRequiredError(error)) {
-        final granted =
-            await ensureAiConsent(context, Get.find<AppController>());
-        if (granted && mounted) {
-          return _analyze();
-        }
-        return;
-      }
-      setState(() => _error = aiErrorMessage(error));
+      if (mounted) setState(() => _error = aiErrorMessage(error));
     } finally {
       if (mounted) setState(() => _loading = false);
     }

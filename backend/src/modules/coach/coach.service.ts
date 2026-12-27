@@ -7,7 +7,10 @@ import {
 } from '@nestjs/common';
 import { Observable, Subscriber } from 'rxjs';
 
-import { AiConsentService } from '../ai/ai-consent.service';
+import {
+  AiConsentService,
+  type AiConsentBlockCode,
+} from '../ai/ai-consent.service';
 import { LlmService, LlmUnavailableError } from '../ai/llm.service';
 import { AssistBridgeQueueService } from '../assist-bridge/assist-bridge-queue.service';
 import { PrismaService } from '../prisma/prisma.service';
@@ -25,6 +28,39 @@ type CoachRole = 'user' | 'assistant';
 
 /** Longueur maximale d'un message étudiant envoyé au coach. */
 export const COACH_MESSAGE_MAX_LENGTH = 2000;
+
+/**
+ * Ce que l'élève lit dans la bulle quand le coach ne peut pas lui répondre, dans
+ * la langue où il lui répond. L'app affiche ces phrases telles quelles : dire
+ * quoi faire, et ne jamais y écrire « quota », où l'app reconnaît la limite de
+ * la semaine.
+ */
+const BLOCKED_REPLIES: Record<
+  AiConsentBlockCode | 'conversation_not_found',
+  Record<CoachLanguage, string>
+> = {
+  // L'accord a pu être donné sur le téléphone sans arriver ici. L'app le renvoie
+  // à son démarrage, ou repose la question ; la remettre au premier plan ne
+  // suffit pas.
+  ai_consent_required: {
+    fr: "KPB Intelligence n'a pas encore reçu ton accord. Vérifie ta connexion, ferme complètement l'app, puis rouvre-la et réessaie.",
+    en: "KPB Intelligence hasn't received your consent yet. Check your connection, fully close the app, then reopen it and try again.",
+  },
+  age_verification_required: {
+    fr: 'Ajoute ta date de naissance dans ton profil pour utiliser KPB Intelligence.',
+    en: 'Add your date of birth in your profile to use KPB Intelligence.',
+  },
+  // Le profil ne permet pas de donner cet accord : ne pas y renvoyer.
+  guardian_consent_required: {
+    fr: "Tu as moins de 18 ans, et l'accord de ton parent ou tuteur n'est pas enregistré. Un conseiller KPB peut t'aider sur WhatsApp.",
+    en: "You are under 18, and your parent or guardian's consent is not on record. A KPB advisor can help you on WhatsApp.",
+  },
+  // Une panne d'un instant de la base donne la même chose : réessayer d'abord.
+  conversation_not_found: {
+    fr: "Cette conversation ne s'ouvre pas pour le moment. Réessaie plus tard, ou écris à un conseiller KPB sur WhatsApp.",
+    en: "This conversation can't be opened right now. Try again later, or message a KPB advisor on WhatsApp.",
+  },
+};
 
 /**
  * Le profil arrive du client sans DTO : on ne garde que des champs du bon type
@@ -258,6 +294,9 @@ export class CoachService {
       message: typeof rawParams.message === 'string' ? rawParams.message : '',
       profile: sanitizeCoachProfile(rawParams.profile),
     };
+    const lang = resolveCoachLanguage(
+      params.profile.preferredLanguage as string,
+    );
     if (!params.message.trim() || params.message.length > COACH_MESSAGE_MAX_LENGTH) {
       subscriber.next({
         data: {
@@ -276,7 +315,7 @@ export class CoachService {
       subscriber.next({
         data: {
           type: 'error',
-          message: `Conversation ${params.conversationId} not found.`,
+          message: BLOCKED_REPLIES.conversation_not_found[lang],
         },
       } as MessageEvent);
       subscriber.complete();
@@ -295,12 +334,7 @@ export class CoachService {
         data: {
           type: 'error',
           code: consentBlock,
-          message:
-            consentBlock === 'guardian_consent_required'
-              ? 'Guardian consent required for minors.'
-              : consentBlock === 'age_verification_required'
-                ? 'Birth date verification is required before AI processing.'
-                : 'AI processing consent required.',
+          message: BLOCKED_REPLIES[consentBlock][lang],
         },
       } as MessageEvent);
       subscriber.complete();
@@ -329,10 +363,6 @@ export class CoachService {
     if (userMessageId && this.assistBridgeQueue) {
       void this.assistBridgeQueue.enqueueCoach(params.userId, userMessageId, params.message);
     }
-
-    const lang = resolveCoachLanguage(
-      params.profile.preferredLanguage as string,
-    );
 
     // RAG: ground the reply in verified catalog facts for this question.
     const verifiedContext = await this.retrieveContext(

@@ -6,6 +6,7 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 
+import 'package:karatou/app/core/data/world_countries.dart';
 import 'package:karatou/app/core/models/student_visa_restriction.dart';
 
 StudentVisaRestriction _fallback(String destinationId) =>
@@ -257,6 +258,28 @@ void main() {
             reason: '$typed');
       }
     });
+  });
+
+  // Recette de la 60, défaut n° 10 : le même pays s'appelait « RD Congo » dans la
+  // liste où l'élève le choisit et « République démocratique du Congo » dans la
+  // phrase suivante.
+  test('en français, un pays porte le nom sous lequel l\'élève le choisit', () {
+    for (final restriction in StudentVisaRestrictions.fallback.all) {
+      for (final country in restriction.countries) {
+        expect(country.nameFor('fr'), worldCountryByIso2(country.code)!.nameFr,
+            reason: '${restriction.destinationId}, ${country.code}');
+      }
+    }
+    expect(_fallback('can').namesFor('fr'), contains('RD Congo'));
+    // En anglais, le nom servi distingue les deux Congo.
+    expect(_fallback('can').namesFor('en'),
+        contains('Democratic Republic of the Congo'));
+    // Un pays hors de la table garde le nom servi.
+    expect(
+      const VisaRestrictedCountry(code: 'XX', nameFr: 'Servi', nameEn: 'Served')
+          .nameFor('fr'),
+      'Servi',
+    );
   });
 
   test('la liste et la source affichées suivent la langue', () {

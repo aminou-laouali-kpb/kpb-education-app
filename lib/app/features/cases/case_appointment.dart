@@ -1,5 +1,6 @@
 import 'package:get/get.dart';
-import 'package:intl/intl.dart';
+
+import '../../core/utils/display_day.dart';
 
 /// « Rendez-vous : mardi 12 nov. à 14 h 00 » — la date que le conseiller a
 /// fixée, à l'heure du téléphone (le codec rend déjà `scheduledAt` en local).
@@ -26,6 +27,6 @@ String? caseAppointmentLabel(
   final pattern = fr
       ? (withYear ? "EEEE d MMM y 'à' HH 'h' mm" : "EEEE d MMM 'à' HH 'h' mm")
       : (withYear ? "EEEE, MMM d, y 'at' HH:mm" : "EEEE, MMM d 'at' HH:mm");
-  final date = DateFormat(pattern, fr ? 'fr' : 'en').format(local);
+  final date = formatDisplayDay(local, pattern, fr ? 'fr' : 'en');
   return 'case_next_step_appointment'.trParams({'date': date});
 }

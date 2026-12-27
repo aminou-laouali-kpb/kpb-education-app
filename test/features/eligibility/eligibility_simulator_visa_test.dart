@@ -111,6 +111,8 @@ Future<AppController> _seed({
   String? countryOfResidence = 'Sénégal',
   String localeCode = 'fr',
   String fullName = 'Test User',
+  String? currentLevel,
+  String? bacSeries,
 }) async {
   final controller = await seedKpbController(
     snapshot: AppSnapshot(
@@ -119,7 +121,8 @@ Future<AppController> _seed({
       profile: countryOfResidence == null
           ? null
           : createTestProfile(
-              fullName: fullName, countryOfResidence: countryOfResidence),
+                  fullName: fullName, countryOfResidence: countryOfResidence)
+              .copyWith(currentLevel: currentLevel, bacSeries: bacSeries),
     ),
   );
   // L'app ne livre que le français : `hydrate` ramène « en » à « fr ». On pose
@@ -378,7 +381,7 @@ void main() {
       ('BF', 'Burkina Faso', ['États-Unis']),
       ('SN', 'Sénégal', ['États-Unis']),
       ('AO', 'Angola', ['États-Unis']),
-      ('CD', 'République démocratique du Congo', ['EAU (Dubaï)']),
+      ('CD', 'RD Congo', ['EAU (Dubaï)']),
       ('SS', 'Soudan du Sud', ['États-Unis', 'EAU (Dubaï)']),
     ]) {
       testWidgets('nationalité $nationality : ${refusedBy.join(', ')}',
@@ -648,6 +651,65 @@ void main() {
   });
 
   group('le PDF', () {
+    // Le champ « Série du bac » disparaît en Master, mais la série restait dans
+    // le PDF partagé, et revenait si l'élève repassait en Terminale.
+    testWidgets('n\'écrit plus une série du bac que le niveau a masquée',
+        (tester) async {
+      Future<void> pick(String label, String value) async {
+        final field = find.ancestor(
+            of: find.text(label),
+            matching: find.byType(DropdownButtonFormField<String>));
+        await tester.ensureVisible(field);
+        await tester.tap(field);
+        await settleBounded(tester);
+        await tester.tap(find.text(value).last);
+        await settleBounded(tester);
+      }
+
+      Future<String> exported() async {
+        await tester.ensureVisible(find.text('Évaluer mon éligibilité'));
+        await tester.tap(find.text('Évaluer mon éligibilité'));
+        await settleBounded(tester);
+        return (await exportPdf(tester)).$1;
+      }
+
+      await _seed();
+      await _simulate(tester);
+      await pick('Série du bac', 'C');
+      expect(await exported(), contains('Série du bac'));
+
+      await pick('Niveau d\'études actuel', 'Master 1');
+      expect(find.text('Série du bac'), findsNothing);
+      final pdf = await exported();
+      expect(pdf, contains('Master 1'));
+      expect(pdf, isNot(contains('Série du bac')));
+
+      await pick('Niveau d\'études actuel', 'Terminale');
+      expect(await exported(), isNot(contains('Série du bac')));
+    });
+
+    // Le cas le plus courant : la série vient du profil, personne ne touche au
+    // niveau. « S1 », essayée au simulateur, n'est pas dans la liste de l'app :
+    // elle s'effaçait déjà, et cachait le défaut.
+    for (final (level, asked) in [
+      ('Terminale', true),
+      ('Bachelor 1', true),
+      ('Bachelor 3', false),
+      ('Master 1', false),
+    ]) {
+      testWidgets(
+          'série « D » du profil, en $level : '
+          '${asked ? 'écrite' : 'jamais écrite'}', (tester) async {
+        await _seed(currentLevel: level, bacSeries: 'D');
+        await _simulate(tester);
+        expect(
+            find.text('Série du bac'), asked ? findsOneWidget : findsNothing);
+        final (pdf, _) = await exportPdf(tester);
+        expect(pdf, contains(level));
+        expect(pdf.contains('Série du bac'), asked);
+      });
+    }
+
     testWidgets('dit le refus, sa date, la page officielle et le conseiller',
         (tester) async {
       await _seed(countryOfResidence: 'Ouganda');

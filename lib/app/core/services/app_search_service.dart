@@ -3,7 +3,9 @@ import 'dart:math';
 import 'package:collection/collection.dart';
 import 'package:get/get.dart';
 
+import '../data/world_countries.dart';
 import '../models/app_models.dart';
+import '../utils/country_utils.dart';
 import '../utils/search_text.dart';
 import '../utils/study_level.dart';
 
@@ -69,7 +71,7 @@ class AppSearchService {
       }
     }
     for (final c in _ctx.countries) {
-      if (_matchesLocalized(c.name, q)) {
+      if (_matchesCountry(c, q)) {
         results.add(SearchResult(
           type: SearchResultType.country,
           id: c.id,
@@ -113,6 +115,23 @@ class AppSearchService {
 
   bool _matchesLocalized(LocalizedText text, String q) =>
       foldForSearch(text.fr).contains(q) || foldForSearch(text.en).contains(q);
+
+  /// Le nom que le catalogue sert (« USA », « EAU (Dubaï) ») OU le nom courant
+  /// (« États-Unis », « Émirats arabes unis »), avec ou sans trait d'union :
+  /// l'élève qui tape « etats unis » doit trouver la fiche.
+  bool _matchesCountry(CountryModel country, String q) {
+    final needle = q.replaceAll('-', ' ').trim();
+    if (needle.isEmpty) return false;
+    final usual = worldCountryByIso2(countryIso2(country.id));
+    return <String?>[
+      country.name.fr,
+      country.name.en,
+      usual?.nameFr,
+      usual?.nameEn,
+    ].nonNulls.any(
+          (name) => foldForSearch(name).replaceAll('-', ' ').contains(needle),
+        );
+  }
 
   bool _matchesField(FieldModel f, String q) {
     if (_matchesLocalized(f.name, q)) return true;
