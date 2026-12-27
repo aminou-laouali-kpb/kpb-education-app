@@ -197,36 +197,32 @@ class _CvGeneratorScreenState extends State<CvGeneratorScreen> {
       // `https://api.kpbeducation.cloud/apitools/cv-summary`, i.e. a 404 on
       // every single tap. The coach chat never hit this because it calls
       // '/coach/…' with the slash.
-      final result = await _ctrl.apiClient.postAi('/tools/cv-summary', {
-        'name': _nameCtrl.text.trim(),
-        'studyLevel': _levelCtrl.text.trim(),
-        'fieldOfStudy': _fieldCtrl.text.trim(),
-        'targetCountry': _countryCtrl.text.trim(),
-        'skills': _splitCsv(_skillsCtrl.text),
-        'languages': _splitCsv(_languagesCtrl.text),
-        'experience': _experienceCtrl.text.trim(),
-        // Extra profile context so the summary reflects the whole dossier.
-        if (_targetLevel.isNotEmpty) 'targetLevel': _targetLevel,
-        if (_residenceCtrl.text.trim().isNotEmpty)
-          'countryOfResidence': _residenceCtrl.text.trim(),
-        if (_objectiveCtrl.text.trim().isNotEmpty)
-          'objective': _objectiveCtrl.text.trim(),
-      });
-      if (mounted) {
+      final result = await requestWithAiConsent(
+        context,
+        _ctrl,
+        () => _ctrl.apiClient.postAi('/tools/cv-summary', {
+          'name': _nameCtrl.text.trim(),
+          'studyLevel': _levelCtrl.text.trim(),
+          'fieldOfStudy': _fieldCtrl.text.trim(),
+          'targetCountry': _countryCtrl.text.trim(),
+          'skills': _splitCsv(_skillsCtrl.text),
+          'languages': _splitCsv(_languagesCtrl.text),
+          'experience': _experienceCtrl.text.trim(),
+          // Extra profile context so the summary reflects the whole dossier.
+          if (_targetLevel.isNotEmpty) 'targetLevel': _targetLevel,
+          if (_residenceCtrl.text.trim().isNotEmpty)
+            'countryOfResidence': _residenceCtrl.text.trim(),
+          if (_objectiveCtrl.text.trim().isNotEmpty)
+            'objective': _objectiveCtrl.text.trim(),
+        }),
+      );
+      if (result != null && mounted) {
         setState(() {
           _aiSummaryFr = result['fr'] as String? ?? '';
           _aiSummaryEn = result['en'] as String? ?? '';
         });
       }
     } catch (error) {
-      if (!mounted) return;
-      if (isAiConsentRequiredError(error)) {
-        final granted = await ensureAiConsent(context, _ctrl);
-        if (granted && mounted) {
-          return _generateSummary();
-        }
-        return;
-      }
       if (mounted) {
         KpbToast.error(aiErrorMessage(error), context: context);
       }

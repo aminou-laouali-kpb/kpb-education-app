@@ -9,6 +9,7 @@
 // Ces tests passent par la VRAIE synchro (Hive temporaire, serveur simulé qui
 // applique le PATCH comme le backend : une clé absente ne change rien).
 
+import 'dart:async';
 import 'dart:io';
 
 import 'package:flutter/services.dart';
@@ -165,6 +166,21 @@ void main() {
     ConnectivityService.instance.debugSetOnline(true);
     AppConfig.enableRemoteSyncOverride = null;
     resetGetxSingleton();
+  });
+
+  test('l\'accord à l\'IA rejoint un envoi en cours, sans en lancer un second',
+      () async {
+    final (controller, api, _) = await _device(_Server(_serverProfile()));
+    unawaited(controller.updateProfile(
+      controller.profile!.copyWith(aiConsentedAt: DateTime.utc(2026, 12, 27)),
+    ));
+    await controller.deliverPendingAiConsent();
+    expect(api.patches, hasLength(1));
+    expect(api.patches.single, contains('aiConsentedAt'));
+
+    // Il est arrivé : plus rien à envoyer.
+    await controller.deliverPendingAiConsent();
+    expect(api.patches, hasLength(1));
   });
 
   test(

@@ -106,14 +106,17 @@ class _InterviewSimulatorScreenState extends State<InterviewSimulatorScreen> {
 
       // Leading slash required: Dio concatenates `baseUrl + path`, and the base
       // ends with `/api`, so 'tools/…' resolved to `/apitools/…` → 404.
-      final result =
-          await _ctrl.apiClient.postAi('/tools/interview/questions', {
-        'type': type,
-        'fieldOfStudy': field,
-        'targetCountry': country,
-        'language': _ctrl.localeCode == 'en' ? 'en' : 'fr',
-      });
-      final qs = (result['questions'] as List?)?.cast<String>() ?? [];
+      final result = await requestWithAiConsent(
+        context,
+        _ctrl,
+        () => _ctrl.apiClient.postAi('/tools/interview/questions', {
+          'type': type,
+          'fieldOfStudy': field,
+          'targetCountry': country,
+          'language': _ctrl.localeCode == 'en' ? 'en' : 'fr',
+        }),
+      );
+      final qs = (result?['questions'] as List?)?.cast<String>() ?? [];
       if (mounted) {
         setState(() {
           _turns = qs.map((q) => _IvTurn(q)).toList();
@@ -123,15 +126,6 @@ class _InterviewSimulatorScreenState extends State<InterviewSimulatorScreen> {
         _scrollToBottom();
       }
     } catch (error) {
-      if (!mounted) return;
-      if (isAiConsentRequiredError(error)) {
-        final granted = await ensureAiConsent(context, _ctrl);
-        if (granted && mounted) {
-          return _start(type);
-        }
-        if (mounted) setState(() => _stage = _Stage.pickType);
-        return;
-      }
       if (mounted) {
         setState(() => _stage = _Stage.pickType);
         KpbToast.error(aiErrorMessage(error), context: context);
@@ -145,13 +139,17 @@ class _InterviewSimulatorScreenState extends State<InterviewSimulatorScreen> {
     if (text.isEmpty || turn == null) return;
     setState(() => _evaluating = true);
     try {
-      final result = await _ctrl.apiClient.postAi('/tools/interview/feedback', {
-        'type': _type,
-        'question': turn.question,
-        'answer': text,
-        'language': _ctrl.localeCode == 'en' ? 'en' : 'fr',
-      });
-      if (mounted) {
+      final result = await requestWithAiConsent(
+        context,
+        _ctrl,
+        () => _ctrl.apiClient.postAi('/tools/interview/feedback', {
+          'type': _type,
+          'question': turn.question,
+          'answer': text,
+          'language': _ctrl.localeCode == 'en' ? 'en' : 'fr',
+        }),
+      );
+      if (result != null && mounted) {
         setState(() {
           turn.answer = text;
           turn.feedback = result;
@@ -160,14 +158,6 @@ class _InterviewSimulatorScreenState extends State<InterviewSimulatorScreen> {
         _scrollToBottom();
       }
     } catch (error) {
-      if (!mounted) return;
-      if (isAiConsentRequiredError(error)) {
-        final granted = await ensureAiConsent(context, _ctrl);
-        if (granted && mounted) {
-          return _submitAnswer();
-        }
-        return;
-      }
       if (mounted) {
         KpbToast.error(aiErrorMessage(error), context: context);
       }

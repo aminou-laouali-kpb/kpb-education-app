@@ -37,6 +37,9 @@ void main() {
     );
     expect(isAiConsentRequiredError(error), isTrue);
     expect(aiConsentBlockCode(error), 'ai_consent_required');
+    // Resté sans accord après l'avoir renvoyé : pas « Reconnecte-toi », l'élève
+    // est connecté.
+    expect(aiErrorMessage(error), 'tools_ai_error_unavailable'.tr);
   });
 
   test('403 guardian_consent_required is not the reopen-dialog case', () {
