@@ -3,9 +3,9 @@
 > **Pour qui.** Le propriétaire, ou un testeur désigné, avec la **build soumise** `2.3.2 (60)`
 > installée depuis TestFlight et Play Internal, **en release**, contre la production.
 >
-> **Ce qu'il y a dedans.** §1 : ce qui a déjà été vu au simulateur. §2 : les dix-sept défauts
-> trouvés et ce qu'ils sont devenus ; **aucun ne reste à trancher avant l'archive**. §3 : les
-> nouveautés à vérifier sur un vrai téléphone. §4 : ce qui marchait dans la 59 et doit encore
+> **Ce qu'il y a dedans.** §1 : ce qui a déjà été vu au simulateur. §2 : les dix-huit défauts
+> trouvés et ce qu'ils sont devenus ; **un seul reste à trancher avant l'archive, le n° 18**. §3 :
+> les nouveautés à vérifier sur un vrai téléphone. §4 : ce qui marchait dans la 59 et doit encore
 > marcher. §5 : les contrôles des boutiques.
 >
 > **Appareils.** Un **iPhone SE** et un **Android d'entrée de gamme en 360 dp** (360 × 640, 2 Go).
@@ -85,12 +85,12 @@ Même simulateur, avec un compte qui n'avait jamais donné son accord à KPB Int
 | Simulateur d'entretien de nouveau, puis « J'active KPB Intelligence » | La demande revient, l'accord s'enregistre, le simulateur s'ouvre |
 | Relecture IA, après avoir relancé l'app | Elle s'ouvre sans redemander |
 
-## 2. Défauts trouvés : tous réglés
+## 2. Défauts trouvés : un seul à trancher AVANT l'archive, le n° 18
 
 Tous sont **compilés** : après l'archive, il faut une 61. Les n° 1 à 10 ont été vus à l'écran ; le
 n° 11 vient de la relecture du code ; le n° 12 est apparu en vérifiant la correction du n° 11. Les
-n° 13 à 15 sont ceux de la PR #458, le n° 16 vient de la relecture du bilan en PDF, et le n° 17 est
-apparu pendant l'essai du 27/12/2026.
+n° 13 à 15 sont ceux de la PR #458, le n° 16 vient de la relecture du bilan en PDF, le n° 17 est
+apparu pendant l'essai du 27/12/2026, et le n° 18 à la relecture de sa correction.
 
 | N° | Défaut | Dans la 59 en vente ? | État |
 |---|---|---|---|
@@ -111,6 +111,7 @@ apparu pendant l'essai du 27/12/2026.
 | 15 | **Filtre de langue trop large** : « Anglais » gardait des formations en français, « Espagnol » en gardait en chinois (#458) | Oui | **Corrigé** |
 | 16 | **Le bilan en PDF du simulateur imprimait la série du bac** d'un élève déjà en études supérieures, alors que la question ne lui est pas posée | Oui, d'après le code | **Corrigé**, que la série vienne du profil ou de l'écran |
 | 17 | **Menu des outils : l'accord donné à KPB Intelligence se perd.** L'élève touche CV, Lettre de motivation, Simulateur d'entretien ou Relecture IA, puis « J'active KPB Intelligence » : il revient à l'accueil, l'outil ne s'ouvre pas, rien n'est enregistré, et la demande revient à chaque essai. Celui qui a déjà donné son accord ailleurs (bulle KPB Intelligence, dossier, « Études en France ») n'est pas concerné | **Oui** : même code | **Corrigé** : l'accord s'enregistre et l'outil s'ouvre. L'app vérifiait que la ligne touchée existait encore, or le menu se ferme avant que la demande s'affiche |
+| 18 | **Accord donné, mais pas arrivé au serveur : l'outil redemande en boucle.** Si l'envoi de l'accord échoue (réseau trop lent au moment du « oui »), l'outil s'ouvre quand même. Au moment de générer, le serveur refuse, et l'app renvoie la même demande sans s'arrêter : 61 en vingt secondes dans un essai automatique, jusqu'à la limite du serveur, puis « Trop de demandes d'affilée. ». Cela recommence à chaque essai, tant que l'accord n'est pas reparti : au retour du réseau, en tirant l'écran pour actualiser, ou en relançant l'app. Concerne CV, Lettre de motivation, Simulateur d'entretien et Relecture IA, d'où qu'on les ouvre | **Oui** : même code | **À décider, avant l'archive.** Correction courte, dans l'app seulement : renvoyer l'accord avant de redemander, une seule fois, et le dire si le réseau manque encore. Conseil : dans la 60 |
 
 ## 3. Nouveautés de la 60 — à vérifier sur téléphone
 

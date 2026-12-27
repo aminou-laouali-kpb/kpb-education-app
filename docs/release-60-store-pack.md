@@ -29,8 +29,8 @@ de la 60 : la préparation (#459) et la finition (#460), qui n'en touchent pas n
 | #459, préparation de la 60 | **Six corrections** (`docs/device-qa-build60.md`, §2) : montants en euros lisibles dans le PDF du simulateur, « Niveau d'anglais », résultats à l'écran dès « Évaluer », « Suivre » et résultats bien annoncés par VoiceOver et TalkBack, enregistrement d'écran arrêté pendant le choix du pays | App |
 | #460, finition de la 60 (avec #458) | **Dix corrections** (même fiche, n° 6 à 10 et n° 13 à 17) : « États-Unis » trouve la fiche USA ; « Mes suivis » garde ses dates hors ligne et range les bourses clôturées à la fin ; « Déconnexion… » à la place d'un écran vidé ; bourses suivies jamais mélangées entre deux comptes ; filtre de langue juste ; plus de fausse série du bac dans le CV et le bilan ; l'accord donné à KPB Intelligence depuis le menu des outils est gardé, et l'outil s'ouvre ; petits textes | App |
 
-Si autre chose entre avant l'archive (checklist 60, §0.1 : la vidéo en tête des fiches bourses de la
-#428), le nommer ici et relire le §2.
+Si autre chose entre avant l'archive (checklist 60, §0.1 : le défaut n° 18 des outils d'IA, la vidéo
+en tête des fiches bourses de la #428), le nommer ici et relire le §2.
 
 ---
 
@@ -194,5 +194,6 @@ organisateur, Apple non sponsor) et recomptées avant de soumettre.
 | Point | Qui | Où |
 |---|---|---|
 | Les notes de version (§2) | À VALIDER (propriétaire), **avant la soumission** | §2 |
+| Le défaut n° 18 (outils d'IA qui redemandent en boucle quand l'accord n'a pas pu partir) : corrigé dans la 60, ou laissé à une 61 | À VALIDER (propriétaire), **avant l'archive** | checklist 60, §0.1 |
 | Google Play : 100 % d'emblée comme la 59, ou par paliers | À VALIDER (propriétaire), **avant la soumission** | checklist 60, §8 |
 | Tout ce que seul un vrai téléphone prouve (notifications, vraie 3G, VoiceOver écouté, connexion Google) | Pas encore joué | `docs/device-qa-build60.md` |

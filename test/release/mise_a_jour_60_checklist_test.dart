@@ -592,19 +592,25 @@ void main() {
           .allMatches(defects)
           .map((m) => int.parse(m.group(1)!))
           .toList();
-      expect(numbers, List<int>.generate(17, (i) => i + 1));
-      // Plus rien à trancher : chaque ligne dit ce qu'elle est devenue, et la
-      // fiche, la checklist et le registre le disent aussi. Un défaut rouvert
-      // dans le tableau doit l'être partout.
-      final settled =
-          RegExp(r'^\| \d+ \|.*\*\*(?:Corrigé|Réglé)', multiLine: true);
-      expect(settled.allMatches(defects), hasLength(numbers.length));
-      expect(defects, isNot(contains('À décider')));
+      expect(numbers, List<int>.generate(18, (i) => i + 1));
+      // Chaque ligne dit ce qu'elle est devenue. Le titre, la checklist, le pack
+      // et le registre nomment le seul défaut ouvert : un état changé dans le
+      // tableau doit l'être partout.
+      List<String> inState(String state) =>
+          RegExp('^\\| (\\d+) \\|.*\\*\\*(?:$state)', multiLine: true)
+              .allMatches(defects)
+              .map((m) => m.group(1)!)
+              .toList();
+      expect(inState('À décider'), ['18']);
+      expect(inState('Corrigé|Réglé'), hasLength(numbers.length - 1));
+      expect(_section(_read(_path), '### 0.1'), contains('n° 18'));
+      expect(_section(_read(_packPath), '## 6. Ce que'), contains('n° 18'));
+      expect(
+          _flat(_read('docs/release-ledger.md')),
+          contains('**Un défaut reste à trancher par le propriétaire avant '
+              'l\'archive**, le n° 18'));
       expect(_flat(qa),
-          contains('**aucun ne reste à trancher avant l\'archive**'));
-      expect(_section(_read(_path), '### 0.1'), contains('**réglés**'));
-      expect(_flat(_read('docs/release-ledger.md')),
-          contains('**Aucun défaut ne reste à trancher avant l\'archive.**'));
+          contains('**un seul reste à trancher avant l\'archive, le n° 18**'));
       // Le n° 12 est réglé par un réglage, pas par du code : il faut le dire.
       expect(defects, contains('**Réglé sans build le 26/12/2026**'));
       expect(qa, contains('**iPhone SE**'));
