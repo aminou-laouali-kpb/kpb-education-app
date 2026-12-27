@@ -1,22 +1,26 @@
-// Outils d'IA : l'accord donné à KPB Intelligence part avant la demande
-// (recette de la 60, défaut n° 18).
+// Outils d'IA et chat : l'accord donné à KPB Intelligence part avant la demande
+// (recette de la 60, défauts n° 18 et 19).
 //
 // Quand l'accord n'avait pas pu partir, l'outil s'ouvrait quand même. Le serveur
 // refusait la demande ; l'app se fiait à l'accord connu du téléphone et la
 // renvoyait sans fin, jusqu'à la limite du serveur. « Relecture IA », elle,
-// s'arrêtait sans rien dire.
+// s'arrêtait sans rien dire, et le chat affichait une phrase en anglais.
 
 import 'dart:async';
+import 'dart:typed_data';
 
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:get/get.dart' hide Response;
+import 'package:hive/hive.dart';
 
 import 'package:karatou/app/core/config/app_config.dart';
 import 'package:karatou/app/core/data/profile_consent_fields.dart';
 import 'package:karatou/app/core/repositories/app_snapshot.dart';
+import 'package:karatou/app/core/services/coach_service.dart';
 import 'package:karatou/app/core/services/connectivity_service.dart';
+import 'package:karatou/app/features/ai_advisor/ai_chat_screen.dart';
 import 'package:karatou/app/features/cases/document_review_screen.dart';
 import 'package:karatou/app/features/tools/cv_generator_screen.dart';
 import 'package:karatou/app/features/tools/interview_simulator_screen.dart';
@@ -28,6 +32,7 @@ import '../../widget_test_helpers.dart';
 
 const _questions = '/tools/interview/questions';
 const _feedback = '/tools/interview/feedback';
+const _chatMessage = '/coach/messages';
 
 const _answers = <String, Map<String, dynamic>>{
   '/tools/cv-summary': {'fr': 'Mon résumé.', 'en': 'My summary.'},
@@ -97,6 +102,42 @@ class _Server extends MockApiClient {
   }) =>
       _answer('/document-review');
 
+  // ── Le chat : ouvert et prêt ; seul le message envoyé compte. ──────────────
+
+  @override
+  Future<Map<String, dynamic>> getCoachQuota(String userId) async =>
+      {'quotaRemaining': 5, 'quotaLimit': 5};
+
+  @override
+  Future<List<dynamic>> getCoachSuggestions(String userId) async => const [];
+
+  @override
+  Future<Map<String, dynamic>> createCoachConversation({
+    required String userId,
+    required Map<String, dynamic> profile,
+  }) async =>
+      {'conversationId': 'c1'};
+
+  @override
+  Future<List<dynamic>> getCoachMessages(String conversationId) async =>
+      const [];
+
+  @override
+  Stream<Map<String, dynamic>> streamCoachReply({
+    required String conversationId,
+    required String userId,
+    required String message,
+    required Map<String, dynamic> profile,
+  }) async* {
+    calls.add(_chatMessage);
+    if (!hasConsent) {
+      yield {'type': 'error', 'message': 'Une phrase du serveur.'};
+      return;
+    }
+    yield {'type': 'token', 'text': 'Avec plaisir.'};
+    yield {'type': 'done', 'quotaRemaining': 4};
+  }
+
   Future<Map<String, dynamic>> _answer(String path) async {
     calls.add(path);
     // Un vrai aller-retour : sans attente, la boucle d'avant ne rendait jamais
@@ -117,7 +158,14 @@ class _Server extends MockApiClient {
 }
 
 class _Tool {
-  const _Tool(this.name, this.path, this.screen, this.ask, this.answer);
+  const _Tool(
+    this.name,
+    this.path,
+    this.screen,
+    this.ask,
+    this.answer, {
+    this.offlineKey = 'tools_ai_error_check_connection',
+  });
 
   final String name;
   final String path;
@@ -128,6 +176,9 @@ class _Tool {
 
   /// Ce que l'écran affiche quand l'IA a répondu.
   final String answer;
+
+  /// Ce qu'il affiche quand l'accord ne part pas.
+  final String offlineKey;
 }
 
 final _cv = _Tool(
@@ -171,6 +222,18 @@ final _tools = <_Tool>[
     },
     'Texte clair.',
   ),
+  _Tool(
+    'Chat KPB Intelligence',
+    _chatMessage,
+    (server) => AiChatScreen(coach: CoachService(apiClient: server)),
+    (tester) async {
+      await settleBounded(tester);
+      await tester.enterText(find.byType(TextField), 'Quel budget ?');
+      await tester.tap(find.byIcon(Icons.send_rounded));
+    },
+    'Avec plaisir.',
+    offlineKey: 'coach_unreachable',
+  ),
 ];
 
 void main() {
@@ -180,6 +243,7 @@ void main() {
     AppConfig.enableRemoteSyncOverride = null;
     ConnectivityService.instance.debugReset();
     Get.reset();
+    return Hive.close();
   });
 
   /// Ouvre [tool] pour un élève qui a donné son accord. [pending] : l'accord
@@ -201,6 +265,9 @@ void main() {
       ),
     );
     AppConfig.enableRemoteSyncOverride = true;
+    // Le chat y garde sa conversation. En mémoire : un vrai fichier ne s'ouvre
+    // pas dans le temps simulé d'un test d'écran.
+    await Hive.openBox<String>('kpb.coach', bytes: Uint8List(0));
     await pumpKpbScreen(
       tester,
       screen: tool.screen(server),
@@ -238,7 +305,7 @@ void main() {
       server.profileFails = true;
       await ask(tester, tool);
       expect(server.calls, ['profil']);
-      expect(find.text('tools_ai_error_check_connection'.tr), findsOneWidget);
+      expect(find.text(tool.offlineKey.tr), findsOneWidget);
     });
   }
 

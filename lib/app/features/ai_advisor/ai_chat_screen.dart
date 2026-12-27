@@ -34,14 +34,17 @@ class AiMessage {
 }
 
 class AiChatScreen extends StatefulWidget {
-  const AiChatScreen({super.key});
+  const AiChatScreen({super.key, this.coach});
+
+  /// Remplace le service dans les tests.
+  final CoachService? coach;
 
   @override
   State<AiChatScreen> createState() => _AiChatScreenState();
 }
 
 class _AiChatScreenState extends State<AiChatScreen> {
-  final _coach = CoachService();
+  late final CoachService _coach = widget.coach ?? CoachService();
   final List<AiMessage> _messages = [];
   final _textController = TextEditingController();
   final _scrollController = ScrollController();
@@ -210,6 +213,10 @@ class _AiChatScreenState extends State<AiChatScreen> {
     var result = 'unreachable';
 
     try {
+      // Comme dans les outils : si l'accord attend encore sur le téléphone, il
+      // part d'abord. Sans lui, le serveur refuse de répondre.
+      await controller.deliverPendingAiConsent();
+      if (!mounted) return;
       await for (final event in _coach.sendMessage(
         userId: profile.id,
         profile: profile,
