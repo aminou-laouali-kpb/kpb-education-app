@@ -87,8 +87,8 @@ Même simulateur, avec un compte qui n'avait jamais donné son accord à KPB Int
 
 ### Cinquième passage, le 27/12 : le défaut n° 18
 
-Même simulateur, même compte, avec un faux service d'IA local. L'envoi de l'accord est coupé à la
-main, comme si le réseau lâchait au moment du « oui ».
+Simulateur iPhone 17 (iOS 26.5), un compte sans accord, un faux service d'IA local. L'envoi de
+l'accord est coupé à la main, comme si le réseau lâchait au moment du « oui ».
 
 | Geste | Vu |
 |---|---|
