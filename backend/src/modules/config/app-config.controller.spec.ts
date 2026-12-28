@@ -115,6 +115,7 @@ describe('AppConfigController', () => {
       eefHelpBubble: false,
       eefPrivateSchools: false,
       followPushPrimer: true,
+      storeReviewPrompt: true,
       followOpeningAlert: true,
       openingAlertToggle: true,
       followedScholarships: true,
@@ -923,6 +924,7 @@ describe('AppConfigController', () => {
   // mal tapée ne doit jamais l'éteindre — seul `false` le fait.
   const followSwitches = [
     ['followPushPrimer', 'KPB_FOLLOW_PUSH_PRIMER_ENABLED'],
+    ['storeReviewPrompt', 'KPB_STORE_REVIEW_PROMPT_ENABLED'],
     ['followOpeningAlert', 'KPB_FOLLOW_OPENING_ALERT_ENABLED'],
     ['openingAlertToggle', 'KPB_OPENING_ALERT_TOGGLE_ENABLED'],
     ['followedScholarships', 'KPB_FOLLOWED_SCHOLARSHIPS_ENABLED'],

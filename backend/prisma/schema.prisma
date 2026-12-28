@@ -469,7 +469,7 @@ model UserProfile {
   // mise à jour de l'app), SANS toucher à `updatedAt` (ce n'est pas une
   // modification du profil). `lastAppSeenAt` est rafraîchi même sans en-tête :
   // un compte vu sans build connue est une build ≤ 53, pas un compte inactif.
-  // Lues seulement en agrégat (GET /admin/app-builds).
+  // Lues seulement en agrégat (GET /admin/app-builds et /admin/usage).
   lastAppVersion                String?
   lastAppBuild                  Int?
   lastAppSeenAt                 DateTime?

@@ -541,6 +541,9 @@ class RemoteFeatureFlags {
   /// Interrupteur « Me prévenir à l'ouverture » sur la fiche (PATCH).
   bool get openingAlertToggleEnabled => _flag('openingAlertToggle', true);
 
+  /// Fenêtre « Notez l'application » du système, après une réussite.
+  bool get storeReviewPromptEnabled => _flag('storeReviewPrompt', true);
+
   /// Section « Bourses suivies » de Mes suivis (GET /me/followed-scholarships).
   bool get followedScholarshipsEnabled => _flag('followedScholarships', true);
 

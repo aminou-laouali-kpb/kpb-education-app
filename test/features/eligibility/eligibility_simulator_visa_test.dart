@@ -755,7 +755,7 @@ void main() {
         ('France', 'Budget suffisant (900 € pour 900 €/mois recommandés).'),
         (
           'Allemagne',
-          'Budget serré (900 €) : vise 950 €/mois ou une bourse.',
+          'Budget serré (900 €) : vise 1000 €/mois ou une bourse.',
         ),
         ('Belgique', 'Budget insuffisant (900 € < 1062 €/mois minimum).'),
       ]) {

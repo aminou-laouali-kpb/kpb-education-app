@@ -169,6 +169,8 @@ l'essai du n° 18.
 | Nouveau-18 | **CV et bilan du simulateur en PDF**, avec un profil à partir de la deuxième année | Aucune série du bac fausse dans le CV ; pas de ligne « Série du bac » dans le bilan | ☐ | ☐ |
 | Nouveau-19 | **Menu des outils, avec un compte qui n'a jamais donné son accord à KPB Intelligence** : ☰ → CV → « J'active KPB Intelligence » ; revenir, puis ☰ → Lettre de motivation | Le CV s'ouvre dès l'accord ; la lettre s'ouvre sans redemander | ☐ | ☐ |
 | Nouveau-20 | **Accord donné sans réseau**, avec un compte qui n'a jamais donné son accord : ☰ → CV ; passer en mode avion, puis « J'active KPB Intelligence » ; « Améliorer avec l'IA » ; couper le mode avion, et de nouveau « Améliorer avec l'IA » ; enfin, un message dans le chat KPB Intelligence | Un message de connexion, une fois, et l'écran reste utilisable ; puis le résumé, et la réponse du chat, sans que la question revienne | ☐ | ☐ |
+| Nouveau-21 | **Cours** : ☰ → Cours → Chinois · HSK → HSK 1 → un module, puis revenir | Les matières, puis les cours, puis les modules, puis la vidéo du module choisi ; au retour, l'avancement est à jour et « Reprendre » mène à la bonne leçon | ☐ | ☐ |
+| Nouveau-22 | **« Noter l'application »** (Profil → Accès rapide, et profil invité) | La fiche de KPB s'ouvre dans l'App Store ou Google Play, prête à noter | ☐ | ☐ |
 
 ## 4. Ce qui marchait dans la 59 et doit encore marcher
 
@@ -183,7 +185,7 @@ l'essai du n° 18.
 | Socle-7 | **« Être accompagné »** depuis une fiche bourse | Le parcours va jusqu'à l'envoi ; « Voir » ouvre le dossier créé | ☐ | ☐ |
 | Socle-8 | **Dossier** : écrire au conseiller | Pas de champ de saisie ; WhatsApp s'ouvre avec la référence du dossier | ☐ | ☐ |
 | Socle-9 | **KPB Intelligence** en vraie 3G | La réponse arrive ; noter la durée. Invité : l'écran qui propose de créer un compte | ☐ | ☐ |
-| Socle-10 | **Cours** : HSK 1 (gratuit), puis un cours réservé | La vidéo se lit, le quiz a du son, la reprise revient à la bonne leçon ; cours réservé : « En parler à un conseiller », aucun prix | ☐ | ☐ |
+| Socle-10 | **Cours** : HSK 1 (gratuit), puis un cours réservé | La vidéo se lit, le quiz a du son, la reprise revient à la bonne leçon ; cours réservé : une explication, puis « En parler à un conseiller », aucun prix | ☐ | ☐ |
 | Socle-11 | **Verrou biométrique** (Profil → Biométrie) | L'empreinte ou le visage déverrouille ; une annulation laisse réessayer, personne n'est enfermé | ☐ | ☐ |
 | Socle-12 | **Déconnexion, puis un autre compte** : ouvrir « Mes suivis », se déconnecter aussitôt, se connecter avec le second compte, rouvrir « Mes suivis » | Rien du premier compte n'apparaît | ☐ | ☐ |
 | Socle-13 | **Taille de texte 1.5** : accueil, liste et fiche des bourses, « Mes suivis », quiz et simulateur | Aucun texte coupé, aucun bouton hors de l'écran | ☐ | ☐ |

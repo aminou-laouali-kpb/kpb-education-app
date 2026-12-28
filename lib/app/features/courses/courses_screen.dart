@@ -16,8 +16,7 @@ import '../../core/ui/components/kpb_error_state.dart';
 import '../../core/ui/components/kpb_guest_gate.dart';
 import '../../core/ui/kpb_theme_ext.dart';
 import '../../core/utils/whatsapp_utils.dart';
-import 'course_player_screen.dart';
-import '../../core/utils/external_link.dart';
+import 'course_modules_screen.dart';
 import 'course_quiz_screen.dart';
 
 /// Durée lisible : « 3 h 40 » ou « 45 min ».
@@ -29,19 +28,28 @@ String formatCourseDuration(int seconds) {
   return '$h h ${m.toString().padLeft(2, '0')}';
 }
 
-/// Le catalogue « Cours » : une section par famille (HSK 1 → 4 avec
-/// l'objectif bourse CSC en tête, puis le test CSCA), une carte par cours.
+/// Le catalogue « Cours », en deux niveaux (décision du 28/12/2026) :
+/// d'abord les types de cours (Chinois · HSK, Test CSCA, Anglais…), puis, sur
+/// la page d'un type ([track]), ses cours. Les modules sont dans le cours.
 /// Connexion obligatoire (décision du 28/11/2026).
 class CoursesScreen extends StatefulWidget {
   const CoursesScreen({
     super.key,
     this.source = 'unknown',
+    this.track,
+    this.initialCourses,
     this.apiClient,
     this.progressStore,
   });
 
   /// D'où l'élève arrive : `tools_drawer`, `scholarship_detail`…
   final String source;
+
+  /// Le type affiché (`hsk`, `csca`, `english`…) ; `null` = la liste des types.
+  final String? track;
+
+  /// Cours déjà chargés par l'écran des types : pas de second appel réseau.
+  final List<CourseSummary>? initialCourses;
   final AppApiClient? apiClient;
   final CourseProgressStore? progressStore;
 
@@ -76,7 +84,22 @@ class _CoursesScreenState extends State<CoursesScreen> {
   @override
   void initState() {
     super.initState();
-    if (!_isGuest) _load();
+    if (_isGuest) return;
+    final initial = widget.initialCourses;
+    if (initial == null) {
+      _load();
+    } else {
+      _courses = initial;
+      _loading = false;
+      unawaited(_refreshAllProgress(initial));
+    }
+  }
+
+  Future<void> _refreshAllProgress(List<CourseSummary> courses) async {
+    for (final c in courses) {
+      await _refreshProgress(c.slug);
+    }
+    if (mounted) setState(() {});
   }
 
   Future<void> _load() async {
@@ -123,9 +146,15 @@ class _CoursesScreenState extends State<CoursesScreen> {
     );
     switch (course.state) {
       case CourseState.available:
+        final label = courseShortLabel(course, [
+          for (final c in _courses ?? const <CourseSummary>[])
+            if (c.track == course.track) c,
+        ]);
         await Get.to<void>(
-          () => CoursePlayerScreen(
+          () => CourseModulesScreen(
             courseSlug: course.slug,
+            title: label.title,
+            subtitle: label.subtitle,
             apiClient: _api,
             progressStore: _progress,
           ),
@@ -133,6 +162,8 @@ class _CoursesScreenState extends State<CoursesScreen> {
         await _refreshProgress(course.slug);
         if (mounted) setState(() {});
       case CourseState.locked:
+        final talk = await _explainLocked(controller.resolve(course.title));
+        if (talk != true) return;
         await openWhatsAppOrToast(
           prefill: 'courses_whatsapp_prefill'.trParams({
             'course': controller.resolve(course.title),
@@ -145,11 +176,82 @@ class _CoursesScreenState extends State<CoursesScreen> {
     }
   }
 
+  /// Pourquoi ce cours est réservé, et comment y accéder.
+  Future<bool?> _explainLocked(String title) => showModalBottomSheet<bool>(
+        context: context,
+        showDragHandle: true,
+        isScrollControlled: true,
+        builder: (context) => SafeArea(
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.fromLTRB(
+              KpbSpacing.pagePad,
+              0,
+              KpbSpacing.pagePad,
+              KpbSpacing.md,
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Text(
+                  title,
+                  style: KpbTextStyles.title.copyWith(
+                    color: context.kpb.textPrimary,
+                  ),
+                ),
+                const SizedBox(height: KpbSpacing.xs),
+                Text(
+                  'courses_locked_body'.tr,
+                  style: KpbTextStyles.body.copyWith(
+                    color: context.kpb.textSecondary,
+                  ),
+                ),
+                const SizedBox(height: KpbSpacing.md),
+                FilledButton.icon(
+                  key: const ValueKey<String>('course-locked-contact'),
+                  onPressed: () => Navigator.of(context).pop(true),
+                  icon: const Icon(Icons.chat_outlined),
+                  label: Text('courses_contact_advisor'.tr),
+                ),
+              ],
+            ),
+          ),
+        ),
+      );
+
+  Future<void> _openTrack(String track) async {
+    await Get.to<void>(
+      () => CoursesScreen(
+        source: widget.source,
+        track: track,
+        initialCourses: _courses,
+        apiClient: _api,
+        progressStore: _progress,
+      ),
+      // Même classe d'écran que celui-ci : sans cela, GetX refuse de l'ouvrir.
+      preventDuplicates: false,
+    );
+    await _refreshAllProgress(_courses ?? const <CourseSummary>[]);
+  }
+
   @override
   Widget build(BuildContext context) {
+    final track = widget.track;
+    final ofTrack = [
+      for (final c in _courses ?? const <CourseSummary>[])
+        if (c.track == track) c,
+    ];
     return Scaffold(
       backgroundColor: context.kpb.pageBg,
-      appBar: AppBar(title: Text('courses_title'.tr)),
+      appBar: AppBar(
+        title: Text(
+          track == null
+              ? 'courses_title'.tr
+              : courseTrackTitle(
+                  track,
+                  served: _served(ofTrack, (c) => c.trackTitle),
+                ),
+        ),
+      ),
       body: _body(context),
     );
   }
@@ -170,43 +272,48 @@ class _CoursesScreenState extends State<CoursesScreen> {
     if (_failed) {
       return KpbErrorState(title: 'courses_load_error'.tr, onRetry: _load);
     }
-    final courses = _courses ?? const <CourseSummary>[];
-    final tracks = groupCoursesByTrack(courses);
-    final hasHsk = tracks.any((t) => t.track == 'hsk');
+    final groups = groupCoursesByTrack(_courses ?? const <CourseSummary>[]);
+    final track = widget.track;
+    final shown = track == null
+        ? groups
+        : groups.where((g) => g.track == track).toList(growable: false);
     return RefreshIndicator(
       onRefresh: _load,
       child: ListView(
+        physics: const AlwaysScrollableScrollPhysics(),
         padding: const EdgeInsets.all(KpbSpacing.pagePad),
         children: [
-          if (courses.isEmpty || hasHsk) ...[
-            const _CscGoalBanner(),
-            const SizedBox(height: KpbSpacing.md),
-          ],
-          if (courses.isEmpty)
+          if (shown.isEmpty)
             KpbEmptyState(
               icon: Icons.school_outlined,
               title: 'courses_empty'.tr,
             )
-          else
-            for (final group in tracks) ...[
-              // Un titre de section seulement quand il y a plusieurs familles.
-              if (tracks.length > 1)
-                _TrackHeader(
-                  key: ValueKey<String>('course-track-${group.track}'),
-                  track: group.track,
-                  servedTitle: _served(group.courses, (c) => c.trackTitle),
-                  servedIntro: _served(group.courses, (c) => c.trackIntro),
-                ),
-              for (final course in group.courses) ...[
-                _CourseCard(
-                  course: course,
-                  seenCount: _seenCounts[course.slug] ?? 0,
-                  passedParts: _passedParts[course.slug] ?? 0,
-                  onTap: () => _open(course),
-                ),
-                const SizedBox(height: KpbSpacing.sm),
-              ],
+          else if (track == null)
+            for (final group in shown) ...[
+              _TrackCard(
+                track: group.track,
+                courses: group.courses,
+                seenCounts: _seenCounts,
+                onTap: () => _openTrack(group.track),
+              ),
+              const SizedBox(height: KpbSpacing.sm),
+            ]
+          else ...[
+            _TrackIntro(
+              track: track,
+              served: _served(shown.single.courses, (c) => c.trackIntro),
+            ),
+            for (final course in shown.single.courses) ...[
+              _CourseCard(
+                course: course,
+                label: courseShortLabel(course, shown.single.courses),
+                seenCount: _seenCounts[course.slug] ?? 0,
+                passedParts: _passedParts[course.slug] ?? 0,
+                onTap: () => _open(course),
+              ),
+              const SizedBox(height: KpbSpacing.sm),
             ],
+          ],
         ],
       ),
     );
@@ -269,82 +376,154 @@ String? _served(
   return null;
 }
 
-class _TrackHeader extends StatelessWidget {
-  const _TrackHeader({
-    super.key,
+/// Ce qu'il faut lire d'un cours dans la page de son type : « HSK 1 » puis
+/// « Bases et survie… », ou « Mathématiques » seul quand le début du titre
+/// (« Test CSCA — … ») se répète d'un cours à l'autre.
+({String title, String? subtitle}) courseShortLabel(
+  CourseSummary course,
+  List<CourseSummary> siblings,
+) {
+  final controller = Get.find<AppController>();
+  (String, String?) split(CourseSummary c) {
+    final full = controller.resolve(c.title).trim();
+    final cut = full.indexOf(' — ');
+    if (cut <= 0) return (full, null);
+    return (full.substring(0, cut).trim(), full.substring(cut + 3).trim());
+  }
+
+  final (head, tail) = split(course);
+  if (tail == null || tail.isEmpty) return (title: head, subtitle: null);
+  final repeated = siblings.any((c) => c != course && split(c).$1 == head);
+  return repeated
+      ? (title: tail, subtitle: null)
+      : (title: head, subtitle: tail);
+}
+
+IconData _trackIcon(String track) => switch (track) {
+      'hsk' => Icons.translate_rounded,
+      'csca' => Icons.calculate_outlined,
+      'english' => Icons.record_voice_over_outlined,
+      _ => Icons.school_outlined,
+    };
+
+/// Une ligne sous le nom du type, sur la liste des types.
+String? _trackTagline(String track, String? served) => switch (track) {
+      'hsk' => 'courses_tagline_hsk'.tr,
+      'csca' => 'courses_tagline_csca'.tr,
+      _ => courseTrackIntro(track, served: served),
+    };
+
+/// Un type de cours : son nom, une ligne, le nombre de cours, l'avancement.
+class _TrackCard extends StatelessWidget {
+  const _TrackCard({
     required this.track,
-    this.servedTitle,
-    this.servedIntro,
+    required this.courses,
+    required this.seenCounts,
+    required this.onTap,
   });
 
   final String track;
-  final String? servedTitle;
-  final String? servedIntro;
+  final List<CourseSummary> courses;
+  final Map<String, int> seenCounts;
+  final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
-    final title = courseTrackTitle(track, served: servedTitle);
-    final intro = courseTrackIntro(track, served: servedIntro);
-    return Padding(
-      padding: const EdgeInsets.only(top: KpbSpacing.sm, bottom: KpbSpacing.sm),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+    final title = courseTrackTitle(
+      track,
+      served: _served(courses, (c) => c.trackTitle),
+    );
+    final tagline = _trackTagline(track, _served(courses, (c) => c.trackIntro));
+    var seen = 0;
+    var total = 0;
+    for (final c in courses) {
+      if (c.state != CourseState.available) continue;
+      seen += seenCounts[c.slug] ?? 0;
+      total += c.lessonCount;
+    }
+    final hasFree = courses.any(
+      (c) => c.state == CourseState.available && !c.isReserved,
+    );
+    final facts = [
+      courses.length == 1
+          ? 'courses_count_one'.tr
+          : 'courses_count'.trParams({'count': '${courses.length}'}),
+      if (seen > 0)
+        'courses_progress'.trParams({'seen': '$seen', 'total': '$total'})
+      else if (hasFree)
+        'courses_starts_free'.tr,
+    ].join(' · ');
+    return KpbCard(
+      key: ValueKey<String>('course-track-$track'),
+      onTap: onTap,
+      child: Row(
         children: [
-          Text(
-            title,
-            style: KpbTextStyles.titleSm.copyWith(
-              color: context.kpb.textPrimary,
+          Container(
+            width: 48,
+            height: 48,
+            decoration: BoxDecoration(
+              color: KpbColors.actionPrimary.withValues(alpha: 0.10),
+              borderRadius: KpbRadius.mdBr,
+            ),
+            child: Icon(_trackIcon(track), color: KpbColors.actionPrimary),
+          ),
+          const SizedBox(width: KpbSpacing.md),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  title,
+                  style: KpbTextStyles.title.copyWith(
+                    color: context.kpb.textPrimary,
+                  ),
+                ),
+                if (tagline != null) ...[
+                  const SizedBox(height: 2),
+                  Text(
+                    tagline,
+                    style: KpbTextStyles.bodySm.copyWith(
+                      color: context.kpb.textSecondary,
+                    ),
+                  ),
+                ],
+                const SizedBox(height: KpbSpacing.xs),
+                Text(
+                  facts,
+                  style: KpbTextStyles.caption.copyWith(
+                    color: context.kpb.textMuted,
+                  ),
+                ),
+              ],
             ),
           ),
-          if (intro != null) ...[
-            const SizedBox(height: 4),
-            Text(
-              intro,
-              style: KpbTextStyles.bodySm.copyWith(
-                color: context.kpb.textSecondary,
-              ),
-            ),
-          ],
+          const SizedBox(width: KpbSpacing.xs),
+          Icon(Icons.chevron_right_rounded, color: context.kpb.textMuted),
         ],
       ),
     );
   }
 }
 
-class _CscGoalBanner extends StatelessWidget {
-  const _CscGoalBanner();
+/// Ce que le type demande, en tête de sa page.
+class _TrackIntro extends StatelessWidget {
+  const _TrackIntro({required this.track, this.served});
+
+  final String track;
+  final String? served;
 
   @override
   Widget build(BuildContext context) {
-    return KpbCard(
-      color: KpbColors.actionPrimarySoft,
-      shadow: const [],
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          const Icon(Icons.flag_outlined, color: KpbColors.actionPrimary),
-          const SizedBox(width: KpbSpacing.sm),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  'courses_goal_title'.tr,
-                  style: KpbTextStyles.titleSm.copyWith(
-                    color: KpbColors.heroIndigo,
-                  ),
-                ),
-                const SizedBox(height: 4),
-                Text(
-                  'courses_goal_body'.tr,
-                  style: KpbTextStyles.bodySm.copyWith(
-                    color: KpbColors.heroIndigo,
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ],
+    final intro = track == 'hsk'
+        ? 'courses_goal_body'.tr
+        : courseTrackIntro(track, served: served);
+    if (intro == null) return const SizedBox.shrink();
+    return Padding(
+      padding: const EdgeInsets.only(bottom: KpbSpacing.md),
+      child: Text(
+        intro,
+        key: const ValueKey<String>('course-track-intro'),
+        style: KpbTextStyles.body.copyWith(color: context.kpb.textSecondary),
       ),
     );
   }
@@ -353,20 +532,21 @@ class _CscGoalBanner extends StatelessWidget {
 class _CourseCard extends StatelessWidget {
   const _CourseCard({
     required this.course,
+    required this.label,
     required this.seenCount,
     required this.onTap,
     this.passedParts = 0,
   });
 
   final CourseSummary course;
+  final ({String title, String? subtitle}) label;
   final int seenCount;
   final int passedParts;
   final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
-    final controller = Get.find<AppController>();
-    final (label, color, icon) = switch (course.state) {
+    final (badge, color, icon) = switch (course.state) {
       CourseState.available when course.isReserved => (
           'courses_badge_unlocked'.tr,
           KpbColors.success,
@@ -389,10 +569,31 @@ class _CourseCard extends StatelessWidget {
         ),
     };
     final available = course.state == CourseState.available;
+    final started = available && seenCount > 0 && course.lessonCount > 0;
+    final facts = [
+      if (started)
+        'courses_progress'.trParams({
+          'seen': '$seenCount',
+          'total': '${course.lessonCount}',
+        })
+      else if (available)
+        'courses_lessons_duration'.trParams({
+          'count': '${course.lessonCount}',
+          'duration': formatCourseDuration(course.totalDurationSeconds),
+        }),
+      if (available && passedParts > 0 && course.partCount > 0)
+        'courses_parts_passed'.trParams({
+          'passed': '$passedParts',
+          'total': '${course.partCount}',
+        }),
+      if (available && course.pendingLessonCount > 0)
+        'courses_pending_lessons'.trParams({
+          'count': '${course.pendingLessonCount}',
+        }),
+    ].join(' · ');
     return KpbCard(
       key: ValueKey<String>('course-card-${course.slug}'),
       onTap: course.state == CourseState.comingSoon ? null : onTap,
-      semanticLabel: controller.resolve(course.title),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -400,126 +601,46 @@ class _CourseCard extends StatelessWidget {
             children: [
               Expanded(
                 child: Text(
-                  controller.resolve(course.title),
+                  label.title,
                   style: KpbTextStyles.title.copyWith(
                     color: context.kpb.textPrimary,
                   ),
                 ),
               ),
-              Icon(icon, color: color, size: 20),
+              const SizedBox(width: KpbSpacing.xs),
+              Icon(icon, color: color, size: 18),
               const SizedBox(width: 4),
-              Text(label, style: KpbTextStyles.labelSm.copyWith(color: color)),
+              Text(badge, style: KpbTextStyles.labelSm.copyWith(color: color)),
             ],
           ),
-          if (available) ...[
-            const SizedBox(height: 4),
+          if (label.subtitle != null) ...[
+            const SizedBox(height: 2),
             Text(
-              'courses_lessons_duration'.trParams({
-                'count': '${course.lessonCount}',
-                'duration': formatCourseDuration(course.totalDurationSeconds),
-              }),
+              label.subtitle!,
               style: KpbTextStyles.bodySm.copyWith(
                 color: context.kpb.textSecondary,
               ),
             ),
-            if (course.pendingLessonCount > 0) ...[
-              const SizedBox(height: 2),
-              Text(
-                'courses_pending_lessons'.trParams({
-                  'count': '${course.pendingLessonCount}',
-                }),
-                key: ValueKey<String>('course-pending-${course.slug}'),
-                style: KpbTextStyles.caption.copyWith(
-                  color: context.kpb.textMuted,
-                ),
-              ),
-            ],
-            if (course.lessonCount > 0) ...[
-              const SizedBox(height: KpbSpacing.sm),
-              ClipRRect(
-                borderRadius: KpbRadius.smBr,
-                child: LinearProgressIndicator(
-                  value:
-                      (seenCount / course.lessonCount).clamp(0, 1).toDouble(),
-                  minHeight: 6,
-                  backgroundColor: context.kpb.gray100,
-                  color: KpbColors.success,
-                ),
-              ),
-              const SizedBox(height: 4),
-              Text(
-                [
-                  'courses_progress'.trParams({
-                    'seen': '$seenCount',
-                    'total': '${course.lessonCount}',
-                  }),
-                  if (course.partCount > 0)
-                    'courses_parts_passed'.trParams({
-                      'passed': '$passedParts',
-                      'total': '${course.partCount}',
-                    }),
-                ].join(' · '),
-                style: KpbTextStyles.caption.copyWith(
-                  color: context.kpb.textMuted,
-                ),
-              ),
-            ],
-            if (course.guideMediaId != null) ...[
-              const SizedBox(height: KpbSpacing.sm),
-              InkWell(
-                key: ValueKey<String>('course-guide-${course.slug}'),
-                onTap: () => kpbOpenExternalUrl(
-                  Uri.parse(courseMediaUrl(course.guideMediaId!)),
-                ),
-                child: Row(
-                  children: [
-                    const Icon(
-                      Icons.picture_as_pdf_outlined,
-                      size: 18,
-                      color: KpbColors.actionPrimary,
-                    ),
-                    const SizedBox(width: 6),
-                    Text(
-                      'courses_guide_pdf'.tr,
-                      style: KpbTextStyles.label.copyWith(
-                        color: KpbColors.actionPrimary,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ],
-          ] else if (course.state == CourseState.locked) ...[
+          ],
+          if (facts.isNotEmpty) ...[
             const SizedBox(height: KpbSpacing.xs),
             Text(
-              'courses_locked_body'.tr,
-              style: KpbTextStyles.bodySm.copyWith(
-                color: context.kpb.textSecondary,
+              facts,
+              key: ValueKey<String>('course-facts-${course.slug}'),
+              style: KpbTextStyles.caption.copyWith(
+                color: context.kpb.textMuted,
               ),
             ),
-            const SizedBox(height: KpbSpacing.sm),
-            Row(
-              children: [
-                const Icon(
-                  Icons.chat_outlined,
-                  size: 18,
-                  color: KpbColors.actionPrimary,
-                ),
-                const SizedBox(width: 6),
-                Text(
-                  'courses_contact_advisor'.tr,
-                  style: KpbTextStyles.label.copyWith(
-                    color: KpbColors.actionPrimary,
-                  ),
-                ),
-              ],
-            ),
-          ] else ...[
+          ],
+          if (started) ...[
             const SizedBox(height: KpbSpacing.xs),
-            Text(
-              'courses_coming_soon_body'.tr,
-              style: KpbTextStyles.bodySm.copyWith(
-                color: context.kpb.textSecondary,
+            ClipRRect(
+              borderRadius: KpbRadius.smBr,
+              child: LinearProgressIndicator(
+                value: (seenCount / course.lessonCount).clamp(0, 1).toDouble(),
+                minHeight: 6,
+                backgroundColor: context.kpb.gray100,
+                color: KpbColors.success,
               ),
             ),
           ],

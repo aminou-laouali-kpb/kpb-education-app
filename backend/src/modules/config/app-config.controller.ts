@@ -396,6 +396,7 @@ export class AppConfigController {
         // défaut, comme dans l'app : ces clés existent pour COUPER une
         // fonction sur les téléphones déjà installés, sans soumission store.
         followPushPrimer: notDisabled(process.env.KPB_FOLLOW_PUSH_PRIMER_ENABLED),
+        storeReviewPrompt: notDisabled(process.env.KPB_STORE_REVIEW_PROMPT_ENABLED),
         followOpeningAlert: notDisabled(
           process.env.KPB_FOLLOW_OPENING_ALERT_ENABLED,
         ),

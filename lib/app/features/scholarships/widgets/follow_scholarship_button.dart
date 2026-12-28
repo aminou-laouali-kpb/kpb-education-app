@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import '../../../core/controllers/app_controller.dart';
+import '../../../core/services/store_review_service.dart';
 import '../../../core/ui/app_tokens.dart';
 import '../../../core/ui/components/kpb_guest_gate.dart';
 import 'follow_push_primer.dart';
@@ -73,7 +74,11 @@ class FollowScholarshipButton extends StatelessWidget {
     }
     final following = controller.toggleScholarshipFollow(scholarshipId);
     onChanged?.call(following);
-    if (following) await FollowPushPrimer.maybePrime(context);
+    if (!following) return;
+    // Jamais deux invites d'affilée : la note attend un autre « Suivre ».
+    if (!await FollowPushPrimer.maybePrime(context)) {
+      unawaited(StoreReviewService.maybeAsk());
+    }
   }
 
   @override

@@ -27,6 +27,7 @@ const ICON_PATHS: Record<string, string> = {
   notifications:
     'M6 9a6 6 0 1 1 12 0c0 5 2 6 2 6H4s2-1 2-6M10 20a2 2 0 0 0 4 0',
   users: 'M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c0-4 3.5-6 8-6s8 2 8 6',
+  usage: 'M7 3h10v18H7zM10 17v-3M12 17v-6M14 17v-4M11 5.5h2',
   reports: 'M4 20V10M10 20V4M16 20v-7M21 20H3',
   // Un globe : l'espace « Études en France ».
   eef: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18M3 12h18M12 3c2.5 2.4 2.5 15.6 0 18M12 3c-2.5 2.4-2.5 15.6 0 18',
@@ -147,6 +148,13 @@ const NAV_LINKS: readonly NavLinkDefinition[] = [
       hasAdminCapability(role, AdminCapability.ManageNotificationCampaigns),
   },
   { href: '/users', labelKey: 'nav.users', icon: 'users' },
+  {
+    href: '/utilisation',
+    labelKey: 'nav.usage',
+    icon: 'usage',
+    // Rôles d'`AdminUsageController` : ni modérateur, ni gestionnaire de contenus.
+    visibleForRole: (role) => hasAdminCapability(role, AdminCapability.ViewAppUsage),
+  },
   { href: '/reports', labelKey: 'nav.reports', icon: 'reports' },
 ];
 

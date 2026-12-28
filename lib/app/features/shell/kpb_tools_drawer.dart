@@ -190,13 +190,13 @@ class KpbToolsDrawer extends StatelessWidget {
             color: KpbColors.actionPrimary,
             builder: () => const EefEntry(source: 'tools_drawer'),
           ),
-        // ── Cours HSK (décision du 28/11/2026 : Outils + page bourse CSC) ──
+        // ── Cours (décision du 28/11/2026 : Outils + page bourse CSC) ──
         // Derrière l'interrupteur serveur `courses` : l'entrée apparaît le
         // jour où le contenu est publié, sans binaire neuf.
         if (CoursesEntry.isVisible)
           _ToolEntry(
             labelKey: 'tools_courses',
-            icon: Icons.translate_rounded,
+            icon: Icons.school_outlined,
             color: KpbColors.gold,
             builder: () => const CoursesScreen(source: 'tools_drawer'),
           ),

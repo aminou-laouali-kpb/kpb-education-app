@@ -26,7 +26,8 @@
     "catalogue": "Catalog",
     "eefPublication": "EEF publication",
     "referralCampaigns": "Ambassador competition",
-    "courses": "Courses"
+    "courses": "Courses",
+    "usage": "Usage"
   },
   "login": {
     "eyebrow": "KPB Operations",
@@ -2448,5 +2449,31 @@
     "pendingTitle": "Pending access",
     "pendingHelp": "These addresses have no account yet. Access opens as soon as the student signs in with the same address.",
     "cancelPending": "Cancel"
+  },
+  "usage": {
+    "title": "Usage",
+    "subtitle": "Who comes back to the app, from where, and what for.",
+    "loadError": "Could not load usage. Try again in a moment.",
+    "day": "Active in 24 hours",
+    "week": "Active in 7 days",
+    "month": "Active in 30 days",
+    "all": "Accounts created",
+    "newAccounts": "new accounts",
+    "neverSeen": "not seen since tracking began",
+    "featuresTitle": "Features used",
+    "featuresNote": "Distinct people over 30 days, as a share of monthly actives.",
+    "countriesTitle": "Country of residence",
+    "versionsTitle": "App version",
+    "monthNote": "Accounts active in the last 30 days.",
+    "unknownCountry": "Not provided",
+    "otherCountries": "Other countries",
+    "unknownVersion": "Older version (2.2 or below)",
+    "empty": "Nothing to show.",
+    "footnote": "These figures count signed-in people. Visitors without an account are not included, nor are courses followed, which stay on the phone. The last visit is recorded every 6 hours at most.",
+    "feature_followedScholarship": "Follow a scholarship",
+    "feature_savedOther": "Save a favourite (not a scholarship)",
+    "feature_case": "Send a request",
+    "feature_aiChat": "Chat with KPB Intelligence",
+    "feature_orientation": "Orientation test"
   }
 }

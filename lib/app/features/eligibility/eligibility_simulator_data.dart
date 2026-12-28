@@ -161,12 +161,13 @@ const kEligibilityRules = <EligibilityRule>[
     noteFr:
         'Majorité de programmes en français ; quelques masters enseignés en anglais.',
   ),
+  // Allemagne : compte bloqué de 992 €/mois exigé pour le visa.
   EligibilityRule(
     countryId: 'deu',
     nameFr: 'Allemagne',
     nameEn: 'Germany',
     flag: '🇩🇪',
-    budgetComfortEur: 950,
+    budgetComfortEur: 1000,
     budgetMinimumEur: 700,
     primaryLanguage: PrimaryLang.en,
     acceptsEnglishPrograms: true,
@@ -184,12 +185,14 @@ const kEligibilityRules = <EligibilityRule>[
     noteFr:
         'TOEFL/IELTS exigé. Budget élevé : prévois le logement et l\'assurance santé.',
   ),
+  // Canada : 23 448 $ CA/an exigés (24 617 $ au Québec), soit 1 272 et
+  // 1 335 €/mois au cours BCE du 24/12/2026 (1 € = 1,5362 $ CA).
   EligibilityRule(
     countryId: 'can',
     nameFr: 'Canada',
     nameEn: 'Canada',
     flag: '🇨🇦',
-    budgetComfortEur: 1100,
+    budgetComfortEur: 1350,
     budgetMinimumEur: 850,
     primaryLanguage: PrimaryLang.en,
     acceptsEnglishPrograms: true,
@@ -231,16 +234,18 @@ const kEligibilityRules = <EligibilityRule>[
     noteFr:
         'Campus internationaux anglophones ; coût de la vie élevé, surtout à Dubaï.',
   ),
+  // Royaume-Uni : 1 203 £/mois exigées hors Londres, 1 570 £ à Londres, soit
+  // 1 437 et 1 875 €/mois au cours BCE du 24/12/2026 (1 € = 0,83718 £).
   EligibilityRule(
     countryId: 'gbr',
     nameFr: 'Royaume-Uni',
     nameEn: 'United Kingdom',
     flag: '🇬🇧',
-    budgetComfortEur: 1350,
+    budgetComfortEur: 1450,
     budgetMinimumEur: 1050,
     primaryLanguage: PrimaryLang.en,
     noteFr:
-        'IELTS exigé et preuve de fonds pour le visa étudiant (Student route).',
+        'IELTS exigé et preuve de fonds pour le visa étudiant (Student route). Londres demande plus : environ 1 900 €/mois.',
   ),
   EligibilityRule(
     countryId: 'esp',

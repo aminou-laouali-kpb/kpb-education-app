@@ -8,6 +8,7 @@ import 'package:karatou/app/core/services/course_progress_store.dart';
 import 'package:karatou/app/core/services/remote_feature_flags.dart';
 import 'package:karatou/app/core/translations/app_translations_en.dart';
 import 'package:karatou/app/core/translations/app_translations_fr.dart';
+import 'package:karatou/app/features/courses/course_modules_screen.dart';
 import 'package:karatou/app/features/courses/course_player_screen.dart';
 import 'package:karatou/app/features/courses/course_quiz_screen.dart';
 import 'dart:math';
@@ -272,6 +273,26 @@ void main() {
     },
   );
 
+  test('module choisi : sa dernière leçon ouverte, sinon sa première non vue',
+      () {
+    CourseLesson inPart(String slug, int part) => CourseLesson.fromJson({
+          'slug': slug,
+          'youtubeVideoId': 'abcdefghijk',
+          'part': {'index': part},
+        });
+    final lessons = [
+      inPart('a', 1),
+      inPart('b', 1),
+      inPart('c', 2),
+      inPart('d', 2),
+    ];
+    expect(courseResumeIndex(lessons, {}, 'a', part: 2), 2);
+    expect(courseResumeIndex(lessons, {'c'}, 'a', part: 2), 3);
+    expect(courseResumeIndex(lessons, {}, 'd', part: 2), 3);
+    // Module disparu du serveur : la règle du cours entier.
+    expect(courseResumeIndex(lessons, {}, 'b', part: 9), 1);
+  });
+
   test('carte HSK : bourses en Chine et bourses CSC seulement', () {
     expect(
       CoursesEntry.scholarshipNeedsHsk(_scholarship(countryId: 'chn')),
@@ -331,6 +352,7 @@ void main() {
     final keys = <String>{};
     for (final f in [
       'lib/app/features/courses/courses_screen.dart',
+      'lib/app/features/courses/course_modules_screen.dart',
       'lib/app/features/courses/course_player_screen.dart',
       'lib/app/features/courses/hsk_course_card.dart',
       'lib/app/features/courses/course_quiz_screen.dart',
@@ -400,71 +422,91 @@ void main() {
     setUp(() => SharedPreferences.setMockInitialValues({}));
     tearDown(resetGetxSingleton);
 
-    testWidgets('gratuit, réservé et bientôt : trois cartes distinctes', (
-      tester,
-    ) async {
+    CourseSummary titled(
+      String slug,
+      String state,
+      String fr, {
+      String track = 'hsk',
+      String access = 'free',
+    }) =>
+        CourseSummary.fromJson({
+          ..._course(slug, state, track: track, access: access),
+          'title': {'fr': fr, 'en': fr},
+        });
+
+    List<CourseSummary> catalogue() => [
+          // Le serveur trie par famille (ordre alphabétique : csca < hsk).
+          titled('csca-maths', 'locked', 'Test CSCA — Mathématiques',
+              track: 'csca', access: 'granted'),
+          titled('csca-chimie', 'locked', 'Test CSCA — Chimie',
+              track: 'csca', access: 'granted'),
+          titled('hsk-1', 'available', 'HSK 1 — Bases'),
+          titled('hsk-2', 'locked', 'HSK 2 — Vie quotidienne',
+              access: 'granted'),
+          titled('hsk-3', 'comingSoon', 'HSK 3 — Académique',
+              access: 'granted'),
+        ];
+
+    testWidgets(
+        'accueil des cours : une carte par type, HSK en tête, '
+        'aucun cours à ce niveau', (tester) async {
       final api = _MockApi();
-      when(api.listCourses).thenAnswer(
-        (_) async => [
-          CourseSummary.fromJson({
-            ..._course('hsk-1', 'available'),
-            'guideMediaId': 'g' * 64,
-          }),
-          CourseSummary.fromJson(
-            _course('hsk-2', 'locked', access: 'granted', lessons: 0),
-          ),
-          CourseSummary.fromJson(
-            _course('hsk-3', 'comingSoon', access: 'granted', lessons: 0),
-          ),
-        ],
-      );
+      when(api.listCourses).thenAnswer((_) async => catalogue());
       await pumpTestApp(tester, child: CoursesScreen(apiClient: api));
 
-      // Le banc de test ne charge pas les traductions : on lit les clés.
-      expect(find.text('courses_goal_title'), findsOneWidget);
-      expect(find.byKey(const ValueKey('course-card-hsk-1')), findsOneWidget);
-      expect(find.text('courses_badge_free'), findsOneWidget);
-      expect(find.text('courses_progress'), findsOneWidget);
-      expect(find.text('courses_badge_locked'), findsOneWidget);
-      expect(find.text('courses_contact_advisor'), findsOneWidget);
-      expect(find.text('courses_badge_coming_soon'), findsOneWidget);
-      expect(find.text('courses_coming_soon_body'), findsOneWidget);
-      // Le guide PDF : sur le cours ouvert seulement.
-      expect(find.byKey(const ValueKey('course-guide-hsk-1')), findsOneWidget);
-      expect(find.byKey(const ValueKey('course-guide-hsk-2')), findsNothing);
+      final hsk = find.byKey(const ValueKey('course-track-hsk'));
+      final csca = find.byKey(const ValueKey('course-track-csca'));
+      expect(hsk, findsOneWidget);
+      expect(csca, findsOneWidget);
+      expect(tester.getTopLeft(hsk).dy, lessThan(tester.getTopLeft(csca).dy));
+      expect(find.byKey(const ValueKey('course-card-hsk-1')), findsNothing);
     });
 
-    testWidgets('HSK puis CSCA : une section par famille, HSK en tête', (
+    testWidgets('ouvrir un type : ses cours seulement, sans second appel', (
       tester,
     ) async {
       final api = _MockApi();
-      when(api.listCourses).thenAnswer(
-        (_) async => [
-          // Le serveur trie par famille (ordre alphabétique : csca < hsk).
-          CourseSummary.fromJson(
-            _course(
-              'csca-maths',
-              'locked',
-              access: 'granted',
-              lessons: 0,
-              track: 'csca',
-            ),
-          ),
-          CourseSummary.fromJson(_course('hsk-1', 'available')),
-        ],
-      );
+      when(api.listCourses).thenAnswer((_) async => catalogue());
       await pumpTestApp(tester, child: CoursesScreen(apiClient: api));
+      await tester.tap(find.byKey(const ValueKey('course-track-csca')));
+      await tester.pumpAndSettle();
 
-      expect(find.text('courses_goal_title'), findsOneWidget);
-      expect(find.text('courses_section_hsk'), findsOneWidget);
-      expect(find.text('courses_section_csca'), findsOneWidget);
+      expect(
+        find.byKey(const ValueKey('course-card-csca-maths')),
+        findsOneWidget,
+      );
+      expect(find.byKey(const ValueKey('course-card-hsk-1')), findsNothing);
+      // « Test CSCA » est déjà le titre de la page : la matière suffit.
+      expect(find.text('Mathématiques'), findsOneWidget);
       expect(find.text('courses_csca_intro'), findsOneWidget);
-      final hskY =
-          tester.getTopLeft(find.byKey(const ValueKey('course-card-hsk-1'))).dy;
-      final cscaY = tester
-          .getTopLeft(find.byKey(const ValueKey('course-card-csca-maths')))
-          .dy;
-      expect(hskY, lessThan(cscaY));
+      verify(api.listCourses).called(1);
+    });
+
+    testWidgets(
+        'page HSK : gratuit, réservé et bientôt se distinguent ; '
+        'l’explication du réservé vient à l’appui', (tester) async {
+      final api = _MockApi();
+      when(api.listCourses).thenAnswer((_) async => catalogue());
+      await pumpTestApp(
+        tester,
+        child: CoursesScreen(apiClient: api, track: 'hsk'),
+      );
+
+      expect(find.text('HSK 1'), findsOneWidget);
+      expect(find.text('Bases'), findsOneWidget);
+      expect(find.text('courses_goal_body'), findsOneWidget);
+      expect(find.text('courses_badge_free'), findsOneWidget);
+      expect(find.text('courses_badge_locked'), findsOneWidget);
+      expect(find.text('courses_badge_coming_soon'), findsOneWidget);
+      expect(find.text('courses_locked_body'), findsNothing);
+
+      await tester.tap(find.byKey(const ValueKey('course-card-hsk-2')));
+      await tester.pumpAndSettle();
+      expect(find.text('courses_locked_body'), findsOneWidget);
+      expect(
+        find.byKey(const ValueKey('course-locked-contact')),
+        findsOneWidget,
+      );
     });
 
     test('groupCoursesByTrack : HSK, CSCA, puis les autres', () {
@@ -561,16 +603,58 @@ void main() {
       );
       await pumpTestApp(tester, child: CoursesScreen(apiClient: api));
 
+      expect(find.text('Espagnol'), findsOneWidget);
+      expect(find.text('Bientôt complet.'), findsOneWidget);
       expect(find.text('courses_section_other'), findsNothing);
-      expect(
-        find.byKey(const ValueKey('course-track-espagnol')),
-        findsOneWidget,
+      await tester.tap(find.byKey(const ValueKey('course-track-espagnol')));
+      await tester.pumpAndSettle();
+      final facts = tester.widget<Text>(
+        find.byKey(const ValueKey('course-facts-espagnol-1')),
       );
-      expect(
-        find.byKey(const ValueKey('course-pending-espagnol-1')),
-        findsOneWidget,
+      expect(facts.data, contains('courses_pending_lessons'));
+    });
+
+    testWidgets(
+        'ouvrir un cours : ses modules, sans vidéo ; avancement lisible',
+        (tester) async {
+      SharedPreferences.setMockInitialValues({
+        'course_progress.hsk-1.seen': ['a'],
+        'course_progress.hsk-1.last': 'a',
+        'course_progress.hsk-1.quiz.part:2': 90,
+      });
+      final api = _MockApi();
+      Map<String, dynamic> lesson(String slug, int order, int part) => {
+            'slug': slug,
+            'order': order,
+            'youtubeVideoId': 'abcdefghijk',
+            'title': {'fr': slug, 'en': slug},
+            'part': {
+              'index': part,
+              'title': {'fr': 'Module n$part', 'en': 'Module n$part'},
+            },
+          };
+      when(() => api.getCourse('hsk-1')).thenAnswer(
+        (_) async => CourseDetail.fromJson({
+          'course': _course('hsk-1', 'available'),
+          'lessons': [lesson('a', 0, 1), lesson('b', 1, 1), lesson('c', 2, 2)],
+        }),
       );
-      expect(find.byKey(const ValueKey('course-pending-hsk-1')), findsNothing);
+      await pumpTestApp(
+        tester,
+        child: CourseModulesScreen(
+          courseSlug: 'hsk-1',
+          title: 'HSK 1',
+          apiClient: api,
+        ),
+      );
+
+      expect(find.text('HSK 1'), findsOneWidget);
+      expect(find.byKey(const ValueKey('course-module-1')), findsOneWidget);
+      expect(find.byKey(const ValueKey('course-module-2')), findsOneWidget);
+      expect(find.byType(CoursePlayerScreen), findsNothing);
+      expect(find.text('courses_resume'), findsOneWidget);
+      // Le module 2 est validé par son quiz, le 1 est en cours.
+      expect(find.byIcon(Icons.check_rounded), findsOneWidget);
     });
 
     testWidgets('serveur sans les routes (404) : état vide, pas une erreur', (

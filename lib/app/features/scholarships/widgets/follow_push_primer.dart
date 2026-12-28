@@ -57,21 +57,22 @@ abstract final class FollowPushPrimer {
   static set debugStore(FollowPrimerStore? store) =>
       _store = store ?? const SharedPreferencesFollowPrimerStore();
 
-  /// Appelé juste après qu'un « Suivre » a été posé. Ne lève jamais.
-  static Future<void> maybePrime(BuildContext context) async {
+  /// Appelé juste après qu'un « Suivre » a été posé. Ne lève jamais. `false`
+  /// si rien n'a été montré : une autre invite peut alors prendre la place.
+  static Future<bool> maybePrime(BuildContext context) async {
     try {
       final controller =
           Get.isRegistered<AppController>() ? Get.find<AppController>() : null;
       if (controller == null ||
           controller.profile == null ||
           controller.isGuestMode) {
-        return;
+        return false;
       }
       final permission = PushPermission.instance;
       final status = await permission.status();
       if (status == PushPermissionStatus.unavailable ||
           status == PushPermissionStatus.granted) {
-        return;
+        return false;
       }
       bool shown;
       try {
@@ -79,17 +80,17 @@ abstract final class FollowPushPrimer {
       } catch (_) {
         shown = true;
       }
-      if (shown) return;
+      if (shown) return false;
       try {
         await _store.markShown();
       } catch (_) {
-        return;
+        return false;
       }
-      if (!context.mounted) return;
+      if (!context.mounted) return false;
 
       if (status == PushPermissionStatus.denied) {
         await showPushDeniedSheet(context);
-        return;
+        return true;
       }
 
       if (!RemoteFeatureFlags.instance.followPushPrimerEnabled) {
@@ -97,7 +98,7 @@ abstract final class FollowPushPrimer {
         if (answer == PushPermissionStatus.denied && context.mounted) {
           await showPushDeniedSheet(context);
         }
-        return;
+        return true;
       }
 
       unawaited(AnalyticsService.instance.logPermissionPrimerShown());
@@ -111,7 +112,7 @@ abstract final class FollowPushPrimer {
       if (accepted != true) {
         unawaited(
             AnalyticsService.instance.logPermissionPrimerResult('dismissed'));
-        return;
+        return true;
       }
       final answer = await permission.request();
       final granted = answer == PushPermissionStatus.granted;
@@ -123,6 +124,7 @@ abstract final class FollowPushPrimer {
     } catch (error) {
       debugPrint('[FollowPushPrimer] skipped: $error');
     }
+    return true;
   }
 }
 

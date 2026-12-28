@@ -144,6 +144,12 @@ export enum AdminCapability {
    * serveur reste seul juge.
    */
   ManageNotificationCampaigns = 'manage_notification_campaigns',
+  /**
+   * Page « Utilisation » : comptes actifs, pays, versions, fonctions. Miroir du
+   * `@Roles` d'`AdminUsageController` (ni modérateur, ni gestionnaire de
+   * contenus). Que des comptages.
+   */
+  ViewAppUsage = 'view_app_usage',
 }
 
 const ALL_ROLES = Object.freeze([
@@ -157,6 +163,7 @@ const ALL_ROLES = Object.freeze([
 
 const ROLE_CAPABILITIES = {
   [InternalRole.Counselor]: Object.freeze([
+    AdminCapability.ViewAppUsage,
     AdminCapability.ReadCommunityDiscussions,
     AdminCapability.ViewInterestList,
     AdminCapability.ViewReviewRequestMetadata,
@@ -171,6 +178,7 @@ const ROLE_CAPABILITIES = {
     AdminCapability.ViewAiAggregateCosts,
   ]),
   [InternalRole.Commercial]: Object.freeze([
+    AdminCapability.ViewAppUsage,
     AdminCapability.ManageNotificationCampaigns,
     AdminCapability.ViewReferralCampaigns,
     AdminCapability.ViewInterestList,
@@ -198,6 +206,7 @@ const ROLE_CAPABILITIES = {
     AdminCapability.ViewAiQualityAggregates,
   ]),
   [InternalRole.Admin]: Object.freeze([
+    AdminCapability.ViewAppUsage,
     AdminCapability.ViewInterestList,
     AdminCapability.ViewReviewRequestMetadata,
     AdminCapability.ViewAssignedReviewRequests,

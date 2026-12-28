@@ -230,6 +230,7 @@ services:
       # « Suivre », Mes suivis, notifications : OUVERTS par défaut (seul
       # `false` les ferme). Ils existent pour couper une fonction à distance.
       - KPB_FOLLOW_PUSH_PRIMER_ENABLED=${KPB_FOLLOW_PUSH_PRIMER_ENABLED:-true}
+      - KPB_STORE_REVIEW_PROMPT_ENABLED=${KPB_STORE_REVIEW_PROMPT_ENABLED:-true}
       - KPB_FOLLOW_OPENING_ALERT_ENABLED=${KPB_FOLLOW_OPENING_ALERT_ENABLED:-true}
       - KPB_OPENING_ALERT_TOGGLE_ENABLED=${KPB_OPENING_ALERT_TOGGLE_ENABLED:-true}
       - KPB_FOLLOWED_SCHOLARSHIPS_ENABLED=${KPB_FOLLOWED_SCHOLARSHIPS_ENABLED:-true}

@@ -1,5 +1,5 @@
 // La checklist de la 60 : version marketing 2.3.2 (la 2.3.1 est en vente),
-// numéro 60, mise à jour d'entretien sans aucun changement natif. On verrouille
+// numéro 60, une seule dépendance de plus (`in_app_review`). On verrouille
 // ce qui, une fois faux, coûte un numéro de build ou envoie une build qui ment.
 //
 // Contexte (26/12/2026) : la 59 est en vente (archive `8912c535`). La production
@@ -169,7 +169,7 @@ void main() {
       for (final pr in [
         '#441', '#442', '#446', '#447', '#448', '#449', '#450', //
         '#451', '#452', '#453', '#454', '#455', '#456', '#457', '#458', //
-        '#459', '#460', '#428',
+        '#459', '#460', '#461', '#428',
       ]) {
         expect(list, contains(pr), reason: '$pr absente de la liste du §0.3');
       }
@@ -177,12 +177,17 @@ void main() {
           .firstMatch(step)!
           .group(1)!
           .split('\n');
-      expect(expected, ['-version: 2.3.1+59', '+version: 2.3.2+60']);
+      expect(expected, [
+        '+  in_app_review: ^2.0.12',
+        '-version: 2.3.1+59',
+        '+version: 2.3.2+60',
+      ]);
+      expect(_read('pubspec.yaml'), contains('  in_app_review: ^2.0.12'));
+      expect(_read('ios/Podfile.lock'), contains('in_app_review'));
       expect(
           step,
-          contains(
-              'git diff --quiet $_archive59 "\${RELEASE:?}" -- pubspec.lock '
-              'ios android assets && echo'));
+          contains('git diff --quiet $_archive59 "\${RELEASE:?}" -- android '
+              "assets ios ':(exclude)ios/Podfile.lock' && echo"));
       expect(step, contains('pubspec_overrides.yaml'));
     });
 
