@@ -309,6 +309,12 @@ class _GuestProfilePrompt extends StatelessWidget {
                     icon: const Icon(Icons.explore_rounded),
                     label: Text('app_tour_replay'.tr),
                   ),
+                  TextButton.icon(
+                    key: const ValueKey('guest-profile-rate-app'),
+                    onPressed: () => unawaited(_openStorePage()),
+                    icon: const Icon(Icons.star_outline_rounded),
+                    label: Text('profile_rate_app'.tr),
+                  ),
                   const SizedBox(height: 12),
                   const LegalLinksRow(showContact: true),
                 ],

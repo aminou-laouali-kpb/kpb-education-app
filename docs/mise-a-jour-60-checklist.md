@@ -6,12 +6,12 @@
 > `docs/release-60-store-pack.md` ; la recette sur téléphone dans `docs/device-qa-build60.md` ;
 > l'historique dans `docs/release-ledger.md`.
 >
-> **État de départ — relevé du 27/12/2026.** **2.3.1 en vente** sur l'App Store (depuis le
-> 11/12/2026) et sur Google Play. Archive de la 59 : `8912c535`. La production sert `7d2638be` ;
-> `main` a deux commits de plus : `1ba82354` (#459, la préparation de la 60) et la finition (#460),
-> qui apporte cette ligne. La 60 est une mise à jour d'entretien : le visa étudiant dans le quiz et
-> le simulateur, « Mes suivis », la connexion. Elle n'ajoute ni bibliothèque, ni autorisation, ni
-> fichier natif.
+> **État de départ — relevé du 28/12/2026.** **2.3.1 en vente** sur l'App Store (depuis le
+> 11/12/2026) et sur Google Play. Archive de la 59 : `8912c535`. La production sert `951d4618`
+> (#460) ; `main` y ajoute les ajouts du 28/12 (#461), qui apportent cette ligne. La 60 : le visa
+> étudiant dans le quiz et le simulateur, « Mes suivis », la connexion, les cours rangés par matière,
+> la note de l'application. **Une bibliothèque de plus**, `in_app_review` (la fenêtre de note d'Apple
+> et de Google) ; aucune autorisation nouvelle.
 >
 > **🔒 = étape de distribution ou de production.** Déploiement, AAB importé, IPA envoyée,
 > soumission, ouverture d'un drapeau : **aucune ne se fait sans le feu vert explicite du
@@ -30,7 +30,7 @@
 ## Le chemin en dix gestes
 
 1. Prendre les décisions du §0.1.
-2. ~~Fusionner les deux PR de la 60 (§0.2)~~ : fait. Rien de plus, sauf décision contraire.
+2. ~~Fusionner les trois PR de la 60 (§0.2)~~ : fait. Rien de plus, sauf décision contraire.
 3. 🔒 Déployer la tête de `main` (§1).
 4. Relever `RELEASE` (§0.3), et ne plus rien fusionner ni déployer jusqu'au geste 7.
 5. 🔒 Construire l'AAB Android par la CI (§3).
@@ -50,8 +50,9 @@
   anglais, défaut n° 19). Si déployer juste avant l'archive ne
   convient pas, `tolerates-old` passe aussi : la production doit alors être **en retard** sur
   `RELEASE`, jamais en avance.
-- **Rien de natif ne bouge** : `ios/`, `android/`, `assets/` et `pubspec.lock` sont ceux de la 59 ;
-  `pubspec.yaml` ne change que par sa ligne `version:` (§0.3).
+- **Une seule dépendance entre**, `in_app_review` : une ligne dans `pubspec.yaml`, ses lignes dans
+  `pubspec.lock` et `ios/Podfile.lock`. `android/`, `assets/` et le reste de `ios/` sont ceux de la 59
+  (§0.3).
 - **Les cours sont ouverts** (`courses=true`), et les notes de revue le disent.
 - **Quatre listes de refus de visa** à relire le jour de l'envoi (§8) : elles changent sans prévenir.
 - **Un calendrier** : le concours des ambassadeurs ouvre deux drapeaux le 25/01/2027 (§0.1, e).
@@ -70,7 +71,7 @@
 | **f** | **Google Play** : 100 % d'emblée comme la 59, ou paliers 10 % → 50 % → 100 % | Ne bloque pas l'archive (§8) |
 | **g** | **Vidéo en tête des fiches bourses** ([#428](https://github.com/aminou-laouali-kpb/kpb-education-app/pull/428), ouverte depuis le 19/11/2026) : dans la 60, ou plus tard | Elle change un écran : elle n'arrive aux élèves qu'avec une build. Jamais essayée à l'écran, et sa base est ancienne. **Par défaut : pas dans la 60** ; si oui, l'essayer et compléter les notes |
 
-### 0.2 Les deux PR de la 60 (avant de relever `RELEASE`)
+### 0.2 Les trois PR de la 60 (avant de relever `RELEASE`)
 
 **La préparation, #459** : fusionnée le 26/12/2026 (`1ba82354`).
 
@@ -91,6 +92,14 @@ dépendances. Sur le serveur, elle ne change que quatre phrases du chat (n° 19)
 1. Les trois corrections de #458 (n° 13 à 15), reprises telles quelles.
 2. Les corrections n° 6 à 10 et n° 16 à 19, avec leurs tests.
 3. Ces papiers, remis à jour.
+
+**Les ajouts, #461** : demandés par le propriétaire le 28/12/2026.
+
+1. « Cours » : par matière, puis par cours, puis par module ; le menu des outils dit « Cours ».
+2. La note : une ligne dans le profil, et la demande du téléphone après un moment réussi (drapeau
+   serveur `storeReviewPrompt`, ouvert ; `KPB_STORE_REVIEW_PROMPT_ENABLED=false` l'éteint).
+3. Les budgets conseillés du simulateur : Allemagne, Canada, Royaume-Uni.
+4. Administration : la page « Utilisation », des totaux sans aucun nom.
 
 ### 0.3 L'état à constater
 
@@ -133,26 +142,32 @@ Se fier à `/api/health/version`, pas à la page « Deployments » de GitHub : e
 ```bash
 test "$(git show "${RELEASE:?}:pubspec.yaml" | grep '^version:')" = "version: 2.3.2+60" && echo "version 2.3.2+60 : OK"
 git merge-base --is-ancestor 8912c535 "${RELEASE:?}" && echo "archive de la 59 = ancêtre de RELEASE : OK"
-git diff --quiet 8912c535 "${RELEASE:?}" -- pubspec.lock ios android assets && echo "rien de natif, aucun actif, aucune dépendance : OK"
+git diff --quiet 8912c535 "${RELEASE:?}" -- android assets ios ':(exclude)ios/Podfile.lock' && echo "rien de natif, aucun actif : OK"
+git diff -U0 8912c535 "${RELEASE:?}" -- pubspec.lock ios/Podfile.lock | grep '^[+-]' | grep -v '^+++\|^---' | grep -c '^-'
+git diff -U0 8912c535 "${RELEASE:?}" -- pubspec.lock | grep '^+  [a-z]'
 ```
+
+Attendu : deux « OK », puis `0` (aucune ligne retirée), puis `in_app_review:` et
+`in_app_review_platform_interface:`, et rien d'autre.
 
 ```bash
 git --no-pager log --oneline --first-parent 8912c535.."${RELEASE:?}"
 ```
 
-Attendu, seize PR au 27/12/2026 : #441, #442 (documents de la 59), #446 (suivi des demandes),
+Attendu, dix-sept PR au 28/12/2026 : #441, #442 (documents de la 59), #446 (suivi des demandes),
 #447 (session et réseau), #448, #451, #453, #457 (textes des pays et des bourses), #450, #454, #456
 (rappels d'échéance), #449 (quiz), #455 (simulateur), #452 (« Mes suivis »), #459 (préparation de la
-60, avec six corrections) et #460 (sa finition, qui porte aussi #458). Puis, selon la décision **g**
+60, avec six corrections), #460 (sa finition, qui porte aussi #458) et #461 (les ajouts). Puis, selon la décision **g**
 du §0.1 : #428 — et rien d'autre. Une PR de plus : la nommer ici et arbitrer avant d'archiver.
 
 ```bash
 git diff -U0 8912c535 "${RELEASE:?}" -- pubspec.yaml | grep '^[+-]' | grep -v '^+++\|^---' | grep -v '^[+-][[:space:]]*#'
 ```
 
-Attendu, exactement deux lignes :
+Attendu, exactement trois lignes :
 
 ```text
++  in_app_review: ^2.0.12
 -version: 2.3.1+59
 +version: 2.3.2+60
 ```
@@ -166,21 +181,21 @@ Si une commande affiche autre chose que l'attendu, **ne pas archiver** : arbitre
 
 ## 1. Serveur et administration 🔒
 
-La production sert `7d2638be` depuis le 26/12/2026 (7 h 11 UTC). Les deux PR de la 60 ne touchent ni
-l'administration, ni les pages web. Pour les élèves, ce déploiement ne change que quatre phrases du
-chat KPB Intelligence, en anglais jusque-là (n° 19) : la 59 les affiche en français dès qu'il est
-fait. Il aligne aussi le commit servi sur `RELEASE`, ce que le préflight `requires-new` exige.
+La production sert `951d4618` (#460) depuis le 27/12/2026. Les ajouts (#461) apportent au serveur la
+clé `storeReviewPrompt` et une lecture de plus pour l'administration, et à l'administration la page
+« Utilisation ». Pour les élèves en 59, rien ne change. Ce déploiement aligne aussi le commit servi
+sur `RELEASE`, ce que le préflight `requires-new` exige.
 
 ```bash
 git fetch origin
 PROD=$(curl -fsS https://api.kpbeducation.cloud/api/health/version | jq -r .sha)
 echo "la production sert : $PROD"
 git --no-pager diff --stat "$PROD" origin/main -- backend admin docker-compose.yml web
-git diff --quiet "$PROD" origin/main -- backend admin docker-compose.yml web ':(exclude)backend/src/modules/coach/coach.service.ts' ':(exclude)backend/src/modules/coach/coach.service.spec.ts' && echo "rien d'autre que les phrases du chat : OK"
 ```
 
-Attendu avant le déploiement : `coach.service.ts` et son test, puis la ligne « OK ». Après : la ligne
-« OK », seule. D'autres fichiers s'affichent : une autre PR est entrée, la lire avant de déployer.
+Attendu avant le déploiement : `app-builds`, `app-config`, un commentaire du schéma, la page
+`utilisation` et ses textes, `docker-compose.yml`. Après : rien. D'autres fichiers s'affichent : une
+autre PR est entrée, la lire avant de déployer.
 
 ```bash
 git --no-pager diff --stat 8912c535 origin/main -- backend/prisma/migrations
@@ -207,7 +222,7 @@ Attendu : la ligne « OK », puis `configured`, `fcm` et `oneSignal` à `true`.
 
 ```bash
 curl -fsS https://api.kpbeducation.cloud/api/config/app \
-  | jq '.features | {courses, eefSpace, eefTeaser, followPushPrimer, followOpeningAlert, homeNextStep}'
+  | jq '.features | {courses, storeReviewPrompt, eefSpace, eefTeaser, followPushPrimer, followOpeningAlert, homeNextStep}'
 ```
 
 Attendu : tout à `true`.
@@ -426,7 +441,9 @@ Le journal doit dire « backend is on … ✅ ». Garder l'adresse de l'exécuti
    réelles** (réception et tap), **vraie 3G**, **vrai mode avion**, **VoiceOver et TalkBack
    écoutés**, **connexion Google**, **une mise à jour par-dessus la 59** (le compte et les suivis
    restent).
-4. Aucune fenêtre de drapeau à ouvrir pour la 60 : rien de nouveau n'est derrière un interrupteur.
+4. Aucune fenêtre de drapeau à ouvrir pour la 60 : `storeReviewPrompt` est déjà ouvert. Apple
+   n'affiche jamais la fenêtre de note dans TestFlight, et Google seulement pour une app installée
+   depuis Play : seule la ligne du profil s'y vérifie.
 5. Un ✗ non résolu bloque la soumission, sauf un défaut que le propriétaire a choisi de laisser
    (§0.1, a), et sauf Push-2 et Push-3 sur iPhone : ils ne peuvent pas réussir tant que la clé d'Apple
    (APNs) n'est pas posée dans la console Firebase. La recette ne vaut que signée en bas de la fiche.

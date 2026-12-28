@@ -10,6 +10,7 @@ import '../../core/models/app_models.dart';
 import '../../core/repositories/app_api_client.dart';
 import '../../core/services/analytics_service.dart';
 import '../../core/services/course_progress_store.dart';
+import '../../core/services/store_review_service.dart';
 import '../../core/ui/app_tokens.dart';
 import '../../core/ui/components/kpb_error_state.dart';
 import '../../core/ui/kpb_theme_ext.dart';
@@ -42,13 +43,26 @@ bool courseLessonWatched({
         position.inMilliseconds >= duration.inMilliseconds * 0.9);
 
 /// La leçon par laquelle reprendre : la dernière ouverte si elle existe
-/// encore, sinon la première non vue, sinon la première.
+/// encore, sinon la première non vue, sinon la première. Avec [part], la même
+/// règle à l'intérieur de ce module.
 int courseResumeIndex(
   List<CourseLesson> lessons,
   Set<String> seen,
-  String? lastSlug,
-) {
+  String? lastSlug, {
+  int? part,
+}) {
   if (lessons.isEmpty) return 0;
+  if (part != null) {
+    final inPart = [
+      for (final l in lessons)
+        if (l.partIndex == part) l,
+    ];
+    if (inPart.isNotEmpty) {
+      return lessons.indexOf(
+        inPart[courseResumeIndex(inPart, seen, lastSlug)],
+      );
+    }
+  }
   final last = lessons.indexWhere((l) => l.slug == lastSlug);
   if (last >= 0) return last;
   final firstUnseen = lessons.indexWhere((l) => !seen.contains(l.slug));
@@ -57,17 +71,30 @@ int courseResumeIndex(
 
 /// Un cours : la vidéo en haut (lue dans l'app, jamais en lecture
 /// automatique — la data est chère pour notre public), la leçon en cours,
-/// « Leçon suivante », puis la liste des leçons dans l'ordre du cours, une
-/// coche sur celles déjà vues. Une leçon est « vue » à 90 % de la vidéo.
+/// « Leçon suivante », puis les modules du cours. Un module se déplie d'un
+/// appui ; seul celui de la leçon en cours est ouvert à l'arrivée. Une coche
+/// marque les leçons déjà vues. Une leçon est « vue » à 90 % de la vidéo.
 class CoursePlayerScreen extends StatefulWidget {
   const CoursePlayerScreen({
     super.key,
     required this.courseSlug,
+    this.title,
+    this.initialDetail,
+    this.initialPart,
     this.apiClient,
     this.progressStore,
   });
 
   final String courseSlug;
+
+  /// Titre court du cours ; à défaut, celui du serveur.
+  final String? title;
+
+  /// Cours déjà chargé par la page des modules : pas de second appel réseau.
+  final CourseDetail? initialDetail;
+
+  /// Module choisi ; à défaut, on reprend là où l'élève s'est arrêté.
+  final int? initialPart;
   final AppApiClient? apiClient;
   final CourseProgressStore? progressStore;
 
@@ -89,6 +116,9 @@ class _CoursePlayerScreenState extends State<CoursePlayerScreen> {
   bool _currentMarked = false;
   Map<String, int> _scores = <String, int>{};
 
+  /// Modules dépliés dans la liste.
+  final Set<int> _openParts = <int>{};
+
   /// Leçons dont le quiz a déjà été proposé à la fin de la vidéo (une fois).
   final Set<String> _quizOffered = <String>{};
 
@@ -106,7 +136,8 @@ class _CoursePlayerScreenState extends State<CoursePlayerScreen> {
       _failed = false;
     });
     try {
-      final detail = await _api.getCourse(widget.courseSlug);
+      final detail =
+          widget.initialDetail ?? await _api.getCourse(widget.courseSlug);
       final seen = await _progress.seenLessons(widget.courseSlug);
       final last = await _progress.lastLesson(widget.courseSlug);
       final scores = await _progress.quizScores(widget.courseSlug);
@@ -115,7 +146,12 @@ class _CoursePlayerScreenState extends State<CoursePlayerScreen> {
         _detail = detail;
         _seen = seen;
         _scores = scores;
-        _index = courseResumeIndex(detail.lessons, seen, last);
+        _index = courseResumeIndex(
+          detail.lessons,
+          seen,
+          last,
+          part: widget.initialPart,
+        );
         _loading = false;
       });
       if (detail.lessons.isNotEmpty) _play(_index, initial: true);
@@ -130,6 +166,7 @@ class _CoursePlayerScreenState extends State<CoursePlayerScreen> {
 
   void _play(int index, {bool initial = false}) {
     final lesson = _lessons[index];
+    _openParts.add(lesson.partIndex);
     _currentMarked = _seen.contains(lesson.slug);
     // Un lecteur NEUF par leçon. `controller.load()` ne remplace pas la vidéo
     // tant que la lecture n'a jamais démarré : l'écran montrait encore la
@@ -250,11 +287,13 @@ class _CoursePlayerScreenState extends State<CoursePlayerScreen> {
   }) async {
     if (questions.isEmpty) return;
     _yt?.pause();
+    var passed = false;
     await Get.to<int>(
       () => CourseQuizScreen(
         title: title,
         questions: questions,
         onFinished: (percent) async {
+          passed = percent >= coursePassPercent;
           final best = await _progress.recordQuizScore(
             widget.courseSlug,
             key,
@@ -271,6 +310,10 @@ class _CoursePlayerScreenState extends State<CoursePlayerScreen> {
         },
       ),
     );
+    // Un module validé est une réussite : le bon moment pour une note.
+    if (passed && key.startsWith('part:')) {
+      unawaited(StoreReviewService.maybeAsk());
+    }
   }
 
   Future<void> _openLessonQuiz(CourseLesson lesson) => _openQuiz(
@@ -297,8 +340,8 @@ class _CoursePlayerScreenState extends State<CoursePlayerScreen> {
   @override
   Widget build(BuildContext context) {
     final controller = Get.find<AppController>();
-    final title =
-        _detail == null ? '' : controller.resolve(_detail!.course.title);
+    final title = widget.title ??
+        (_detail == null ? '' : controller.resolve(_detail!.course.title));
     final yt = _yt;
     if (_loading || _failed || yt == null) {
       return Scaffold(
@@ -383,32 +426,34 @@ class _CoursePlayerScreenState extends State<CoursePlayerScreen> {
                     ),
                   ),
                   const SizedBox(height: KpbSpacing.sm),
-                  Wrap(
-                    alignment: WrapAlignment.end,
+                  Row(
                     spacing: KpbSpacing.sm,
-                    runSpacing: KpbSpacing.xs,
                     children: [
                       if (lesson.quiz.isNotEmpty)
-                        OutlinedButton.icon(
-                          key: const ValueKey<String>('course-lesson-quiz'),
-                          onPressed: () => _openLessonQuiz(lesson),
-                          icon: const Icon(Icons.quiz_outlined),
-                          label: Text(
-                            _quizLabel(
-                              'courses_quiz_lesson_button'.trParams({
-                                'count': '${lesson.quiz.length}',
-                              }),
-                              _scores['lesson:${lesson.slug}'],
-                            ),
-                          ),
-                        ),
+                        Expanded(
+                            flex: 2,
+                            child: OutlinedButton.icon(
+                              key: const ValueKey<String>('course-lesson-quiz'),
+                              onPressed: () => _openLessonQuiz(lesson),
+                              icon: const Icon(Icons.quiz_outlined),
+                              label: Text(
+                                _quizLabel(
+                                  'courses_quiz_lesson_button'.trParams({
+                                    'count': '${lesson.quiz.length}',
+                                  }),
+                                  _scores['lesson:${lesson.slug}'],
+                                ),
+                              ),
+                            )),
                       if (hasNext)
-                        FilledButton.icon(
-                          key: const ValueKey<String>('course-next-lesson'),
-                          onPressed: () => _play(_index + 1),
-                          icon: const Icon(Icons.skip_next_rounded),
-                          label: Text('courses_next_lesson'.tr),
-                        ),
+                        Expanded(
+                            flex: 3,
+                            child: FilledButton.icon(
+                              key: const ValueKey<String>('course-next-lesson'),
+                              onPressed: () => _play(_index + 1),
+                              icon: const Icon(Icons.skip_next_rounded),
+                              label: Text('courses_next_lesson'.tr),
+                            )),
                     ],
                   ),
                 ],
@@ -420,8 +465,9 @@ class _CoursePlayerScreenState extends State<CoursePlayerScreen> {
                 children: [
                   for (final part in CoursePart.group(_lessons)) ...[
                     if (part.index > 0) _partHeader(context, part),
-                    for (final l in part.lessons)
-                      _lessonTile(context, controller, l),
+                    if (part.index <= 0 || _openParts.contains(part.index))
+                      for (final l in part.lessons)
+                        _lessonTile(context, controller, l),
                   ],
                 ],
               ),
@@ -440,41 +486,69 @@ class _CoursePlayerScreenState extends State<CoursePlayerScreen> {
     final seen = part.lessons.where((l) => _seen.contains(l.slug)).length;
     final best = _scores['part:${part.index}'];
     final passed = best != null && best >= coursePassPercent;
-    return Container(
-      key: ValueKey<String>('course-part-${part.index}'),
+    final open = _openParts.contains(part.index);
+    return Material(
       color: context.kpb.mutedBg,
-      padding: const EdgeInsets.fromLTRB(
-        KpbSpacing.md,
-        KpbSpacing.sm,
-        KpbSpacing.xs,
-        KpbSpacing.sm,
-      ),
+      shape: Border(bottom: BorderSide(color: context.kpb.gray100)),
       child: Row(
         children: [
           Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  'courses_part_title'.trParams({
-                    'part': '${part.index}',
-                    'title': controller.resolve(part.title),
-                  }),
-                  style: KpbTextStyles.titleSm.copyWith(
-                    color: context.kpb.textPrimary,
+            child: Semantics(
+              button: true,
+              expanded: open,
+              child: InkWell(
+                key: ValueKey<String>('course-part-${part.index}'),
+                onTap: () => setState(() {
+                  if (!_openParts.remove(part.index)) {
+                    _openParts.add(part.index);
+                  }
+                }),
+                child: Padding(
+                  padding: const EdgeInsets.fromLTRB(
+                    KpbSpacing.sm,
+                    KpbSpacing.sm,
+                    KpbSpacing.xs,
+                    KpbSpacing.sm,
+                  ),
+                  child: Row(
+                    children: [
+                      Icon(
+                        open
+                            ? Icons.expand_less_rounded
+                            : Icons.expand_more_rounded,
+                        color: context.kpb.textMuted,
+                      ),
+                      const SizedBox(width: KpbSpacing.xs),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              'courses_part_title'.trParams({
+                                'part': '${part.index}',
+                                'title': controller.resolve(part.title),
+                              }),
+                              style: KpbTextStyles.titleSm.copyWith(
+                                color: context.kpb.textPrimary,
+                              ),
+                            ),
+                            const SizedBox(height: 2),
+                            Text(
+                              'courses_part_progress'.trParams({
+                                'seen': '$seen',
+                                'total': '${part.lessons.length}',
+                              }),
+                              style: KpbTextStyles.caption.copyWith(
+                                color: context.kpb.textMuted,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ],
                   ),
                 ),
-                const SizedBox(height: 2),
-                Text(
-                  'courses_part_progress'.trParams({
-                    'seen': '$seen',
-                    'total': '${part.lessons.length}',
-                  }),
-                  style: KpbTextStyles.caption.copyWith(
-                    color: context.kpb.textMuted,
-                  ),
-                ),
-              ],
+              ),
             ),
           ),
           if (part.allQuestions.isNotEmpty)

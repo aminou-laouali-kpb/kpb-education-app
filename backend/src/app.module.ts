@@ -105,6 +105,8 @@ import { AdminDashboardController } from './modules/admin-dashboard/admin-dashbo
 import { AdminDashboardService } from './modules/admin-dashboard/admin-dashboard.service';
 import { AdminAppBuildsController } from './modules/app-builds/admin-app-builds.controller';
 import { AdminAppBuildsService } from './modules/app-builds/admin-app-builds.service';
+import { AdminUsageController } from './modules/app-builds/admin-usage.controller';
+import { AdminUsageService } from './modules/app-builds/admin-usage.service';
 import { AppBuildInterceptor } from './modules/app-builds/app-build.interceptor';
 import { AppBuildTrackerService } from './modules/app-builds/app-build-tracker.service';
 import { AdminCatalogController } from './modules/admin-catalog/admin-catalog.controller';
@@ -285,6 +287,7 @@ import { SalonService } from './modules/salon/salon.service';
     CommercialController,
     AdminDashboardController,
     AdminAppBuildsController,
+    AdminUsageController,
     AdminCatalogController,
     ImpactController,
     ToolsController,
@@ -403,6 +406,7 @@ import { SalonService } from './modules/salon/salon.service';
     CommercialService,
     AdminDashboardService,
     AdminAppBuildsService,
+    AdminUsageService,
     AppBuildTrackerService,
     AdminCatalogService,
     ScholarshipEligibilityAdminService,

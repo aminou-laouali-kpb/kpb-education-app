@@ -139,6 +139,9 @@ class _QuickAccessCard extends StatelessWidget {
           () => Get.to(() => const SalonScreen()));
     }
 
+    add(Icons.star_outline_rounded, KpbColors.gold, 'profile_rate_app'.tr,
+        () => unawaited(_openStorePage()));
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -150,6 +153,13 @@ class _QuickAccessCard extends StatelessWidget {
         ),
       ],
     );
+  }
+}
+
+/// Ouvre la page du magasin, et le dit quand le téléphone ne peut pas.
+Future<void> _openStorePage() async {
+  if (!await StoreReviewService.openStorePage()) {
+    KpbToast.error('profile_rate_app_error'.tr);
   }
 }
 

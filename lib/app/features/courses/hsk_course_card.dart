@@ -18,8 +18,10 @@ class HskCourseCard extends StatelessWidget {
       key: const ValueKey<String>('scholarship-hsk-course-card'),
       color: KpbColors.goldLight,
       shadow: const [],
-      onTap: () =>
-          Get.to<void>(() => const CoursesScreen(source: 'scholarship_detail')),
+      onTap: () => Get.to<void>(() => const CoursesScreen(
+            source: 'scholarship_detail',
+            track: 'hsk',
+          )),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [

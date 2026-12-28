@@ -383,6 +383,7 @@ ouvert pour les seconds (`RemoteFeatureFlags`). « Prod. 16/10 » = mesure du 16
 | `eefHelpBubble` | `KPB_EEF_HELP_BUBBLE_ENABLED` | fermé | `false` | `false` | Après la décision d du pack 56 (qui répond au WhatsApp) : `eef-bubble-on` |
 | `eefPrivateSchools` | `KPB_EEF_PRIVATE_SCHOOLS_ENABLED` | fermé | `false` | `false` | Après les décisions b et c du pack 56 : `eef-private-schools-on` |
 | `followPushPrimer` | `KPB_FOLLOW_PUSH_PRIMER_ENABLED` | ouvert | absente | ouvert (`true`) | Interrupteur d'urgence : `false` seulement sur incident |
+| `storeReviewPrompt` | `KPB_STORE_REVIEW_PROMPT_ENABLED` | ouvert | absente | ouvert (`true`), servi à partir du déploiement de la 60 | Interrupteur d'urgence : `false` arrête la demande de note du téléphone |
 | `followOpeningAlert` | `KPB_FOLLOW_OPENING_ALERT_ENABLED` | ouvert | absente | ouvert (`true`) | Indispensable tant que le mode d'ouverture est `legacy` ou `outbox_alerts` (§6.3) |
 | `openingAlertToggle` | `KPB_OPENING_ALERT_TOGGLE_ENABLED` | ouvert | absente | ouvert (`true`) | Interrupteur d'urgence |
 | `followedScholarships` | `KPB_FOLLOWED_SCHOLARSHIPS_ENABLED` | ouvert | absente | ouvert (`true`) | Interrupteur d'urgence |

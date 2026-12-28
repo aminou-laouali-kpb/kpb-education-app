@@ -26,7 +26,8 @@
     "catalogue": "Catalogue",
     "eefPublication": "Publication EEF",
     "referralCampaigns": "Compétition des ambassadeurs",
-    "courses": "Cours"
+    "courses": "Cours",
+    "usage": "Utilisation"
   },
   "login": {
     "eyebrow": "KPB Opérations",
@@ -2448,5 +2449,31 @@
     "pendingTitle": "Accès en attente",
     "pendingHelp": "Ces adresses n’ont pas encore de compte. L’accès s’ouvre dès que l’élève se connecte avec la même adresse.",
     "cancelPending": "Annuler"
+  },
+  "usage": {
+    "title": "Utilisation",
+    "subtitle": "Qui revient dans l'app, d'où, et pour quoi faire.",
+    "loadError": "Impossible de charger l'utilisation. Réessaie dans un instant.",
+    "day": "Actifs sur 24 heures",
+    "week": "Actifs sur 7 jours",
+    "month": "Actifs sur 30 jours",
+    "all": "Comptes créés au total",
+    "newAccounts": "nouveaux comptes",
+    "neverSeen": "jamais revus depuis le début du suivi",
+    "featuresTitle": "Fonctions utilisées",
+    "featuresNote": "Personnes différentes sur 30 jours, en part des actifs du mois.",
+    "countriesTitle": "Pays de résidence",
+    "versionsTitle": "Version de l'app",
+    "monthNote": "Comptes actifs sur 30 jours.",
+    "unknownCountry": "Non renseigné",
+    "otherCountries": "Autres pays",
+    "unknownVersion": "Ancienne version (2.2 ou moins)",
+    "empty": "Rien à afficher.",
+    "footnote": "Ces chiffres comptent les personnes connectées à leur compte. Les visiteurs sans compte n'y figurent pas, ni les cours suivis, gardés sur le téléphone. La dernière visite est relevée toutes les 6 heures au plus.",
+    "feature_followedScholarship": "Suivre une bourse",
+    "feature_savedOther": "Garder un favori (hors bourse)",
+    "feature_case": "Envoyer une demande",
+    "feature_aiChat": "Discuter avec KPB Intelligence",
+    "feature_orientation": "Test d'orientation"
   }
 }

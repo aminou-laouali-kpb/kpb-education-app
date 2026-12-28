@@ -218,7 +218,8 @@ Un numéro ne passe sous **Consommés** que quand le numéro suivant est prépar
   Mise à jour d'entretien de la 59 : le quiz des fiches pays et le simulateur d'éligibilité (avec
   son PDF) vérifient les refus de visa étudiant annoncés (États-Unis, Royaume-Uni, Canada, Émirats
   arabes unis) ; « Mes suivis » n'annonce plus une ouverture estimée déjà passée ; la session
-  survit aux coupures de réseau. Aucune bibliothèque, aucune autorisation, aucun fichier natif.
+  survit aux coupures de réseau ; les cours sont rangés par matière et par module ; l'application se
+  note depuis le profil. Une bibliothèque de plus (`in_app_review`), aucune autorisation.
   Couplage backend **`requires-new`** : la production sert exactement `<RELEASE>` au préflight.
 
   **Papiers** : `docs/mise-a-jour-60-checklist.md` (l'ordre des opérations),

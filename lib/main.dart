@@ -35,6 +35,7 @@ import 'app/core/navigation/shell_tabs.dart';
 import 'app/core/services/remote_feature_flags.dart';
 import 'app/core/services/referral_attribution.dart';
 import 'app/core/services/security_service.dart';
+import 'app/core/services/store_review_service.dart';
 import 'app/core/services/notification_router.dart';
 import 'app/core/services/push_service.dart';
 import 'app/core/services/deep_link_service.dart';
@@ -208,6 +209,8 @@ Future<void> main() async {
     });
 
     Get.put(SecurityService());
+    // Jours d'usage : la note n'est demandée qu'à qui revient dans l'app.
+    unawaited(StoreReviewService.recordUse());
     // ── Push notifications (FCM) ─────────────────────────────────────────────
     // FCM vit dans Firebase : sans lui (démarrage hors ligne), le push reste
     // inerte et chaque appel du service est un no-op.
