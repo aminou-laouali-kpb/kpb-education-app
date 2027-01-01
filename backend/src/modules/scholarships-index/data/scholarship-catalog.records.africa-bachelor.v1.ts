@@ -173,7 +173,7 @@ export const VERIFIED_AFRICA_BACHELOR_RECORDS_V1: VerifiedScholarshipCatalogReco
       ],
       relatedFieldIds: ['d01', 'd02', 'd03', 'd07'],
       baseMatch: 80,
-      checkedAt: '2026-12-25T07:35:45.000Z',
+      checkedAt: '2027-01-01T17:55:24.000Z',
     }),
     record({
       id: 'alu_scholarship_2027',
@@ -335,7 +335,7 @@ export const VERIFIED_AFRICA_BACHELOR_RECORDS_V1: VerifiedScholarshipCatalogReco
       ],
       relatedFieldIds: ['d01', 'd02', 'd07'],
       baseMatch: 80,
-      checkedAt: '2026-12-25T07:35:44.000Z',
+      checkedAt: '2027-01-01T17:55:50.000Z',
     }),
     record({
       id: 'auc_excellence_2027',

@@ -27,8 +27,9 @@ export const VERIFIED_MULTI_LEVEL_RECORDS_V1: VerifiedScholarshipCatalogRecord[]
       ['Être ressortissant de n’importe quel pays et ne pas être citoyen turc ou ancien citoyen turc', 'Be a national of any country and not be a Turkish citizen or former Turkish citizen'],
       ['Avoir au minimum 70 % pour la Licence et 75 % pour le Master ; 90 % pour médecine, dentaire et pharmacie', 'Have at least 70% for Bachelor and 75% for Master; 90% for medicine, dentistry and pharmacy'],
       ['Avoir moins de 21 ans pour la Licence ou moins de 30 ans pour le Master', 'Be under 21 for Bachelor or under 30 for Master'],
-      ['Être diplômé ou en dernière année, avec diplomation avant la rentrée d’août 2027', 'Be graduated or in the final year, with graduation before the August 2027 intake'],
+      ['Être diplômé ou en dernière année, avec un diplôme obtenu avant août 2027', 'Be a graduate or in the final year, graduating before August 2027'],
       ['Ne pas être déjà inscrit en Turquie au même niveau d’études', 'Not already be enrolled in Türkiye at the same study level'],
+      ['En Master, aucune bourse n’est accordée dans le domaine des sciences de la santé', 'At Master level, no scholarship is awarded in the health sciences'],
     ],
     requirements: [
       ['Pièce d’identité ou passeport', 'Identity document or passport'],
@@ -59,7 +60,7 @@ export const VERIFIED_MULTI_LEVEL_RECORDS_V1: VerifiedScholarshipCatalogRecord[]
       cycle: 'https://www.turkiyeburslari.gov.tr/calendar',
     },
     tags: ['bachelor', 'master', 'turkiye', 'government', 'fully-funded'],
-    checkedAt: '2026-11-30T18:03:43.000Z',
+    checkedAt: '2027-01-01T17:57:11.000Z',
   }),
   record({
     id: 'turkiye_isdb_joint_2027_forecast',
@@ -116,7 +117,7 @@ export const VERIFIED_MULTI_LEVEL_RECORDS_V1: VerifiedScholarshipCatalogRecord[]
       cycle: 'https://www.turkiyeburslari.gov.tr/announcements/ytb-islamic-development-bank-isdb-joint-scholarship-program-2026-applicaiton-period-122',
     },
     tags: ['bachelor', 'master', 'turkiye', 'isdb'],
-    checkedAt: '2026-11-30T18:04:15.000Z',
+    checkedAt: '2027-01-01T17:59:29.000Z',
   }),
   record({
     id: 'stipendium_hungaricum_2027_forecast',
@@ -187,7 +188,7 @@ export const VERIFIED_MULTI_LEVEL_RECORDS_V1: VerifiedScholarshipCatalogRecord[]
     tags: ['bachelor', 'master', 'hungary', 'government', 'sending-partner', 'open'],
     // Relue le 24/12/2026 (portail, avis du 22/12, appel 2027–2028 mis à jour,
     // annuaire des organismes d'envoi) : docs/catalog-verification-2026-12-24.md.
-    checkedAt: '2026-12-24T22:17:00.000Z',
+    checkedAt: '2027-01-01T17:59:29.000Z',
   }),
   record({
     id: 'romania_mfa_scholarship_2027_forecast',
@@ -244,20 +245,20 @@ export const VERIFIED_MULTI_LEVEL_RECORDS_V1: VerifiedScholarshipCatalogRecord[]
       cycle: 'https://scholarships.studyinromania.gov.ro/scholarship-about',
     },
     tags: ['bachelor', 'master', 'romania', 'government', 'romanian-language'],
-    checkedAt: '2026-11-30T18:04:15.000Z',
+    checkedAt: '2027-01-01T17:59:29.000Z',
   }),
   record({
     id: 'brunei_government_scholarship_2027_forecast',
     levels: ['bachelor', 'master'],
-    name: ['Bourse du gouvernement du Brunei — prévision 2027', 'Brunei Darussalam Government Scholarship — 2027 forecast'],
+    name: ['Bourse du gouvernement du Brunei 2027–2028', 'Brunei Darussalam Government Scholarship 2027–2028'],
     country: ['brn', 'Brunei Darussalam', 'Brunei Darussalam'],
     levelLabel: ['Licence et Master', 'Bachelor and Master'],
     fundingLabel: ['Financement complet', 'Fully funded'],
     fundingType: 'fully_funded',
-    deadlineLabel: ['Prévision — environ du 15 décembre 2026 au 15 février 2027, à reconfirmer', 'Forecast — approximately 15 December 2026 to 15 February 2027, to be reconfirmed'],
+    deadlineLabel: ['Ouvert — candidatures du 15 décembre 2026 au 15 février 2027', 'Open — applications from 15 December 2026 to 15 February 2027'],
     description: [
-      'Bourse du ministère des Affaires étrangères du Brunei pour étudiants internationaux admis dans les établissements partenaires du pays. La prochaine fenêtre est estimée depuis le cycle officiel précédent.',
-      'Brunei Ministry of Foreign Affairs scholarship for international students admitted to participating institutions in Brunei Darussalam. The next window is estimated from the previous official cycle.',
+      'Bourse du ministère des Affaires étrangères du Brunei pour étudiants internationaux qui étudient pour la première fois au Brunei, dans un établissement participant (UBD, UNISSA, UTB, KUPU SB, Politeknik Brunei, JCHS). Les candidatures 2027–2028 sont ouvertes du 15 décembre 2026 au 15 février 2027 ; une candidature séparée auprès de l’établissement est aussi exigée. Le ministère signale une panne temporaire du portail de candidature en ligne : réessayer plus tard.',
+      'Brunei Ministry of Foreign Affairs scholarship for international students studying in Brunei Darussalam for the first time, at a participating institution (UBD, UNISSA, UTB, KUPU SB, Politeknik Brunei, JCHS). 2027–2028 applications are open from 15 December 2026 to 15 February 2027; a separate application to the institution is also required. The ministry reports a temporary disruption of the online application portal: try again later.',
     ],
     advantages: [
       ['Frais de scolarité, admission, examens, inscription et orientation', 'Tuition, acceptance, examination, registration and orientation fees'],
@@ -272,37 +273,42 @@ export const VERIFIED_MULTI_LEVEL_RECORDS_V1: VerifiedScholarshipCatalogRecord[]
       ['Avoir au plus 25 ans pour la Licence ou 35 ans pour le Master au 1er juillet de l’année de rentrée', 'Be no older than 25 for Bachelor or 35 for Master on 1 July of the entry year'],
       ['Prouver l’anglais : GCE O Level crédit 6, IGCSE C, IELTS 6.0 ou TOEFL 550 selon la liste officielle', 'Prove English through GCE O Level credit 6, IGCSE C, IELTS 6.0 or TOEFL 550 as officially listed'],
       ['Satisfaire les conditions du cursus et de l’établissement choisi', 'Meet the selected programme and institution requirements'],
+      ['Réussir le test d’aptitude médicale', 'Pass the medical fitness test'],
     ],
     requirements: [
       ['Passeport ou pièce d’identité', 'Passport or identity document'],
       ['Diplômes, certificats et relevés certifiés', 'Certified diplomas, certificates and transcripts'],
       ['Traductions anglaises certifiées lorsque nécessaire', 'Certified English translations where needed'],
-      ['Acte de naissance et deux références', 'Birth certificate and two references'],
+      ['Copies certifiées conformes de l’acte de naissance et du passeport', 'Certified true copies of the birth certificate and passport'],
       ['Dossier institutionnel séparé pour UBD ou UTB lorsque demandé', 'Separate institutional application for UBD or UTB where required'],
     ],
     steps: [
       ['Lire l’appel officiel', 'Read the official call', 'Vérifier âge, langue, cursus et éventuelle candidature universitaire séparée.', 'Check age, language, programme and any separate university application.'],
-      ['Préparer les certifications', 'Prepare certifications', 'Faire certifier diplômes, relevés, traductions et références.', 'Certify diplomas, transcripts, translations and references.'],
+      ['Préparer les certifications', 'Prepare certifications', 'Faire certifier diplômes, relevés, traductions, acte de naissance et passeport.', 'Certify diplomas, transcripts, translations, birth certificate and passport.'],
       ['Remplir la candidature', 'Complete the application', 'Utiliser uniquement le lien indiqué sur la page du ministère.', 'Use only the link supplied on the ministry page.'],
       ['Compléter les sélections', 'Complete selection', 'Participer à tout entretien ou test de langue demandé.', 'Attend any required interview or language test.'],
     ],
     cycle: {
       academicYear: '2027-2028',
-      status: 'forecast',
-      dateConfidence: 'estimated',
-      estimatedOpenAt: '2026-12-15T00:00:00.000Z',
-      estimatedCloseAt: '2027-02-15T20:59:59.000Z',
-      sourceUrl: 'https://www.mfa.gov.bn/pages/online-bdgs.aspx',
+      // Passé `open` le 01/01/2027 : le site refondu du ministère publie l'appel
+      // 2027/2028 (« Applications open 15 December 2026 », « Applications
+      // close 15 February 2027 »), sans heure. Texte lu dans le bundle officiel
+      // qui rend /scholarships/applications (voir le journal du 01/01/2027).
+      status: 'open',
+      dateConfidence: 'confirmed',
+      opensAt: '2026-12-15T00:00:00.000Z',
+      closesAt: '2027-02-15T20:59:59.000Z',
+      sourceUrl: 'https://www.mfa.gov.bn/scholarships/applications',
     },
     sources: {
-      overview: 'https://www.mfa.gov.bn/pages/online-bdgs.aspx',
-      eligibility: 'https://www.mfa.gov.bn/pages/online-bdgs.aspx',
-      benefits: 'https://www.mfa.gov.bn/pages/online-bdgs.aspx',
-      application: 'https://www.mfa.gov.bn/pages/online-bdgs.aspx',
-      cycle: 'https://www.mfa.gov.bn/pages/online-bdgs.aspx',
+      overview: 'https://www.mfa.gov.bn/scholarships/government',
+      eligibility: 'https://www.mfa.gov.bn/scholarships/government',
+      benefits: 'https://www.mfa.gov.bn/scholarships/government',
+      application: 'https://www.mfa.gov.bn/scholarships/applications',
+      cycle: 'https://www.mfa.gov.bn/scholarships/applications',
     },
-    tags: ['bachelor', 'master', 'brunei', 'government', 'fully-funded'],
-    checkedAt: '2026-11-30T18:04:15.000Z',
+    tags: ['bachelor', 'master', 'brunei', 'government', 'open', 'fully-funded'],
+    checkedAt: '2027-01-01T17:59:29.000Z',
   }),
   record({
     id: 'kazakhstan_foreign_students_2027_forecast',
@@ -360,7 +366,7 @@ export const VERIFIED_MULTI_LEVEL_RECORDS_V1: VerifiedScholarshipCatalogRecord[]
       cycle: 'https://oq.gov.kz/en/news/1504',
     },
     tags: ['bachelor', 'master', 'kazakhstan', 'government', 'tuition'],
-    checkedAt: '2026-11-30T18:05:29.000Z',
+    checkedAt: '2027-01-01T17:56:22.000Z',
   }),
   record({
     id: 'heydar_aliyev_grant_2027_forecast',
@@ -418,7 +424,7 @@ export const VERIFIED_MULTI_LEVEL_RECORDS_V1: VerifiedScholarshipCatalogRecord[]
       cycle: 'https://studyinazerbaijan.edu.az/H.Aliyev_IEG_CALL_18.04.pdf',
     },
     tags: ['bachelor', 'master', 'azerbaijan', 'government', 'nomination', 'fully-funded'],
-    checkedAt: '2026-11-30T18:05:29.000Z',
+    checkedAt: '2027-01-01T17:56:22.000Z',
   }),
   record({
     id: 'taiwan_icdf_2027',
@@ -475,13 +481,13 @@ export const VERIFIED_MULTI_LEVEL_RECORDS_V1: VerifiedScholarshipCatalogRecord[]
     },
     sources: {
       overview: 'https://www.icdf.org.tw/wSite/ct?ctNode=31562&mp=2&xItem=12505',
-      eligibility: 'https://www.icdf.org.tw/wSite/DownloadFile?type=attach&file=f1796030405941.pdf&realname=2027+TaiwanICDF+Scholarship+Application+Guidebook_v1.pdf',
+      eligibility: 'https://www.icdf.org.tw/wSite/DownloadFile?type=attach&file=f1798450101672.pdf&realname=2027+TaiwanICDF+Scholarship+Application+Guidebook_v3.pdf',
       benefits: 'https://www.icdf.org.tw/wSite/DownloadFile?type=attach&file=f1796031039112.pdf&realname=Scope+of+Scholarship+2027.pdf',
       application: 'https://www.icdf.org.tw/wSite/ct?ctNode=31566&mp=2&xItem=69338',
       cycle: 'https://www.icdf.org.tw/wSite/ct?ctNode=31562&mp=2&xItem=12505',
     },
     tags: ['bachelor', 'master', 'taiwan', 'icdf', 'open', 'fully-funded'],
-    checkedAt: '2026-11-30T18:05:29.000Z',
+    checkedAt: '2027-01-01T17:56:22.000Z',
   }),
   record({
     id: 'open_doors_russia_2027',
@@ -544,6 +550,6 @@ export const VERIFIED_MULTI_LEVEL_RECORDS_V1: VerifiedScholarshipCatalogRecord[]
       cycle: 'https://od.globaluni.ru/',
     },
     tags: ['bachelor', 'master', 'russia', 'olympiad', 'closed', 'tuition'],
-    checkedAt: '2026-11-30T18:05:29.000Z',
+    checkedAt: '2027-01-01T17:56:22.000Z',
   }),
 ];

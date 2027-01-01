@@ -1,0 +1,393 @@
+{
+ "group": "G2",
+ "readAt": "2027-01-01T17:59:29Z",
+ "records": [
+  {
+   "catalogId": "turkiye_isdb_joint_2027_forecast",
+   "verdict": "confirmed",
+   "readAt": "2027-01-01T17:59:29Z",
+   "cycleToday": "Prévu : aucun appel 2027 publié sur le site officiel au 01/01/2027 ; le dernier appel (2026) courait du 10 janvier au 20 février 2026, la fenêtre 2027 reste une estimation.",
+   "sources": [
+    {
+     "kind": "overview",
+     "url": "https://www.turkiyeburslari.gov.tr/announcements/ytb-islamic-development-bank-isdb-joint-scholarship-program-2026-applicaiton-period-122",
+     "readVia": "snapshot",
+     "textFile": "txt/5265ecf767.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "The scholarship covers a monthly stipend, accommodation support, tuition fees, health insurance, a one-year Turkish language course, and a one-time round-trip airfare.",
+     "replacementUrl": null,
+     "note": "Annonce de l’appel 2026 (publiée le 29/01/2026) ; avantages conformes à la fiche. Le programme couvre aussi Associate et PhD, hors périmètre Licence/Master retenu par le catalogue."
+    },
+    {
+     "kind": "eligibility",
+     "url": "https://www.turkiyeburslari.gov.tr/scholarshipsprograms",
+     "readVia": "snapshot",
+     "textFile": "txt/f6ca1ec43d.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "Graduates or those who will graduate at the end of the current academic year (before August)",
+     "replacementUrl": null,
+     "note": "Critères généraux Türkiye Scholarships (âge : moins de 21 ans en Licence, moins de 30 ans en Master ; Turcs exclus) conformes à la fiche."
+    },
+    {
+     "kind": "benefits",
+     "url": "https://www.turkiyeburslari.gov.tr/partneredprograms",
+     "readVia": "snapshot",
+     "textFile": "txt/ada955e2cd.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "Associate degree and bachelor degree students are required to repay the loan after graduation and employment, in easy installments, to the IsDB Education Trust (IET), a Waqf set up (or to be set up) in the students' countries.",
+     "replacementUrl": null,
+     "note": "Confirme le prêt remboursable en Licence et la couverture (allocation, logement, scolarité, santé, turc, billet)."
+    },
+    {
+     "kind": "application",
+     "url": "https://tbbs.turkiyeburslari.gov.tr/",
+     "readVia": "snapshot",
+     "textFile": "txt/b40035b64b.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "Signing up is free of charge and will take approximately 2 minutes.",
+     "replacementUrl": null,
+     "note": "Portail TBBS actif ; inscription gratuite conforme à l’étape 1."
+    },
+    {
+     "kind": "cycle",
+     "url": "https://www.turkiyeburslari.gov.tr/announcements/ytb-islamic-development-bank-isdb-joint-scholarship-program-2026-applicaiton-period-122",
+     "readVia": "snapshot",
+     "textFile": "txt/5265ecf767.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "Application Dates: 10 January – 20 February 2026",
+     "replacementUrl": null,
+     "note": "Seules les dates 2026 sont publiées ; l’estimation 10/01–20/02/2027 (estimated) est cohérente. Aucun billet 2027 dans les « Recent Posts »."
+    }
+   ],
+   "corrections": []
+  },
+  {
+   "catalogId": "stipendium_hungaricum_2027_forecast",
+   "verdict": "confirmed",
+   "readAt": "2027-01-01T17:59:29Z",
+   "cycleToday": "Ouvert depuis le 15 décembre 2026 ; clôture repoussée au 1er février 2027 à 14 h (heure de Budapest, soit 13:00 UTC) ; nominations des organismes d’envoi jusqu’à fin février 2027.",
+   "sources": [
+    {
+     "kind": "overview",
+     "url": "https://apply.stipendiumhungaricum.hu/",
+     "readVia": "snapshot",
+     "textFile": "txt/8863f9dddd.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "We are pleased to inform you that application for the Stipendium Hungaricum Scholarship Programme for the 2027/2028 academic year has started!",
+     "replacementUrl": null,
+     "note": "Avis du 15 Dec 2026 (ouverture) et du 22 Dec 2026 (report) visibles sur le portail."
+    },
+    {
+     "kind": "eligibility",
+     "url": "https://apply.stipendiumhungaricum.hu/contents/content/18-call-applications---babsc-mamsc",
+     "readVia": "snapshot",
+     "textFile": "txt/5c4b649bdc.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "Important note: the required minimum is 56 points (on a 100-point scale).",
+     "replacementUrl": null,
+     "note": "Appel 2027/2028 lu en entier : âge (né au plus tard le 31/08/2009), liste des 30 partenaires africains, nomination obligatoire, 56/100 : conformes. Kosovo (« Republic of Kosovo ») figure parmi les partenaires mais pas dans les codes pays de la fiche (hors Afrique, code absent du dépôt)."
+    },
+    {
+     "kind": "benefits",
+     "url": "https://apply.stipendiumhungaricum.hu/contents/content/18-call-applications---babsc-mamsc",
+     "readVia": "snapshot",
+     "textFile": "txt/5c4b649bdc.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "supplementary medical insurance for up to HUF 65,000 (cca EUR 178) a year/person",
+     "replacementUrl": null,
+     "note": "43 700 HUF/mois (≈120 EUR), 40 000 HUF logement (≈110 EUR), réduction à 30 000 HUF en cas d’échec au hongrois, budget personnel requis : conformes."
+    },
+    {
+     "kind": "application",
+     "url": "https://apply.stipendiumhungaricum.hu/",
+     "readVia": "snapshot",
+     "textFile": "txt/8863f9dddd.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "Stipendium Hungaricum application system is open!",
+     "replacementUrl": null,
+     "note": "Portail de candidature en ligne actif."
+    },
+    {
+     "kind": "cycle",
+     "url": "https://apply.stipendiumhungaricum.hu/news/new/142-application-deadline-extended-1-february-2027-important-updates-applicants",
+     "readVia": "snapshot",
+     "textFile": "txt/5cd791ab37.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "1 February 2027, 2 p.m. (Central European Time): New application deadline.",
+     "replacementUrl": null,
+     "note": "14 h CET = 13:00 UTC : closesAt 2027-02-01T13:00:00.000Z exact ; site principal indisponible du 23/12/2026 au 04/01/2027, conforme à la description."
+    }
+   ],
+   "corrections": []
+  },
+  {
+   "catalogId": "romania_mfa_scholarship_2027_forecast",
+   "verdict": "confirmed",
+   "readAt": "2027-01-01T17:59:29Z",
+   "cycleToday": "Prévu : aucune date 2027 publiée au 01/01/2027 ; la page officielle affiche encore le cycle 2026 (16 février – 31 mars 2026, résultats vers le 15 juillet), la fenêtre 2027 reste une estimation.",
+   "sources": [
+    {
+     "kind": "overview",
+     "url": "https://scholarships.studyinromania.gov.ro/scholarship-about",
+     "readVia": "snapshot",
+     "textFile": "txt/02f5927a73.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "Each year, the Romanian Government, through the Ministry of Foreign Affairs, provides a number of scholarships to citizens from non-EU countries.",
+     "replacementUrl": null,
+     "note": "Cursus Licence/Master en roumain avec année préparatoire : conforme. Le doctorat existe aussi (hors périmètre retenu par le catalogue)."
+    },
+    {
+     "kind": "eligibility",
+     "url": "https://scholarships.studyinromania.gov.ro/scholarship-about",
+     "readVia": "snapshot",
+     "textFile": "txt/02f5927a73.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "scholarships are NOT awarded in the fields of MEDICINE, DENTAL MEDICINE and PHARMACY",
+     "replacementUrl": null,
+     "note": "Hors UE, catégories exclues, moyenne ≥ 7, documents reconnus : conformes."
+    },
+    {
+     "kind": "benefits",
+     "url": "https://scholarships.studyinromania.gov.ro/scholarship-about",
+     "readVia": "snapshot",
+     "textFile": "txt/02f5927a73.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "f) financing the accommodation expenses in the student dormitories, within the allocated subsidy granted through the budget of the Ministry of Education and Research",
+     "replacementUrl": null,
+     "note": "Exonérations, scolarité, bourse mensuelle limitée à la durée du cycle, logement sous réserve de places : conformes."
+    },
+    {
+     "kind": "application",
+     "url": "https://scholarships.studyinromania.gov.ro/",
+     "readVia": "snapshot",
+     "textFile": "txt/4fd3a114a0.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "Ministry of Foreign Affairs Scholarships for non-EU citizens",
+     "replacementUrl": null,
+     "note": "Plateforme officielle (création de compte, candidature) en ligne."
+    },
+    {
+     "kind": "cycle",
+     "url": "https://scholarships.studyinromania.gov.ro/scholarship-about",
+     "readVia": "snapshot",
+     "textFile": "txt/02f5927a73.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "Applications can be submitted only via the online platform, between 16 February 2026 and 31 March 2026, with the selection results being announced around 15 July 2026.",
+     "replacementUrl": null,
+     "note": "Dates 2026 seulement (titre de page encore « 2025 ») ; l’estimation 16/02–31/03/2027 (estimated) est cohérente."
+    }
+   ],
+   "corrections": []
+  },
+  {
+   "catalogId": "brunei_government_scholarship_2027_forecast",
+   "verdict": "needs_changes",
+   "readAt": "2027-01-01T17:59:29Z",
+   "cycleToday": "Ouvert : le ministère publie l’appel BDGS 2027/2028 avec ouverture le 15 décembre 2026 et clôture le 15 février 2027 (sans heure) ; un avis signale une panne temporaire du portail de candidature en ligne.",
+   "sources": [
+    {
+     "kind": "overview",
+     "url": "https://www.mfa.gov.bn/pages/online-bdgs.aspx",
+     "readVia": "curl-retry",
+     "textFile": "txt/brunei_mfa_bdgs_app_js.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "The Ministry of Foreign Affairs is pleased to invite applications for the Government of Brunei Darussalam Scholarship to Foreign Students Tenable in Brunei Darussalam for the 2027/2028 academic session.",
+     "replacementUrl": "https://www.mfa.gov.bn/scholarships/government",
+     "note": "L’ancienne URL ne renvoie qu’une coquille JS (snapshot txt/0c389bf5d3.txt = « MFA »). Le site refondu (WordPress + appli Vue) sert le contenu BDGS via son bundle JS officiel, récupéré en curl simple (pas de rendu, pas de contournement) ; texte extrait mot pour mot dans txt/brunei_mfa_bdgs_app_js.txt. Routes SPA confirmées en HTTP 200 : /scholarships/government et /scholarships/applications."
+    },
+    {
+     "kind": "eligibility",
+     "url": "https://www.mfa.gov.bn/pages/online-bdgs.aspx",
+     "readVia": "curl-retry",
+     "textFile": "txt/brunei_mfa_bdgs_app_js.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "Applicants must be 25 years of age or below for Undergraduate and Diploma programmes, and 35 years of age or below for Postgraduate Master's Degree programmes, as of 1 July of the year in which the course/programme commences.",
+     "replacementUrl": "https://www.mfa.gov.bn/scholarships/government",
+     "note": "Âge, anglais (O Level 6, IGCSE C, IELTS 6.0, TOEFL 550), exclusion des citoyens/résidents et anciens étudiants au Brunei : conformes. Nouveau critère non repris : « Pass Medical Fitness Test » ; crédit en malais exigé pour KUPU SB seulement."
+    },
+    {
+     "kind": "benefits",
+     "url": "https://www.mfa.gov.bn/pages/online-bdgs.aspx",
+     "readVia": "curl-retry",
+     "textFile": "txt/brunei_mfa_bdgs_app_js.txt",
+     "readable": true,
+     "supportsClaims": false,
+     "evidence": "The Scholarship provides applicants with the opportunity to pursue studies at higher education institution in Brunei Darussalam.",
+     "replacementUrl": "https://www.mfa.gov.bn/scholarships/government",
+     "note": "La page actuelle ne publie AUCUN avantage ni montant (500 BND/mois, 150 BND repas, 600 BND livres, vols, etc.) : ces montants ne sont plus vérifiables sur la source officielle. Pas de correction proposée faute de texte, mais à signaler."
+    },
+    {
+     "kind": "application",
+     "url": "https://www.mfa.gov.bn/pages/online-bdgs.aspx",
+     "readVia": "curl-retry",
+     "textFile": "txt/brunei_mfa_bdgs_app_js.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "Applicants seeking admission to higher education institutions are required to complete the respective institution's online application in addition to submitting the Scholarship application.",
+     "replacementUrl": "https://www.mfa.gov.bn/scholarships/applications",
+     "note": "Pièces : identité, copies certifiées des diplômes/relevés/attestations, traductions anglaises certifiées, acte de naissance et passeport certifiés (plus de mention des deux références). Portail : https://apps.katalyst.gov.bn/mfa/BDGS-V3/loginApplicant (connexion réinitialisée lors d’un test curl ; avis officiel de panne). Contact : bdgs.queries@mfa.gov.bn."
+    },
+    {
+     "kind": "cycle",
+     "url": "https://www.mfa.gov.bn/pages/online-bdgs.aspx",
+     "readVia": "curl-retry",
+     "textFile": "txt/brunei_mfa_bdgs_app_js.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "15 February 2027",
+     "replacementUrl": "https://www.mfa.gov.bn/scholarships/applications",
+     "note": "Bloc « Applications open : 15 December 2026 » / « Applications close : 15 February 2027 » (codes ISO 2026-12-15 / 2027-02-15 dans le même bloc). Aucune heure publiée → T20:59:59.000Z."
+    }
+   ],
+   "corrections": [
+    {
+     "field": "cycle.status",
+     "current": "forecast",
+     "proposedFr": null,
+     "proposedEn": null,
+     "proposedValue": "open",
+     "evidence": "The Ministry of Foreign Affairs is pleased to invite applications for the Government of Brunei Darussalam Scholarship to Foreign Students Tenable in Brunei Darussalam for the 2027/2028 academic session.",
+     "evidenceFile": "txt/brunei_mfa_bdgs_app_js.txt",
+     "url": "https://www.mfa.gov.bn/scholarships/applications"
+    },
+    {
+     "field": "cycle.dateConfidence",
+     "current": "estimated",
+     "proposedFr": null,
+     "proposedEn": null,
+     "proposedValue": "confirmed",
+     "evidence": "15 December 2026",
+     "evidenceFile": "txt/brunei_mfa_bdgs_app_js.txt",
+     "url": "https://www.mfa.gov.bn/scholarships/applications"
+    },
+    {
+     "field": "cycle.estimatedOpenAt → cycle.opensAt",
+     "current": "estimatedOpenAt 2026-12-15T00:00:00.000Z",
+     "proposedFr": null,
+     "proposedEn": null,
+     "proposedValue": "opensAt 2026-12-15T00:00:00.000Z (supprimer estimatedOpenAt)",
+     "evidence": "15 December 2026",
+     "evidenceFile": "txt/brunei_mfa_bdgs_app_js.txt",
+     "url": "https://www.mfa.gov.bn/scholarships/applications"
+    },
+    {
+     "field": "cycle.estimatedCloseAt → cycle.closesAt",
+     "current": "estimatedCloseAt 2027-02-15T20:59:59.000Z",
+     "proposedFr": null,
+     "proposedEn": null,
+     "proposedValue": "closesAt 2027-02-15T20:59:59.000Z (supprimer estimatedCloseAt)",
+     "evidence": "15 February 2027",
+     "evidenceFile": "txt/brunei_mfa_bdgs_app_js.txt",
+     "url": "https://www.mfa.gov.bn/scholarships/applications"
+    },
+    {
+     "field": "cycle.sourceUrl",
+     "current": "https://www.mfa.gov.bn/pages/online-bdgs.aspx",
+     "proposedFr": null,
+     "proposedEn": null,
+     "proposedValue": "https://www.mfa.gov.bn/scholarships/applications",
+     "evidence": "Applications close",
+     "evidenceFile": "txt/brunei_mfa_bdgs_app_js.txt",
+     "url": "https://www.mfa.gov.bn/scholarships/applications"
+    },
+    {
+     "field": "deadlineLabelFr / deadlineLabelEn",
+     "current": "Prévision — environ du 15 décembre 2026 au 15 février 2027, à reconfirmer / Forecast — approximately 15 December 2026 to 15 February 2027, to be reconfirmed",
+     "proposedFr": "Ouvert — clôture le 15 février 2027",
+     "proposedEn": "Open — closes 15 February 2027",
+     "proposedValue": null,
+     "evidence": "15 February 2027",
+     "evidenceFile": "txt/brunei_mfa_bdgs_app_js.txt",
+     "url": "https://www.mfa.gov.bn/scholarships/applications"
+    },
+    {
+     "field": "nameFr / nameEn",
+     "current": "Bourse du gouvernement du Brunei — prévision 2027 / Brunei Darussalam Government Scholarship — 2027 forecast",
+     "proposedFr": "Bourse du gouvernement du Brunei 2027–2028",
+     "proposedEn": "Brunei Darussalam Government Scholarship 2027–2028",
+     "proposedValue": null,
+     "evidence": "The Ministry of Foreign Affairs is pleased to invite applications for the Government of Brunei Darussalam Scholarship to Foreign Students Tenable in Brunei Darussalam for the 2027/2028 academic session.",
+     "evidenceFile": "txt/brunei_mfa_bdgs_app_js.txt",
+     "url": "https://www.mfa.gov.bn/scholarships/government"
+    },
+    {
+     "field": "descriptionFr / descriptionEn",
+     "current": "… La prochaine fenêtre est estimée depuis le cycle officiel précédent. / … The next window is estimated from the previous official cycle.",
+     "proposedFr": "Bourse du ministère des Affaires étrangères du Brunei pour étudiants internationaux qui étudient pour la première fois au Brunei, dans un établissement participant (UBD, UNISSA, UTB, KUPU SB, Politeknik Brunei, JCHS). Les candidatures 2027–2028 sont ouvertes du 15 décembre 2026 au 15 février 2027. Il faut aussi déposer la candidature en ligne de l’établissement choisi. Le ministère signale une panne temporaire du portail de candidature : réessayer plus tard.",
+     "proposedEn": "Brunei Ministry of Foreign Affairs scholarship for international students studying in Brunei for the first time, at a participating institution (UBD, UNISSA, UTB, KUPU SB, Politeknik Brunei, JCHS). Applications for 2027–2028 are open from 15 December 2026 to 15 February 2027. Applicants must also complete the chosen institution’s online application. The ministry reports a temporary disruption of the application portal: try again later.",
+     "proposedValue": null,
+     "evidence": "Please be informed that the BDGS 2027/2028 online application portal is currently experiencing a service disruption.",
+     "evidenceFile": "txt/brunei_mfa_bdgs_app_js.txt",
+     "url": "https://www.mfa.gov.bn/scholarships/government"
+    },
+    {
+     "field": "eligibilityFr / eligibilityEn (+ eligibility.criteria)",
+     "current": "(aucun critère médical)",
+     "proposedFr": "Réussir le test d’aptitude médicale",
+     "proposedEn": "Pass the medical fitness test",
+     "proposedValue": "ajouter un critère {type: other, key: test-aptitude-medicale, impact: soft}",
+     "evidence": "Pass Medical Fitness Test",
+     "evidenceFile": "txt/brunei_mfa_bdgs_app_js.txt",
+     "url": "https://www.mfa.gov.bn/scholarships/government"
+    },
+    {
+     "field": "keyRequirementsFr[3] / keyRequirementsEn[3]",
+     "current": "Acte de naissance et deux références / Birth certificate and two references",
+     "proposedFr": "Copies certifiées conformes de l’acte de naissance et du passeport",
+     "proposedEn": "Certified true copies of birth certificate and passport",
+     "proposedValue": null,
+     "evidence": "Certified true copies of Birth Certificate and Passport.",
+     "evidenceFile": "txt/brunei_mfa_bdgs_app_js.txt",
+     "url": "https://www.mfa.gov.bn/scholarships/applications"
+    },
+    {
+     "field": "applicationUrl",
+     "current": "https://www.mfa.gov.bn/pages/online-bdgs.aspx",
+     "proposedFr": null,
+     "proposedEn": null,
+     "proposedValue": "https://www.mfa.gov.bn/scholarships/applications",
+     "evidence": "Key dates, the documents you need, the forms to download, and where to submit your application.",
+     "evidenceFile": "txt/brunei_mfa_bdgs_app_js.txt",
+     "url": "https://www.mfa.gov.bn/scholarships/applications"
+    },
+    {
+     "field": "sourceUrl",
+     "current": "https://www.mfa.gov.bn/pages/online-bdgs.aspx",
+     "proposedFr": null,
+     "proposedEn": null,
+     "proposedValue": "https://www.mfa.gov.bn/scholarships/government",
+     "evidence": "Information on the Brunei Darussalam Government Scholarship, including the eligibility requirements, and participating higher education institutions.",
+     "evidenceFile": "txt/brunei_mfa_bdgs_app_js.txt",
+     "url": "https://www.mfa.gov.bn/scholarships/government"
+    },
+    {
+     "field": "officialSources[].url",
+     "current": "https://www.mfa.gov.bn/pages/online-bdgs.aspx (5 sources)",
+     "proposedFr": null,
+     "proposedEn": null,
+     "proposedValue": "overview/eligibility/benefits → https://www.mfa.gov.bn/scholarships/government ; application/cycle → https://www.mfa.gov.bn/scholarships/applications",
+     "evidence": "Brunei Darussalam Government Scholarships",
+     "evidenceFile": "txt/brunei_mfa_bdgs_app_js.txt",
+     "url": "https://www.mfa.gov.bn/scholarships/government"
+    }
+   ]
+  }
+ ]
+}

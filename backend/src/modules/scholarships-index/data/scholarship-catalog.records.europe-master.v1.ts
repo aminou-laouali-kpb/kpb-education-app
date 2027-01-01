@@ -98,8 +98,8 @@ export const VERIFIED_EUROPE_MASTER_RECORDS_V1: VerifiedScholarshipCatalogRecord
           'Target a French state-accredited programme awarding a national Master or engineering diploma; continuing education, apprenticeship or professionalisation contracts and French programmes located abroad are excluded',
         ],
         [
-          'Ne pas déjà étudier en France : au volet Master, les candidats actuellement en études en France ne sont pas éligibles, et les boursiers actuels du gouvernement français non plus',
-          'Not already be studying in France: at Master level, candidates currently studying in France are ineligible, as are current French government scholarship holders',
+          'Résider actuellement à l’étranger : au volet Master, seuls les candidats résidant actuellement à l’étranger sont éligibles (un candidat déjà installé ou étudiant en France ne l’est pas), et les boursiers actuels du gouvernement français non plus',
+          'Currently reside abroad: at Master level, only candidates currently residing abroad are eligible (a candidate already living or studying in France is not), nor are current French government scholarship holders',
         ],
         [
           'Être présenté par un établissement français : seules les candidatures déposées par les établissements sont acceptées, et chaque établissement ne peut présenter plus de 40 candidatures par domaine et par volet',
@@ -192,7 +192,7 @@ export const VERIFIED_EUROPE_MASTER_RECORDS_V1: VerifiedScholarshipCatalogRecord
         'open',
       ],
       relatedFieldIds: ['d01', 'd02', 'd03', 'd04', 'd07', 'd08', 'd09'],
-      checkedAt: '2026-11-30T18:08:00.000Z',
+      checkedAt: '2027-01-01T17:54:45.000Z',
     }),
     record({
       id: 'daad_epos_2027',
@@ -531,6 +531,6 @@ export const VERIFIED_EUROPE_MASTER_RECORDS_V1: VerifiedScholarshipCatalogRecord
         'd09',
         'd11',
       ],
-      checkedAt: '2026-11-30T18:04:37.000Z',
+      checkedAt: '2027-01-01T17:55:09.000Z',
     }),
   ];

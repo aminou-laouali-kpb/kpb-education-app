@@ -181,7 +181,13 @@ describe('scholarships-catalog CLI', () => {
     // `closed`). ETH ESOP a clos le 30/11 à 10:59 UTC.
     // 24/12 depuis la relecture de Stipendium Hungaricum, passée `open` ;
     // 25/12 à 08:00 UTC depuis celle d'Ashesi, d'ALU et d'AUC (07:35 UTC).
-    const now = new Date('2026-12-25T08:00:00.000Z');
+    // 01/01/2027 à 18:30 UTC depuis la relecture mensuelle du même jour
+    // (dernière lecture à 17:59). Chevening, DAAD EPOS et DAAD Helmut-Schmidt
+    // n'ont pas pu être relues (blocage anti-robot) et sont périmées à cette
+    // heure : DAAD EPOS, publiable sur le fond, sort de la publication tant
+    // qu'elle n'est pas relue. Le compte de 23 ci-dessous est celui d'un
+    // catalogue entièrement relu ; il repasse vert avec cette relecture.
+    const now = new Date('2027-01-01T18:30:00.000Z');
 
     // POURQUOI CES CHIFFRES ONT CHANGÉ LE 20/08/2026 — 31 → 30 et 11 → 10.
     //
@@ -251,13 +257,14 @@ describe('scholarships-catalog CLI', () => {
     // publie ses dates 2027 (confirmée) ;
     // 12 depuis le 24/12 : Stipendium Hungaricum est ouvert, dates fermes ;
     // 11 depuis le 25/12 : UWC Burkina Faso, confirmée, est suspendue ;
-    // 10 depuis le 01/01/2027 : UWC Kenya, confirmée, est close.
-    it('publishes only the 10 confirmed-date records under --confirmed-only', () => {
+    // 10 depuis le 01/01/2027 : UWC Kenya, confirmée, est close ;
+    // 11 le même jour : Brunei publie son appel 2027/2028 (ouvert, dates fermes).
+    it('publishes only the 11 confirmed-date records under --confirmed-only', () => {
       const published = SCHOLARSHIP_CATALOG_V1.records
         .map((_, index) => decidePublication(rowFromRecord(index), now, true))
         .filter((item) => item.publish);
 
-      expect(published).toHaveLength(10);
+      expect(published).toHaveLength(11);
       expect(published.every((item) => item.confidence === 'confirmed')).toBe(true);
       expect(published.map((item) => item.id)).toContain('stipendium_hungaricum_2027_forecast');
       expect(published.map((item) => item.id)).not.toContain('mccall_macbain_2027');

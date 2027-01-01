@@ -242,7 +242,9 @@ export const STRUCTURED_ELIGIBILITY_V1: Readonly<Record<string, EligibilityDraft
   uwc_burkina_faso_2027_forecast: {
     fieldsScope: 'unknown',
     criteria: [
-      age('age-16-18', 0, { min: 16, max: 18, maxInclusive: true, asOf: UNSPECIFIED }),
+      // Fenêtre de naissance publiée : 1er septembre 2009 – 31 août 2011, soit
+      // 16 ans au moins et moins de 18 ans au 31 août 2027.
+      age('age-16-18', 0, { min: 16, max: 18, maxInclusive: false, asOf: on('2027-08-31') }),
       condition('classe-seconde-terminale', 1),
       nationality('citoyen-et-resident-bf', 2, 'include', ['bfa'], 'nationality_and_residence'),
       note('dossier-scolaire', 3),
@@ -296,6 +298,7 @@ export const STRUCTURED_ELIGIBILITY_V1: Readonly<Record<string, EligibilityDraft
       age('age-master-moins-30', 2, { level: 'master', max: 30, maxInclusive: false, asOf: UNSPECIFIED }),
       condition('diplome-avant-aout-2027', 3),
       condition('pas-deja-inscrit-en-turquie', 4),
+      condition('pas-de-master-en-sante', 5),
     ],
   },
   // L0 renvoie à la liste des pays membres de la BID, que la fiche ne
@@ -353,6 +356,7 @@ export const STRUCTURED_ELIGIBILITY_V1: Readonly<Record<string, EligibilityDraft
       // structuré ; les autres preuves rendent l'exigence contournable.
       language('anglais-ielts-6', 3, { lang: 'en', tests: [{ type: 'ielts', min: 6 }], waivable: true }),
       note('conditions-cursus', 4),
+      condition('aptitude-medicale', 5),
     ],
   },
   // L3 : seuils de langue du Master seulement, et au choix entre cinq langues
@@ -429,6 +433,7 @@ export const STRUCTURED_ELIGIBILITY_V1: Readonly<Record<string, EligibilityDraft
       condition('nomination-du-lycee', 4),
       note('deux-nominations-par-lycee', 5),
       note('numero-de-reference-york', 6),
+      age('moins-de-21-ans-fin-2027', 7, { max: 21, maxInclusive: false, asOf: on('2027-12-31') }),
     ],
   },
   uoft_lester_b_pearson_2027: {
@@ -576,6 +581,7 @@ export const STRUCTURED_ELIGIBILITY_V1: Readonly<Record<string, EligibilityDraft
       condition('cursus-exclus', 3),
       note('profil-recherche', 4),
       note('pas-d-autre-restriction', 5),
+      note('sanctions-ofac-iran', 6),
     ],
   },
   // L0 : citoyen OU résident permanent des six pays (réfugiés en Afrique du

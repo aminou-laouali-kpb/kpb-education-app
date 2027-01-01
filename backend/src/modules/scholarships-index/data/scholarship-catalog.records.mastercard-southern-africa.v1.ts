@@ -88,7 +88,7 @@ export const VERIFIED_MASTERCARD_SOUTHERN_AFRICA_RECORDS_V1: VerifiedScholarship
     tags: ['secondary', 'bachelor', 'master', 'africa', 'mastercard-foundation', 'partner-managed', 'no-central-deadline', 'fully-funded'],
     relatedFieldIds: ['d01', 'd02', 'd03', 'd04', 'd05', 'd06', 'd07', 'd08', 'd09', 'd10', 'd11', 'd12'],
     baseMatch: 76,
-    checkedAt: '2026-11-30T18:04:37.000Z',
+    checkedAt: '2027-01-01T17:55:19.000Z',
   }),
   record({
     id: 'uct_international_refugee_2027',
@@ -102,12 +102,12 @@ export const VERIFIED_MASTERCARD_SOUTHERN_AFRICA_RECORDS_V1: VerifiedScholarship
     fundingLabel: ['Complément partiel au coût des études', 'Partial contribution towards the cost of attendance'],
     fundingType: 'partially_funded',
     deadlineLabel: [
-      'Aucun appel 2027 publié au 29 septembre 2026 — le dernier avis officiel indique que l’appel 2026 « n’ouvrira pas » faute de financement ; la fenêtre affichée est une projection',
-      'No 2027 call published as of 29 September 2026 — the latest official notice states the call for 2026 “will not open, due to funding constraints”; the window shown is a projection',
+      'Aucun appel 2027 publié au 1er janvier 2027 — le dernier avis officiel indique toujours que l’appel 2026 « n’ouvrira pas » faute de financement ; la fenêtre affichée est une projection, déjà passée sans appel',
+      'No 2027 call published as of 1 January 2027 — the latest official notice still states the call for 2026 “will not open, due to funding constraints”; the window shown is a projection that has already passed with no call',
     ],
     description: [
-      'Nombre limité de bourses annuelles pour étudiants internationaux et réfugiés, en postgrade et dans toute discipline à UCT, avec un seul appel par an. Deux avertissements figurent noir sur blanc sur la page officielle : ces bourses sont un simple complément au coût des études, et le candidat doit déjà avoir les moyens de financer ses études. Au 29 septembre 2026 la page n’annonce toujours aucun appel 2027 : le dernier avis publié est que l’appel 2026 n’ouvrira pas faute de financement. À traiter comme une piste secondaire, derrière le NRF et les financements de département.',
-      'A limited number of scholarships is available annually to international and refugee students for postgraduate study in any discipline at UCT, with only one call each year. Two warnings appear plainly on the official page: these awards are merely supplementary as a contribution towards the cost of attendance, and applicants must already have the means to fund their studies. As of 29 September 2026 the page still announces no 2027 call: the latest published notice is that the 2026 call will not open due to funding constraints. Treat this as a secondary route, behind NRF and departmental funding.',
+      'Nombre limité de bourses annuelles pour étudiants internationaux et réfugiés, en postgrade et dans toute discipline à UCT, avec un seul appel par an. Deux avertissements figurent noir sur blanc sur la page officielle : ces bourses sont un simple complément au coût des études, et le candidat doit déjà avoir les moyens de financer ses études. Au 1er janvier 2027 la page n’annonce toujours aucun appel 2027 : le dernier avis publié est que l’appel 2026 n’ouvrira pas faute de financement. À traiter comme une piste secondaire, derrière le NRF et les financements de département.',
+      'A limited number of scholarships is available annually to international and refugee students for postgraduate study in any discipline at UCT, with only one call each year. Two warnings appear plainly on the official page: these awards are merely supplementary as a contribution towards the cost of attendance, and applicants must already have the means to fund their studies. As of 1 January 2027 the page still announces no 2027 call: the latest published notice is that the 2026 call will not open due to funding constraints. Treat this as a secondary route, behind NRF and departmental funding.',
     ],
     advantages: [
       ['Complément financier annuel vers le coût des études, attribué sur une base concurrentielle', 'Annual financial contribution towards the cost of attendance, awarded on a competitive basis'],
@@ -157,7 +157,7 @@ export const VERIFIED_MASTERCARD_SOUTHERN_AFRICA_RECORDS_V1: VerifiedScholarship
     tags: ['master', 'doctorate', 'south-africa', 'uct', 'international-students', 'refugees', 'no-published-call', 'partially-funded'],
     relatedFieldIds: ['d01', 'd02', 'd03', 'd04', 'd05', 'd06', 'd07', 'd08', 'd09', 'd10', 'd11', 'd12'],
     baseMatch: 70,
-    checkedAt: '2026-11-30T18:04:37.000Z',
+    checkedAt: '2027-01-01T17:56:27.000Z',
   }),
   record({
     id: 'up_mastercard_scholars_2027',

@@ -1,0 +1,305 @@
+{
+ "group": "G6",
+ "readAt": "2027-01-01T17:56:21Z",
+ "records": [
+  {
+   "catalogId": "cmu_africa_mastercard_2027",
+   "verdict": "needs_changes",
+   "readAt": "2027-01-01T17:54:44Z",
+   "cycleToday": "Ouvert : la page « How to apply » affiche « Applications are open! » ; l’échéance anticipée du 15 décembre 2026 est passée, l’échéance finale du 15 janvier 2027 (sans heure publiée) reste à venir.",
+   "sources": [
+    {
+     "kind": "overview",
+     "url": "https://www.africa.engineering.cmu.edu/impact/mastercard-foundation-scholars.html",
+     "readVia": "snapshot",
+     "textFile": "txt/48ea2412c9.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "In order to be considered for the Mastercard Foundation Scholars Program, students must first be admitted to one of CMU-Africa's degree programs",
+     "replacementUrl": null,
+     "note": "Confirme admission préalable, trois Masters et critères (talent, engagement, leadership)."
+    },
+    {
+     "kind": "eligibility",
+     "url": "https://www.africa.engineering.cmu.edu/admissions/faq.html",
+     "readVia": "snapshot",
+     "textFile": "txt/3d03f03a45.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "Please note that only admitted applicants of African nationality are eligible for financial aid",
+     "replacementUrl": null,
+     "note": "FAQ « Updated for fall 2027 application » : nationalité africaine, pas de frais de dossier, formulaire d’aide séparé, pas de GPA plancher (3,0 usuel), TOEFL 81 / IELTS 6,5 / DET 120 recommandés. La limite de 300 mots par essai n’apparaît pas sur les pages lues. La FAQ indique encore « GRE is not required for the fall 2026 intake » (texte non mis à jour)."
+    },
+    {
+     "kind": "benefits",
+     "url": "https://www.africa.engineering.cmu.edu/impact/mastercard-foundation-scholars.html",
+     "readVia": "snapshot",
+     "textFile": "txt/48ea2412c9.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "The scholarship covers application preparation support, orientation, tuition and fees, health insurance, travel and basic living expenses, project, and entrepreneurship support.",
+     "replacementUrl": null,
+     "note": "Avantages conformes à la fiche."
+    },
+    {
+     "kind": "application",
+     "url": "https://www.africa.engineering.cmu.edu/admissions/how-to-apply/index.html",
+     "readVia": "snapshot",
+     "textFile": "txt/6cd953e0f3.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "Submit your application by the December 15 early application deadline, and CMU-Africa will cover your Duolingo English Test (DET) fee.",
+     "replacementUrl": null,
+     "note": "L’avantage de l’échéance anticipée porte sur le DET (le test technique est pris en charge pour tous selon la FAQ), pas sur l’ensemble des « tests de compétence »."
+    },
+    {
+     "kind": "cycle",
+     "url": "https://www.africa.engineering.cmu.edu/admissions/how-to-apply/index.html",
+     "readVia": "snapshot",
+     "textFile": "txt/6cd953e0f3.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "January 15: Final application deadline.",
+     "replacementUrl": null,
+     "note": "Dates confirmées : 1er octobre ouverture, 15 décembre anticipée, 15 janvier finale, décisions avril-mai, rentrée septembre. closesAt 2027-01-15T20:59:59.000Z correct (pas d’heure publiée)."
+    }
+   ],
+   "corrections": [
+    {
+     "field": "deadlineLabelFr / deadlineLabelEn",
+     "current": "Ouvert — échéance anticipée le 15 décembre 2026 (tests de compétence pris en charge par CMU-Africa), échéance finale le 15 janvier 2027 ; aucune heure publiée. Après le 15 décembre, un score DET, IELTS ou TOEFL valide est exigé || Open — early deadline 15 December 2026 (competency test fees covered by CMU-Africa), final deadline 15 January 2027; no time published. After 15 December, a valid DET, IELTS or TOEFL score is required",
+     "proposedFr": "Ouvert — échéance finale le 15 janvier 2027 ; aucune heure publiée. L’échéance anticipée du 15 décembre 2026 (frais du Duolingo English Test pris en charge par CMU-Africa) est passée : un dossier déposé maintenant doit être accompagné d’un score DET, IELTS ou TOEFL valide",
+     "proposedEn": "Open — final deadline 15 January 2027; no time published. The 15 December 2026 early deadline (Duolingo English Test fee covered by CMU-Africa) has passed: an application submitted now must include a valid DET, IELTS or TOEFL score",
+     "proposedValue": null,
+     "evidence": "Any application received after the early application deadline will only be considered if submitted with valid DET/IELTS/TOEFL.",
+     "evidenceFile": "txt/6cd953e0f3.txt",
+     "url": "https://www.africa.engineering.cmu.edu/admissions/how-to-apply/index.html"
+    },
+    {
+     "field": "applicationSteps[1] (stepNumber 2) titre et description",
+     "current": "Déposer avant le 15 décembre — Soumettre le dossier complet avant l’échéance anticipée pour que CMU-Africa prenne en charge les tests ; l’échéance finale du 15 janvier 2027 exige un score d’anglais valide.",
+     "proposedFr": "Titre : « Déposer avant le 15 janvier 2027 » ; description : « L’échéance anticipée du 15 décembre 2026 est passée ; déposer le dossier complet avant l’échéance finale du 15 janvier 2027, avec un score DET, IELTS ou TOEFL valide. »",
+     "proposedEn": "Title: “Apply by 15 January 2027”; description: “The 15 December 2026 early deadline has passed; submit the complete application by the 15 January 2027 final deadline, with a valid DET, IELTS or TOEFL score.”",
+     "proposedValue": null,
+     "evidence": "January 15: Final application deadline.",
+     "evidenceFile": "txt/6cd953e0f3.txt",
+     "url": "https://www.africa.engineering.cmu.edu/admissions/how-to-apply/index.html"
+    }
+   ]
+  },
+  {
+   "catalogId": "knight_hennessy_2027",
+   "verdict": "needs_changes",
+   "readAt": "2027-01-01T17:54:56Z",
+   "cycleToday": "Clos : la candidature KHS pour la cohorte 2027 a fermé le 6 octobre 2026 à 13 h heure du Pacifique ; invitations vidéo en janvier, finalistes notifiés le 27 janvier 2027, lauréats le 16 mars 2027 ; aucun cycle 2028 annoncé.",
+   "sources": [
+    {
+     "kind": "overview",
+     "url": "https://knight-hennessy.stanford.edu/",
+     "readVia": "snapshot",
+     "textFile": "txt/758d0247f2.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "Knight-Hennessy Scholars is a fully-endowed, multidisciplinary leadership development program for graduate students at Stanford University.",
+     "replacementUrl": null,
+     "note": "Jusqu’à trois ans de financement, sept écoles de Stanford."
+    },
+    {
+     "kind": "eligibility",
+     "url": "https://knight-hennessy.stanford.edu/admission/before-you-apply/eligibility",
+     "readVia": "snapshot",
+     "textFile": "txt/b2ba18f717.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "Knight-Hennessy Scholars has no restrictions based on age, college or university, field of study, or career aspiration.",
+     "replacementUrl": null,
+     "note": "Licence en janvier 2020 ou après (2018 pour militaires), diplôme avant septembre 2027, cursus exclus (HCP, MLA, JSD, MLS, coterminal) : conformes. Nouvelle note sur les candidats en Iran (OFAC, 24 août 2026) absente de la fiche."
+    },
+    {
+     "kind": "benefits",
+     "url": "https://knight-hennessy.stanford.edu/program-overview/funding",
+     "readVia": "snapshot",
+     "textFile": "txt/87bbd2efc4.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "A travel stipend intended to cover an economy-class ticket for one annual trip to and from Stanford",
+     "replacementUrl": null,
+     "note": "Frais de scolarité, allocation de vie, voyage annuel, allocation d’installation/technologie, fonds d’enrichissement années 2-3 : conformes."
+    },
+    {
+     "kind": "application",
+     "url": "https://apply.knight-hennessy.stanford.edu/apply/",
+     "readVia": "snapshot",
+     "textFile": "txt/b428c87539.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "Apply to join the 2027 cohort",
+     "replacementUrl": null,
+     "note": "Page de connexion au portail ; contient des phrases résiduelles sur les cohortes 2024/2025 ; aucune annonce de la cohorte 2028."
+    },
+    {
+     "kind": "cycle",
+     "url": "https://knight-hennessy.stanford.edu/admission/preparing-your-applications/your-applications",
+     "readVia": "snapshot",
+     "textFile": "txt/9ef97b9868.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "Application Deadline October 6, 2026",
+     "replacementUrl": null,
+     "note": "Ouverture 1er juin 2026, clôture 6 octobre 2026 à 1:00 pm Pacific Time (PDT, UTC−7 → 2026-10-06T20:00:00Z, conforme), programme Stanford : la plus proche de sa date ou du 1er décembre 2026. Pas de frais KHS."
+    }
+   ],
+   "corrections": [
+    {
+     "field": "eligibilityFr / eligibilityEn (ajout d’une ligne) et eligibility.criteria (nouveau critère informatif)",
+     "current": "Aucune mention ; la ligne « La nationalité, l’âge… ne sont pas restreints au-delà des conditions publiées » reste exacte mais incomplète",
+     "proposedFr": "Sanctions américaines (OFAC, 24 août 2026) : Stanford ne peut actuellement ni déposer ni traiter les candidatures des personnes se trouvant en Iran ou résidant habituellement en Iran",
+     "proposedEn": "US sanctions (OFAC, 24 August 2026): Stanford is currently unable to file or process applications from individuals located in Iran or ordinarily living in Iran",
+     "proposedValue": null,
+     "evidence": "Because of this change, Stanford is currently unable to file or process applications, accept application fees or tuition payments, or provide certain educational services to individuals who are currently located in Iran or are outside Iran but ordinarily live in Iran.",
+     "evidenceFile": "txt/b2ba18f717.txt",
+     "url": "https://knight-hennessy.stanford.edu/admission/before-you-apply/eligibility"
+    }
+   ]
+  },
+  {
+   "catalogId": "rhodes_southern_africa_2027",
+   "verdict": "needs_changes",
+   "readAt": "2027-01-01T17:55:09Z",
+   "cycleToday": "Clos : candidatures 2027 fermées le 3 août 2026 à 23 h 59 SAST, références closes le 17 août 2026, résultats communiqués d’ici décembre 2026 ; la page officielle annonce une réouverture en 2027 pour une entrée à Oxford en 2028, sans date publiée.",
+   "sources": [
+    {
+     "kind": "overview",
+     "url": "https://www.rhodeshouse.ox.ac.uk/scholarships/the-rhodes-scholarship/",
+     "readVia": "snapshot",
+     "textFile": "txt/717921972c.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "Rhodes Scholars come to the UK for two or more years and can apply to study most full-time postgraduate courses in almost any field offered by Oxford University.",
+     "replacementUrl": null,
+     "note": "Page à jour : candidatures closes, réouverture annoncée en 2027 pour l’entrée 2028."
+    },
+    {
+     "kind": "eligibility",
+     "url": "https://www.rhodeshouse.ox.ac.uk/media/y4plyclm/southern-africa-information-for-candidates-document-2027-final.pdf",
+     "readVia": "snapshot",
+     "textFile": "txt/1a1ea55bef.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "Nationality/citizenship: You must be a citizen or legal permanent resident of South Africa,",
+     "replacementUrl": null,
+     "note": "Nationalité/résidence (réfugiés en Afrique du Sud inclus), 5 ans sur 10, âge 19-24 au 1er octobre 2027 et voies particulières, Licence avant juillet 2027, First/GPA 3,70, anglais niveau supérieur : conformes. La liste des pièces omet le certificat de fin d’études Grade 12 et la photo (mineur)."
+    },
+    {
+     "kind": "benefits",
+     "url": "https://www.rhodeshouse.ox.ac.uk/scholarships/the-rhodes-scholarship/",
+     "readVia": "snapshot",
+     "textFile": "txt/717921972c.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "For the 2025-26 academic year, the stipend is £20,400 per annum (£1,700 per month) from which Scholars pay all living expenses, including accommodation.",
+     "replacementUrl": null,
+     "note": "Frais de cursus, allocation 20 400 GBP (2025-26), frais de candidature Oxford, visa + IHS, deux vols, allocation d’installation : conformes."
+    },
+    {
+     "kind": "application",
+     "url": "https://www.rhodeshouse.ox.ac.uk/scholarships/the-rhodes-scholarship/",
+     "readVia": "snapshot",
+     "textFile": "txt/717921972c.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "Applications for the Rhodes Scholarship are now closed.",
+     "replacementUrl": null,
+     "note": "Confirme le statut clos."
+    },
+    {
+     "kind": "cycle",
+     "url": "https://www.rhodeshouse.ox.ac.uk/media/y4plyclm/southern-africa-information-for-candidates-document-2027-final.pdf",
+     "readVia": "snapshot",
+     "textFile": "txt/1a1ea55bef.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "Applications Close: 23:59 SAST, Monday 03 August 2026",
+     "replacementUrl": null,
+     "note": "Ouverture 00:01 SAST 1er juin 2026 (= 2026-05-31T22:01Z) et clôture 23:59 SAST 3 août 2026 (= 2026-08-03T21:59Z) : conformes."
+    }
+   ],
+   "corrections": [
+    {
+     "field": "deadlineLabelFr / deadlineLabelEn",
+     "current": "Clôturé — les candidatures 2027 ont fermé le 3 août 2026 à 23 h 59 SAST ; les références restent attendues jusqu’au 17 août 2026 ; prochain cycle attendu vers juin 2027, date non publiée || Closed — 2027 applications closed on 3 August 2026 at 23:59 SAST; references remain due until 17 August 2026; next cycle expected around June 2027, date not published",
+     "proposedFr": "Clôturé — les candidatures 2027 ont fermé le 3 août 2026 à 23 h 59 SAST ; réouverture annoncée en 2027 pour une entrée à Oxford en 2028, date non publiée",
+     "proposedEn": "Closed — 2027 applications closed on 3 August 2026 at 23:59 SAST; reopening announced for 2027 for entry to Oxford in 2028, date not published",
+     "proposedValue": null,
+     "evidence": "You can sign up to our mailing list to be notified when applications reopen in 2027, for entry to University of Oxford in 2028.",
+     "evidenceFile": "txt/717921972c.txt",
+     "url": "https://www.rhodeshouse.ox.ac.uk/scholarships/the-rhodes-scholarship/"
+    }
+   ]
+  },
+  {
+   "catalogId": "eth_zurich_esop_2027",
+   "verdict": "confirmed",
+   "readAt": "2027-01-01T17:56:21Z",
+   "cycleToday": "Clos : la fenêtre ESOP pour HS27 (1er-30 novembre 2026, 11.59h MEZ) est passée ; entretiens éventuels en février, décision fin mars ; aucune date du cycle suivant publiée.",
+   "sources": [
+    {
+     "kind": "overview",
+     "url": "https://ethz.ch/students/en/studies/financial/scholarships/excellencescholarship.html",
+     "readVia": "snapshot",
+     "textFile": "txt/41e41a5808.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "The Excellence Scholarship & Opportunity Programme (ESOP) supports students with a scholarship, mentorship and a network of the ETH Foundation.",
+     "replacementUrl": null,
+     "note": "Bourse + mentorat + réseau, Masters hors MAS."
+    },
+    {
+     "kind": "eligibility",
+     "url": "https://ethz.ch/students/en/studies/financial/scholarships/excellencescholarship.html",
+     "readVia": "snapshot",
+     "textFile": "txt/41e41a5808.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "If you are already enrolled in a Master's degree programme, or hold a Master degree, you are not eligible for ESOP.",
+     "replacementUrl": null,
+     "note": "Top 10 % / grade A (auto-évaluation), première fenêtre, joignable en février : conformes."
+    },
+    {
+     "kind": "benefits",
+     "url": "https://ethz.ch/students/en/studies/financial/scholarships/excellencescholarship.html",
+     "readVia": "snapshot",
+     "textFile": "txt/41e41a5808.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "The Excellence Scholarship/ESOP consists of a scholarship covering living and study expenses (CHF 12'000 per semester, from HS27 onwards 13'500 CHF) as well as a tuition fee waiver.",
+     "replacementUrl": null,
+     "note": "13 500 CHF/semestre dès HS27, exonération, 3-4 semestres, environ 60 bourses en 2027/28 : conformes."
+    },
+    {
+     "kind": "application",
+     "url": "https://ethz.ch/students/en/studies/financial/scholarships/excellencescholarship.html",
+     "readVia": "snapshot",
+     "textFile": "txt/41e41a5808.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "ESOP applications are supplied via eApply (online Master application).",
+     "replacementUrl": null,
+     "note": "Pré-projet de mémoire, deux professeurs référents si le programme n’en demande pas : conformes."
+    },
+    {
+     "kind": "cycle",
+     "url": "https://ethz.ch/students/en/studies/financial/scholarships/excellencescholarship.html",
+     "readVia": "snapshot",
+     "textFile": "txt/41e41a5808.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "The next application window is open Nov, 1 - Nov, 30 2026, 11.59h, MEZ for a start in the Master programme in HS27.",
+     "replacementUrl": null,
+     "note": "L’heure publiée est « 11.59h MEZ » (lecture littérale 11:59 CET = 10:59Z, comme la fiche) ; l’ambiguïté 11:59/23:59 reste présente sur la page mais ne justifie pas de correction."
+    }
+   ],
+   "corrections": []
+  }
+ ]
+}
