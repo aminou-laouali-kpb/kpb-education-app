@@ -209,14 +209,16 @@ describe('scholarships-catalog CLI', () => {
     // 27 depuis le 06/11 : Open Doors Russie est close (1er novembre) ;
     // 26 depuis le 07/11 : UofT Pearson est close (6 novembre) ;
     // 25 depuis le 30/11 : ETH ESOP est close (30 novembre).
-    // 24 depuis le 25/12 : UWC Burkina Faso, sélection suspendue.
-    it('publishes exactly the 24 eligible records of catalog 1.3.0', () => {
+    // 24 depuis le 25/12 : UWC Burkina Faso, sélection suspendue ;
+    // 23 depuis le 01/01/2027 : UWC Kenya est close (31 décembre). Ce spec lit
+    // le statut vivant de la fiche, pas son état à `now`.
+    it('publishes exactly the 23 eligible records of catalog 1.3.0', () => {
       const decisions = SCHOLARSHIP_CATALOG_V1.records.map((_, index) =>
         decidePublication(rowFromRecord(index), now, false),
       );
       const published = decisions.filter((item) => item.publish).map((i) => i.id);
 
-      expect(published).toHaveLength(24);
+      expect(published).toHaveLength(23);
       expect(published).not.toContain('mccall_macbain_2027');
       expect(decisions.filter((item) => !item.publish).map((i) => i.id).sort()).toEqual([
         'chevening_2027',
@@ -231,6 +233,7 @@ describe('scholarships-catalog CLI', () => {
         'uoft_lester_b_pearson_2027',
         'up_mastercard_scholars_2027',
         'uwc_burkina_faso_2027_forecast',
+        'uwc_kenya_entry_2027',
       ]);
     });
 
@@ -247,13 +250,14 @@ describe('scholarships-catalog CLI', () => {
     // 11 encore le 30/11 : ETH ESOP, confirmée, est close, et UWC Tanzanie
     // publie ses dates 2027 (confirmée) ;
     // 12 depuis le 24/12 : Stipendium Hungaricum est ouvert, dates fermes ;
-    // 11 depuis le 25/12 : UWC Burkina Faso, confirmée, est suspendue.
-    it('publishes only the 11 confirmed-date records under --confirmed-only', () => {
+    // 11 depuis le 25/12 : UWC Burkina Faso, confirmée, est suspendue ;
+    // 10 depuis le 01/01/2027 : UWC Kenya, confirmée, est close.
+    it('publishes only the 10 confirmed-date records under --confirmed-only', () => {
       const published = SCHOLARSHIP_CATALOG_V1.records
         .map((_, index) => decidePublication(rowFromRecord(index), now, true))
         .filter((item) => item.publish);
 
-      expect(published).toHaveLength(11);
+      expect(published).toHaveLength(10);
       expect(published.every((item) => item.confidence === 'confirmed')).toBe(true);
       expect(published.map((item) => item.id)).toContain('stipendium_hungaricum_2027_forecast');
       expect(published.map((item) => item.id)).not.toContain('mccall_macbain_2027');

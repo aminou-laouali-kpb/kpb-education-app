@@ -239,8 +239,8 @@ export const VERIFIED_SCHOLARSHIP_RECORDS_V1: VerifiedScholarshipCatalogRecord[]
       typeOfFundingEn: 'Full or partial aid depending on placement and financial need',
       fundingType: 'partially_funded',
       applicationRequirement: 'separate_application',
-      deadlineLabelFr: 'Ouvert — pièces acceptées uniquement du 1er au 31 décembre 2026 (clôture le 31 décembre 2026)',
-      deadlineLabelEn: 'Open — documents accepted only 1–31 December 2026 (closes 31 December 2026)',
+      deadlineLabelFr: 'Clôturé — les dossiers de l’entrée 2027 étaient acceptés jusqu’au 31 décembre 2026 ; prochain cycle non publié',
+      deadlineLabelEn: 'Closed — entry 2027 applications were accepted until 31 December 2026; next cycle not published',
       descriptionFr:
         'Voie de sélection du comité national UWC Kenya pour une entrée en 2027 dans un établissement UWC. Une nomination peut être entièrement ou partiellement financée selon le besoin démontré.',
       descriptionEn:
@@ -299,7 +299,7 @@ export const VERIFIED_SCHOLARSHIP_RECORDS_V1: VerifiedScholarshipCatalogRecord[]
       baseMatch: 80,
       applicationUrl: 'https://ke.uwc.org/how-to-apply/',
       sourceUrl: 'https://ke.uwc.org/',
-      tags: ['secondary', 'uwc', 'ib', 'route-kenya', 'needs-based', 'open'],
+      tags: ['secondary', 'uwc', 'ib', 'route-kenya', 'needs-based', 'closed'],
     },
     applicationSteps: [
       {
@@ -345,7 +345,11 @@ export const VERIFIED_SCHOLARSHIP_RECORDS_V1: VerifiedScholarshipCatalogRecord[]
     ],
     cycle: {
       academicYear: '2027-2028',
-      status: 'open',
+      // Passé `closed` le 01/01/2027 : la fenêtre publiée (« Entry 2027
+      // application window is now until 31st December 2026 ») est échue et
+      // l'accueil de ke.uwc.org affiche « The application window is now
+      // closed ». Aucun cycle suivant annoncé. checkedAt inchangé.
+      status: 'closed',
       dateConfidence: 'confirmed',
       opensAt: '2026-07-01T00:00:00.000Z',
       closesAt: '2026-12-31T20:59:59.000Z',
