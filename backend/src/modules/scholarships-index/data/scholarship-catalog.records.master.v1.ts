@@ -137,7 +137,7 @@ export const VERIFIED_MASTER_RECORDS_V1: VerifiedScholarshipCatalogRecord[] = [
       cycle: 'https://mccallmacbainscholars.org/apply/',
     },
     tags: ['master', 'canada', 'mcgill', 'closed', 'fully-funded'],
-    checkedAt: '2026-11-30T18:04:42.000Z',
+    checkedAt: '2027-01-01T17:56:17.000Z',
   }),
   record({
     id: 'schwarzman_scholars_2027',
@@ -197,7 +197,7 @@ export const VERIFIED_MASTER_RECORDS_V1: VerifiedScholarshipCatalogRecord[] = [
       cycle: 'https://www.schwarzmanscholars.org/admissions/application-instructions/',
     },
     tags: ['master', 'china', 'tsinghua', 'closed', 'leadership', 'fully-funded'],
-    checkedAt: '2026-11-30T18:04:42.000Z',
+    checkedAt: '2027-01-01T17:54:44.000Z',
   }),
   record({
     id: 'si_global_professionals_2027_forecast',
@@ -263,7 +263,7 @@ export const VERIFIED_MASTER_RECORDS_V1: VerifiedScholarshipCatalogRecord[] = [
       cycle: 'https://si.se/en/apply/scholarships/swedish-institute-scholarships-for-global-professionals/',
     },
     tags: ['master', 'sweden', 'government', 'leadership', 'forecast', 'fully-funded'],
-    checkedAt: '2026-11-30T18:04:42.000Z',
+    checkedAt: '2027-01-01T17:55:06.000Z',
   }),
   record({
     id: 'daad_helmut_schmidt_2027',
@@ -411,7 +411,7 @@ export const VERIFIED_MASTER_RECORDS_V1: VerifiedScholarshipCatalogRecord[] = [
       cycle: 'https://australiaawardsafrica.org/awards/apply/',
     },
     tags: ['master', 'australia', 'africa', 'government', 'forecast', 'fully-funded'],
-    checkedAt: '2026-11-30T18:04:52.000Z',
+    checkedAt: '2027-01-01T17:56:11.000Z',
   }),
   record({
     id: 'gates_cambridge_2027',
@@ -429,8 +429,8 @@ export const VERIFIED_MASTER_RECORDS_V1: VerifiedScholarshipCatalogRecord[] = [
     fundingLabel: ['Financement complet', 'Fully funded'],
     fundingType: 'fully_funded',
     deadlineLabel: [
-      'Ouvert — tour international : 8 décembre 2026 ou 6 janvier 2027 à 23 h 59 (heure du Royaume-Uni) selon la formation, références comprises ; vérifier la date de sa formation dans le Course Directory de Cambridge',
-      'Open — international round: 8 December 2026 or 6 January 2027 at 11:59pm UK time depending on the course, references included; check your course’s date in the Cambridge Course Directory',
+      'Ouvert — tour international : clôture le 6 janvier 2027 à 23 h 59 (heure du Royaume-Uni) pour les formations à cette date, références comprises ; la date du 8 décembre 2026 est passée — vérifier la date de sa formation dans le Course Directory de Cambridge',
+      'Open — international round: closes 6 January 2027 at 11:59pm UK time for courses with that date, references included; the 8 December 2026 date has passed — check your course’s date in the Cambridge Course Directory',
     ],
     description: [
       'Bourse complète de la Fondation Bill & Melinda Gates pour des étudiants de tout pays hors Royaume-Uni admis en troisième cycle à l’université de Cambridge. Environ 70 bourses par an, dont deux tiers environ pour des doctorants. Il n’y a pas de formulaire séparé : on postule à la formation et à la bourse dans le même dossier du portail de candidature de Cambridge, en remplissant la partie Gates de la section financement. La date limite dépend de la formation : celle à retenir est la « Course Funding Deadline » indiquée dans le Course Directory.',
@@ -441,12 +441,12 @@ export const VERIFIED_MASTER_RECORDS_V1: VerifiedScholarshipCatalogRecord[] = [
       ['Allocation de vie de 23 152 £ pour 12 mois au taux 2026-2027, au prorata pour les formations plus courtes ; jusqu’à 4 ans pour un doctorat', 'Maintenance allowance of £23,152 for 12 months at the 2026-27 rate, pro rata for shorter courses; up to 4 years for a PhD'],
       ['Un billet d’avion simple en classe économique au début et à la fin de la formation', 'One economy single airfare at both the beginning and end of the course'],
       ['Frais de visa d’entrée et surtaxe santé (Immigration Health Surcharge)', 'Inbound visa costs and the Immigration Health Surcharge'],
-      ['Sur demande : fonds de développement académique (750 £ à 4 000 £), allocation pour enfants à charge (jusqu’à 12 793 £ par an pour un enfant), terrain, parentalité et difficultés financières — rien pour un conjoint', 'On application: academic development funding (£750 to £4,000), dependent children allowance (up to £12,793 a year for one child), fieldwork, parental leave and hardship funding — nothing for a partner'],
+      ['Sur demande : fonds de développement académique (jusqu’à 750 £ à jusqu’à 5 000 £ selon la durée de la formation), allocation pour enfants à charge (jusqu’à 12 793 £ par an pour un enfant), terrain, parentalité et difficultés financières — rien pour un conjoint', 'On application: academic development funding (from up to £750 to up to £5,000 depending on course length), dependent children allowance (up to £12,793 a year for one child), fieldwork, parental leave and hardship funding — nothing for a partner'],
       ['Réseau des boursiers Gates Cambridge ; matériel scientifique et « bench fees » non couverts', 'Gates Cambridge scholar community; scientific equipment and bench fees are not covered'],
     ],
     eligibility: [
       ['Être citoyen d’un pays hors du Royaume-Uni ; les binationaux britanniques sont éligibles', 'Be a citizen of a country outside the United Kingdom; dual UK nationals are eligible'],
-      ['Postuler à un doctorat, un MLitt ou une formation d’un an à temps plein (MPhil, MRes, LLM…) ; les MASt, MBA, PGCE, PGDip, second BA et masters à temps partiel sont exclus', 'Apply for a PhD, an MLitt or a full-time one-year course (MPhil, MRes, LLM…); MASt, MBA, PGCE, PGDip, a second BA and part-time Master courses are excluded'],
+      ['Postuler à un doctorat (temps plein, ou temps partiel à titre pilote), un MLitt ou une formation d’un an à temps plein (MPhil, MRes, LLM…) ; sont exclus notamment les MASt, MBA/EMBA, MFin, PGCE, second BA et diplômes à temps partiel autres que le PhD', 'Apply for a PhD (full-time, or part-time under a pilot), an MLitt or a full-time one-year course (MPhil, MRes, LLM…); excluded are notably MASt, MBA/EMBA, MFin, PGCE, a second BA and part-time degrees other than the PhD'],
       ['Démontrer une capacité intellectuelle exceptionnelle et des raisons solides de choisir la formation', 'Show outstanding intellectual ability and strong reasons for the choice of course'],
       ['Démontrer un engagement à améliorer la vie des autres et un potentiel de leadership', 'Show a commitment to improving the lives of others and leadership potential'],
       ['Obtenir l’admission à la formation de Cambridge et satisfaire ses exigences d’anglais : la bourse n’exige pas de test, mais l’université oui', 'Secure admission to the Cambridge course and meet its English requirements: the scholarship sets no test, but the University does'],
@@ -489,7 +489,7 @@ export const VERIFIED_MASTER_RECORDS_V1: VerifiedScholarshipCatalogRecord[] = [
       cycle: 'https://www.gatescambridge.org/apply/timeline/',
     },
     tags: ['master', 'doctorate', 'uk', 'cambridge', 'university', 'open', 'fully-funded'],
-    checkedAt: '2026-11-30T18:04:52.000Z',
+    checkedAt: '2027-01-01T17:56:34.000Z',
   }),
   record({
     id: 'cmu_africa_mastercard_2027',
@@ -509,8 +509,8 @@ export const VERIFIED_MASTER_RECORDS_V1: VerifiedScholarshipCatalogRecord[] = [
     ],
     fundingType: 'fully_funded',
     deadlineLabel: [
-      'Ouvert — échéance anticipée le 15 décembre 2026 (tests de compétence pris en charge par CMU-Africa), échéance finale le 15 janvier 2027 ; aucune heure publiée. Après le 15 décembre, un score DET, IELTS ou TOEFL valide est exigé',
-      'Open — early deadline 15 December 2026 (competency test fees covered by CMU-Africa), final deadline 15 January 2027; no time published. After 15 December, a valid DET, IELTS or TOEFL score is required',
+      'Ouvert — échéance finale le 15 janvier 2027 ; aucune heure publiée. L’échéance anticipée du 15 décembre 2026 (frais du Duolingo English Test pris en charge par CMU-Africa) est passée : un dossier déposé maintenant doit être accompagné d’un score DET, IELTS ou TOEFL valide',
+      'Open — final deadline 15 January 2027; no time published. The 15 December 2026 early deadline (Duolingo English Test fee covered by CMU-Africa) has passed: an application submitted now must include a valid DET, IELTS or TOEFL score',
     ],
     description: [
       'Carnegie Mellon University Africa, campus de Kigali de l’université américaine, est partenaire du Mastercard Foundation Scholars Program pour ses trois Masters d’ingénierie. Il n’existe pas de date limite séparée pour la bourse : on postule d’abord à l’admission (un seul programme), puis on remplit, après le dépôt, le formulaire séparé d’évaluation de l’aide financière. Seuls les candidats admis de nationalité africaine sont considérés. La candidature est gratuite.',
@@ -542,7 +542,7 @@ export const VERIFIED_MASTER_RECORDS_V1: VerifiedScholarshipCatalogRecord[] = [
     ],
     steps: [
       ['Choisir un seul Master', 'Choose one Master', 'MSIT (16 à 20 mois), MS ECE (10 à 16 mois) ou MS EAI (16 à 20 mois), à temps plein à Kigali, rentrée d’automne uniquement.', 'MSIT (16–20 months), MS ECE (10–16 months) or MS EAI (16–20 months), full-time in Kigali, fall entry only.'],
-      ['Déposer avant le 15 décembre', 'Apply by 15 December', 'Soumettre le dossier complet avant l’échéance anticipée pour que CMU-Africa prenne en charge les tests ; l’échéance finale du 15 janvier 2027 exige un score d’anglais valide.', 'Submit the complete application by the early deadline so that CMU-Africa covers the test fees; the 15 January 2027 final deadline requires a valid English score.'],
+      ['Déposer avant le 15 janvier 2027', 'Apply by 15 January 2027', 'L’échéance anticipée du 15 décembre 2026 est passée ; déposer le dossier complet avant l’échéance finale du 15 janvier 2027, avec un score DET, IELTS ou TOEFL valide.', 'The 15 December 2026 early deadline has passed; submit the complete application by the 15 January 2027 final deadline, with a valid DET, IELTS or TOEFL score.'],
       ['Tests et aide financière', 'Tests and financial aid', 'Passer le test d’anglais et le test technique, puis remplir le formulaire d’évaluation de l’aide financière depuis la page de suivi.', 'Take the English and technical tests, then complete the financial aid assessment form from the status page.'],
       ['Décision', 'Decision', 'Examen des dossiers de janvier à avril, décisions d’admission en avril-mai 2027, programme d’intégration de mai à août et rentrée en septembre.', 'Applications reviewed January to April, admission decisions in April–May 2027, induction programme May to August and classes from September.'],
     ],
@@ -570,6 +570,6 @@ export const VERIFIED_MASTER_RECORDS_V1: VerifiedScholarshipCatalogRecord[] = [
     // Relue le 06/11/2026 (trois pages, lues sans erreur TLS ce jour ; le
     // navigateur intégré n'ouvrait pas le site) : voir
     // docs/catalog-verification-2026-11-06.md.
-    checkedAt: '2026-11-30T18:04:52.000Z',
+    checkedAt: '2027-01-01T17:54:44.000Z',
   }),
 ];

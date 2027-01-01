@@ -68,7 +68,7 @@ export const VERIFIED_BACHELOR_RECORDS_V1: VerifiedScholarshipCatalogRecord[] = 
     // Relue le 30/11/2026 : les anciennes adresses redirigent vers la page
     // unique /students/admission/scholarships (ancres #scholarships-types et
     // #scholarship-timeline) et /students/admission/apply ; contenu inchangé.
-    checkedAt: '2026-11-30T18:13:38.000Z',
+    checkedAt: '2027-01-01T17:56:17.000Z',
   }),
   record({
     id: 'york_pise_2027_forecast',
@@ -102,6 +102,7 @@ export const VERIFIED_BACHELOR_RECORDS_V1: VerifiedScholarshipCatalogRecord[] = 
       ['Être officiellement nommé par un conseiller d’orientation, un directeur ou un responsable de son lycée', 'Be officially nominated by a guidance counsellor, principal or senior school official'],
       ['Deux nominations par lycée et par an au maximum', 'Maximum of two nominations per school per year'],
       ['Obtenir son numéro de référence de candidature York après la demande d’admission', 'Obtain the York University Reference Number after applying for admission'],
+      ['Être candidat du secondaire au sens de York : avoir moins de 21 ans au 31 décembre de l’année d’admission, avoir quitté le secondaire à temps plein depuis moins de deux ans et n’avoir jamais entrepris d’études dans un collège ou une université agréés', 'Qualify as a York high-school applicant: be under 21 by 31 December of the admission year, have been out of full-time high school for less than two years, and have never attempted studies at an accredited college or university'],
     ],
     requirements: [
       ['Demande d’admission à un programme de Licence de York University', 'Admission application to a York University undergraduate programme'],
@@ -139,7 +140,7 @@ export const VERIFIED_BACHELOR_RECORDS_V1: VerifiedScholarshipCatalogRecord[] = 
       cycle: 'https://futurestudents.yorku.ca/presidents-international-scholarship-excellence-application-guides',
     },
     tags: ['bachelor', 'canada', 'york', 'leadership', 'open', 'school-nomination'],
-    checkedAt: '2026-11-30T18:04:06.000Z',
+    checkedAt: '2027-01-01T17:56:17.000Z',
   }),
   record({
     id: 'uoft_lester_b_pearson_2027',
@@ -202,6 +203,6 @@ export const VERIFIED_BACHELOR_RECORDS_V1: VerifiedScholarshipCatalogRecord[] = 
       cycle: 'https://future.utoronto.ca/pearson-scholarships',
     },
     tags: ['bachelor', 'canada', 'toronto', 'closed', 'school-nomination', 'fully-funded'],
-    checkedAt: '2026-11-30T18:04:06.000Z',
+    checkedAt: '2027-01-01T17:56:17.000Z',
   }),
 ];

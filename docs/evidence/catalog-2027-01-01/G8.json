@@ -1,0 +1,304 @@
+{
+ "group": "G8",
+ "readAt": "2027-01-01T17:57:11Z",
+ "records": [
+  {
+   "catalogId": "eiffel_excellence_master_2027",
+   "verdict": "needs_changes",
+   "readAt": "2027-01-01T17:54:45Z",
+   "cycleToday": "Ouvert : appel 2027 ouvert depuis octobre 2026, réception des dossiers par Campus France jusqu'au 6 janvier 2027 inclus (dépôt par les établissements uniquement) ; la page d'actualité cite aussi le 8 janvier dans son chapeau ; résultats à partir du 12 avril 2027.",
+   "sources": [
+    {
+     "kind": "overview",
+     "url": "https://www.campusfrance.org/en/france-excellence-eiffel-scholarship-program",
+     "readVia": "snapshot",
+     "textFile": "txt/ae308ceda1.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "Deadline for the reception of applications by Campus France: January 6, 2027 included .",
+     "replacementUrl": null,
+     "note": "« Call for application 2027 is open. » Ouverture octobre 2026, clôture 6 janvier 2027 inclus (sans heure → T20:59:59Z conforme), résultats à partir du 12 avril 2027, 29 ans max. en Master, dépôt par les établissements seulement : conformes."
+    },
+    {
+     "kind": "eligibility",
+     "url": "https://www.campusfrance.org/en/the-france-excellence-eiffel-scholarship-program",
+     "readVia": "snapshot",
+     "textFile": "txt/2542b76989.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "France Excellence Eiffel scholarship holders receive a monthly allowance of €1,200 (from January 2026), to which is added several services: International transportation, national transportation, insurance, housing searches, cultural activities, etc.",
+     "replacementUrl": null,
+     "note": "Sept domaines, niveaux (master, ingénieur), durées 12/24/36 mois, 1 200 EUR/mois, frais de scolarité non couverts : conformes. L'exclusion des binationaux français, des boursiers actuels du gouvernement français et des programmes délocalisés n'apparaît pas sur ces pages (probablement dans le règlement PDF, non lu) : non contredites."
+    },
+    {
+     "kind": "benefits",
+     "url": "https://www.campusfrance.org/en/france-excellence-eiffel-scholarship-implementation",
+     "readVia": "snapshot",
+     "textFile": "txt/2545b3a446.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "Apart from language training, the scholarship shall not exceed 12 months for a Master’s 2 level, 24 months for a Master’s 1 level and 36 months for an engineering degree.",
+     "replacementUrl": null,
+     "note": "Vols au plus à 50 % du tarif MEAE sur justificatifs, transport national, assurance santé temporaire puis sécurité sociale gratuite, exonération des droits en établissement public (art. R719-49), logement CROUS/privé, activités culturelles : conformes. La gratuité du visa n'est pas mentionnée sur cette page (non contredite)."
+    },
+    {
+     "kind": "application",
+     "url": "https://www.campusfrance.org/fr/faq-appel-a-candidature-a-la-bourse-eiffel",
+     "readVia": "snapshot",
+     "textFile": "txt/2f2e47a151.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "Sur le volet Master, seuls les candidats résidant actuellement à l'étranger sont éligibles.",
+     "replacementUrl": null,
+     "note": "Passeport ou carte d'identité provisoire, langue facultative, 40 candidatures par domaine et par volet, formation continue/apprentissage exclus, sept collèges d'experts : conformes. Le critère Master porte sur la résidence à l'étranger, pas seulement sur le fait d'étudier en France (voir correction)."
+    },
+    {
+     "kind": "cycle",
+     "url": "https://www.campusfrance.org/en/actu/call-for-france-excellence-eiffel-applications-2027",
+     "readVia": "snapshot",
+     "textFile": "txt/f817d5bd9a.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "The call for applications for the France Excellence Eiffel Scholarship program is open until January 6, 2027 , and is exclusively for French higher education institutions .",
+     "replacementUrl": null,
+     "note": "Page mise à jour le 09/10/2026 ; le chapeau dit encore « open until January 8, 2027 », le corps dit 6 janvier : le libellé actuel (retenir le 6) reste juste. Statut open et closesAt 2027-01-06T20:59:59.000Z conformes."
+    }
+   ],
+   "corrections": [
+    {
+     "field": "eligibilityFr[4] / eligibilityEn[4] et eligibility.criteria[pas-deja-en-france].officialTextFr/En",
+     "current": "Ne pas déjà étudier en France : au volet Master, les candidats actuellement en études en France ne sont pas éligibles, et les boursiers actuels du gouvernement français non plus",
+     "proposedFr": "Résider actuellement à l’étranger : au volet Master, seuls les candidats résidant actuellement à l’étranger sont éligibles (un candidat déjà installé ou étudiant en France ne l’est pas), et les boursiers actuels du gouvernement français non plus",
+     "proposedEn": "Currently reside abroad: at Master level, only candidates currently residing abroad are eligible (a candidate already living or studying in France is not), nor are current French government scholarship holders",
+     "proposedValue": null,
+     "evidence": "Sur le volet Master, seuls les candidats résidant actuellement à l'étranger sont éligibles.",
+     "evidenceFile": "txt/2f2e47a151.txt",
+     "url": "https://www.campusfrance.org/fr/faq-appel-a-candidature-a-la-bourse-eiffel"
+    }
+   ]
+  },
+  {
+   "catalogId": "erasmus_mundus_joint_masters_2027",
+   "verdict": "confirmed",
+   "readAt": "2027-01-01T17:55:09Z",
+   "cycleToday": "Aucun cycle central ni date commune : chaque consortium fixe sa date ; la plupart des masters demandent un dépôt entre octobre et janvier, donc au 01/01/2027 on est dans la dernière partie de cette fenêtre (statut forecast / dates estimées à conserver, aucune date ferme commune publiée).",
+   "sources": [
+    {
+     "kind": "overview",
+     "url": "https://erasmus-plus.ec.europa.eu/opportunities/individuals/students/erasmus-mundus-joint-masters",
+     "readVia": "snapshot",
+     "textFile": "txt/4d1bb65b30.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "In most cases, you should submit your application between October and January for courses starting the following academic year.",
+     "replacementUrl": null,
+     "note": "Page inchangée (Last updated 26 June 2025). Au moins 3 établissements de 3 pays, 60/90/120 ECTS, diplôme conjoint ou multiple, licence ou dernière année, candidature directe au consortium : conformes."
+    },
+    {
+     "kind": "eligibility",
+     "url": "https://erasmus-plus.ec.europa.eu/programme-guide/part-b/key-action-2/erasmus-mundus-action",
+     "readVia": "snapshot",
+     "textFile": "txt/9fe483cbae.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "Students who have previously obtained an EMJM scholarship are not eligible to apply for an additional scholarship under the EMJM.",
+     "replacementUrl": null,
+     "note": "Guide appel 2027. Premier diplôme ou niveau équivalent reconnu, ouverture mondiale sauf résidents de Russie et des territoires ukrainiens occupés (hors Ukrainiens), règle des 10 % par nationalité : conformes."
+    },
+    {
+     "kind": "benefits",
+     "url": "https://erasmus-plus.ec.europa.eu/programme-guide/part-b/key-action-2/erasmus-mundus-action",
+     "readVia": "snapshot",
+     "textFile": "txt/9fe483cbae.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "The scholarship will be a contribution to the costs incurred by the beneficiary students and shall cover travel, visa, installation and subsistence costs.",
+     "replacementUrl": null,
+     "note": "1 400 EUR/mois x durée, 12/18/24 mois, réduction pour acquis reconnus (minimum une année académique), pas de frais de scolarité pour les boursiers, jusqu'à 18 bourses NDICI et 3 IPA III : conformes."
+    },
+    {
+     "kind": "application",
+     "url": "https://www.eacea.ec.europa.eu/scholarships/erasmus-mundus-catalogue_en",
+     "readVia": "snapshot",
+     "textFile": "txt/7a779131cf.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "Most master’s programmes require applications to be submitted between October and January for courses commencing the following academic year.",
+     "replacementUrl": null,
+     "note": "Catalogue lu (200 projets, filtre d'année de sélection jusqu'à 2026) ; certains masters n'offrent plus de bourses (fin de financement) : conforme au critère « master-encore-finance ». Pas de portail central."
+    },
+    {
+     "kind": "cycle",
+     "url": "https://www.eacea.ec.europa.eu/scholarships/erasmus-mundus-catalogue_en",
+     "readVia": "snapshot",
+     "textFile": "txt/7a779131cf.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "Most master’s programmes require applications to be submitted between October and January for courses commencing the following academic year.",
+     "replacementUrl": null,
+     "note": "Aucune date commune publiée : forecast / estimated (01/10/2026 – 31/01/2027) et libellé « Pas de date commune — … » restent cohérents avec la page."
+    }
+   ],
+   "corrections": []
+  },
+  {
+   "catalogId": "mastercard_foundation_scholars_2027",
+   "verdict": "confirmed",
+   "readAt": "2027-01-01T17:55:19Z",
+   "cycleToday": "Aucun cycle central : la FAQ officielle dit toujours que chaque partenaire fixe sa propre date limite ; la fenêtre du catalogue reste purement indicative (forecast / estimated).",
+   "sources": [
+    {
+     "kind": "overview",
+     "url": "https://mastercardfdn.org/en/what-we-do/our-programs/mastercard-foundation-scholars-program/",
+     "readVia": "snapshot",
+     "textFile": "txt/cd5e9c70f0.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "The Mastercard Foundation Scholars Program is managed through our partner universities and non-governmental organizations.",
+     "replacementUrl": null,
+     "note": "Citation de la description conforme ; secondaire, licence et master, pas de doctorat ; couverture (frais, logement, livres, billet retour si nécessaire, mentorat, leadership) : conformes."
+    },
+    {
+     "kind": "eligibility",
+     "url": "https://mastercardfdn.org/en/articles/becoming-a-mastercard-foundation-scholar/",
+     "readVia": "snapshot",
+     "textFile": "txt/333c16fd77.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "For an undergraduate (Bachelor’s) degree, candidates must be 29 years old or under when they apply.",
+     "replacementUrl": null,
+     "note": "35 ans ou moins en master, « primarily young Africans », publics prioritaires (femmes, réfugiés, déplacés, handicap), ambitions dépassant les ressources, SAT/TOEFL/IELTS selon partenaire, lettres de recommandation, dossier tardif ou incomplet non examiné : conformes."
+    },
+    {
+     "kind": "benefits",
+     "url": "https://mastercardfdn.org/en/frequently-asked-questions/",
+     "readVia": "snapshot",
+     "textFile": "txt/db8fcf000e.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "Financial support includes, but is not limited to, tuition fees, accommodation, books and other scholastic materials, mentoring, counselling, leadership development, and a return air ticket to a Mastercard Foundation Scholar’s country of origin if necessary.",
+     "replacementUrl": null,
+     "note": "Remboursement des frais de dossier si sélectionné, admission ne garantissant pas la bourse, candidatures multiples permises : conformes."
+    },
+    {
+     "kind": "application",
+     "url": "https://mastercardfdn.org/en/what-we-do/our-programs/mastercard-foundation-scholars-program/where-to-apply/",
+     "readVia": "snapshot",
+     "textFile": "txt/4784ad5f77.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "Partner institutions have their own application processes, deadlines, and admission fees.",
+     "replacementUrl": null,
+     "note": "Texte lisible ; la liste des établissements est chargée dynamiquement (« Error loading data » dans l'instantané), seuls les filtres « Applications Open / Closed » apparaissent — la liste elle-même n'a pas pu être vérifiée, sans incidence sur la fiche."
+    },
+    {
+     "kind": "cycle",
+     "url": "https://mastercardfdn.org/en/frequently-asked-questions/",
+     "readVia": "snapshot",
+     "textFile": "txt/db8fcf000e.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "Each partner in the Mastercard Foundation Scholars Program sets their own deadline.",
+     "replacementUrl": null,
+     "note": "Pas de date centrale : forecast / estimated et libellé « Aucune date limite unique … » conformes."
+    }
+   ],
+   "corrections": []
+  },
+  {
+   "catalogId": "uct_international_refugee_2027",
+   "verdict": "needs_changes",
+   "readAt": "2027-01-01T17:56:27Z",
+   "cycleToday": "Suspendu (confirmé) : au 01/01/2027 la page officielle porte toujours l'avis « The call for applications for 2026 will not open, due to funding constraints » et n'annonce aucun appel 2027 ; le manuel 14 de 2027 ne liste pas non plus d'appel international/réfugiés daté. La fenêtre projetée (septembre–10 novembre 2026) est entièrement passée sans appel.",
+   "sources": [
+    {
+     "kind": "overview",
+     "url": "https://uct.ac.za/students/fees-funding-postgraduate-degree-funding-bursaries-scholarships/international-and-refugee-scholarships",
+     "readVia": "snapshot",
+     "textFile": "txt/42a79d5b84.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "The call for applications for 2026 will not open, due to funding constraints.",
+     "replacementUrl": null,
+     "note": "Page toujours centrée sur « the 2026 academic year » ; aucun appel 2027. Bourses limitées, un seul appel par an, préférence aux candidats avancés, complément au coût des études, admission à temps plein requise, preuve du statut de réfugié, pays d'origine sans incidence, pas d'extension en 3e année de master / 4e de doctorat : conformes."
+    },
+    {
+     "kind": "eligibility",
+     "url": "https://www.uct.ac.za/sites/default/files/media/documents/uct-handbook-14-2027-final.pdf",
+     "readVia": "snapshot",
+     "textFile": "txt/c35fde1138.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "The scholarships are renewable for the duration of the course of study subject to satisfactory progress being maintained.",
+     "replacementUrl": null,
+     "note": "Manuel 2027 (PDF) : durées 1/2/3 ans, admission obligatoire, emploi à plein temps > 20 h/semaine inéligible, formulaire en ligne réservé aux Sud-Africains et résidents permanents (formulaires spécifiques pour les internationaux) : conformes. Plusieurs critères (préférence aux seniors, preuve de réfugié) viennent en fait de la page overview, pas du manuel."
+    },
+    {
+     "kind": "benefits",
+     "url": "https://uct.ac.za/students/fees-funding-postgraduate-degree-funding-bursaries-scholarships/international-and-refugee-scholarships",
+     "readVia": "snapshot",
+     "textFile": "txt/42a79d5b84.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "All UCT international and refugee students' scholarships are supplementary as a contribution towards the cost of attendance.",
+     "replacementUrl": null,
+     "note": "Complément partiel (partially_funded) conforme."
+    },
+    {
+     "kind": "application",
+     "url": "https://uct.ac.za/students/fees-funding-postgraduate-degree-funding/applications-and-requirements",
+     "readVia": "snapshot",
+     "textFile": "txt/221d296810.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "The duration of postgraduate funding awards is strictly 1 year for an honours degree, the first 2 years of a master's degree, and the first 3 years of a doctoral degree.",
+     "replacementUrl": null,
+     "note": "Superviseur 7 mois avant, NRF juin/juillet (master) et octobre (honours), la plupart des financements UCT avant mi-novembre, renouvellement sous condition de progrès et de fonds : conformes. La clôture des admissions postgrade au 30/09/2026 (étape 2) n'est pas sur ces pages (non contredite)."
+    },
+    {
+     "kind": "cycle",
+     "url": "https://uct.ac.za/students/fees-funding-postgraduate-degree-funding-bursaries-scholarships/international-and-refugee-scholarships",
+     "readVia": "snapshot",
+     "textFile": "txt/42a79d5b84.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "The call for applications for 2026 will not open, due to funding constraints.",
+     "replacementUrl": null,
+     "note": "Statut suspended confirmé. Le libellé et la description datent encore l'absence d'appel « au 29 septembre 2026 » : à rafraîchir (voir corrections)."
+    }
+   ],
+   "corrections": [
+    {
+     "field": "deadlineLabelFr / deadlineLabelEn",
+     "current": "Aucun appel 2027 publié au 29 septembre 2026 — le dernier avis officiel indique que l’appel 2026 « n’ouvrira pas » faute de financement ; la fenêtre affichée est une projection",
+     "proposedFr": "Aucun appel 2027 publié au 1er janvier 2027 — le dernier avis officiel indique toujours que l’appel 2026 « n’ouvrira pas » faute de financement ; la fenêtre affichée est une projection, déjà passée sans appel",
+     "proposedEn": "No 2027 call published as of 1 January 2027 — the latest official notice still states the call for 2026 “will not open, due to funding constraints”; the window shown is a projection that has already passed with no call",
+     "proposedValue": null,
+     "evidence": "The call for applications for 2026 will not open, due to funding constraints.",
+     "evidenceFile": "txt/42a79d5b84.txt",
+     "url": "https://uct.ac.za/students/fees-funding-postgraduate-degree-funding-bursaries-scholarships/international-and-refugee-scholarships"
+    },
+    {
+     "field": "descriptionFr / descriptionEn (phrase datée)",
+     "current": "Au 29 septembre 2026 la page n’annonce toujours aucun appel 2027 : le dernier avis publié est que l’appel 2026 n’ouvrira pas faute de financement.",
+     "proposedFr": "Au 1er janvier 2027 la page n’annonce toujours aucun appel 2027 : le dernier avis publié est que l’appel 2026 n’ouvrira pas faute de financement.",
+     "proposedEn": "As of 1 January 2027 the page still announces no 2027 call: the latest published notice is that the 2026 call will not open due to funding constraints.",
+     "proposedValue": null,
+     "evidence": "Explore the application process and announcements for the 2026 academic year.",
+     "evidenceFile": "txt/42a79d5b84.txt",
+     "url": "https://uct.ac.za/students/fees-funding-postgraduate-degree-funding-bursaries-scholarships/international-and-refugee-scholarships"
+    },
+    {
+     "field": "cycle.estimatedCloseAt",
+     "current": "2026-11-10T21:59:00.000Z",
+     "proposedFr": null,
+     "proposedEn": null,
+     "proposedValue": "2026-11-10T20:59:59.000Z",
+     "evidence": "application is usually November 10, but",
+     "evidenceFile": "txt/c35fde1138.txt",
+     "url": "https://www.uct.ac.za/sites/default/files/media/documents/uct-handbook-14-2027-final.pdf"
+    }
+   ]
+  }
+ ]
+}

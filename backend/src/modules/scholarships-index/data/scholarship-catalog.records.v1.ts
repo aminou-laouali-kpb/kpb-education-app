@@ -24,9 +24,14 @@ import type {
 // Relues le 30/11/2026 (vague mensuelle, docs/catalog-verification-2026-11-30.md) :
 // Burkina Faso est ouvert (depuis le 25/10), la Tanzanie publie ses dates 2027
 // (1er décembre – 8 janvier), le Kenya est inchangé.
-const CHECKED_AT_UWC_2026_11_30 = '2026-11-30T18:03:43.000Z';
 // Burkina Faso, relue le 25/12/2026 : sélection 2027 suspendue par le comité.
-const CHECKED_AT_UWC_BF_2026_12_25 = '2026-12-25T00:10:00.000Z';
+// Relues le 01/01/2027 (vague mensuelle, docs/catalog-verification-2027-01-01.md) :
+// Burkina Faso toujours suspendu (communiqué du 12/12/2026), Kenya clos le
+// 31/12/2026 (entrée 2028 annoncée), Tanzanie ouverte jusqu'au 8 janvier.
+// Une heure par comité : l'heure réelle de fin de lecture de sa fiche.
+const CHECKED_AT_UWC_BF_2027_01_01 = '2027-01-01T17:55:39.000Z';
+const CHECKED_AT_UWC_KE_2027_01_01 = '2027-01-01T17:56:23.000Z';
+const CHECKED_AT_UWC_TZ_2027_01_01 = '2027-01-01T17:56:30.000Z';
 const VERIFIED_BY = 'KPB Education official-source review';
 
 function officialSource(
@@ -84,7 +89,7 @@ export const VERIFIED_SCHOLARSHIP_RECORDS_V1: VerifiedScholarshipCatalogRecord[]
         'Possible full or partial financial aid depending on placement and demonstrated need',
       ],
       eligibilityFr: [
-        'Avoir entre 16 et 18 ans au moment de l’inscription',
+        'Être né entre le 1er septembre 2009 et le 31 août 2011 (fenêtre publiée pour la sélection 2027)',
         'Être scolarisé en Seconde, Première ou Terminale, ou avoir récemment achevé ce niveau',
         'Être citoyen burkinabè et résident permanent au Burkina Faso selon la page officielle de la voie nationale',
         'Présenter un bon dossier scolaire et un engagement d’apprentissage au-delà de la classe',
@@ -93,7 +98,7 @@ export const VERIFIED_SCHOLARSHIP_RECORDS_V1: VerifiedScholarshipCatalogRecord[]
         'Ne déposer qu’une seule candidature UWC par année académique',
       ],
       eligibilityEn: [
-        'Be between 16 and 18 years old at enrolment',
+        'Be born between 1 September 2009 and 31 August 2011 (window published for the 2027 selection)',
         'Be enrolled in Seconde, Première or Terminale equivalent, or have recently completed that stage',
         'Be a Burkinabe citizen and permanent resident in Burkina Faso according to the official national-route page',
         'Show a strong academic record and commitment to learning beyond the classroom',
@@ -193,34 +198,34 @@ export const VERIFIED_SCHOLARSHIP_RECORDS_V1: VerifiedScholarshipCatalogRecord[]
         'overview',
         'https://bf.uwc.org/',
         'UWC Burkina Faso — official home page (suspension notice)',
-        CHECKED_AT_UWC_BF_2026_12_25,
+        CHECKED_AT_UWC_BF_2027_01_01,
       ),
       officialSource(
         'eligibility',
         'https://bf.uwc.org/eligibility-criteria/',
         'UWC Burkina Faso — official eligibility criteria',
-        CHECKED_AT_UWC_2026_11_30,
+        CHECKED_AT_UWC_BF_2027_01_01,
       ),
       officialSource(
         'benefits',
         'https://bf.uwc.org/how-to-apply/',
         'UWC Burkina Faso — official nomination and funding description',
-        CHECKED_AT_UWC_2026_11_30,
+        CHECKED_AT_UWC_BF_2027_01_01,
       ),
       officialSource(
         'application',
         'https://apply.uwc.org/',
         'UWC official application platform',
-        CHECKED_AT_UWC_2026_11_30,
+        CHECKED_AT_UWC_BF_2027_01_01,
       ),
       officialSource(
         'cycle',
         'https://bf.uwc.org/',
         'UWC Burkina Faso — national committee notice suspending the 2027 selection (12 Dec 2026)',
-        CHECKED_AT_UWC_BF_2026_12_25,
+        CHECKED_AT_UWC_BF_2027_01_01,
       ),
     ],
-    verifiedAt: CHECKED_AT_UWC_BF_2026_12_25,
+    verifiedAt: CHECKED_AT_UWC_BF_2027_01_01,
     verifiedBy: VERIFIED_BY,
   },
   {
@@ -239,8 +244,8 @@ export const VERIFIED_SCHOLARSHIP_RECORDS_V1: VerifiedScholarshipCatalogRecord[]
       typeOfFundingEn: 'Full or partial aid depending on placement and financial need',
       fundingType: 'partially_funded',
       applicationRequirement: 'separate_application',
-      deadlineLabelFr: 'Ouvert — pièces acceptées uniquement du 1er au 31 décembre 2026 (clôture le 31 décembre 2026)',
-      deadlineLabelEn: 'Open — documents accepted only 1–31 December 2026 (closes 31 December 2026)',
+      deadlineLabelFr: 'Clôturé — les dossiers de l’entrée 2027 étaient acceptés jusqu’au 31 décembre 2026 ; la fenêtre de l’entrée 2028 ouvrira le 1er juillet 2027 (dépôt des pièces du 1er au 31 décembre 2027)',
+      deadlineLabelEn: 'Closed — entry 2027 applications were accepted until 31 December 2026; the entry 2028 window opens on 1 July 2027 (documents submitted 1–31 December 2027)',
       descriptionFr:
         'Voie de sélection du comité national UWC Kenya pour une entrée en 2027 dans un établissement UWC. Une nomination peut être entièrement ou partiellement financée selon le besoin démontré.',
       descriptionEn:
@@ -299,7 +304,7 @@ export const VERIFIED_SCHOLARSHIP_RECORDS_V1: VerifiedScholarshipCatalogRecord[]
       baseMatch: 80,
       applicationUrl: 'https://ke.uwc.org/how-to-apply/',
       sourceUrl: 'https://ke.uwc.org/',
-      tags: ['secondary', 'uwc', 'ib', 'route-kenya', 'needs-based', 'open'],
+      tags: ['secondary', 'uwc', 'ib', 'route-kenya', 'needs-based', 'closed'],
     },
     applicationSteps: [
       {
@@ -345,7 +350,11 @@ export const VERIFIED_SCHOLARSHIP_RECORDS_V1: VerifiedScholarshipCatalogRecord[]
     ],
     cycle: {
       academicYear: '2027-2028',
-      status: 'open',
+      // Passé `closed` le 01/01/2027 : la fenêtre publiée (« Entry 2027
+      // application window is now until 31st December 2026 ») est échue et
+      // l'accueil de ke.uwc.org affiche « The application window is now
+      // closed ». Aucun cycle suivant annoncé. checkedAt inchangé.
+      status: 'closed',
       dateConfidence: 'confirmed',
       opensAt: '2026-07-01T00:00:00.000Z',
       closesAt: '2026-12-31T20:59:59.000Z',
@@ -356,34 +365,34 @@ export const VERIFIED_SCHOLARSHIP_RECORDS_V1: VerifiedScholarshipCatalogRecord[]
         'overview',
         'https://ke.uwc.org/',
         'UWC Kenya — official home page',
-        CHECKED_AT_UWC_2026_11_30,
+        CHECKED_AT_UWC_KE_2027_01_01,
       ),
       officialSource(
         'eligibility',
         'https://ke.uwc.org/eligibility-criteria/',
         'UWC Kenya — official entry 2027 eligibility criteria',
-        CHECKED_AT_UWC_2026_11_30,
+        CHECKED_AT_UWC_KE_2027_01_01,
       ),
       officialSource(
         'benefits',
         'https://ke.uwc.org/how-to-apply/',
         'UWC Kenya — official nomination and needs-based funding description',
-        CHECKED_AT_UWC_2026_11_30,
+        CHECKED_AT_UWC_KE_2027_01_01,
       ),
       officialSource(
         'application',
         'https://ke.uwc.org/how-to-apply/',
         'UWC Kenya — official application instructions',
-        CHECKED_AT_UWC_2026_11_30,
+        CHECKED_AT_UWC_KE_2027_01_01,
       ),
       officialSource(
         'cycle',
         'https://ke.uwc.org/how-to-apply/',
         'UWC Kenya — confirmed entry 2027 application window (1 Jul – 31 Dec 2026)',
-        CHECKED_AT_UWC_2026_11_30,
+        CHECKED_AT_UWC_KE_2027_01_01,
       ),
     ],
-    verifiedAt: CHECKED_AT_UWC_2026_11_30,
+    verifiedAt: CHECKED_AT_UWC_KE_2027_01_01,
     verifiedBy: VERIFIED_BY,
   },
   {
@@ -534,34 +543,34 @@ export const VERIFIED_SCHOLARSHIP_RECORDS_V1: VerifiedScholarshipCatalogRecord[]
         'overview',
         'https://tz.uwc.org/',
         'Tanzania UWC National Committee — official home page (states the application window is open, deadline 8 Jan 2027)',
-        CHECKED_AT_UWC_2026_11_30,
+        CHECKED_AT_UWC_TZ_2027_01_01,
       ),
       officialSource(
         'eligibility',
         'https://tz.uwc.org/eligibility-criteria/',
         'Tanzania UWC National Committee — official eligibility criteria',
-        CHECKED_AT_UWC_2026_11_30,
+        CHECKED_AT_UWC_TZ_2027_01_01,
       ),
       officialSource(
         'benefits',
         'https://tz.uwc.org/how-to-apply/',
         'Tanzania UWC National Committee — nomination and funding description',
-        CHECKED_AT_UWC_2026_11_30,
+        CHECKED_AT_UWC_TZ_2027_01_01,
       ),
       officialSource(
         'application',
         'https://tz.uwc.org/how-to-apply/',
         'Tanzania UWC National Committee — official application instructions',
-        CHECKED_AT_UWC_2026_11_30,
+        CHECKED_AT_UWC_TZ_2027_01_01,
       ),
       officialSource(
         'cycle',
         'https://tz.uwc.org/how-to-apply/',
         'Tanzania UWC National Committee — official 2027-entry dates (1 Dec 2026 – 8 Jan 2027)',
-        CHECKED_AT_UWC_2026_11_30,
+        CHECKED_AT_UWC_TZ_2027_01_01,
       ),
     ],
-    verifiedAt: CHECKED_AT_UWC_2026_11_30,
+    verifiedAt: CHECKED_AT_UWC_TZ_2027_01_01,
     verifiedBy: VERIFIED_BY,
   },
 ];

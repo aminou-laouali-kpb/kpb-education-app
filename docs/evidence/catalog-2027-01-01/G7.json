@@ -1,0 +1,273 @@
+{
+ "group": "G7",
+ "readAt": "2027-01-01T17:57:25Z",
+ "records": [
+  {
+   "catalogId": "jj_wbgsp_2027_forecast",
+   "verdict": "confirmed",
+   "readAt": "2027-01-01T17:55:01Z",
+   "cycleToday": "Prévu : la fenêtre 1 (Masters « Window 1 ») s’ouvre le 18 janvier 2027 et ferme le 26 février 2027 ; la fenêtre 2 va du 29 mars au 21 mai 2027. Rien n’est ouvert au 01/01/2027, dates fermes publiées.",
+   "sources": [
+    {
+     "kind": "overview",
+     "url": "https://www.worldbank.org/en/programs/scholarships/jj-wbgsp",
+     "readVia": "snapshot",
+     "textFile": "txt/0e1fa16b5e.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "Please note that if you are not admitted to one of these 44 Participating Master’s Programs, you are not eligible to apply for a JJ/WBGSP Scholarship in 2027.",
+     "replacementUrl": null,
+     "note": "44 Masters dans 24 universités, liste des pays 2027 et deux fenêtres annoncées : conforme à la fiche."
+    },
+    {
+     "kind": "eligibility",
+     "url": "https://thedocs.worldbank.org/en/doc/fb18adc82a2cc6746503a520fe18a3f9-0050052026/original/2027-Application-Guidelines-for-DevelopingCountryNationals-W1.pdf",
+     "readVia": "snapshot",
+     "textFile": "txt/0636cdded1.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "Be a national of a World Bank member country listed in Annex 1 of these Guidelines.",
+     "replacementUrl": null,
+     "note": "Directives fenêtre 1 « Updated August 2026 » ; annexe 1 : Bénin, Burkina Faso, Cameroun, Tchad, Côte d’Ivoire, Guinée, Mali, Niger, Sénégal, Togo présents ; licence 3 ans, 3 ans d’emploi sur 6, admission inconditionnelle, deux recommandations, CV annexe 4, traductions : conforme. Clôture fenêtre 1 : 26 février 2027 (sans heure)."
+    },
+    {
+     "kind": "benefits",
+     "url": "https://www.worldbank.org/en/programs/scholarships/jj-wbgsp",
+     "readVia": "snapshot",
+     "textFile": "txt/0e1fa16b5e.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "In addition to the two-way air travel, scholars will receive a US $600 travel allowance for each trip;",
+     "replacementUrl": null,
+     "note": "Scolarité, assurance de base via l’université, vol éco aller-retour, 600 USD par trajet, allocation mensuelle, durée du programme ou 2 ans max : conforme."
+    },
+    {
+     "kind": "application",
+     "url": "https://www.worldbank.org/en/programs/scholarships/jj-wbgsp",
+     "readVia": "snapshot",
+     "textFile": "txt/0e1fa16b5e.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "The link to the JJ/WBGSP application form will only be communicated to candidates admitted unconditionally (except for finance) to one of the JJ/WBGSP participating master’s programs, and shortlisted as eligible JJ/WBGSP applicants by the participating university.",
+     "replacementUrl": null,
+     "note": "Lien privé après présélection par l’université, candidature unique, ordinateur obligatoire (directives) : étapes conformes."
+    },
+    {
+     "kind": "cycle",
+     "url": "https://www.worldbank.org/en/programs/scholarships/jj-wbgsp",
+     "readVia": "snapshot",
+     "textFile": "txt/0e1fa16b5e.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "Application Window #1 from January 18 to February 26, 2027",
+     "replacementUrl": null,
+     "note": "Fenêtre 2 : « Application Window #2 from March 29 to May 21, 2027 ». opensAt 18/01/2027 et closesAt 2027-02-26T20:59:59Z (date sans heure) conformes ; statut forecast correct au 01/01/2027."
+    }
+   ],
+   "corrections": []
+  },
+  {
+   "catalogId": "ashesi_scholarship_2027",
+   "verdict": "confirmed",
+   "readAt": "2027-01-01T17:55:24Z",
+   "cycleToday": "Prévu, dates non publiées : le portail d’admission affiche « Not available for applying at the moment » et les pages ne donnent que des mois de tour (juin, août, octobre, décembre), sans date ferme pour 2027–2028 ; l’échéance de décembre (rentrée de janvier 2027) est passée.",
+   "sources": [
+    {
+     "kind": "overview",
+     "url": "https://ashesi.edu.gh/scholarships/",
+     "readVia": "snapshot",
+     "textFile": "txt/cdc857d3e9.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "Ashesi’s scholarships can cover a part of tuition fees, or at the entire cost of studying at Ashesi.",
+     "replacementUrl": null,
+     "note": "Sélection need-blind puis besoin, 4 catégories (Extreme/High/Medium/Low), ~50 % aidés et 25 % sans frais, bourses d’urgence : conforme."
+    },
+    {
+     "kind": "eligibility",
+     "url": "https://admissions.ashesi.edu.gh/courses/course/257-first-year-student",
+     "readVia": "snapshot",
+     "textFile": "txt/baaa0bc232.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "We also do not accept scholarship and international applications for the Late Admissions period.",
+     "replacementUrl": null,
+     "note": "Frais 25 $ / GHs150, WASSCE C6, IGCSE/A-Level, IB, bac français, traduction certifiée, TOEFL/IELTS : conforme. Cette page dit « National Accreditation Board of Ghana » là où how-to-apply dit « Ghana Tertiary Education Commission » (GTEC, libellé de la fiche) : pas de correction."
+    },
+    {
+     "kind": "benefits",
+     "url": "https://ashesi.edu.gh/scholarships/",
+     "readVia": "snapshot",
+     "textFile": "txt/cdc857d3e9.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "Some categories of scholarships cover not only the full tuition, but also cover housing, meals on campus, learning materials, and support for basic living expenses.",
+     "replacementUrl": null,
+     "note": "Avantages conformes, conditions notifiées dans le dossier d’admission."
+    },
+    {
+     "kind": "application",
+     "url": "https://ashesi.edu.gh/how-to-apply/",
+     "readVia": "snapshot",
+     "textFile": "txt/fc1102876f.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "Please note that Ashesi does not grant merit-based scholarships for undergraduate programs.",
+     "replacementUrl": null,
+     "note": "Portail, bouton « submit », formulaire d’aide financière avec montant, entretien, exonération des frais sur demande : étapes conformes."
+    },
+    {
+     "kind": "cycle",
+     "url": "https://ashesi.edu.gh/our-two-intake-cycle/",
+     "readVia": "snapshot",
+     "textFile": "txt/e931bb959a.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "However, students looking to join the September intake must submit all documents—including exam results—by the August deadline.",
+     "replacementUrl": null,
+     "note": "Aucune date précise publiée : l’estimation mi-août 2027 reste « estimated ». À noter : estimatedOpenAt = 2026-09-01 est déjà passé alors que le portail indique « Not available for applying at the moment » (txt/baaa0bc232.txt) ; aucune date d’ouverture publiée pour la remplacer, donc pas de correction chiffrée."
+    }
+   ],
+   "corrections": []
+  },
+  {
+   "catalogId": "alu_scholarship_2027",
+   "verdict": "confirmed",
+   "readAt": "2027-01-01T17:55:50Z",
+   "cycleToday": "Prévu, rien d’ouvert au 01/01/2027 : apply-now publie toujours « January 2027 Applications closes 30 November 2026 » et « Applications for the May 2027 intake will open on 5 January 2027 ». Rien n’est publié pour septembre 2027 : aucune date d’ouverture ni échéance, et le formulaire ne propose pas encore cette rentrée (dernier choix : « May 2027 »). L’échéance mi-juin 2027 reste une estimation.",
+   "sources": [
+    {
+     "kind": "overview",
+     "url": "https://www.alueducation.com/financial-aid-at-alu/",
+     "readVia": "snapshot",
+     "textFile": "txt/315685d3ef.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "All ALU sponsored aid is based primarily on demonstrated financial need but is subject to meeting all other eligibility requirements and availability.",
+     "replacementUrl": null,
+     "note": "ALU Grants (exonération) et bourses complètes avec partenaires : conforme. La page indique « Aged 26 and below »."
+    },
+    {
+     "kind": "eligibility",
+     "url": "https://help.alueducation.com/support/solutions/articles/204000012922-who-is-eligible-for-financial-aid-",
+     "readVia": "snapshot",
+     "textFile": "txt/43713d7f9d.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "Aged 23 and below.",
+     "replacementUrl": null,
+     "note": "Le centre d’aide (modifié le 25/09/2025) dit toujours 23 ans, la page Financial Aid 26 ans : l’écart que signale déjà la fiche subsiste. Note B (« at least a B average ») : conforme."
+    },
+    {
+     "kind": "benefits",
+     "url": "https://www.alueducation.com/financial-aid-at-alu/",
+     "readVia": "snapshot",
+     "textFile": "txt/315685d3ef.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "Our grants apply to tuition fees only and are applied as a fee waiver to a student’s invoice only, and are not redeemable in cash.",
+     "replacementUrl": null,
+     "note": "Exonération pendant la durée minimale du diplôme, bourses complètes avec soutien complémentaire : conforme. Frais 3 000 $ (BEL, BSE) et 4 000 $ (IBT) confirmés sur apply-now."
+    },
+    {
+     "kind": "application",
+     "url": "https://www.alueducation.com/apply-now/",
+     "readVia": "snapshot",
+     "textFile": "txt/d2adbade72.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "Stage 3 – Finances: This final stage will help you to understand the financial contribution you will need to make in order to support your ALU studies.",
+     "replacementUrl": null,
+     "note": "Candidature en 3 étapes et absence de frais d’intermédiaire : conforme. Le délai de décision « dans les deux semaines » (étape 4) n’apparaît dans aucune des sources lues."
+    },
+    {
+     "kind": "cycle",
+     "url": "https://www.alueducation.com/apply-now/",
+     "readVia": "snapshot",
+     "textFile": "txt/d2adbade72.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "Applications for the May 2027 intake will open on 5 January 2027",
+     "replacementUrl": null,
+     "note": "Aucune mention de septembre 2027. Article officiel « What are the application timelines? » retéléchargé (txt/g7_alu_timelines.txt, modifié le 29/10/2026) : il renvoie encore à la rentrée de janvier 2027, sans échéance pour septembre 2027. Statut forecast/estimated conforme."
+    }
+   ],
+   "corrections": []
+  },
+  {
+   "catalogId": "auc_excellence_2027",
+   "verdict": "needs_changes",
+   "readAt": "2027-01-01T17:56:43Z",
+   "cycleToday": "Ouvert : candidatures Fall 2027 en cours ; priorité pour les pourcentages les plus élevés jusqu’au 1er février 2027 (admission anticipée), admission régulière jusqu’au 1er juin 2027, puis liste d’attente. L’échéance Spring 2027 (1er novembre 2026) est passée.",
+   "sources": [
+    {
+     "kind": "overview",
+     "url": "https://www.aucegypt.edu/admissions/scholarships",
+     "readVia": "curl-retry",
+     "textFile": "txt/d322174542.txt",
+     "readable": false,
+     "supportsClaims": false,
+     "evidence": null,
+     "replacementUrl": null,
+     "note": "403 (F5 « The requested URL was rejected ») au relevé et au nouvel essai en curl simple : illisible, non contourné."
+    },
+    {
+     "kind": "eligibility",
+     "url": "https://www.aucegypt.edu/admissions/undergraduate",
+     "readVia": "snapshot",
+     "textFile": "txt/de453eaf98.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "Transfer applicants who completed less than 60 credit hours (less than two years) in an accredited university, with an acceptable score, are eligible to apply for the Excellence Scholarship",
+     "replacementUrl": null,
+     "note": "Page mise à jour le 20/12/2026. Tests TOEFL/IELTS/Duolingo de moins de deux ans, code 0903, TRF, 2 recommandations, déclaration personnelle anti-plagiat, dépôt par le portail : conforme. En revanche la page contredit les « cas d’exemption » d’anglais de la fiche (voir correction). La case bourse dans le formulaire d’admission n’est pas vérifiable : les pages qui la décrivent répondent 403."
+    },
+    {
+     "kind": "benefits",
+     "url": "https://www.aucegypt.edu/admissions/tuition-and-financial-assistance",
+     "readVia": "curl-retry",
+     "textFile": "txt/71b1902f97.txt",
+     "readable": false,
+     "supportsClaims": false,
+     "evidence": null,
+     "replacementUrl": null,
+     "note": "403 au relevé et au nouvel essai en curl simple : illisible, non contourné. Les pourcentages par catégorie sont confirmés sur la page excellence-program."
+    },
+    {
+     "kind": "application",
+     "url": "https://www.aucegypt.edu/admissions/scholarships/excellence-program",
+     "readVia": "snapshot",
+     "textFile": "txt/5a58c73553.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "Priority for scholarship slots with higher percentages is given to students who submit admission, scholarship, and financial need assessment applications by the February 1, 2027 early admission deadline.",
+     "replacementUrl": null,
+     "note": "Page mise à jour le 23/12/2026 : catégories (20 à 100 %, diversité internationale et talents jusqu’à 30 %, leadership et majeures d’arts libéraux jusqu’à 30 %), Fall 2027 anticipée 1er février / régulière 1er juin, liste d’attente après le 1er juin : conforme. Les liens de formulaire envoyés par courriel relèvent de la page how-to-apply, qui répond 403."
+    },
+    {
+     "kind": "cycle",
+     "url": "https://www.aucegypt.edu/admissions/undergraduate",
+     "readVia": "snapshot",
+     "textFile": "txt/de453eaf98.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "Fall 2027 Regular Admission",
+     "replacementUrl": null,
+     "note": "Tableau des échéances : 1 Nov Spring 2027 / 1 Feb Fall 2027 Early Admission / 1 Jun Fall 2027 Regular Admission. closesAt 2027-06-01T20:59:59Z (date sans heure) et statut open conformes."
+    }
+   ],
+   "corrections": [
+    {
+     "field": "scholarship.eligibilityFr[5] / scholarship.eligibilityEn[5] (et eligibility.criteria[anglais-academique].officialTextFr/En)",
+     "current": "Satisfaire les exigences d’anglais académique par TOEFL international, IELTS académique ou Duolingo de moins de deux ans ; l’université publie des cas d’exemption, par exemple les quatre dernières années du secondaire suivies en anglais dans un pays dont l’anglais est la langue officielle, à confirmer avec elle",
+     "proposedFr": "Satisfaire les exigences d’anglais académique par TOEFL international, IELTS académique ou Duolingo passé au plus deux ans avant le début du semestre visé ; l’AUC précise qu’elle ne dispense personne de cette exigence sur la seule base de la nationalité ou d’un diplôme de lycée anglophone",
+     "proposedEn": "Meet the academic English requirement with an International TOEFL, Academic IELTS or Duolingo test taken no more than two years before the first day of the target semester; AUC states it does not exempt applicants solely on the basis of citizenship or graduation from an English-medium secondary school",
+     "proposedValue": null,
+     "evidence": "The University does not exempt applicants from this requirement solely on the basis of citizenship or graduation from an English-medium secondary school.",
+     "evidenceFile": "txt/de453eaf98.txt",
+     "url": "https://www.aucegypt.edu/admissions/undergraduate"
+    }
+   ]
+  }
+ ]
+}

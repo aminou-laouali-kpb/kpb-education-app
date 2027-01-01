@@ -1,0 +1,293 @@
+{
+ "group": "G5",
+ "readAt": "2027-01-01T17:57:21Z",
+ "records": [
+  {
+   "catalogId": "schwarzman_scholars_2027",
+   "verdict": "confirmed",
+   "readAt": "2027-01-01T17:54:44Z",
+   "cycleToday": "Clos : la page officielle indique que la campagne 2027-2028 est fermée ; la campagne U.S./Global 2028-2029 est annoncée d'avril à septembre 2027 (Chine : mars-mai 2027), sans date précise publiée.",
+   "sources": [
+    {
+     "kind": "overview",
+     "url": "https://www.schwarzmanscholars.org/program-experience/",
+     "readVia": "snapshot",
+     "textFile": "txt/c946725fba.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "Schwarzman Scholars is a fully-funded, one-year master’s degree and leadership program at Tsinghua University in Beijing, China.",
+     "replacementUrl": null,
+     "note": "Description (master d'un an, Tsinghua, financement complet) confirmée."
+    },
+    {
+     "kind": "eligibility",
+     "url": "https://www.schwarzmanscholars.org/admissions/application-instructions/",
+     "readVia": "snapshot",
+     "textFile": "txt/38d336d59c.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "Candidates must be at least 18 but not yet 29 years of age as of August 1 of their Schwarzman Scholars enrollment year (for the Class of 2028-2029, as of August 1, 2028).",
+     "replacementUrl": null,
+     "note": "Règle d'âge générique confirmée (pour la promo 2027-2028 : 1er août 2027). La page est désormais rédigée pour la promo 2028-2029 (diplôme avant le 1er août 2028) ; dispense d'anglais après deux ans d'études en anglais confirmée."
+    },
+    {
+     "kind": "benefits",
+     "url": "https://www.schwarzmanscholars.org/program-experience/",
+     "readVia": "snapshot",
+     "textFile": "txt/c946725fba.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "Scholars will receive a comprehensive scholarship, including:",
+     "replacementUrl": null,
+     "note": "Les six avantages (frais, chambre et pension, voyage d'étude, voyage vers/depuis Pékin, assurance santé, allocation) correspondent à la liste « What’s Covered »."
+    },
+    {
+     "kind": "application",
+     "url": "https://www.schwarzmanscholars.org/admissions/application-instructions/",
+     "readVia": "snapshot",
+     "textFile": "txt/38d336d59c.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "The two required essays are a Leadership Essay (750 words) and a Statement of Purpose (500 words).",
+     "replacementUrl": null,
+     "note": "Pièces confirmées : bio 100 mots, CV 2 pages, vidéo recommandée non obligatoire, 2 réponses courtes de 100 mots, relevés + traductions, 3 recommandations hors famille. L'heure limite du 9 septembre 2026 (15 h EDT) n'apparaît plus sur la page (campagne close) : non revérifiable, sans contradiction."
+    },
+    {
+     "kind": "cycle",
+     "url": "https://www.schwarzmanscholars.org/admissions/application-instructions/",
+     "readVia": "snapshot",
+     "textFile": "txt/38d336d59c.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "The application window for the class of 2027-2028 is now closed.",
+     "replacementUrl": null,
+     "note": "Statut closed et libellés « Clôturé — … avril–septembre 2027 » confirmés (« Application Period: Apr 2027 - Sep 2027 »). Dates 2026 d'ouverture/clôture non revérifiables, page mise à jour pour 2028-2029."
+    }
+   ],
+   "corrections": []
+  },
+  {
+   "catalogId": "si_global_professionals_2027_forecast",
+   "verdict": "confirmed",
+   "readAt": "2027-01-01T17:55:06Z",
+   "cycleToday": "Prévu (pas encore ouvert) : le portail de la bourse SI ouvre le 8 février 2027 et ferme le 24 février 2027 à 14 h 59 CET ; la candidature aux Masters sur University Admissions reste ouverte jusqu'au 15 janvier 2027.",
+   "sources": [
+    {
+     "kind": "overview",
+     "url": "https://si.se/en/apply/scholarships/swedish-institute-scholarships-for-global-professionals/",
+     "readVia": "snapshot",
+     "textFile": "txt/ef56a94794.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "The Swedish Institute awards academic scholarships for master’s studies in Sweden.",
+     "replacementUrl": null,
+     "note": "34 pays listés (dont Sénégal et Maroc), domaines Governance / Public Health / Entrepreneurship and Innovation / STEM confirmés."
+    },
+    {
+     "kind": "eligibility",
+     "url": "https://si.se/en/apply/scholarships/swedish-institute-scholarships-for-global-professionals/",
+     "readVia": "snapshot",
+     "textFile": "txt/ef56a94794.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "The 3,000 hours must have been accumulated from a maximum of three employers.",
+     "replacementUrl": null,
+     "note": "3 000 heures avant février 2027 (max. trois employeurs) pour les pays africains listés, leadership, exclusions (Suède, bourse SI antérieure, citoyenneté suédoise/UE/EEE) confirmés."
+    },
+    {
+     "kind": "benefits",
+     "url": "https://si.se/en/apply/scholarships/swedish-institute-scholarships-for-global-professionals/",
+     "readVia": "snapshot",
+     "textFile": "txt/ef56a94794.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "A monthly allowance of SEK 12,000 to cover your living expenses throughout the study period.",
+     "replacementUrl": null,
+     "note": "Frais de scolarité, 12 000 SEK/mois, voyage 15 000 SEK (10 000 pour six pays), réseau NFGP/alumni ; exclusions assurance, famille, frais University Admissions confirmées."
+    },
+    {
+     "kind": "application",
+     "url": "https://si.se/en/apply/scholarships/swedish-institute-scholarships-for-global-professionals/",
+     "readVia": "snapshot",
+     "textFile": "txt/ef56a94794.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "The CV should not exceed three pages.",
+     "replacementUrl": null,
+     "note": "CV modèle 2027/2028 (3 pages max), preuve travail/leadership, deux lettres de référence signées/tamponnées, copie passeport/ID, motivation dans le portail ; modèles et liste des Masters éligibles 2027/2028 désormais publiés (étape 1 « À publication de la liste » peut être actualisée, sans erreur de fond)."
+    },
+    {
+     "kind": "cycle",
+     "url": "https://si.se/en/apply/scholarships/swedish-institute-scholarships-for-global-professionals/",
+     "readVia": "snapshot",
+     "textFile": "txt/ef56a94794.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "The application portal closes at 14:59 CET on the final day.",
+     "replacementUrl": null,
+     "note": "opensAt 2027-02-07T23:00Z (8 févr. 00:00 CET) et closesAt 2027-02-24T13:59Z (14:59 CET) corrects ; résultats 22 avril 2027 confirmés. Remarque de forme : le libellé FR commence par « À venir — » (seule fiche du catalogue), hors des préfixes Ouvert/Clôturé/Prévision — à arbitrer, aucune erreur de date."
+    }
+   ],
+   "corrections": []
+  },
+  {
+   "catalogId": "australia_awards_africa_2028_forecast",
+   "verdict": "confirmed",
+   "readAt": "2027-01-01T17:56:11Z",
+   "cycleToday": "Prévu : la rentrée 2027 est close ; l'appel pour la rentrée 2028 est annoncé à partir du 1er février 2027 ; aucune date de clôture publiée (30 avril 2027 reste une estimation tirée de l'appel précédent).",
+   "sources": [
+    {
+     "kind": "overview",
+     "url": "https://australiaawardsafrica.org/awards/types-of-awards/",
+     "readVia": "snapshot",
+     "textFile": "txt/c031be367f.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "The next round of applications will open from 1 February 2027.",
+     "replacementUrl": null,
+     "note": "Ouverture au 1er février 2027 et cinq domaines prioritaires confirmés ; le lien « Current Intake Masters Brochure » pointe vers dfat.gov.au, qui n'a pas répondu (flux HTTP/2 coupé puis réponse vide) : non lu."
+    },
+    {
+     "kind": "eligibility",
+     "url": "https://australiaawardsafrica.org/resources/Africa-Profile-2027-Intake.pdf",
+     "readVia": "snapshot",
+     "textFile": "txt/5f454bc107.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "Be a minimum of 25 years of age on 1 February 2027.",
+     "replacementUrl": null,
+     "note": "Profil officiel rentrée 2027 (appel de référence) : 25 pays, résidence, 25 ans, 5 ans d'expérience, emploi, pas de Master, Licence, pas d'Award antérieure, IELTS 6.5/TOEFL 84/PTE 58 confirmés. Aucun profil 2028 publié."
+    },
+    {
+     "kind": "benefits",
+     "url": "https://australiaawardsafrica.org/resources/Africa-Profile-2027-Intake.pdf",
+     "readVia": "snapshot",
+     "textFile": "txt/5f454bc107.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "overseas student health cover f or the duration of the scholarship",
+     "replacementUrl": null,
+     "note": "Avantages confirmés (voyage, installation, frais, frais de vie, IAP, OSHC, soutien, terrain) ; texte PDF avec espaces parasites (« f or »)."
+    },
+    {
+     "kind": "application",
+     "url": "https://australiaawardsafrica.org/awards/apply/",
+     "readVia": "snapshot",
+     "textFile": "txt/2136a649e4.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "Applications for the 2028 Intake will open in February 2027.",
+     "replacementUrl": null,
+     "note": "Page « apply » lisible. Portail OASIS (oasis.dfat.gov.au) revérifié par curl le 01/01/2027 17:55 UTC : toujours HTTP 503 « currently unavailable » (txt/g5_oasis_dfat_503_20270101.txt) ; garder la page « apply » comme source application."
+    },
+    {
+     "kind": "cycle",
+     "url": "https://australiaawardsafrica.org/awards/apply/",
+     "readVia": "snapshot",
+     "textFile": "txt/2136a649e4.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "Applications for the Australia Awards Scholarships 2027 Intake are now closed.",
+     "replacementUrl": null,
+     "note": "Statut forecast / dateConfidence estimated justifiés : « Opening dates will be announced here. » ; aucune clôture 2027 publiée, l'estimation au 30 avril 2027 20:59:59Z reste marquée estimée."
+    }
+   ],
+   "corrections": []
+  },
+  {
+   "catalogId": "gates_cambridge_2027",
+   "verdict": "needs_changes",
+   "readAt": "2027-01-01T17:56:34Z",
+   "cycleToday": "Ouvert jusqu'au 6 janvier 2027 à 23 h 59 (heure du Royaume-Uni = 23:59 UTC) pour les formations à cette date ; la date du 8 décembre 2026 est déjà passée ; tour US clos (14 octobre 2026).",
+   "sources": [
+    {
+     "kind": "overview",
+     "url": "https://www.gatescambridge.org/programme/the-scholarship/",
+     "readVia": "snapshot",
+     "textFile": "txt/0a36a6c221.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "Each year Gates Cambridge offers around 70 full-cost scholarships to outstanding applicants from countries outside the UK to pursue a postgraduate degree in any subject available at the University of Cambridge.",
+     "replacementUrl": null,
+     "note": "Environ 70 bourses, deux tiers pour des doctorants, confirmés."
+    },
+    {
+     "kind": "eligibility",
+     "url": "https://www.gatescambridge.org/apply/eligibility/",
+     "readVia": "snapshot",
+     "textFile": "txt/2eb764497e.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "part-time degrees other than the PhD",
+     "replacementUrl": null,
+     "note": "Citoyenneté hors R.-U., PhD/MLitt/formation d'un an, exclusions MASt, MBA, PGCE, second BA confirmées ; PGDip n'apparaît PAS dans la liste d'exclusion ; PhD à temps partiel en pilote. Binationaux britanniques, « no minimum GPA », « needs-blind » et exigences d'anglais ne figurent pas dans les pages lues (probablement FAQ) : non revérifiés, non contredits."
+    },
+    {
+     "kind": "benefits",
+     "url": "https://www.gatescambridge.org/programme/the-scholarship/",
+     "readVia": "snapshot",
+     "textFile": "txt/0a36a6c221.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "academic development funding – from up to £750 to up to £5,000, dependent on the length of your course, to attend conferences and courses.",
+     "replacementUrl": null,
+     "note": "Frais, allocation 23 152 £ (taux 2026-27), billets, visa/IHS, allocation enfants 12 793 £, aucun financement du conjoint confirmés ; le plafond du fonds de développement académique est 5 000 £ (fiche : 4 000 £)."
+    },
+    {
+     "kind": "application",
+     "url": "https://www.gatescambridge.org/apply/how-to-apply/",
+     "readVia": "snapshot",
+     "textFile": "txt/cbce55a0bc.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "In addition to two academic references for admission, Gates Cambridge applicants must arrange for someone to submit a reference setting out how they meet the scholarship’s criteria.",
+     "replacementUrl": null,
+     "note": "Dossier unique sur le Graduate Application Portal, quatre questions (~200/~200/~300/~300 mots), proposition de recherche pour certains PhD seulement confirmés."
+    },
+    {
+     "kind": "cycle",
+     "url": "https://www.gatescambridge.org/apply/timeline/",
+     "readVia": "snapshot",
+     "textFile": "txt/6de6e2ed9c.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "Applications for entry in the academic year 2027/8 are now open.",
+     "replacementUrl": null,
+     "note": "Ouverture 11 sept. 2026 (opensAt 2026-09-10T23:00Z correct), clôture 8 déc. 2026 ou 6 janv. 2027 à 23:59 heure R.-U. (closesAt 2027-01-06T23:59Z correct), notification 8 mars 2027, panels 22-23 mars 2027, offres début avril, 72 h : confirmés. Durée d'entretien (25-30 min) non présente sur les pages lues."
+    }
+   ],
+   "corrections": [
+    {
+     "field": "scholarship.advantagesFr[4] / advantagesEn[4]",
+     "current": "Sur demande : fonds de développement académique (750 £ à 4 000 £) … / On application: academic development funding (£750 to £4,000) …",
+     "proposedFr": "Sur demande : fonds de développement académique (jusqu’à 750 £ à jusqu’à 5 000 £ selon la durée de la formation), allocation pour enfants à charge (jusqu’à 12 793 £ par an pour un enfant), terrain, parentalité et difficultés financières — rien pour un conjoint",
+     "proposedEn": "On application: academic development funding (from up to £750 to up to £5,000 depending on course length), dependent children allowance (up to £12,793 a year for one child), fieldwork, parental leave and hardship funding — nothing for a partner",
+     "proposedValue": null,
+     "evidence": "academic development funding – from up to £750 to up to £5,000, dependent on the length of your course, to attend conferences and courses.",
+     "evidenceFile": "txt/0a36a6c221.txt",
+     "url": "https://www.gatescambridge.org/programme/the-scholarship/"
+    },
+    {
+     "field": "scholarship.eligibilityFr[1] / eligibilityEn[1] (+ eligibility.criteria formations-admissibles)",
+     "current": "… les MASt, MBA, PGCE, PGDip, second BA et masters à temps partiel sont exclus / … MASt, MBA, PGCE, PGDip, a second BA and part-time Master courses are excluded",
+     "proposedFr": "Postuler à un doctorat (temps plein, ou temps partiel à titre pilote), un MLitt ou une formation d’un an à temps plein (MPhil, MRes, LLM…) ; sont exclus notamment les MASt, MBA/EMBA, MFin, PGCE, second BA et diplômes à temps partiel autres que le PhD",
+     "proposedEn": "Apply for a PhD (full-time, or part-time under a pilot), an MLitt or a full-time one-year course (MPhil, MRes, LLM…); excluded are notably MASt, MBA/EMBA, MFin, PGCE, a second BA and part-time degrees other than the PhD",
+     "proposedValue": null,
+     "evidence": "Gates Cambridge is continuing to pilot a scheme which allows applicants to apply for funding for a part-time doctoral degree (PhD).",
+     "evidenceFile": "txt/2eb764497e.txt",
+     "url": "https://www.gatescambridge.org/apply/eligibility/"
+    },
+    {
+     "field": "scholarship.deadlineLabelFr / deadlineLabelEn",
+     "current": "Ouvert — tour international : 8 décembre 2026 ou 6 janvier 2027 à 23 h 59 (heure du Royaume-Uni) selon la formation … / Open — international round: 8 December 2026 or 6 January 2027 …",
+     "proposedFr": "Ouvert — tour international : clôture le 6 janvier 2027 à 23 h 59 (heure du Royaume-Uni) pour les formations à cette date, références comprises ; la date du 8 décembre 2026 est passée — vérifier la date de sa formation dans le Course Directory de Cambridge",
+     "proposedEn": "Open — international round: closes 6 January 2027 at 11:59pm UK time for courses with that date, references included; the 8 December 2026 date has passed — check your course’s date in the Cambridge Course Directory",
+     "proposedValue": null,
+     "evidence": "Dependent on your course – usually either Tuesday 8th December 2026 or Wednesday 6th January 2027 (see Course Directory ).",
+     "evidenceFile": "txt/6de6e2ed9c.txt",
+     "url": "https://www.gatescambridge.org/apply/timeline/"
+    }
+   ]
+  }
+ ]
+}

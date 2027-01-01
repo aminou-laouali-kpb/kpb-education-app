@@ -181,7 +181,13 @@ describe('scholarships-catalog CLI', () => {
     // `closed`). ETH ESOP a clos le 30/11 à 10:59 UTC.
     // 24/12 depuis la relecture de Stipendium Hungaricum, passée `open` ;
     // 25/12 à 08:00 UTC depuis celle d'Ashesi, d'ALU et d'AUC (07:35 UTC).
-    const now = new Date('2026-12-25T08:00:00.000Z');
+    // 01/01/2027 à 18:30 UTC depuis la relecture mensuelle du même jour
+    // (dernière lecture à 17:59). Chevening, DAAD EPOS et DAAD Helmut-Schmidt
+    // n'ont pas pu être relues (blocage anti-robot) et sont périmées à cette
+    // heure : DAAD EPOS, publiable sur le fond, sort de la publication tant
+    // qu'elle n'est pas relue. Le compte de 23 ci-dessous est celui d'un
+    // catalogue entièrement relu ; il repasse vert avec cette relecture.
+    const now = new Date('2027-01-01T18:30:00.000Z');
 
     // POURQUOI CES CHIFFRES ONT CHANGÉ LE 20/08/2026 — 31 → 30 et 11 → 10.
     //
@@ -209,14 +215,16 @@ describe('scholarships-catalog CLI', () => {
     // 27 depuis le 06/11 : Open Doors Russie est close (1er novembre) ;
     // 26 depuis le 07/11 : UofT Pearson est close (6 novembre) ;
     // 25 depuis le 30/11 : ETH ESOP est close (30 novembre).
-    // 24 depuis le 25/12 : UWC Burkina Faso, sélection suspendue.
-    it('publishes exactly the 24 eligible records of catalog 1.3.0', () => {
+    // 24 depuis le 25/12 : UWC Burkina Faso, sélection suspendue ;
+    // 23 depuis le 01/01/2027 : UWC Kenya est close (31 décembre). Ce spec lit
+    // le statut vivant de la fiche, pas son état à `now`.
+    it('publishes exactly the 23 eligible records of catalog 1.3.0', () => {
       const decisions = SCHOLARSHIP_CATALOG_V1.records.map((_, index) =>
         decidePublication(rowFromRecord(index), now, false),
       );
       const published = decisions.filter((item) => item.publish).map((i) => i.id);
 
-      expect(published).toHaveLength(24);
+      expect(published).toHaveLength(23);
       expect(published).not.toContain('mccall_macbain_2027');
       expect(decisions.filter((item) => !item.publish).map((i) => i.id).sort()).toEqual([
         'chevening_2027',
@@ -231,6 +239,7 @@ describe('scholarships-catalog CLI', () => {
         'uoft_lester_b_pearson_2027',
         'up_mastercard_scholars_2027',
         'uwc_burkina_faso_2027_forecast',
+        'uwc_kenya_entry_2027',
       ]);
     });
 
@@ -247,7 +256,9 @@ describe('scholarships-catalog CLI', () => {
     // 11 encore le 30/11 : ETH ESOP, confirmée, est close, et UWC Tanzanie
     // publie ses dates 2027 (confirmée) ;
     // 12 depuis le 24/12 : Stipendium Hungaricum est ouvert, dates fermes ;
-    // 11 depuis le 25/12 : UWC Burkina Faso, confirmée, est suspendue.
+    // 11 depuis le 25/12 : UWC Burkina Faso, confirmée, est suspendue ;
+    // 10 depuis le 01/01/2027 : UWC Kenya, confirmée, est close ;
+    // 11 le même jour : Brunei publie son appel 2027/2028 (ouvert, dates fermes).
     it('publishes only the 11 confirmed-date records under --confirmed-only', () => {
       const published = SCHOLARSHIP_CATALOG_V1.records
         .map((_, index) => decidePublication(rowFromRecord(index), now, true))

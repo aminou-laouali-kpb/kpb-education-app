@@ -1,0 +1,273 @@
+{
+ "group": "G4",
+ "readAt": "2027-01-01T17:56:17Z",
+ "records": [
+  {
+   "catalogId": "qatar_university_international_2027_forecast",
+   "verdict": "confirmed",
+   "readAt": "2027-01-01T17:56:17Z",
+   "cycleToday": "Prévision maintenue : la page « Scholarship Timeline » ne publie que le calendrier du printemps 2027 (résidents du Qatar et étudiants actuels, 11 oct.–11 nov. 2026) ; aucune fenêtre 2027 n'est publiée pour l'International Students Scholarship, l'estimation 1er–25 mars 2027 reste à reconfirmer.",
+   "sources": [
+    {
+     "kind": "overview",
+     "url": "https://www.qu.edu.qa/en-us/students/admission/scholarships/Pages/types.aspx",
+     "readVia": "snapshot",
+     "textFile": "txt/2b9102a100.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "Qatar University offers this scholarship to international students who apply to undergraduate programs",
+     "replacementUrl": null,
+     "note": "Bourse internationale de Licence, sélection compétitive ; exclusions transfert/visiteur/non diplômant/2e Licence confirmées."
+    },
+    {
+     "kind": "eligibility",
+     "url": "https://www.qu.edu.qa/en-us/students/admission/scholarships/Pages/types.aspx",
+     "readVia": "snapshot",
+     "textFile": "txt/2b9102a100.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "A minimum high school average of 95%.",
+     "replacementUrl": null,
+     "note": "Critères conformes : certificat secondaire, 95 %, admission finale, pas de cumul, maintien 3,0/4,0 et 12 heures par semestre."
+    },
+    {
+     "kind": "benefits",
+     "url": "https://www.qu.edu.qa/en-us/students/admission/scholarships/Pages/types.aspx",
+     "readVia": "snapshot",
+     "textFile": "txt/2b9102a100.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "500 QR monthly salary",
+     "replacementUrl": null,
+     "note": "Avantages conformes : scolarité, manuels, 500 QR/mois, logement (deux par chambre) et transport, billet annuel, permis de résidence."
+    },
+    {
+     "kind": "application",
+     "url": "https://www.qu.edu.qa/en-us/students/admission/undergraduate/apply",
+     "readVia": "snapshot",
+     "textFile": "txt/ae94c2c8cc.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "Pay the application fee (QR 200) through the online admission application.",
+     "replacementUrl": null,
+     "note": "Pièces conformes : photo, passeport, copie certifiée du relevé, frais de 200 QR non remboursables, originaux après admission."
+    },
+    {
+     "kind": "cycle",
+     "url": "https://www.qu.edu.qa/en-us/students/admission/scholarships/Pages/scholarships-timeline.aspx",
+     "readVia": "snapshot",
+     "textFile": "txt/8def81dab7.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "Timeline to apply for scholarship in Spring 2027 semester",
+     "replacementUrl": null,
+     "note": "Le texte de cette URL est identique à celui de types.aspx (page à onglets) ; le calendrier publié concerne le printemps 2027 et ne contient aucune fenêtre internationale : la fenêtre mars 2026 citée dans la description n'est plus affichée, l'estimation ne peut être ni confirmée ni infirmée."
+    }
+   ],
+   "corrections": []
+  },
+  {
+   "catalogId": "york_pise_2027_forecast",
+   "verdict": "needs_changes",
+   "readAt": "2027-01-01T17:56:17Z",
+   "cycleToday": "Ouvert : le formulaire PISE pour l'entrée d'automne 2027 est ouvert ; clôture étudiante le 27 janvier 2027 à 23 h 59 (EST), nomination et lettre de référence le 4 février 2027 à 23 h 59 (EST).",
+   "sources": [
+    {
+     "kind": "overview",
+     "url": "https://futurestudents.yorku.ca/presidents-international-scholarship-excellence",
+     "readVia": "snapshot",
+     "textFile": "txt/18b61f9548.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "valued over four years ($45,000/year)",
+     "replacementUrl": null,
+     "note": "180 000 CAD sur quatre ans, Career Ready Conference, mentorat et réseautage facultaire confirmés ; cycle Fall 2027."
+    },
+    {
+     "kind": "eligibility",
+     "url": "https://futurestudents.yorku.ca/presidents-international-scholarship-excellence-application-guides",
+     "readVia": "snapshot",
+     "textFile": "txt/3e57c8ba56.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "Have a minimum final admission average of 80% (A) or equivalent.",
+     "replacementUrl": null,
+     "note": "Critères conformes (statut international, 80 %, nomination, deux par école) ; la page définit aussi le « high school applicant » (moins de 21 ans au 31 décembre de l'année d'admission, etc.), absent de la fiche."
+    },
+    {
+     "kind": "benefits",
+     "url": "https://futurestudents.yorku.ca/financing-your-degree/international-scholarships",
+     "readVia": "snapshot",
+     "textFile": "txt/6466b66a23.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "The President’s International Scholarship of Excellence is a high-value award that cannot be combined with entrance scholarships.",
+     "replacementUrl": null,
+     "note": "Non-cumul avec les bourses d'entrée automatiques confirmé ; dates 27 janv./4 févr. 2027 reprises."
+    },
+    {
+     "kind": "application",
+     "url": "https://futurestudents.yorku.ca/presidents-international-scholarship-excellence-application-guides",
+     "readVia": "snapshot",
+     "textFile": "txt/3e57c8ba56.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "The maximum word count for this statement is 500 words.",
+     "replacementUrl": null,
+     "note": "Pièces conformes : déclaration 500 mots, 3 activités, 3 distinctions, nominateur, lettre facultative, profil financier 3–4 ans."
+    },
+    {
+     "kind": "cycle",
+     "url": "https://futurestudents.yorku.ca/presidents-international-scholarship-excellence-application-guides",
+     "readVia": "snapshot",
+     "textFile": "txt/3e57c8ba56.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "The President's International Scholarship of Excellence Application is now open!",
+     "replacementUrl": null,
+     "note": "Ouvert ; 27 janv. 2027 23 h 59 EST = 2027-01-28T04:59Z (closesAt conforme). La mention « now closed » du texte est dans un commentaire HTML non affiché. Date d'ouverture (opensAt 2026-11-01) non publiée sur la page."
+    }
+   ],
+   "corrections": [
+    {
+     "field": "scholarship.eligibilityFr / scholarship.eligibilityEn (+ eligibility.criteria)",
+     "current": "Aucun critère d'âge ni définition du « high school applicant » (seulement « Être lycéen entrant en première année de Licence à York »)",
+     "proposedFr": "Ajouter : « Être candidat du secondaire au sens de York : avoir moins de 21 ans au 31 décembre de l'année d'admission, avoir quitté le secondaire à temps plein depuis moins de deux ans et n'avoir jamais entrepris d'études dans un collège ou une université agréés »",
+     "proposedEn": "Add: \"Qualify as a York high-school applicant: be under 21 by 31 December of the admission year, have been out of full-time high school for less than two years, and have never attempted studies at an accredited college or university\"",
+     "proposedValue": null,
+     "evidence": "You are less than 21 years old by the end of the calendar year in which you are admitted to the University",
+     "evidenceFile": "txt/3e57c8ba56.txt",
+     "url": "https://futurestudents.yorku.ca/presidents-international-scholarship-excellence-application-guides"
+    }
+   ]
+  },
+  {
+   "catalogId": "uoft_lester_b_pearson_2027",
+   "verdict": "confirmed",
+   "readAt": "2027-01-01T17:56:17Z",
+   "cycleToday": "Clos : les trois échéances du cycle 2027 (nomination 9 oct., OUAC 16 oct., dossier Pearson 6 nov. 2026) sont passées ; lauréats notifiés à partir de fin janvier 2027, tous les nommés d'ici avril 2027 ; cycle 2028 non publié.",
+   "sources": [
+    {
+     "kind": "overview",
+     "url": "https://future.utoronto.ca/pearson-scholarships",
+     "readVia": "snapshot",
+     "textFile": "txt/2cfea26c47.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "The Lester B. Pearson International Scholarship is the university's most prestigious award for international students.",
+     "replacementUrl": null,
+     "note": "Environ 37 boursiers par an, nomination par le lycée, avertissement anti-agents confirmés."
+    },
+    {
+     "kind": "eligibility",
+     "url": "https://future.utoronto.ca/pearson-scholarships",
+     "readVia": "snapshot",
+     "textFile": "txt/2cfea26c47.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "an international student (i.e. a non-Canadian requiring a study permit);",
+     "replacementUrl": null,
+     "note": "Critères conformes (dernière année 2026/2027 ou diplômé depuis juin 2026, début septembre 2027, exclusion postsecondaire/janvier 2027)."
+    },
+    {
+     "kind": "benefits",
+     "url": "https://future.utoronto.ca/pearson-scholarships",
+     "readVia": "snapshot",
+     "textFile": "txt/2cfea26c47.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "The Pearson International Student Scholarships cover tuition, books, incidental fees and full residence support for four years.",
+     "replacementUrl": null,
+     "note": "Avantages conformes ; bourse limitée au premier choix de programme."
+    },
+    {
+     "kind": "application",
+     "url": "https://future.utoronto.ca/pearson-scholarships",
+     "readVia": "snapshot",
+     "textFile": "txt/2cfea26c47.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "High schools can only nominate one student per year.",
+     "replacementUrl": null,
+     "note": "Étapes conformes (accès nomination dès le 6 juillet 2026, écoles nouvelles jusqu'au 9 oct. midi EST). La page interdit aussi l'IA générative dans le dossier (non mentionné dans la fiche, information)."
+    },
+    {
+     "kind": "cycle",
+     "url": "https://future.utoronto.ca/pearson-scholarships",
+     "readVia": "snapshot",
+     "textFile": "txt/2cfea26c47.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "Student scholarship application deadline and documentation submission deadline: November 6, 2026",
+     "replacementUrl": null,
+     "note": "Date sans heure : closesAt 2026-11-06T20:59:59Z conforme à la règle ; statut closed correct au 01/01/2027."
+    }
+   ],
+   "corrections": []
+  },
+  {
+   "catalogId": "mccall_macbain_2027",
+   "verdict": "confirmed",
+   "readAt": "2027-01-01T17:56:17Z",
+   "cycleToday": "Clos : les candidatures pour la cohorte Été/Automne 2027 sont fermées (international 19 août 2026, Canada/États-Unis 23 septembre 2026, 16 h ET) ; entretiens finaux en mars 2027 ; cycle 2028 non encore annoncé.",
+   "sources": [
+    {
+     "kind": "overview",
+     "url": "https://mccallmacbainscholars.org/",
+     "readVia": "snapshot",
+     "textFile": "txt/8b7bd22579.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "pursuing a fully funded master’s or professional degree at McGill University",
+     "replacementUrl": null,
+     "note": "Description confirmée ; attention, la page d'accueil affiche encore « Applications are open for Summer/Fall 2027 entry. », bandeau périmé contredit par /apply/ et le portail (clos)."
+    },
+    {
+     "kind": "eligibility",
+     "url": "https://mccallmacbainscholars.org/apply/",
+     "readVia": "snapshot",
+     "textFile": "txt/6bc8ea3860.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "You earned your first bachelor’s degree more than five years ago, and were 30 years or younger on January 1st, 2026",
+     "replacementUrl": null,
+     "note": "Trois voies d'éligibilité conformes ; jusqu'à 30 bourses et 100 prix d'admission confirmés."
+    },
+    {
+     "kind": "benefits",
+     "url": "https://mccallmacbainscholars.org/faq/",
+     "readVia": "snapshot",
+     "textFile": "txt/eac4f839d0.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "a living stipend of $2,300 CAD per month during academic terms, a one-time relocation grant, and options for summer funding",
+     "replacementUrl": null,
+     "note": "Avantages conformes (2 300 CAD/mois, subvention de déménagement, jusqu'à 5 000 $ l'été). La FAQ contient aussi un ancien bloc 2023 à 2 000 CAD, non retenu."
+    },
+    {
+     "kind": "application",
+     "url": "https://apply.mccallmacbainscholars.org/apply/",
+     "readVia": "snapshot",
+     "textFile": "txt/889efaf392.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "Applications are closed for the 2027 cohort of McCall MacBain Scholars.",
+     "replacementUrl": null,
+     "note": "Portail fermé pour la cohorte 2027."
+    },
+    {
+     "kind": "cycle",
+     "url": "https://mccallmacbainscholars.org/apply/",
+     "readVia": "snapshot",
+     "textFile": "txt/6bc8ea3860.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "Applications for Summer/Fall 2027 are closed.",
+     "replacementUrl": null,
+     "note": "Dates 19 août 2026 (international) et 23 sept. 2026 (Canada/É.-U.) à 16 h ET ; closesAt 2026-08-19T20:00Z (16 h EDT) conforme ; statut closed correct."
+    }
+   ],
+   "corrections": []
+  }
+ ]
+}

@@ -49,7 +49,7 @@ const NOW = new Date('2026-08-10T12:00:00.000Z');
 // ont alors 24 jours : encore fraîches jusqu'au 30/12/2026 à 18:03 UTC.
 // Puis au 25/12/2026, 00:10 UTC : UWC Burkina Faso, sélection suspendue ;
 // et à 07:35 UTC : Ashesi, ALU et AUC, relues avant leur publication.
-const CATALOG_NOW = new Date('2026-12-25T08:00:00.000Z');
+const CATALOG_NOW = new Date('2027-01-01T18:30:00.000Z');
 
 function validRecord(): VerifiedScholarshipCatalogRecord {
   const checkedAt = '2026-07-15T12:00:00.000Z';
@@ -462,10 +462,11 @@ describe('versioned scholarship catalog', () => {
     // Depuis le 24/10 (relecture mensuelle), l'horloge est placée plus
     // de 30 jours après la vague la plus récente : toutes les fiches, 36,
     // sont alors périmées par l'âge et non parce qu'elles seraient « dans le
-    // futur ». Depuis le 25/12, la plus récente est UWC Burkina Faso.
+    // futur ». Depuis le 25/12, la plus récente est UWC Burkina Faso ; depuis
+    // le 01/01/2027, c'est Brunei (lue à 17:59:29 UTC).
     const report = validateScholarshipCatalog(SCHOLARSHIP_CATALOG_V1, {
       includeVolumeTargets: false,
-      now: new Date('2027-01-26T00:00:00.000Z'),
+      now: new Date('2027-02-05T00:00:00.000Z'),
     });
 
     expect(report.valid).toBe(false);

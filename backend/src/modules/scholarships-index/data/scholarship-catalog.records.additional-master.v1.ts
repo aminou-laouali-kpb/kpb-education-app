@@ -31,6 +31,7 @@ export const VERIFIED_ADDITIONAL_MASTER_RECORDS_V1: VerifiedScholarshipCatalogRe
       ['Ne pas choisir un cursus explicitement exclu, notamment HCP, MLA, JSD, MLS ou certains diplômes coterminaux', 'Not choose an explicitly excluded programme such as HCP, MLA, JSD, MLS or certain coterminal degrees'],
       ['Démontrer indépendance de pensée, leadership intentionnel et esprit civique', 'Demonstrate independence of thought, purposeful leadership and a civic mindset'],
       ['La nationalité, l’âge, l’université d’origine, le domaine et le projet professionnel ne sont pas restreints au-delà des conditions publiées', 'Citizenship, age, prior institution, field and career aspiration are unrestricted beyond the published conditions'],
+      ['Sanctions américaines (OFAC, 24 août 2026) : Stanford ne peut actuellement ni déposer ni traiter les candidatures des personnes se trouvant en Iran ou y résidant habituellement', 'US sanctions (OFAC, 24 August 2026): Stanford is currently unable to file or process applications from individuals located in Iran or ordinarily living in Iran'],
     ],
     requirements: [
       ['Formulaire Knight-Hennessy distinct', 'Separate Knight-Hennessy application form'],
@@ -65,7 +66,7 @@ export const VERIFIED_ADDITIONAL_MASTER_RECORDS_V1: VerifiedScholarshipCatalogRe
       cycle: 'https://knight-hennessy.stanford.edu/admission/preparing-your-applications/your-applications',
     },
     tags: ['master', 'usa', 'stanford', 'closed', 'leadership', 'fully-funded'],
-    checkedAt: '2026-11-30T18:04:52.000Z',
+    checkedAt: '2027-01-01T17:54:56.000Z',
   }),
   record({
     id: 'rhodes_southern_africa_2027',
@@ -75,7 +76,7 @@ export const VERIFIED_ADDITIONAL_MASTER_RECORDS_V1: VerifiedScholarshipCatalogRe
     levelLabel: ['Études supérieures à temps plein à Oxford', 'Full-time postgraduate study at Oxford'],
     fundingLabel: ['Financement complet', 'Fully funded'],
     fundingType: 'fully_funded',
-    deadlineLabel: ['Clôturé — les candidatures 2027 ont fermé le 3 août 2026 à 23 h 59 SAST ; les références restent attendues jusqu’au 17 août 2026 ; prochain cycle attendu vers juin 2027, date non publiée', 'Closed — 2027 applications closed on 3 August 2026 at 23:59 SAST; references remain due until 17 August 2026; next cycle expected around June 2027, date not published'],
+    deadlineLabel: ['Clôturé — les candidatures 2027 ont fermé le 3 août 2026 à 23 h 59 SAST ; réouverture annoncée en 2027 pour une entrée à Oxford en 2028, date non publiée', 'Closed — 2027 applications closed on 3 August 2026 at 23:59 SAST; reopening announced for 2027 for entry to the University of Oxford in 2028, date not published'],
     description: [
       'Voie Rhodes 2027 pour citoyens ou résidents permanents d’Afrique du Sud, Botswana, Lesotho, Malawi, Namibie ou Eswatini, en vue d’études supérieures à Oxford en octobre 2027.',
       '2027 Rhodes route for citizens or permanent residents of South Africa, Botswana, Lesotho, Malawi, Namibia or Eswatini, for postgraduate study at Oxford from October 2027.',
@@ -131,7 +132,7 @@ export const VERIFIED_ADDITIONAL_MASTER_RECORDS_V1: VerifiedScholarshipCatalogRe
       cycle: 'https://www.rhodeshouse.ox.ac.uk/media/y4plyclm/southern-africa-information-for-candidates-document-2027-final.pdf',
     },
     tags: ['master', 'uk', 'oxford', 'southern-africa', 'closed', 'fully-funded'],
-    checkedAt: '2026-11-30T18:04:20.000Z',
+    checkedAt: '2027-01-01T17:55:09.000Z',
   }),
   record({
     id: 'eth_zurich_esop_2027',
@@ -194,7 +195,7 @@ export const VERIFIED_ADDITIONAL_MASTER_RECORDS_V1: VerifiedScholarshipCatalogRe
       cycle: 'https://ethz.ch/students/en/studies/financial/scholarships/excellencescholarship.html',
     },
     tags: ['master', 'switzerland', 'eth-zurich', 'closed', 'fully-funded'],
-    checkedAt: '2026-11-30T18:04:20.000Z',
+    checkedAt: '2027-01-01T17:56:21.000Z',
   }),
   record({
     id: 'jj_wbgsp_2027_forecast',
@@ -261,6 +262,6 @@ export const VERIFIED_ADDITIONAL_MASTER_RECORDS_V1: VerifiedScholarshipCatalogRe
       cycle: 'https://www.worldbank.org/en/programs/scholarships/jj-wbgsp',
     },
     tags: ['master', 'development', 'world-bank', 'forecast', 'fully-funded'],
-    checkedAt: '2026-11-30T18:04:20.000Z',
+    checkedAt: '2027-01-01T17:55:01.000Z',
   }),
 ];

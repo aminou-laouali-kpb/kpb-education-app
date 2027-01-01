@@ -1,0 +1,305 @@
+{
+ "group": "G1",
+ "readAt": "2027-01-01T17:57:53Z",
+ "records": [
+  {
+   "catalogId": "uwc_burkina_faso_2027_forecast",
+   "verdict": "needs_changes",
+   "readAt": "2027-01-01T17:55:39Z",
+   "cycleToday": "Suspendu : le communiqué du comité national (publié sur bf.uwc.org, datePublished 12/12/2026) suspend toutes ses activités au Burkina Faso, y compris le recrutement 2027, jusqu'à régularisation ; aucune reprise annoncée au 01/01/2027.",
+   "sources": [
+    {
+     "kind": "overview",
+     "url": "https://bf.uwc.org/",
+     "readVia": "curl-retry",
+     "textFile": "txt/g1_bf_communique_ocr.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "le Comité suspend l’ensemble de ses activités",
+     "replacementUrl": null,
+     "note": "Le texte HTML de l'accueil (txt/b807772392.txt) ne contient que le menu : le communiqué est une image (Comminique-du-Comite-National-UWC-Burkina-Faso-scaled.webp) retéléchargée une fois et passée à l'OCR (tesseract fra). Date 12/12/2026 : JSON-LD de la page, voir txt/g1_bf_home_jsonld.txt."
+    },
+    {
+     "kind": "eligibility",
+     "url": "https://bf.uwc.org/eligibility-criteria/",
+     "readVia": "snapshot",
+     "textFile": "txt/870ebdcc10.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "Applicants eligible for 2027 selection must be born between September 1 st 2009 to August 31 st 2011",
+     "replacementUrl": null,
+     "note": "Critères confirmés (Seconde–Terminale, citoyen ET résident permanent, valeurs, anglais de base, une candidature par an). L'âge est publié sous forme de fenêtre de naissance, plus précise que « 16 à 18 ans »."
+    },
+    {
+     "kind": "benefits",
+     "url": "https://bf.uwc.org/how-to-apply/",
+     "readVia": "snapshot",
+     "textFile": "txt/bbf893f57b.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "which may be fully or partially funded depending on demonstrated need",
+     "replacementUrl": null,
+     "note": "Aide complète ou partielle confirmée, pièces et étapes confirmées. La page affiche encore « Application Deadline: January 3 rd , 2027 » : non mise à jour depuis la suspension."
+    },
+    {
+     "kind": "application",
+     "url": "https://apply.uwc.org/",
+     "readVia": "snapshot",
+     "textFile": "txt/4df6b228cd.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "Please note that a candidate may only submit one application per academic year .",
+     "replacementUrl": null,
+     "note": "Plateforme UWC générique ; n'indique rien sur l'état de la voie Burkina Faso."
+    },
+    {
+     "kind": "cycle",
+     "url": "https://bf.uwc.org/",
+     "readVia": "curl-retry",
+     "textFile": "txt/g1_bf_communique_ocr.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "y compris le processus de recrutement des boursiers au titre de la campagne 2027",
+     "replacementUrl": null,
+     "note": "Statut suspended confirmé. estimatedCloseAt 2026-12-12T20:59:59Z correspond à la date du communiqué, pas à une clôture publiée (la dernière date publiée était le 3 janvier 2027) ; à garder en tête, aucune correction proposée faute de date officielle."
+    }
+   ],
+   "corrections": [
+    {
+     "field": "eligibilityFr[0] / eligibilityEn[0] (+ critère age-16-18)",
+     "current": "Avoir entre 16 et 18 ans au moment de l’inscription / Be between 16 and 18 years old at enrolment",
+     "proposedFr": "Être né entre le 1er septembre 2009 et le 31 août 2011 (fenêtre publiée pour la sélection 2027)",
+     "proposedEn": "Be born between 1 September 2009 and 31 August 2011 (window published for the 2027 selection)",
+     "proposedValue": null,
+     "evidence": "Applicants eligible for 2027 selection must be born between September 1 st 2009 to August 31 st 2011",
+     "evidenceFile": "txt/870ebdcc10.txt",
+     "url": "https://bf.uwc.org/eligibility-criteria/"
+    }
+   ]
+  },
+  {
+   "catalogId": "uwc_kenya_entry_2027",
+   "verdict": "needs_changes",
+   "readAt": "2027-01-01T17:56:23Z",
+   "cycleToday": "Clos pour l'entrée 2027 ; le site publie déjà le cycle suivant : fenêtre de l'entrée 2028 ouverte à partir du 1er juillet 2027, dépôt des pièces du 1er au 31 décembre 2027.",
+   "sources": [
+    {
+     "kind": "overview",
+     "url": "https://ke.uwc.org/",
+     "readVia": "snapshot",
+     "textFile": "txt/e63ff1b8ac.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "The application window is now closed.",
+     "replacementUrl": null,
+     "note": "Confirme la clôture ; aide complète ou partielle pour 80 % des élèves IBDP sélectionnés."
+    },
+    {
+     "kind": "eligibility",
+     "url": "https://ke.uwc.org/eligibility-criteria/",
+     "readVia": "snapshot",
+     "textFile": "txt/6b3f419241.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "Entry 2027 application window is now closed.",
+     "replacementUrl": null,
+     "note": "La page décrit maintenant l'entrée 2028 : mêmes critères, années décalées d'un an (19 ans après le 1er septembre 2028, niveau atteint en décembre 2027). Les textes de la fiche restent justes pour l'entrée 2027 close ; à décaler si la fiche passe à l'entrée 2028."
+    },
+    {
+     "kind": "benefits",
+     "url": "https://ke.uwc.org/how-to-apply/",
+     "readVia": "snapshot",
+     "textFile": "txt/798d51a0a8.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "Any follow up request for financial support will be based on demonstrated need",
+     "replacementUrl": null,
+     "note": "Aide selon le besoin démontré et frais d'entretien de 3 000 KES confirmés."
+    },
+    {
+     "kind": "application",
+     "url": "https://ke.uwc.org/how-to-apply/",
+     "readVia": "snapshot",
+     "textFile": "txt/798d51a0a8.txt",
+     "readable": true,
+     "supportsClaims": false,
+     "evidence": "To start your application, please apply online or contact us at",
+     "replacementUrl": null,
+     "note": "La page (version entrée 2028) ne mentionne plus l'Applicant Information Form téléchargeable, le PDF unique ni l'adresse de dépôt cités dans keyRequirements et les étapes 2–3 ; le mode de dépôt 2028 n'est pas détaillé. Sans effet tant que la fiche reste close."
+    },
+    {
+     "kind": "cycle",
+     "url": "https://ke.uwc.org/how-to-apply/",
+     "readVia": "snapshot",
+     "textFile": "txt/798d51a0a8.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "Entry 2028 application window will open from 1st July 2027.",
+     "replacementUrl": null,
+     "note": "Statut closed confirmé ; le libellé « prochain cycle non publié » n'est plus exact."
+    }
+   ],
+   "corrections": [
+    {
+     "field": "deadlineLabelFr / deadlineLabelEn",
+     "current": "Clôturé — les dossiers de l’entrée 2027 étaient acceptés jusqu’au 31 décembre 2026 ; prochain cycle non publié",
+     "proposedFr": "Clôturé — les dossiers de l’entrée 2027 étaient acceptés jusqu’au 31 décembre 2026 ; la fenêtre de l’entrée 2028 ouvrira le 1er juillet 2027 (dépôt des pièces du 1er au 31 décembre 2027)",
+     "proposedEn": "Closed — entry 2027 applications were accepted until 31 December 2026; the entry 2028 window opens on 1 July 2027 (documents submitted 1–31 December 2027)",
+     "proposedValue": null,
+     "evidence": "Entry 2028 application window will open from 1st July 2027.",
+     "evidenceFile": "txt/798d51a0a8.txt",
+     "url": "https://ke.uwc.org/how-to-apply/"
+    }
+   ]
+  },
+  {
+   "catalogId": "uwc_tanzania_2027_forecast",
+   "verdict": "confirmed",
+   "readAt": "2027-01-01T17:56:30Z",
+   "cycleToday": "Ouvert : candidatures du 1er décembre 2026 au 8 janvier 2027 (sans heure), sélection les 30–31 janvier 2027, décisions le 22 février 2027.",
+   "sources": [
+    {
+     "kind": "overview",
+     "url": "https://tz.uwc.org/",
+     "readVia": "snapshot",
+     "textFile": "txt/1cf3ebd44c.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "The application window is open! Deadline for applications is 08/01/2027",
+     "replacementUrl": null,
+     "note": "Bandeau d'accueil conforme au statut open."
+    },
+    {
+     "kind": "eligibility",
+     "url": "https://tz.uwc.org/eligibility-criteria/",
+     "readVia": "snapshot",
+     "textFile": "txt/1b854cf2e1.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "Applicants must be between 16 and 18 years old at the time of enrolment.",
+     "replacementUrl": null,
+     "note": "Âge, Form Four CSEE / IGCSE-GCSE / MYP, citoyen ou résident permanent, présence à Dar es Salaam, anglais de base, une candidature par an : tout concorde."
+    },
+    {
+     "kind": "benefits",
+     "url": "https://tz.uwc.org/how-to-apply/",
+     "readVia": "snapshot",
+     "textFile": "txt/9c24145a07.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "which may be fully or partially funded depending on demonstrated need",
+     "replacementUrl": null,
+     "note": "Nomination financée en tout ou partie selon le besoin : conforme."
+    },
+    {
+     "kind": "application",
+     "url": "https://tz.uwc.org/how-to-apply/",
+     "readVia": "snapshot",
+     "textFile": "txt/9c24145a07.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "To start your application, please visit https://tally.so/r/GelOqO or contact us at",
+     "replacementUrl": null,
+     "note": "Formulaire en ligne (Tally) lié depuis la page officielle ; pièces et épreuves de sélection conformes."
+    },
+    {
+     "kind": "cycle",
+     "url": "https://tz.uwc.org/how-to-apply/",
+     "readVia": "snapshot",
+     "textFile": "txt/9c24145a07.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "Applications for 2026-27 are now open. The deadline is 8 January 2027.",
+     "replacementUrl": null,
+     "note": "Dates confirmées : ouverture 1er décembre 2026, clôture 8 janvier 2027 sans heure (T20:59:59.000Z correct), sélection 30–31 janvier, décisions 22 février 2027."
+    }
+   ],
+   "corrections": []
+  },
+  {
+   "catalogId": "turkiye_scholarships_2027_forecast",
+   "verdict": "needs_changes",
+   "readAt": "2027-01-01T17:57:11Z",
+   "cycleToday": "Prévu, pas encore ouvert : le calendrier officiel fixe chaque année la période du 10 janvier au 20 février ; aucune annonce propre à 2027 sur l'accueil (dernière annonce : « Türkiye Scholarships 2026 Applications »).",
+   "sources": [
+    {
+     "kind": "overview",
+     "url": "https://www.turkiyeburslari.gov.tr/fulltimeprograms",
+     "readVia": "snapshot",
+     "textFile": "txt/e511554a19.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "Monthly Stipend Undergraduate : 6.500 TL, Master’s: 9.500 TL, PhD: 13.000 TL",
+     "replacementUrl": null,
+     "note": "Couverture et période annuelle confirmées. La page précise aussi qu'aucune bourse de master ou doctorat n'est accordée en sciences de la santé : la fiche ne le dit pas."
+    },
+    {
+     "kind": "eligibility",
+     "url": "https://turkiyeburslari.gov.tr/scholarshipsprograms",
+     "readVia": "snapshot",
+     "textFile": "txt/b30b66d403.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "Graduates or those who will graduate at the end of the current academic year (before August)",
+     "replacementUrl": null,
+     "note": "70 % / 75 % / 90 %, moins de 21 ans ou de 30 ans, tous pays sauf citoyens ou anciens citoyens turcs, pas déjà inscrit au même niveau : conforme. La page dit « avant août », pas « avant la rentrée d'août »."
+    },
+    {
+     "kind": "benefits",
+     "url": "https://www.turkiyeburslari.gov.tr/whyturkiyescholarships",
+     "readVia": "snapshot",
+     "textFile": "txt/085f614e48.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "Candidates are given the opportunity to select between 12 choices in online applications",
+     "replacementUrl": null,
+     "note": "Allocation 6 500 / 9 500 TL, logement (allocation 5 000–6 000 TL en master après un an), assurance, billet, turc un an : conforme."
+    },
+    {
+     "kind": "application",
+     "url": "https://tbbs.turkiyeburslari.gov.tr/",
+     "readVia": "snapshot",
+     "textFile": "txt/b40035b64b.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "Signing up is free of charge and will take approximately 2 minutes.",
+     "replacementUrl": null,
+     "note": "Étapes conformes. Les pièces de keyRequirements sont confirmées par /applysteps, retéléchargée (txt/g1_tr_applysteps.txt)."
+    },
+    {
+     "kind": "cycle",
+     "url": "https://www.turkiyeburslari.gov.tr/calendar",
+     "readVia": "snapshot",
+     "textFile": "txt/9237a6891e.txt",
+     "readable": true,
+     "supportsClaims": true,
+     "evidence": "January 10 – February 20",
+     "replacementUrl": null,
+     "note": "Calendrier générique sans année : dates 2027 à garder estimated. Accueil relu (txt/g1_tr_home.txt) : pas d'annonce 2027."
+    }
+   ],
+   "corrections": [
+    {
+     "field": "eligibilityFr[3] / eligibilityEn[3]",
+     "current": "Être diplômé ou en dernière année, avec diplomation avant la rentrée d’août 2027 / Be graduated or in the final year, with graduation before the August 2027 intake",
+     "proposedFr": "Être diplômé ou en dernière année, avec un diplôme obtenu avant août 2027",
+     "proposedEn": "Be a graduate or in the final year, graduating before August 2027",
+     "proposedValue": null,
+     "evidence": "Graduates or those who will graduate at the end of the current academic year (before August)",
+     "evidenceFile": "txt/b30b66d403.txt",
+     "url": "https://turkiyeburslari.gov.tr/scholarshipsprograms"
+    },
+    {
+     "field": "eligibilityFr / eligibilityEn (ajout)",
+     "current": "(absent)",
+     "proposedFr": "En Master, aucune bourse n’est accordée dans le domaine des sciences de la santé",
+     "proposedEn": "At Master level, no scholarship is awarded in the health sciences",
+     "proposedValue": null,
+     "evidence": "Türkiye Scholarships does not award scholarships in the field of health sciences.",
+     "evidenceFile": "txt/e511554a19.txt",
+     "url": "https://www.turkiyeburslari.gov.tr/fulltimeprograms"
+    }
+   ]
+  }
+ ]
+}
